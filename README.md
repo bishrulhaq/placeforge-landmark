@@ -24,16 +24,16 @@
 </p>
 
 <p align="center">
-  <a href="examples/lotus-tower"><img src="examples/lotus-tower/media/still_photo_view.jpg" width="900" alt="The Lotus Tower, Colombo, rebuilt in Blender and matched to a reference photo"></a>
+  <a href="examples/lotus-tower/media/lotus_tower_film.mp4"><img src="examples/lotus-tower/media/preview.gif" width="900" alt="The Lotus Tower, Colombo, rebuilt in 3D: day, close-up, aerial, sunset and night"></a>
 </p>
 
-<p align="center"><sub>The Lotus Tower, Colombo: rebuilt from a few photos, a map pin and a 900 m radius. Not a photograph.</sub></p>
+<p align="center"><sub>The Lotus Tower, Colombo: rebuilt from a few photos, a map pin and a 900 m radius. Not a photograph. Click for the full 50-second film with sound.</sub></p>
 
 <p align="center">
-  <a href="examples/lotus-tower/media/lotus_tower_film.mp4"><img src="examples/lotus-tower/media/film_play.jpg" width="760" alt="Play the Lotus Tower film: 50 seconds, day, sunset and night"></a>
+  <a href="examples/lotus-tower"><img src="examples/lotus-tower/media/still_photo_view.jpg" width="760" alt="The Lotus Tower rebuilt in Blender and matched to a reference photo"></a>
 </p>
 
-<p align="center"><sub>The film: 50 seconds, day, sunset and night, with sound. Click to play.</sub></p>
+<p align="center"><sub>A Blender Cycles still, matched to a reference photo.</sub></p>
 
 ## What it does
 
