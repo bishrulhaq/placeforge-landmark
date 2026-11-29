@@ -30,6 +30,12 @@
 <p align="center"><sub>The Lotus Tower, Colombo: rebuilt from a few photos, a map pin and a 900 m radius. Not a photograph. Click for the full 50-second film with sound.</sub></p>
 
 <p align="center">
+  <a href="https://x.com/bishrulhaq/status/2126147732389957939">
+    <img src="https://img.shields.io/badge/Watch%20the%20film%20on%20X-000000?style=for-the-badge&logo=x&logoColor=white" alt="Watch the film on X">
+  </a>
+</p>
+
+<p align="center">
   <a href="examples/lotus-tower"><img src="examples/lotus-tower/media/still_photo_view.jpg" width="760" alt="The Lotus Tower rebuilt in Blender and matched to a reference photo"></a>
 </p>
 
@@ -100,20 +106,7 @@ the skill reads before the next place.
 
 ## Install
 
-As a Claude Code plugin (Claude Code 2.1.275 or later), inside Claude Code:
-
-```
-/plugin install placeforge-landmark --marketplace bishrulhaq/placeforge-landmark
-```
-
-On older versions, add the marketplace first, then install:
-
-```
-/plugin marketplace add bishrulhaq/placeforge-landmark
-/plugin install placeforge-landmark@placeforge
-```
-
-Or as a plain skill, without the plugin system:
+As a Claude Code skill:
 
 ```bash
 git clone https://github.com/bishrulhaq/placeforge-landmark ~/.claude/skills/placeforge-landmark
