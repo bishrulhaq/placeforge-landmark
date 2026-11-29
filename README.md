@@ -100,6 +100,21 @@ the skill reads before the next place.
 
 ## Install
 
+As a Claude Code plugin (Claude Code 2.1.275 or later), inside Claude Code:
+
+```
+/plugin install placeforge-landmark --marketplace bishrulhaq/placeforge-landmark
+```
+
+On older versions, add the marketplace first, then install:
+
+```
+/plugin marketplace add bishrulhaq/placeforge-landmark
+/plugin install placeforge-landmark@placeforge
+```
+
+Or as a plain skill, without the plugin system:
+
 ```bash
 git clone https://github.com/bishrulhaq/placeforge-landmark ~/.claude/skills/placeforge-landmark
 ```

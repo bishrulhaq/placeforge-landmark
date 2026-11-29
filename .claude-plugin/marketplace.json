@@ -1,0 +1,17 @@
+{
+  "name": "placeforge",
+  "owner": {
+    "name": "Bishrul Haq",
+    "url": "https://bishrulhaq.com"
+  },
+  "description": "Rebuild real places and landmarks in 3D with Claude Code.",
+  "plugins": [
+    {
+      "name": "placeforge-landmark",
+      "source": "./",
+      "description": "Rebuild any real place or landmark in 3D from photos, a map pin and a radius (Blender, OpenStreetMap, Three.js).",
+      "category": "design",
+      "tags": ["blender", "3d", "openstreetmap", "landmark", "threejs"]
+    }
+  ]
+}

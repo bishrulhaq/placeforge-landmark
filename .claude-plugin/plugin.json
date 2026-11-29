@@ -1,0 +1,53 @@
+{
+  "name": "placeforge-landmark",
+  "displayName": "placeforge-landmark",
+  "version": "1.0.0",
+  "description": "Rebuild any real place or landmark in 3D from reference photos, a map pin and a radius: a photoreal Blender (Cycles) scene on real OpenStreetMap data, improved by a render-compare-fix loop. Outputs stills, a film and an interactive Three.js page. Renders on your own GPU or CPU, a rented Vast.ai GPU or any SSH machine.",
+  "author": {
+    "name": "Bishrul Haq",
+    "url": "https://bishrulhaq.com"
+  },
+  "homepage": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+  "repository": "https://github.com/bishrulhaq/placeforge-landmark",
+  "license": "MIT",
+  "keywords": [
+    "blender",
+    "3d",
+    "openstreetmap",
+    "landmark",
+    "digital-twin",
+    "threejs",
+    "cycles",
+    "vast-ai",
+    "photogrammetry",
+    "gis"
+  ],
+  "icon": ".claude-plugin/icon.png",
+  "network": {
+    "hosts": [
+      "overpass-api.de",
+      "overpass.kumi.systems",
+      "overpass.private.coffee",
+      "nominatim.openstreetmap.org",
+      "api.openstreetmap.org",
+      "commons.wikimedia.org",
+      "upload.wikimedia.org",
+      "www.wikidata.org",
+      "api.openverse.org",
+      "polyhaven.com",
+      "dl.polyhaven.org",
+      "poly.pizza",
+      "static.poly.pizza",
+      "grab3d.com",
+      "cdn.jsdelivr.net",
+      "download.blender.org",
+      "cloud.vast.ai",
+      "pypi.org",
+      "files.pythonhosted.org",
+      "www.bing.com",
+      "maps.mail.ru",
+      "mirror.nju.edu.cn",
+      "mirrors.aliyun.com"
+    ]
+  }
+}
