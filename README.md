@@ -13,6 +13,8 @@
   <a href="https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d"><b>Read the article</b></a>
   &nbsp;·&nbsp;
   <a href="examples/lotus-tower"><b>Lotus Tower example</b></a>
+  &nbsp;·&nbsp;
+  <a href="examples/burj-khalifa"><b>Burj Khalifa example</b></a>
 </p>
 
 <p align="center">
@@ -96,6 +98,31 @@ the skill reads before the next place.
   More stills, the full film and the run steps: <a href="examples/lotus-tower"><b>examples/lotus-tower</b></a>
 </p>
 
+## Gallery: the Burj Khalifa
+
+<p align="center">
+  <a href="https://bishrulhaq.com/demos/burj-khalifa-3d.html"><img src="examples/burj-khalifa/media/still_hero.jpg" width="900" alt="The Burj Khalifa and Downtown Dubai rendered in Blender Cycles under scattered cumulus"></a>
+</p>
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="examples/burj-khalifa/media/still_top.jpg" alt="Downtown Dubai from above: the Dubai Mall roof, the lake and the Burj's shadow"><br><sub>From above: roofs carry their plant, palms line the roads</sub></td>
+    <td align="center" width="33%"><img src="examples/burj-khalifa/media/still_souk.jpg" alt="Souk Al Bahar across the lake"><br><sub>Souk Al Bahar, modelled from dated photos</sub></td>
+    <td align="center" width="33%"><img src="examples/burj-khalifa/media/viewer_day.jpg" alt="The interactive page of Downtown Dubai with weather and keyboard movement"><br><sub>The page: baked Cycles light, weather, WASD</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><img src="examples/burj-khalifa/media/still_mallroof.jpg" alt="The Dubai Mall roof with skylight vaults and plant yards"><br><sub>The Dubai Mall roof</sub></td>
+    <td align="center" width="33%"><img src="examples/burj-khalifa/media/still_skyview.jpg" alt="Address Sky View, two towers joined by a bridge"><br><sub>Address Sky View</sub></td>
+    <td align="center" width="33%"><img src="examples/burj-khalifa/media/inspect_address_downtown.jpg" alt="An inspection sheet: one building from every side with its faults circled"><br><sub><code>pf inspect</code>: every named building from every side</sub></td>
+  </tr>
+</table>
+</div>
+
+<p align="center">
+  <a href="https://bishrulhaq.com/demos/burj-khalifa-3d.html"><b>Open the live page</b></a> &nbsp;·&nbsp; all 23 stills and the run steps: <a href="examples/burj-khalifa"><b>examples/burj-khalifa</b></a>
+</p>
+
 ## What you need
 
 - [Claude Code](https://claude.com/claude-code)
@@ -159,6 +186,9 @@ cp examples/lotus-tower/place.json examples/lotus-tower/landmark.py lotus/
 pf map lotus && pf assets lotus
 pf web lotus            # open lotus/web/index.html
 ```
+
+The Burj Khalifa works the same way with three files: `place.json`, `landmark.py` and `neighbours.py` from
+`examples/burj-khalifa` (pin 25.1972198, 55.2741563, radius 1000, height 829.8).
 
 ## Honest limits
 

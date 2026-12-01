@@ -6,10 +6,59 @@ import pf_core as pf
 from pf_core import nd, put, M, VM, mix, sep, comb, noise_t, noise4, ramp, maprange, geo, attr, new_mat, principled, simple_mat, arg, cfg
 
 
+# Weather presets: one word sets clouds, cloud shadows, sun strength, haze (density and colour) and exposure together.
+# look.weather = clear | fair | cloudy | dust, in place.json or per render (pf render P look.weather=cloudy). A key given
+# on the command line (look.clouds=0.2) still wins over the preset. sun / haze / exp scale or shift the project's own
+# values, so a project's tuning carries over to every weather.
+WEATHER = {
+    "clear": dict(clouds=0.0, vol=0.0, shadows=False, sun=1.0, haze=1.0, exp=0.0, tint=None, glow=None),
+    "fair": dict(clouds=0.4, vol=0.0, shadows=False, sun=1.0, haze=1.0, exp=0.0, tint=None, glow=None),
+    "cloudy": dict(clouds=0.9, vol=1.0, shadows=True, sun=0.55, haze=1.4, exp=0.4, tint=(0.80, 0.84, 0.92), glow=None),
+    "dust": dict(clouds=0.12, vol=0.0, shadows=False, sun=0.6, haze=3.8, exp=0.5, tint=(0.80, 0.70, 0.56), glow=1.2),
+}
+
+
+def apply_weather():
+    name = str(cfg("look.weather", "fair")).lower()
+    w = WEATHER.get(name)
+    if w is None:
+        pf.log("weather: unknown '%s' (clear, fair, cloudy, dust): using fair" % name)
+        name, w = "fair", WEATHER["fair"]
+    L = pf.CFG.setdefault("look", {})
+    L["weather"] = name
+    mine = lambda k: ("look." + k) not in pf.ARGS and not any(a.startswith("look.%s." % k) for a in pf.ARGS)
+
+    def scaled(v, f, add=False):
+        if isinstance(v, dict):
+            return {k: (x + f if add else x * f) for k, x in v.items()}
+        return (v + f) if add else v * f
+
+    if mine("clouds"):
+        L["clouds"] = w["clouds"]
+    if mine("cloud_volume"):
+        L["cloud_volume"] = w["vol"]
+    if mine("cloud_shadows"):
+        L["cloud_shadows"] = w["shadows"]
+    if mine("sun_strength"):
+        L["sun_strength"] = scaled(L.get("sun_strength", 6.0), w["sun"])
+    if mine("haze"):
+        L["haze"] = scaled(L.get("haze", 0.00005), w["haze"])
+    if mine("exposure"):
+        L["exposure"] = scaled(L.get("exposure", 0.4), w["exp"], add=True)
+    if w["tint"] and mine("haze_tint"):
+        L["haze_tint"] = list(w["tint"])
+        if pf.tod() == "day":
+            L["haze_color"] = [c * 0.95 for c in w["tint"]]
+    if w["glow"] and mine("haze_glow"):
+        L["haze_glow"] = scaled(L.get("haze_glow", 0.6), w["glow"])
+    pf.log("weather: %s (clouds %.2f, volumes %.1f, cloud shadows %s)" % (name, L["clouds"], L["cloud_volume"], L["cloud_shadows"]))
+
+
 def scene():
     """Empty scene, Cycles on the best device this machine has: Metal on a Mac, OptiX / CUDA on NVIDIA, HIP on AMD,
     oneAPI on Intel Arc, otherwise the CPU. device=CPU|CUDA|OPTIX|HIP|ONEAPI|METAL forces one."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    apply_weather()
     sc = bpy.context.scene
     sc.frame_start = sc.frame_end = 1
     r = cfg("render")
@@ -52,13 +101,63 @@ def scene():
     c.caustics_reflective = c.caustics_refractive = False
     c.blur_glossy = 1.0
     sc.view_settings.view_transform = "AgX"
-    look = {"base": "AgX - Base Contrast", "mh": "AgX - Medium High Contrast", "punchy": "AgX - Punchy", "none": "None"}
+    look = {"base": "AgX - Base Contrast", "mh": "AgX - Medium High Contrast", "punchy": "AgX - Punchy", "high": "AgX - High Contrast", "none": "None"}
     try:
-        sc.view_settings.look = look.get(str(arg("agx", cfg("look.agx"))), "AgX - Punchy")
+        sc.view_settings.look = look.get(str(arg("agx", cfg("look.photo.look") or cfg("look.agx"))), "AgX - Punchy")
     except Exception:
         pass
     sc.view_settings.exposure = float(arg("exp", pf.by_tod("look.exposure", 0.4)))
+    finish_render(sc, arg("samples") is None and arg("anim") != "1")
     return sc
+
+
+def dome_clouds(nt, dx, dy, dz, col, strength, cc):
+    """Fair-weather sky painted into the world shader, so it costs nothing per frame and shows from any camera height:
+    scattered cumulus with a lit side facing the sun and a greyer base, and thin streaky cirrus above them. Both are
+    drawn on planes at fixed altitudes (cumulus 1.8 km, cirrus 8 km), so they shrink toward the horizon and thin out
+    into the haze there. cc = look.clouds, 0..1 coverage. `strength` is the background strength they are drawn
+    under: colours are divided by it, so a cloud keeps its own brightness (sun-lit white) whatever the sky's."""
+    t = pf.tod()
+    sd = pf.sun_dir()
+    sh = math.hypot(sd.x, sd.y) or 1.0
+    sx, sy = sd.x / sh, sd.y / sh
+    sunk = float(pf.by_tod("look.sun_strength", 6.0))
+    k = sunk * float(cfg("look.cloud_gain", 0.30 if t == "day" else 0.20))     # sun-lit cumulus must read brighter than the blue sky around them
+    lit_c = {"day": (1.0, 0.975, 0.94), "sunset": (1.0, 0.52, 0.26)}[t]
+    sha_c = {"day": (0.74, 0.78, 0.86), "sunset": (0.55, 0.42, 0.48)}[t]      # cumulus bases are light grey, never darker than the sky
+    inv = M(nt, "DIVIDE", k, M(nt, "MAXIMUM", strength, 0.02))
+    one = comb(nt, inv, inv, inv)
+    tt = M(nt, "MAXIMUM", dz, 0.03)
+    ux, uy = M(nt, "MULTIPLY", M(nt, "DIVIDE", dx, tt), 1800.0), M(nt, "MULTIPLY", M(nt, "DIVIDE", dy, tt), 1800.0)
+    hz = maprange(nt, dz, 0.02, 0.2)                                    # thin out into the haze at the horizon
+    wa = math.radians(90.0 - float(cfg("region.wind_bearing", 240)))
+    # cirrus, 8 km up, streaked along the wind
+    cx_, cy_ = M(nt, "MULTIPLY", M(nt, "DIVIDE", dx, tt), 8000.0), M(nt, "MULTIPLY", M(nt, "DIVIDE", dy, tt), 8000.0)
+    ca, sa = math.cos(wa), math.sin(wa)
+    cu = M(nt, "MULTIPLY", M(nt, "ADD", M(nt, "MULTIPLY", cx_, ca), M(nt, "MULTIPLY", cy_, sa)), 1.0 / 7000.0)
+    cv = M(nt, "MULTIPLY", M(nt, "SUBTRACT", M(nt, "MULTIPLY", cy_, ca), M(nt, "MULTIPLY", cx_, sa)), 1.0 / 1500.0)
+    cn = noise_t(nt, comb(nt, cu, cv, 0.3), 1.0, 6.0, 0.62, 1.2)
+    cirrus = M(nt, "MULTIPLY", maprange(nt, cn, 0.60 - 0.12 * cc, 0.80, 0.0, 0.42), hz)
+    wisp = mix(nt, maprange(nt, cn, 0.55, 0.85), comb(nt, 0.78, 0.86, 1.0) if t == "day" else comb(nt, 0.8, 0.5, 0.4), comb(nt, 1.0, 0.99, 0.96) if t == "day" else comb(nt, 1.0, 0.6, 0.35))
+    col = mix(nt, cirrus, col, mix(nt, 1.0, wisp, one, "MULTIPLY"))
+    # cumulus, 1.8 km up: puffs with domain-warped edges, clustered by a coarser noise
+    thr = 0.66 - 0.17 * cc
+
+    def field(ox, oy):
+        px, py = M(nt, "ADD", ux, ox), M(nt, "ADD", uy, oy)
+        fine = noise_t(nt, comb(nt, M(nt, "MULTIPLY", px, 1.0 / 620.0), M(nt, "MULTIPLY", py, 1.0 / 620.0), 0.5), 1.0, 6.0, 0.6, 0.7)
+        coarse = noise_t(nt, comb(nt, M(nt, "MULTIPLY", px, 1.0 / 3800.0), M(nt, "MULTIPLY", py, 1.0 / 3800.0), 2.0), 1.0, 3.0, 0.5)
+        raw = M(nt, "ADD", M(nt, "MULTIPLY", fine, 0.64), M(nt, "MULTIPLY", coarse, 0.36))
+        return M(nt, "ADD", 0.5, M(nt, "MULTIPLY", M(nt, "SUBTRACT", raw, 0.5), 2.4))      # noise sits in a narrow band round 0.5: stretch it
+
+    n0, n1 = field(0.0, 0.0), field(sx * 90.0, sy * 90.0)
+    dens = M(nt, "MULTIPLY", maprange(nt, n0, thr, thr + 0.09), hz)
+    core = maprange(nt, n0, thr, thr + 0.22)
+    litf = maprange(nt, M(nt, "ADD", 0.5, M(nt, "MULTIPLY", M(nt, "SUBTRACT", n0, n1), 7.0)), 0.0, 1.0)
+    light = maprange(nt, M(nt, "ADD", M(nt, "ADD", M(nt, "MULTIPLY", litf, 0.62), M(nt, "MULTIPLY", M(nt, "SUBTRACT", 1.0, core), 0.45)), 0.1), 0.55, 1.12)
+    cc_col = mix(nt, light, comb(nt, *sha_c), comb(nt, *lit_c))
+    cc_col = mix(nt, 1.0, cc_col, one, "MULTIPLY")
+    return mix(nt, M(nt, "MULTIPLY", dens, 0.96), col, cc_col)
 
 
 def world(sc):
@@ -96,6 +195,12 @@ def world(sc):
     # sliver of sky under its far edge, and the physical sky is dark there (a hard line across the frame)
     nt.links.new(comb(nt, dx, dy, M(nt, "MAXIMUM", dz, 0.004)), sky.inputs["Vector"])
     t = pf.tod()
+    sky.sun_disc = bool(cfg("look.sun_disc", False)) and t != "night"        # a white disc and its round glow, never rays
+    if sky.sun_disc:
+        try:
+            sky.sun_size = math.radians(float(cfg("look.sun_size_deg", 1.1)))
+        except Exception:
+            pass
     lp = nd(nt, "ShaderNodeLightPath")
     if t == "night":
         gk = float(cfg("look.night_glow", 1.0))       # a big city under haze lights its own sky: 2 to 3 for one
@@ -115,20 +220,28 @@ def world(sc):
             sky.sun_size = math.radians(1.6)
         except Exception:
             pass
-        nt.links.new(sky.outputs[0], bg.inputs[0])
+        cc = float(arg("clouds", cfg("look.clouds", 0.0)))
+        sunset_col = sky.outputs[0]
+        if cc > 0:
+            sunset_col = dome_clouds(nt, dx, dy, dz, sunset_col, float(cfg("look.sky_light", 0.5)), cc)
+        nt.links.new(sunset_col, bg.inputs[0])
         bg.inputs[1].default_value = float(cfg("look.sky_light", 0.5))
     else:
         if cfg("look.sky") == "gradient":
             col = ramp(nt, dz, [(p, tuple(c)) for p, c in cfg("look.sky_stops")])
         else:
             col = sky.outputs[0]
-        nt.links.new(col, bg.inputs[0])
         sk, sl = float(cfg("look.sky_camera", 0.85)), float(cfg("look.sky_light", 0.5))
         if cfg("look.sky") != "gradient":
             sk, sl = sk * 0.35, sl * 0.35           # the physical sky is far brighter than a hand-set gradient
         # glass and water mirror the sky the camera sees, not the dimmer one that lights the scene
         seen = M(nt, "MAXIMUM", lp.outputs["Is Camera Ray"], M(nt, "MULTIPLY", lp.outputs["Is Glossy Ray"], float(cfg("look.sky_mirror", 1.0))))
-        nt.links.new(M(nt, "ADD", sl, M(nt, "MULTIPLY", seen, sk - sl)), bg.inputs[1])
+        strength = M(nt, "ADD", sl, M(nt, "MULTIPLY", seen, sk - sl))
+        cc = float(arg("clouds", cfg("look.clouds", 0.0)))
+        if cc > 0:
+            col = dome_clouds(nt, dx, dy, dz, col, strength, cc)
+        nt.links.new(col, bg.inputs[0])
+        nt.links.new(strength, bg.inputs[1])
     return w
 
 
@@ -151,7 +264,7 @@ def haze(reach):
         return
     t = pf.tod()
     m, nt, out = new_mat("haze")
-    s = nd(nt, "ShaderNodeVolumeScatter", {"Color": {"day": (0.78, 0.86, 1.0, 1), "sunset": (1.0, 0.72, 0.42, 1), "night": (0.8, 0.8, 0.85, 1)}[t],
+    s = nd(nt, "ShaderNodeVolumeScatter", {"Color": (tuple(cfg("look.haze_tint")) + (1,)) if (cfg("look.haze_tint") and t == "day") else {"day": (0.78, 0.86, 1.0, 1), "sunset": (1.0, 0.72, 0.42, 1), "night": (0.8, 0.8, 0.85, 1)}[t],
                                            "Density": dens, "Anisotropy": 0.55})
     glow = float(arg("hazeglow", pf.by_tod("look.haze_glow", 0.0)))
     if glow > 0:
@@ -201,15 +314,53 @@ def cloud_layer(name, z0, z1, reach, cell, patch, cov, dens):
 
 
 def clouds(reach):
+    """Volumetric clouds, only where look.cloud_volume > 0 (the "cloudy" weather: a broken low deck that throws soft shadows).
+    The everyday clouds are painted into the sky (dome_clouds): they cost nothing."""
     c = float(arg("clouds", cfg("look.clouds", 0.35)))
-    if c <= 0 or pf.tod() == "night":
+    v = float(cfg("look.cloud_volume", 0.0))
+    if c <= 0 or v <= 0 or pf.tod() == "night":
         return
-    cloud_layer("clouds_high", 2600, 2820, reach, 240.0, 5000.0, 0.62 - 0.25 * c, 0.005)
-    cloud_layer("clouds_low", 1000, 1500, reach, 520.0, 6000.0, 0.68 - 0.2 * c, 0.02)
+    cloud_layer("clouds_low", 1100, 1600, reach, 520.0, 6000.0, 0.70 - 0.25 * min(c, 1.0) * v, 0.02)
+
+
+PHOTO = {"samples_final": 640, "noise_final": 0.01, "filter_px": 1.8, "bloom": 0.04, "ca": 0.004, "vignette": 0.16, "grain": 0.025,
+         "look": None, "warm": 0.035}
+
+
+def photo(key):
+    """look.photo.<key>: the finishing of a still. Settable in place.json (look.photo {...}) or on the command line
+    (look.photo.grain=0 look.photo.bloom=0.08)."""
+    v = cfg("look.photo.%s" % key, None)
+    return PHOTO[key] if v is None else v
+
+
+def finish_render(sc, final):
+    """Pixel filter, and for finals the sample count, adaptive threshold and the denoiser's albedo and normal passes."""
+    c = sc.cycles
+    try:
+        c.pixel_filter_type = "BLACKMAN_HARRIS"
+        c.filter_width = float(photo("filter_px"))
+    except Exception:
+        pass
+    if final:
+        c.samples = int(arg("samples", photo("samples_final")))
+        c.adaptive_threshold = float(arg("noise", photo("noise_final")))
+        c.adaptive_min_samples = 64
+        try:
+            c.denoising_input_passes = "RGB_ALBEDO_NORMAL"
+            c.denoising_prefilter = "ACCURATE"
+            c.denoising_quality = "HIGH"
+        except Exception:
+            pass
+        c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.volume_bounces = 10, 3, 5, 6, 2
+        pf.log("final still: %d samples, adaptive threshold %.3f, pixel filter %.1f px, denoise with albedo and normal" % (c.samples, c.adaptive_threshold, c.filter_width))
 
 
 def grade(sc):
-    """Compositor finish: glow at sunset and night, saturation, contrast. Skipped if this Blender's API differs."""
+    """Compositor finish, in the order a lens and a sensor do it: highlight bloom (round only: never streaks, stars or
+    ghosts), a hair of chromatic aberration, vignette, film grain; then saturation, warm highlights, contrast.
+    Every part is a look.photo key (bloom, ca, vignette, grain, warm). Skipped, with a log line, where this
+    Blender's nodes differ."""
     t = pf.tod()
     try:
         ng = bpy.data.node_groups.new("grade", "CompositorNodeTree")
@@ -217,7 +368,10 @@ def grade(sc):
         rl = ng.nodes.new("CompositorNodeRLayers")
         go = ng.nodes.new("NodeGroupOutput")
         img = rl.outputs["Image"]
-        for gtype, thr, k in {"sunset": [("Fog Glow", 4.0, 0.6), ("Bloom", 3.0, 0.4)], "night": [("Bloom", 1.5, 0.3)], "day": []}[t]:
+        glares = {"sunset": [("Fog Glow", 4.0, 0.6), ("Bloom", 3.0, 0.4)], "night": [("Bloom", 1.5, 0.3)], "day": []}[t]
+        if float(photo("bloom")) > 0:
+            glares = glares + [("Bloom", 0.9, float(photo("bloom")))]
+        for gtype, thr, k in glares:
             gn = ng.nodes.new("CompositorNodeGlare")
             try:
                 gn.inputs["Type"].default_value = gtype
@@ -227,11 +381,72 @@ def grade(sc):
                 continue
             ng.links.new(img, gn.inputs["Image"])
             img = gn.outputs[0]
+
+        def mixrgb(fac, a, b, blend):
+            n = ng.nodes.new("ShaderNodeMix")
+            n.data_type = "RGBA"
+            n.blend_type = blend
+            n.inputs[0].default_value = fac if isinstance(fac, (int, float)) else 1.0
+            if not isinstance(fac, (int, float)):
+                ng.links.new(fac, n.inputs[0])
+            for i, v in ((6, a), (7, b)):
+                if isinstance(v, (tuple, list)):
+                    n.inputs[i].default_value = tuple(v)
+                else:
+                    ng.links.new(v, n.inputs[i])
+            return n.outputs[2]
+
+        def math(op, a, b=None, clamp=False):
+            n = ng.nodes.new("ShaderNodeMath")
+            n.operation, n.use_clamp = op, clamp
+            for i, v in ((0, a), (1, b)):
+                if v is None:
+                    continue
+                if isinstance(v, (int, float)):
+                    n.inputs[i].default_value = v
+                else:
+                    ng.links.new(v, n.inputs[i])
+            return n.outputs[0]
+
+        try:
+            if float(photo("ca")) > 0:
+                ld = ng.nodes.new("CompositorNodeLensdist")
+                ld.inputs["Dispersion"].default_value = float(photo("ca"))
+                ng.links.new(img, ld.inputs["Image"])
+                img = ld.outputs[0]
+            ic = ng.nodes.new("CompositorNodeImageCoordinates")
+            ng.links.new(img, ic.inputs["Image"])
+            if float(photo("vignette")) > 0:                              # darkening that starts a third of the way out
+                vm = ng.nodes.new("ShaderNodeVectorMath")
+                vm.operation = "DISTANCE"
+                ng.links.new(ic.outputs["Normalized"], vm.inputs[0])
+                vm.inputs[1].default_value = (0.5, 0.5, 0.0)
+                r = vm.outputs["Value"]
+                fall = math("POWER", math("MULTIPLY", math("SUBTRACT", r, 0.22, True), 1.0 / 0.5, True), 2.0)
+                img = mixrgb(math("MULTIPLY", fall, float(photo("vignette"))), img, (0.0, 0.0, 0.0, 1.0), "MIX")
+            if float(photo("grain")) > 0:                                 # luma grain, strongest in the mid-tones
+                wn = ng.nodes.new("ShaderNodeTexWhiteNoise")
+                ng.links.new(ic.outputs["Pixel"], wn.inputs["Vector"])
+                g1 = math("ADD", 1.0, math("MULTIPLY", math("SUBTRACT", wn.outputs["Value"], 0.5), 2.0 * float(photo("grain"))))
+                img = mixrgb(1.0, img, g1, "MULTIPLY")
+        except Exception as e:
+            pf.log("photo finish (aberration / vignette / grain) skipped:", e)
         hs = ng.nodes.new("CompositorNodeHueSat")
         ng.links.new(img, hs.inputs["Image"])
         hs.inputs["Saturation"].default_value = float(arg("sat", cfg("look.saturation", 1.08))) * {"day": 1.0, "sunset": 1.2, "night": 1.15}[t]
+        img = hs.outputs[0]
+        if t == "day" and float(photo("warm")) > 0:                       # warm highlights, neutral shadows
+            try:
+                cb = ng.nodes.new("CompositorNodeColorBalance")
+                cb.inputs["Type"].default_value = "Lift/Gamma/Gain"
+                w = float(photo("warm"))
+                next(i for i in cb.inputs if i.name == "Gain" and i.type == "RGBA").default_value = (1.0 + w, 1.0 + w * 0.3, 1.0 - w, 1.0)
+                ng.links.new(img, cb.inputs["Image"])
+                img = cb.outputs[0]
+            except Exception as e:
+                pf.log("warm highlights skipped:", e)
         bc = ng.nodes.new("CompositorNodeBrightContrast")
-        ng.links.new(hs.outputs[0], bc.inputs["Image"])
+        ng.links.new(img, bc.inputs["Image"])
         bc.inputs["Contrast"].default_value = float(arg("con", cfg("look.contrast", 5.0)))
         ng.links.new(bc.outputs[0], go.inputs[0])
         sc.compositing_node_group = ng
@@ -392,9 +607,66 @@ def mat_ground(city_r, far_r):
     return m
 
 
+def mat_lawn(name="grass"):
+    """An irrigated lawn: lush and slightly dry patches that follow the sprinklers, mowing stripes (strong on some
+    lawns, faint on others), fine blade variation and a blade-scale bump. The name starts with "grass" so the web page
+    shades it green as well."""
+    m, nt, out = new_mat(name)
+    P = geo(nt).outputs["Position"]
+    px, py, _ = sep(nt, P)
+    a = math.radians(32.0)
+    u = M(nt, "ADD", M(nt, "MULTIPLY", px, math.cos(a)), M(nt, "MULTIPLY", py, math.sin(a)))
+    lush = maprange(nt, noise_t(nt, P, 0.03, 4, 0.55), 0.32, 0.72)
+    base = ramp(nt, lush, [(0.0, (0.15, 0.25, 0.05)), (0.45, (0.085, 0.27, 0.045)), (1.0, (0.045, 0.24, 0.032))])
+    stripe = M(nt, "SUBTRACT", M(nt, "MULTIPLY", M(nt, "LESS_THAN", M(nt, "ABSOLUTE", M(nt, "SUBTRACT", M(nt, "FRACT", M(nt, "DIVIDE", u, 6.0)), 0.5)), 0.25), 2.0), 1.0)
+    strength = maprange(nt, noise_t(nt, P, 0.013, 2, 0.5), 0.35, 0.62, 0.02, 0.2)
+    mow = M(nt, "ADD", 1.0, M(nt, "MULTIPLY", stripe, strength))
+    blade = maprange(nt, noise_t(nt, P, 22.0, 3, 0.6), 0.3, 0.7, 0.82, 1.18)
+    patch = maprange(nt, noise_t(nt, P, 0.35, 3, 0.55), 0.3, 0.7, 0.88, 1.12)
+    c = mix(nt, 1.0, base, M(nt, "MULTIPLY", M(nt, "MULTIPLY", mow, blade), patch), "MULTIPLY")
+    d = pf.tex_path("leafy_grass", "diff")
+    if d:                                                  # the photographed grass adds close-up structure only
+        mp = nd(nt, "ShaderNodeMapping")
+        nt.links.new(P, mp.inputs["Vector"])
+        mp.inputs["Scale"].default_value = (1.0 / 3.5,) * 3
+        im = nt.nodes.new("ShaderNodeTexImage")
+        im.image = bpy.data.images.load(d, check_existing=True)
+        nt.links.new(mp.outputs[0], im.inputs["Vector"])
+        grain = maprange(nt, nd(nt, "ShaderNodeRGBToBW", {"Color": im.outputs["Color"]}).outputs[0], 0.1, 0.8, 0.72, 1.28)
+        c = mix(nt, 1.0, c, grain, "MULTIPLY")
+    b = nd(nt, "ShaderNodeBump", {"Strength": 0.6, "Distance": 0.03})
+    nt.links.new(noise_t(nt, P, 40.0, 3, 0.6), b.inputs["Height"])
+    p = principled(nt, c, 0.9, spec=0.2, normal=b.outputs[0])
+    if "Sheen Weight" in p.inputs:
+        p.inputs["Sheen Weight"].default_value = 0.35
+    nt.links.new(p.outputs[0], out.inputs[0])
+    m.diffuse_color = (0.075, 0.26, 0.04, 1)
+    return m
+
+
+def mat_shrub():
+    """Clipped hedges and shrub beds: dark glossy green with clumps of lighter new growth. Named "grass_shrub" so the
+    page shades it green."""
+    m, nt, out = new_mat("grass_shrub")
+    P = geo(nt).outputs["Position"]
+    new_growth = maprange(nt, noise_t(nt, P, 1.8, 4, 0.6), 0.4, 0.75)
+    c = ramp(nt, new_growth, [(0.0, (0.030, 0.120, 0.025)), (0.6, (0.055, 0.185, 0.035)), (1.0, (0.10, 0.25, 0.05))])
+    vor = nd(nt, "ShaderNodeTexVoronoi", {"Scale": 7.0, "Randomness": 1.0})
+    nt.links.new(P, vor.inputs["Vector"])
+    leafy = maprange(nt, vor.outputs["Distance"], 0.0, 0.6, 1.0, 0.0)
+    c = mix(nt, 1.0, c, M(nt, "ADD", 0.7, M(nt, "MULTIPLY", leafy, 0.4)), "MULTIPLY")
+    b = nd(nt, "ShaderNodeBump", {"Strength": 0.8, "Distance": 0.15})
+    nt.links.new(M(nt, "ADD", leafy, M(nt, "MULTIPLY", noise_t(nt, P, 14.0, 3, 0.6), 0.5)), b.inputs["Height"])
+    p = principled(nt, c, 0.6, spec=0.4, normal=b.outputs[0])
+    nt.links.new(p.outputs[0], out.inputs[0])
+    m.diffuse_color = (0.06, 0.19, 0.035, 1)
+    return m
+
+
 def mat_water(name, color, rough=0.05, wave=1.0, spec=0.5):
-    """Wind on open water: wavelets in three scales that drift with time in a film, calm streaks and cat's paws,
-    murk drifting in blooms. Water's own reflectance does the rest: dark looking down, a mirror at grazing angles."""
+    """Wind on open water: wavelets in four scales (down to fine ripples) that drift with time in a film, calm streaks
+    and cat's paws, murk drifting in blooms, broad deeper patches. Dark looking down, lighter green-teal at grazing
+    angles (a Fresnel tint on top of the real specular), a mirror at the horizon."""
     m, nt, out = new_mat(name)
     g = geo(nt)
     P = g.outputs["Position"]
@@ -404,15 +676,21 @@ def mat_water(name, color, rough=0.05, wave=1.0, spec=0.5):
     u = M(nt, "ADD", M(nt, "MULTIPLY", px, ca), M(nt, "MULTIPLY", py, sa))
     v = M(nt, "SUBTRACT", M(nt, "MULTIPLY", py, ca), M(nt, "MULTIPLY", px, sa))
     W = comb(nt, u, M(nt, "MULTIPLY", v, 0.38), pz)
-    patch = maprange(nt, noise4(nt, P, 0.006, 3, 0.55, 0.03), 0.35, 0.68, 0.18, 1.0)
+    patch = maprange(nt, noise4(nt, P, 0.006, 3, 0.55, 0.03), 0.35, 0.68, 0.22, 1.0)
     rip, chop, swell = noise4(nt, W, 2.2, 6, 0.62, 0.9), noise4(nt, W, 0.55, 4, 0.55, 0.45, 0.3), noise4(nt, W, 0.09, 2, 0.5, 0.12)
-    hgt = M(nt, "MULTIPLY", M(nt, "ADD", M(nt, "ADD", M(nt, "MULTIPLY", rip, 0.35), M(nt, "MULTIPLY", chop, 0.45)), M(nt, "MULTIPLY", swell, 0.5)), patch)
+    fine = noise4(nt, W, 9.0, 4, 0.6, 1.4, 0.2)
+    hgt = M(nt, "MULTIPLY", M(nt, "ADD", M(nt, "ADD", M(nt, "ADD", M(nt, "MULTIPLY", rip, 0.35), M(nt, "MULTIPLY", chop, 0.45)), M(nt, "MULTIPLY", swell, 0.5)),
+                                          M(nt, "MULTIPLY", fine, 0.16)), patch)
     b = nd(nt, "ShaderNodeBump", {"Strength": min(wave, 1.0), "Distance": 0.04 * max(wave, 1.0)})
     nt.links.new(hgt, b.inputs["Height"])
     bloom = maprange(nt, noise4(nt, P, 0.012, 4, 0.6, 0.01, 0.4), 0.3, 0.72, 0.0, 1.0)
-    col = mix(nt, bloom, pf.rgba(color), (color[0] * 1.45, color[1] * 1.08, color[2] * 0.7, 1))
+    col = mix(nt, M(nt, "MULTIPLY", bloom, 0.8), pf.rgba(color), (color[0] * 1.35, color[1] * 1.1, color[2] * 0.75, 1))
     col = mix(nt, M(nt, "MULTIPLY", maprange(nt, noise_t(nt, P, 0.09, 3, 0.6), 0.55, 0.75, 0.0, 1.0), 0.35), col,
               (color[0] * 0.75, color[1] * 0.85, color[2] * 0.9, 1))
+    deep = maprange(nt, noise_t(nt, P, 0.004, 3, 0.55), 0.35, 0.65, 0.0, 1.0)             # broad deeper water: darker still
+    col = mix(nt, M(nt, "MULTIPLY", deep, 0.45), col, (color[0] * 0.45, color[1] * 0.5, color[2] * 0.5, 1))
+    fr = nd(nt, "ShaderNodeFresnel", {"IOR": 1.333})                                        # grazing: the shallow, lighter body colour
+    col = mix(nt, M(nt, "MULTIPLY", maprange(nt, fr.outputs[0], 0.03, 0.6), 0.5), col, (color[0] * 2.2 + 0.015, color[1] * 1.7 + 0.04, color[2] * 1.5 + 0.03, 1))
     p = principled(nt, col, M(nt, "ADD", rough * 0.3, M(nt, "MULTIPLY", patch, rough)), spec=spec, normal=b.outputs[0])
     p.inputs["IOR"].default_value = 1.333
     nt.links.new(p.outputs[0], out.inputs[0])

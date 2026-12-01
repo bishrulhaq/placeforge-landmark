@@ -46,3 +46,13 @@ A second machine: `PF_GPU_NAME=b pf gpu P up` (and the same variable before `pf 
 - **External drives.** rsync to or from exFAT drives can truncate files; `pf` stages through a temp folder for
   this reason.
 - **Always end with `pf gpu P status`.** A forgotten machine bills by the hour.
+
+## Baking light for the web page
+
+`pf bake P --remote` (or `pf bake P` on this machine) runs the whole scene once and writes `P/web/bake/`: three top-down
+maps and per-vertex light (see SKILL.md section 8). It uses the same push, run, pull path as `pf render`, needs only Blender
+(its bundled numpy does the geometry), and finishes in minutes on a 4090: the cost is one scene build plus about a
+million vertices and three orthographic renders. `samples=` (vertex light, default 128), `gsamples=` (maps, default 64),
+`res=` (metres per map pixel, default 0.5), `r=` (radius, default the project's), `cell=` (wall cells, default 4 m).
+Run it again after the city or a model changes; `pf web` warns when the bake no longer matches the scene.
+

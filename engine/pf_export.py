@@ -63,10 +63,18 @@ def export(mp, B, trees, H, life=None):
         chunks[name] = {"off": len(buf), "n": len(a) // stride, "stride": stride}
         buf.extend(a.tobytes())
 
-    put("boxes", [x for p in B.params for x in p], 17)
+    bk = None
+    try:
+        import pf_bake                                  # Cycles light baked by `pf bake` (web/bake/): the baked city replaces its boxes and footprints
+        bk = pf_bake.load(B)
+    except Exception as e:
+        pf.log("bake not used:", repr(e))
+    put("boxes", [x for i, p in enumerate(B.params) if not (bk and i in bk.skip_box) for x in p], 17)
     pv = []
     from mathutils.geometry import tessellate_polygon
-    for h, z0, wr, wg, wb, rr, rg, rb, glass, rnd, flat in B.polys:
+    for pi, (h, z0, wr, wg, wb, rr, rg, rb, glass, rnd, flat) in enumerate(B.polys):
+        if bk and pi in bk.skip_poly:
+            continue
         pts = [(flat[i], flat[i + 1]) for i in range(0, len(flat), 2)]
         n = len(pts)
         for i in range(n):
@@ -86,6 +94,8 @@ def export(mp, B, trees, H, life=None):
     meshes = []
     for o in bpy.context.scene.objects:
         if o.type != "MESH" or o.name in SKIP or o.name.startswith(("ll", "life_", "pf_tmp")) or not o.visible_get():
+            continue
+        if bk and o.name in bk.skip_mesh:               # baked: pf_bake.attach writes it with its light
             continue
         if any(md.type == "NODES" for md in o.modifiers):
             continue
@@ -129,13 +139,15 @@ def export(mp, B, trees, H, life=None):
             lf[k] = [round(float(v), 3) for v in lf[k]]
     pose = cam.photo_pose()
     meta = {"name": cfg("name"), "radius": mp.R, "far": mp.FR, "height": H, "floor": cfg("region.floor_m", 3.2),
-            "attribution": "Map data (c) OpenStreetMap contributors", "links": cfg("web.links") or None, "views": cam.views(mp, H),
-            "photo": {"from": list(pose[0]), "bearing": pose[1], "lens": pose[2]} if pose else None,
+            "attribution": "Map data (c) OpenStreetMap contributors", "links": cfg("web.links") or None, "water": cfg("web.water") or None, "views": cam.views(mp, H),
+            "weather": str(cfg("look.weather", "fair")).lower(), "photo": {"from": list(pose[0]), "bearing": pose[1], "lens": pose[2]} if pose else None,
             "sun": {"elevation": cfg("time.day.sun_elevation"), "bearing": cfg("time.day.sun_bearing"),
                     "sunset_bearing": cfg("time.sunset.sun_bearing")},
             "water": cfg("region.water"), "sea": cfg("region.sea"), "ground": cfg("region.ground", None), "chunks": chunks, "meshes": meshes,
             "tree_kinds": ["broad", "round", "tall", "palm", "conifer"], "life": lf,
             "jets": [[round(float(v), 2) for v in (x, y, z, h, ph, 1.0 if burst else 0.0)] for _, x, y, z, h, ph, burst in pf.JETS]}
+    if bk:
+        pf_bake.attach(bk, buf, meta, mat_info)
     json.dump(meta, open(os.path.join(out, "scene.json"), "w"), separators=(",", ":"))
     with gzip.open(os.path.join(out, "scene.bin.gz"), "wb", 6) as f:
         f.write(bytes(buf))

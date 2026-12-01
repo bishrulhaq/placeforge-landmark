@@ -434,6 +434,41 @@ class Blocks:
         self.params = []          # one row per box, for the web viewer
         self.polys = []           # extruded footprints, for the web viewer
         self.tops = []            # (x, y, reach, top z) of every building: what a flight path must clear
+        self.rider = False        # True while roof equipment, parapets and crowns are added: they are checked to stand on something
+        self.sup, self.rid = {}, []
+
+    def _note(self, P, z0, h, flat):
+        """Self-check bookkeeping: every flat top is a support; every rider must stand on one at its own base height."""
+        cx, cy = sum(q[0] for q in P) / len(P), sum(q[1] for q in P) / len(P)
+        if flat:
+            xs, ys = [q[0] for q in P], [q[1] for q in P]
+            item = (P, z0 + h, 0.0)
+            for i in range(int(min(xs) // 60), int(max(xs) // 60) + 1):
+                for j in range(int(min(ys) // 60), int(max(ys) // 60) + 1):
+                    self.sup.setdefault((i, j), []).append(item)
+        if self.rider:
+            self.rid.append((P, z0, cx, cy, self.rider))
+
+    def floating(self):
+        """(riders whose base is not on the roof below them, riders checked, first few offenders)."""
+        bad = []
+        for P, z0, cx, cy, lab in self.rid:
+            ok = False
+            for i in (-1, 0, 1):
+                for j in (-1, 0, 1):
+                    for SP, top, rad in self.sup.get((int(cx // 60) + i, int(cy // 60) + j), ()):
+                        if abs(top - z0) <= 0.03 and all(inside(SP, qx, qy) or edge_gap(SP, qx, qy) < 0.5 for qx, qy in P):
+                            ok = True
+                            break
+                    if ok:
+                        break
+                if ok:
+                    break
+            if not ok:
+                near = sorted({round(t_, 1) for i in (-1, 0, 1) for j in (-1, 0, 1) for SP, t_, _ in self.sup.get((int(cx // 60) + i, int(cy // 60) + j), ()) if inside(SP, cx, cy)})
+                bad.append((lab, round(cx), round(cy), round(z0, 1), near[:4], [(round(qx), round(qy)) for qx, qy in P][:2]))
+        from collections import Counter
+        return len(bad), len(self.rid), dict(Counter(b[0] for b in bad)), bad[:3]
 
     def face(self, idx, col, roof, glass, rnd):
         self.f.append(idx)
@@ -447,6 +482,7 @@ class Blocks:
         self.tops.append((cx, cy, 0.5 * math.hypot(w, d), z0 + h))
         c, s = math.cos(rot), math.sin(rot)
         P = [(cx + x * c - y * s, cy + x * s + y * c) for x, y in ((-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2))]
+        self._note(P, z0, h, pitch <= 0 and top)
         b = len(self.v)
         self.v += [(x, y, z0) for x, y in P] + [(x, y, z0 + h) for x, y in P]
         for i in range(4):
@@ -473,6 +509,7 @@ class Blocks:
         """A footprint (counter-clockwise) extruded to a flat roof."""
         mx, my = sum(q[0] for q in pts) / len(pts), sum(q[1] for q in pts) / len(pts)
         self.tops.append((mx, my, max(math.hypot(q[0] - mx, q[1] - my) for q in pts), z0 + h))
+        self._note(pts, z0, h, True)
         self.polys.append([round(h, 2), round(z0, 2), *[round(c, 3) for c in (*wall, *roofc)], glass, round(rnd, 3),
                            [round(c, 2) for q in pts for c in q]])
         n, b = len(pts), len(self.v)
@@ -552,6 +589,193 @@ def roof_clutter(B, rng, pts, h, wall, big):
             B.box(x, y, 2.4, 1.6, 1.3, rot, (0.55, 0.56, 0.57), (0.5, 0.5, 0.5), 0.0, 0.01, z0=h)
 
 
+# ---------------------------------------------------------------- roofs: parapets and the equipment a real roof carries
+GREY = (0.62, 0.63, 0.64)
+COPING = (0.52, 0.51, 0.48)
+ROOF_BOXES = [0]          # boxes the roof pass added (the build log reports it: they travel to the web page)
+
+
+def edge_gap(pts, x, y):
+    """Distance from a point to the nearest wall of a footprint."""
+    best, n = 1e9, len(pts)
+    for i in range(n):
+        (x0, y0), (x1, y1) = pts[i], pts[(i + 1) % n]
+        dx, dy = x1 - x0, y1 - y0
+        L2 = dx * dx + dy * dy
+        t = 0.0 if L2 < 1e-9 else max(0.0, min(1.0, ((x - x0) * dx + (y - y0) * dy) / L2))
+        g = math.hypot(x - (x0 + dx * t), y - (y0 + dy * t))
+        if g < best:
+            best = g
+    return best
+
+
+def fits(pts, x, y, gap):
+    """A spot on the roof at least `gap` metres inside every wall."""
+    return inside(pts, x, y) and edge_gap(pts, x, y) >= gap
+
+
+def parapet(B, pts, h, wall, hgt=1.0, t=0.3, cap=36):
+    """A thin coping wall round the roof edge, following the outline (not its bounding box)."""
+    q = [pts[0]]
+    for p in pts[1:]:
+        if math.hypot(p[0] - q[-1][0], p[1] - q[-1][1]) >= 1.6:
+            q.append(p)
+    if len(q) < 3 or len(q) > cap:
+        return 0
+    B.rider = "parapet"
+    cop = (min(1.0, wall[0] * 1.1 + 0.18), min(1.0, wall[1] * 1.1 + 0.18), min(1.0, wall[2] * 1.1 + 0.18))
+    for i in range(len(q)):
+        (x0, y0), (x1, y1) = q[i], q[(i + 1) % len(q)]
+        L = math.hypot(x1 - x0, y1 - y0)
+        if L < 0.8:
+            continue
+        nx, ny = -(y1 - y0) / L, (x1 - x0) / L                       # footprints run counter-clockwise: left is inside
+        ux, uy = (x1 - x0) / L, (y1 - y0) / L
+        e = t * 0.25 + 0.01
+        if not all(inside(pts, px, py) or edge_gap(pts, px, py) < 0.5 for px, py in (
+                (x0 - ux * e + nx * t, y0 - uy * e + ny * t), (x1 + ux * e + nx * t, y1 + uy * e + ny * t),
+                (x0 - ux * e, y0 - uy * e), (x1 + ux * e, y1 + uy * e))):
+            continue                                                 # a chord across a concave outline would hang over the edge
+        B.box((x0 + x1) / 2 + nx * t / 2, (y0 + y1) / 2 + ny * t / 2, L + t * 0.5, t, hgt, math.atan2(y1 - y0, x1 - x0), cop, COPING, 0.0, 0.01, z0=h)
+    B.rider = False
+    ROOF_BOXES[0] += len(q)
+    return len(q)
+
+
+def cyl(B, x, y, r, h, z0, col, roofc, seg=10):
+    B.poly([(x + r * math.cos(2 * math.pi * k / seg), y + r * math.sin(2 * math.pi * k / seg)) for k in range(seg)], h, col, roofc, 0.0, 0.01, z0=z0)
+
+
+def roof_gear(B, rng, pts, h, wall, lvl=1, z0=None, pool_ok=True, heli=False):
+    """What a Dubai roof carries, sized from real equipment and placed inside the real outline, not on a grid that
+    ignores its shape: rows of AC condensers, chillers and cooling towers (big roofs), a lift overrun and a plant room,
+    white GRP water tanks (low rise), a rooftop pool and deck (some residential towers), a helipad (a few tall ones),
+    and patches of gravel, dark membrane and white coating. lvl 0 = far and cheap (one box), 1 = a building, 2 = the
+    top of a tower (sparse). z0 = roof height."""
+    B.rider = "gear"
+    try:
+        _roof_gear(B, rng, pts, h, wall, lvl, z0, pool_ok, heli)
+    finally:
+        B.rider = False
+
+
+def _roof_gear(B, rng, pts, h, wall, lvl, z0, pool_ok, heli):
+    z = h if z0 is None else z0
+    ar = abs(area(pts))
+    ox, oy, w, d, rot = obb(pts)
+    c, s = math.cos(rot), math.sin(rot)
+    W = lambda u, v: (ox + u * c - v * s, oy + u * s + v * c)
+    placed = []
+
+    def put(u, v, bw, bd, bh, col, roofc, rz=0.0, rr=0.0, edge=1.0):
+        x, y = W(u, v)
+        hx, hy = bw / 2 + 0.4, bd / 2 + 0.4
+        for sx, sy in ((hx, hy), (-hx, hy), (hx, -hy), (-hx, -hy)):
+            qx, qy = W(u + sx, v + sy)
+            if not fits(pts, qx, qy, edge):
+                return False
+        rad = math.hypot(bw, bd) / 2
+        if any(math.hypot(x - a, y - b) < rad + r2 for a, b, r2 in placed):
+            return False
+        placed.append((x, y, rad))
+        B.box(x, y, bw, bd, bh, rot + rr, col, roofc, 0.0, 0.01, z0=z + rz)
+        ROOF_BOXES[0] += 1
+        return True
+
+    if lvl == 0:                                                     # the far ring: one box, found by a few tries
+        for _ in range(3):
+            u, v = rng.uniform(-0.3, 0.3) * w, rng.uniform(-0.3, 0.3) * d
+            k = rng.random()
+            if k < 0.45:
+                ok = put(u, v, rng.uniform(3.0, 5.0), rng.uniform(2.6, 4.0), rng.uniform(2.4, 3.2), wall, (0.34, 0.34, 0.33), edge=1.5)
+            elif k < 0.8:
+                ok = put(u, v, rng.uniform(2.6, 5.0), 0.9, 1.15, GREY, (0.25, 0.26, 0.27), edge=1.5)
+            else:
+                ok = put(u, v, 1.7, 1.7, 2.0, (0.8, 0.8, 0.78), (0.82, 0.82, 0.8), edge=1.5)
+            if ok:
+                return
+        return
+    big = ar > 900
+    inset = 1.6
+    if heli:                                                         # a helipad: pad, painted ring, an H
+        for u, v in ((0.0, 0.0), (0.12 * w, 0.0), (-0.12 * w, 0.0), (0.0, 0.12 * d), (0.0, -0.12 * d)):
+            x, y = W(u, v)
+            if fits(pts, x, y, 12.0):
+                cyl(B, x, y, 10.6, 0.14, z, (0.78, 0.78, 0.74), (0.78, 0.78, 0.74), 18)
+                cyl(B, x, y, 9.6, 0.2, z, (0.10, 0.14, 0.11), (0.11, 0.15, 0.12), 18)
+                for bu, bv, bw_, bd_ in ((-2.0, 0.0, 0.55, 5.2), (2.0, 0.0, 0.55, 5.2), (0.0, 0.0, 4.0, 0.55)):
+                    px, py = W(u + bu, v + bv)
+                    B.box(px, py, bw_, bd_, 0.24, rot, (0.9, 0.9, 0.88), (0.9, 0.9, 0.88), 0.0, 0.01, z0=z)
+                ROOF_BOXES[0] += 3
+                placed.append((x, y, 11.0))
+                break
+    if lvl == 1 and pool_ok and ar > 420 and z > 14 and rng.random() < 0.16:     # a rooftop pool on a deck
+        pw, pd = rng.uniform(8.0, 13.0), rng.uniform(3.6, 5.2)
+        for _ in range(8):
+            u, v = rng.uniform(-0.25, 0.25) * w, rng.uniform(-0.25, 0.25) * d
+            if all(fits(pts, *W(u + sx * (pw / 2 + 1.6), v + sy * (pd / 2 + 1.6)), 1.2) for sx in (-1, 1) for sy in (-1, 1)) and \
+                    all(math.hypot(W(u, v)[0] - a, W(u, v)[1] - b) > r2 + 8 for a, b, r2 in placed):
+                x, y = W(u, v)
+                B.box(x, y, pw + 3.2, pd + 3.2, 0.10, rot, (0.55, 0.50, 0.42), (0.62, 0.56, 0.46), 0.0, 0.01, z0=z)
+                B.box(x, y, pw, pd, 0.16, rot, (0.03, 0.42, 0.50), (0.02, 0.50, 0.58), 0.0, 0.01, z0=z)
+                for k in range(3):                                   # loungers on the deck
+                    lx, ly = W(u - pw / 2 + 2.0 + k * 1.6, v + pd / 2 + 1.0)
+                    B.box(lx, ly, 0.7, 1.9, 0.35, rot, (0.9, 0.9, 0.88), (0.9, 0.9, 0.88), 0.0, 0.01, z0=z + 0.1)
+                ROOF_BOXES[0] += 5
+                placed.append((x, y, math.hypot(pw, pd) / 2 + 2.0))
+                break
+    if lvl == 1 and rng.random() < 0.7:                              # patches of a different roofing: gravel, dark membrane, white coating
+        for _ in range(rng.randint(1, 3)):
+            pw, pd = rng.uniform(0.2, 0.5) * w, rng.uniform(0.2, 0.5) * d
+            u, v = rng.uniform(-0.3, 0.3) * w, rng.uniform(-0.3, 0.3) * d
+            if all(fits(pts, *W(u + sx * pw / 2, v + sy * pd / 2), 0.6) for sx in (-1, 1) for sy in (-1, 1)):
+                tone = rng.choice(((0.47, 0.44, 0.39), (0.13, 0.13, 0.14), (0.70, 0.70, 0.67), (0.38, 0.30, 0.24)))
+                x, y = W(u, v)
+                B.box(x, y, pw, pd, 0.05, rot, tone, tone, 0.0, 0.01, z0=z)
+                ROOF_BOXES[0] += 1
+    sp = (1 if lvl == 2 else 2 if not big else 3)
+    for _ in range(sp):                                              # lift overrun / plant room
+        k = rng.random()
+        for _ in range(4):
+            u, v = rng.uniform(-0.32, 0.32) * w, rng.uniform(-0.32, 0.32) * d
+            if k < 0.5 and put(u, v, rng.uniform(5.0, 8.0), rng.uniform(3.5, 5.5), rng.uniform(2.8, 3.6), wall, (0.34, 0.34, 0.33), edge=inset):
+                break
+            if k >= 0.5 and put(u, v, rng.uniform(2.8, 3.6), rng.uniform(2.8, 3.6), rng.uniform(3.2, 4.2), wall, (0.30, 0.30, 0.29), edge=inset):
+                break
+    if lvl == 1 and z < 22 and rng.random() < 0.55:                  # white GRP water tanks (Dubai low rise uses them)
+        for _ in range(4):
+            u, v = rng.uniform(-0.35, 0.35) * w, rng.uniform(-0.35, 0.35) * d
+            x, y = W(u, v)
+            r = rng.uniform(0.9, 1.5)
+            if all(fits(pts, *W(u + sx * (r + 0.4), v + sy * (r + 0.4)), inset) for sx in (-1, 1) for sy in (-1, 1)) and \
+                    all(math.hypot(x - a, y - b) > r + r2 for a, b, r2 in placed):
+                for k in range(rng.choice((1, 2, 2, 3))):
+                    tx, ty = W(u + k * (2 * r + 0.5), v)
+                    if fits(pts, tx, ty, r + 1.0):
+                        cyl(B, tx, ty, r, rng.uniform(1.7, 2.3), z + 0.45, (0.83, 0.84, 0.82), (0.88, 0.88, 0.86))
+                        B.box(tx, ty, 2.2 * r, 2.2 * r, 0.45, rot, (0.35, 0.35, 0.34), (0.35, 0.35, 0.34), 0.0, 0.01, z0=z)
+                        ROOF_BOXES[0] += 2
+                        placed.append((tx, ty, r))
+                break
+    ac = rng.randint(2, 4) if lvl == 2 else rng.randint(3, 6) if not big else rng.randint(5, 9)
+    for row in range(ac // 3 + 1):                                   # condenser rows along a wall, each unit about 1 x 0.7 x 1.1 m
+        side = rng.choice((-1, 1))
+        v = side * (d / 2 - 1.9 - row * 1.5)
+        u0 = rng.uniform(-0.4, 0.2) * w
+        n = rng.randint(3, 9) if lvl == 1 else rng.randint(2, 4)
+        for k in range(n):
+            put(u0 + k * 1.2, v, 1.0, 0.75, rng.uniform(1.0, 1.25), (0.66, 0.67, 0.68), (0.22, 0.23, 0.24), edge=1.2)
+    if big and lvl >= 1 and ar > 1200:                               # chillers and a bank of cooling towers
+        for _ in range(rng.randint(1, 2)):
+            put(rng.uniform(-0.3, 0.3) * w, rng.uniform(-0.3, 0.3) * d, rng.uniform(5.0, 7.0), 2.4, 2.5, GREY, (0.36, 0.37, 0.38), edge=2.0)
+        u0, v0 = rng.uniform(-0.3, 0.3) * w, rng.uniform(-0.3, 0.3) * d
+        for k in range(rng.randint(2, 4)):
+            if put(u0 + k * 4.8, v0, 4.2, 4.2, 4.0, (0.30, 0.38, 0.43), (0.06, 0.07, 0.08), edge=2.0):
+                x, y = W(u0 + k * 4.8, v0)
+                B.box(x, y, 2.6, 2.6, 0.7, rot, (0.2, 0.2, 0.2), (0.07, 0.07, 0.07), 0.0, 0.01, z0=z + 4.0)
+                ROOF_BOXES[0] += 1
+
+
 def shrink(pts, k):
     cx, cy = centroid(pts)
     return [(cx + (x - cx) * k, cy + (y - cy) * k) for x, y in pts]
@@ -567,27 +791,52 @@ def tower(B, rng, pts, h, wall, roofc, glass, rnd, z0=0.0, mast=True):
         return False
     ox, oy, w, d, rot = obb(pts)
     kind = rng.random()
+    heli = h - z0 > 120 and ar > 900 and rng.random() < 0.16 and any(fits(pts, ox + u * w, oy + v * d, 12.0) for u, v in ((0, 0), (0.12, 0), (-0.12, 0), (0, 0.12), (0, -0.12)))
     steps = []                                        # (footprint scale, height, colours, glass, rnd)
-    if kind < 0.45:                                   # a stepped crown: one or two set-backs
+    if heli:                                          # a helipad crown: flat lid with the pad, set back from the parapet
+        kind = 2.0
+    elif kind < 0.45:                                   # a stepped crown: one or two set-backs
         steps = [(k, dh, wall, roofc, glass, rnd) for k, dh in ((0.84, rng.uniform(4.0, 9.0)), (0.62, rng.uniform(3.5, 8.0)))[:rng.choice((1, 2, 2))]]
     elif kind < 0.8:                                  # a plant room inside a screen wall (the wall is the body's last floors)
         steps = [(0.5, rng.uniform(2.5, 4.5), (0.42, 0.43, 0.44), (0.36, 0.36, 0.36), 0.0, 0.01)]
     else:                                             # a plain plant room and lift overrun
         steps = [(0.55, rng.uniform(3.5, 6.0), jitter(rng, (0.5, 0.5, 0.5)), (0.36, 0.36, 0.36), 0.0, 0.01)]
+    cc = (ox, oy) if inside(pts, ox, oy) else centroid(pts)
+    good, prev = [], pts                              # every set-back must lie inside the one below it (a concave footprint would overhang)
+    for k, dh, wc, rc, gl, rn in steps:
+        poly = None
+        for kk in (k, k * 0.75, k * 0.55):
+            q = [(cc[0] + (x - cc[0]) * kk, cc[1] + (y - cc[1]) * kk) for x, y in pts]
+            if all(inside(prev, x, y) and edge_gap(prev, x, y) >= 0.3 for x, y in q):
+                poly = q
+                break
+        if poly is None:
+            break
+        good.append((poly, dh, wc, rc, gl, rn))
+        prev = poly
+    steps = good
+    screen = 0.45 <= kind < 0.8 and bool(steps)
     body = h - sum(s_[1] for s_ in steps)
     B.poly(pts, body - z0, wall, roofc, glass, rnd, z0=z0)
-    if 0.45 <= kind < 0.8 and ar / max(w * d, 1e-6) > 0.8:      # the screen wall: a parapet 2 to 4 m tall round the lid
-        t, ph = max(0.5, min(w, d) * 0.03), min(steps[0][1], rng.uniform(2.0, 4.0))
-        c, s_ = math.cos(rot), math.sin(rot)
-        for ax, ay, sw, sd in ((0, d / 2 - t / 2, w, t), (0, -d / 2 + t / 2, w, t), (w / 2 - t / 2, 0, t, d), (-w / 2 + t / 2, 0, t, d)):
-            B.box(ox + ax * c - ay * s_, oy + ax * s_ + ay * c, sw, sd, ph, rot, wall, wall, glass, rnd, z0=body)
+    if screen:                                        # the screen wall: a coping 2 to 4 m tall following the outline
+        parapet(B, pts, body, wall, hgt=min(steps[0][1], rng.uniform(2.0, 4.0)), t=max(0.5, min(w, d) * 0.03))
+    else:
+        parapet(B, pts, body, wall, hgt=1.2)
+    if heli or not steps:
+        roof_gear(B, rng, pts, body, wall, 2, heli=heli)
     z = body
-    for k, dh, wc, rc, gl, rn in steps:
-        B.poly(shrink(pts, k), dh, wc, rc, gl, rn, z0=z)
+    for i, (poly, dh, wc, rc, gl, rn) in enumerate(steps):
+        B.rider = "crown"
+        B.poly(poly, dh, wc, rc, gl, rn, z0=z)
+        B.rider = False
         z += dh
-    if mast and h > 110 and rng.random() < 0.45:      # a mast on the tallest (not when the height is mapped: it would overshoot)
-        cx, cy = centroid(pts)
-        B.box(cx, cy, 1.2, 1.2, rng.uniform(0.06, 0.16) * h, rng.uniform(0, 1.5), (0.6, 0.6, 0.62), (0.6, 0.6, 0.62), 0.0, 0.01, z0=z)
+        if i == len(steps) - 1 and ar > 500:
+            roof_gear(B, rng, poly, z, wc, 2)
+    top = steps[-1][0] if steps else pts
+    if mast and h > 110 and rng.random() < 0.45 and fits(top, cc[0], cc[1], 1.0):   # a mast on the tallest (not when the height is mapped: it would overshoot)
+        B.rider = "mast"
+        B.box(cc[0], cc[1], 1.2, 1.2, rng.uniform(0.06, 0.16) * h, rng.uniform(0, 1.5), (0.6, 0.6, 0.62), (0.6, 0.6, 0.62), 0.0, 0.01, z0=z)
+        B.rider = False
     return True
 
 
@@ -604,12 +853,12 @@ def lot(B, rng, px, py, w, d, h, rot, wall, roofc, rnd, flat=True):
         B.box(px, py, w, d, h, rot, wall, roofc, 0.0, rnd, pitch=0.32)
         return
     B.box(px, py, w, d, h, rot, wall, roofc, 0.0, rnd)
-    if rng.random() < 0.6:
-        t = 0.25
-        for ox, oy, sw, sd in ((0, d / 2 - t / 2, w, t), (0, -d / 2 + t / 2, w, t), (w / 2 - t / 2, 0, t, d), (-w / 2 + t / 2, 0, t, d)):
-            B.box(px + ox * c - oy * s_, py + ox * s_ + oy * c, sw, sd, 0.9, rot, wall, wall, 0.0, 0.01, z0=h)
     P = [(px + x * c - y * s_, py + x * s_ + y * c) for x, y in ((-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2))]
-    roof_clutter(B, rng, P, h, wall, False)
+    parapet(B, P, h, wall, hgt=rng.uniform(0.8, 1.1))
+    if w * d > 2500:
+        roof_clutter(B, rng, P, h, wall, True)
+    else:
+        roof_gear(B, rng, P, h, wall, 1)
 
 
 def height_of(b, rng, ar):
@@ -704,10 +953,18 @@ def osm_buildings(mp, B, rng):
             if b["k"] in SHED:
                 roofc = jitter(r, r.choice(((0.42, 0.44, 0.45), (0.30, 0.32, 0.34), (0.36, 0.22, 0.16))))
             mapped_h = bool(b.get("h") or (nb and nb.get("height_m")))
-            if b.get("part") or (nb and nb.get("plain")) or not tower(B, r, p, h, wall, roofc, glass, rnd, z0=z0, mast=not mapped_h):
+            towered = False
+            if not (b.get("part") or (nb and nb.get("plain"))):
+                towered = tower(B, r, p, h, wall, roofc, glass, rnd, z0=z0, mast=not mapped_h)
+            if not towered:
                 B.poly(p, h - z0, wall, roofc, glass, rnd, z0=z0)
-            if rnd > 0.05 and not glass and ar > 45 and not b.get("part"):
-                roof_clutter(B, r, p, h, wall, ar > 500)
+                if not (b.get("part") or (nb and nb.get("plain"))):
+                    if not (b["k"] in SHED and ar < 120):
+                        parapet(B, p, h, wall, hgt=1.2 if h > 12 else 0.9)
+                    if ar > 2500:
+                        roof_clutter(B, r, p, h, wall, True)
+                    elif ar > 40:
+                        roof_gear(B, r, p, h, wall, 1)
         n += 1
     for nb in rules:
         if id(nb) not in used:
@@ -776,6 +1033,19 @@ def far_city(mp, B, trees, rng):
     lo, hi = cfg("region.default_floors", [1, 4])
     use_lu = mp.has_far and any(a["far"] and a["k"] in ("residential", "commercial", "industrial") for a in mp.areas)
     n = 0
+    budget = [int(cfg("far.roof_boxes", 48000))]
+
+    def far_roof(B, r, P, h, wallc, d2, ar):
+        """A parapet on the near far-ring roofs and one box of equipment: cheap, and capped by far.roof_boxes."""
+        if budget[0] <= 0 or ar < 140 or h < 4.5 or len(P) > 14:
+            return
+        c0 = ROOF_BOXES[0]
+        if d2 < 3000.0 ** 2 and ar >= 200 and (h < 100 or d2 < 2000.0 ** 2):
+            parapet(B, P, h, wallc, hgt=1.0 if h < 30 else 1.2, cap=14)
+        if r.random() < 0.6 and ar >= 180 and h < 150:
+            roof_gear(B, r, P, h, wallc, 0)
+        budget[0] -= ROOF_BOXES[0] - c0
+
     if len(mp.far_buildings) >= int(cfg("far.mapped_min", 400)):
         # the map knows the far city building by building: place those, at their mapped heights. The real skyline
         # (where the towers stand, where the low houses are, where there is nothing) is what a generated ring cannot give.
@@ -797,14 +1067,19 @@ def far_city(mp, B, trees, rng):
                     p.reverse()
                 if not tower(B, r, p, h, wallc, roofc, glass, rnd, mast=False):
                     B.poly(p, h, wallc, roofc, glass, rnd)
+                    far_roof(B, r, p, h, wallc, x * x + y * y, ar)
             else:
                 if ar > 1500 and h < 12 and r.random() < 0.5:
                     rnd = 0.02                                   # a big low block: a shed, a hall
                 B.box(x, y, w, d, h, rot, wallc, roofc, glass, rnd)
+                c_, s_ = math.cos(rot), math.sin(rot)
+                far_roof(B, r, [(x + u * c_ - v * s_, y + u * s_ + v * c_) for u, v in ((-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2))],
+                         h, wallc, x * x + y * y, ar)
             n += 1
             if ar < 700 and r.random() < 0.35 * tk:
                 trees.append(tree_at(r, x + r.uniform(-1, 1) * (w / 2 + 3), y + r.uniform(-1, 1) * (d / 2 + 3), 1.1))
-        pf.log("far city: %d mapped buildings placed (no generated ring)" % n)
+        pf.log("far city: %d mapped buildings placed (no generated ring); roof pass: %d boxes in all, %d of them in the far ring" % (
+            n, ROOF_BOXES[0], int(cfg("far.roof_boxes", 48000)) - budget[0]))
         return n
     ring = mp.R
     while ring < mp.FR:
@@ -857,7 +1132,8 @@ def tree_at(rng, x, y, k=1.0):
         if r <= 0:
             kind = i
             break
-    return (x, y, 0.0, k * rng.uniform(0.75, 1.3), kind, rng.uniform(0, 6.283))
+    u = rng.random()                                  # varied ages: a few big old crowns, some young ones
+    return (x, y, 0.0, k * (rng.uniform(1.3, 1.65) if u < 0.1 else rng.uniform(0.5, 0.7) if u < 0.28 else rng.uniform(0.8, 1.25)), kind, rng.uniform(0, 6.283))
 
 
 def place_trees(mp, rng):
@@ -889,6 +1165,180 @@ def place_trees(mp, rng):
             if tx * tx + ty * ty < mp.R ** 2 and mp.free(tx, ty, 1.2):
                 trees.append(tree_at(rng, tx, ty, 0.8))
     return trees
+
+
+def palm(rng, x, y, k=1.0):
+    return (x, y, 0.0, k * rng.choice((rng.uniform(0.8, 1.05), rng.uniform(0.95, 1.3), rng.uniform(1.1, 1.45))), 3, rng.uniform(0, 6.283))
+
+
+def hedge(bm, pts, hw, h, mat, rng):
+    """A clipped hedge along a polyline: a flat top and two faces, height and width wandering a little."""
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        L = math.hypot(x1 - x0, y1 - y0)
+        if L < 0.2:
+            continue
+        nx, ny = -(y1 - y0) / L, (x1 - x0) / L
+        hh, ww = h * rng.uniform(0.85, 1.15), hw * rng.uniform(0.85, 1.2)
+        a = [bm.verts.new((x0 + nx * s * ww, y0 + ny * s * ww, 0.08)) for s in (-1, 1)]
+        b = [bm.verts.new((x1 + nx * s * ww, y1 + ny * s * ww, 0.08)) for s in (-1, 1)]
+        ta = [bm.verts.new((x0 + nx * s * ww * 0.8, y0 + ny * s * ww * 0.8, hh)) for s in (-1, 1)]
+        tb = [bm.verts.new((x1 + nx * s * ww * 0.8, y1 + ny * s * ww * 0.8, hh)) for s in (-1, 1)]
+        for q in ((a[0], b[0], tb[0], ta[0]), (b[1], a[1], ta[1], tb[1]), (ta[0], tb[0], tb[1], ta[1])):
+            try:
+                bm.faces.new(q).material_index = mat
+            except ValueError:
+                pass
+
+
+def mound(bm, x, y, r, h, rng, mat):
+    """A shrub: a low rounded mass."""
+    ico = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=1.0, matrix=Matrix.Translation((x, y, 0.0)))
+    for v in ico["verts"]:
+        v.co.x = x + (v.co.x - x) * r * rng.uniform(0.85, 1.15)
+        v.co.y = y + (v.co.y - y) * r * rng.uniform(0.85, 1.15)
+        v.co.z = max(0.05, v.co.z * h * rng.uniform(0.85, 1.15) + h * 0.35)
+    for f in {f for v in ico["verts"] for f in v.link_faces}:
+        f.material_index = mat
+
+
+def medians(mp):
+    """Strips between the two carriageways of a divided road: [polyline, width] where one-way streets run side by side
+    in opposite directions with a gap between them."""
+    runs, seen = [], set()
+    for r in mp.drive:
+        if not r.get("oneway") or r["k"] in ("motorway", "motorway_link", "trunk_link"):
+            continue
+        L, s, cur, wd = length(r["p"]), 0.0, [], []
+        while s <= L:
+            x, y, a = walk(r["p"], s)
+            s += 6.0
+            best = None
+            for qx, qy, hw, qa, foot, rid in mp.groad.near(x, y):
+                o = mp.roads[rid]
+                if foot or o["key"] == r["key"] or not o["oneway"] or math.cos(a - qa) > -0.8:
+                    continue
+                dd = math.hypot(qx - x, qy - y)
+                gap = dd - r["w"] / 2 - hw
+                if 3.0 < dd < 34.0 and gap >= 1.6 and (best is None or dd < best[0]):
+                    best = (dd, qx, qy, gap)
+            if best and not mp.in_water((x + best[1]) / 2, (y + best[2]) / 2):
+                mx, my = (x + best[1]) / 2, (y + best[2]) / 2
+                if (round(mx / 4), round(my / 4)) in seen:
+                    best = None
+                else:
+                    seen.add((round(mx / 4), round(my / 4)))
+                    cur.append((mx, my))
+                    wd.append(best[3])
+            if not best and cur:
+                if len(cur) >= 3:
+                    runs.append((cur, sum(wd) / len(wd)))
+                cur, wd = [], []
+        if len(cur) >= 3:
+            runs.append((cur, sum(wd) / len(wd)))
+    return runs
+
+
+def greenery(mp, trees, rng):
+    """What Dubai irrigates: clipped hedges and shrub beds along the edges of parks and lawns, grass-and-palm medians,
+    rows of date palms along the boulevards and round the lake. All of it as real geometry (materials named "grass"
+    so the web page shades them green too)."""
+    tk = float(cfg("region.tree_density", 1.0))
+    hedge_mat, lawn_mat = look.mat_shrub(), look.mat_lawn("grass_median")
+    bm = bmesh.new()
+    nh = nm = nb = 0
+    ok = lambda x, y, m=0.9: x * x + y * y < (mp.R * 1.02) ** 2 and mp.free(x, y, m)
+    # park and lawn edges: a hedge on the pavement side, shrub beds just inside
+    for a in mp.areas:
+        if a["k"] not in ("park", "grass") or a["far"] or abs(area(a["p"])) < 500:
+            continue
+        p, n = a["p"], len(a["p"])
+        for i in range(n):
+            (x0, y0), (x1, y1) = p[i], p[(i + 1) % n]
+            L = math.hypot(x1 - x0, y1 - y0)
+            if L < 6.0:
+                continue
+            nx, ny = -(y1 - y0) / L, (x1 - x0) / L                    # inside, for a counter-clockwise outline
+            run, s = [], 0.0
+            while s <= L:
+                x, y = x0 + (x1 - x0) * s / L + nx * 0.8, y0 + (y1 - y0) * s / L + ny * 0.8
+                good = inside(p, x, y) and ok(x, y, 0.2) and not mp.in_water(x + nx * 0.5, y + ny * 0.5) and ((int(s / 14.0) * 7 + i) % 10) < 7
+                if good:
+                    run.append((x, y))
+                if (not good or s + 3.0 > L) and len(run) >= 2:
+                    hedge(bm, run, 0.38, rng.uniform(0.7, 1.1), 0, rng)
+                    nh += len(run) - 1
+                    run = []
+                elif not good:
+                    run = []
+                s += 3.0
+            for _ in range(int(L / 26.0)):                              # a shrub bed
+                if rng.random() > 0.75:
+                    continue
+                s = rng.uniform(1.0, L - 1.0)
+                bx, by = x0 + (x1 - x0) * s / L + nx * rng.uniform(2.2, 3.6), y0 + (y1 - y0) * s / L + ny * rng.uniform(2.2, 3.6)
+                if inside(p, bx, by) and ok(bx, by, 0.5):
+                    for _ in range(rng.randint(4, 8)):
+                        px, py = bx + rng.gauss(0, 1.4), by + rng.gauss(0, 1.4)
+                        if inside(p, px, py) and ok(px, py, 0.3):
+                            mound(bm, px, py, rng.uniform(0.55, 1.1), rng.uniform(0.5, 0.95), rng, 0)
+                            nb += 1
+    # medians: grass strip, a clipped hedge down the middle, palms
+    for pts, gap in medians(mp):
+        pts = thin(pts, 3.0)
+        if len(pts) < 3:
+            continue
+        pf.ribbon(bm, pts, max(0.5, gap / 2 - 0.35), 0.10, 1)
+        if gap > 2.4:
+            hedge(bm, pts, 0.32, 0.75, 0, rng)
+        L, s = length(pts), rng.uniform(2, 6)
+        while s < L - 3:
+            x, y, _ = walk(pts, s)
+            s += rng.uniform(9.0, 12.5)
+            if ok(x, y, 0.2) and gap > 2.4 and rng.random() < 0.85 * min(1.0, tk + 0.3):
+                trees.append(palm(rng, x, y, 0.95))
+        nm += 1
+    # date palms in rows along boulevards, both sides
+    nr = 0
+    for r in mp.drive:
+        if r["k"] not in ("primary", "secondary", "tertiary", "trunk") or r["w"] < 6.0:
+            continue
+        L = length(r["p"])
+        for side in (1, -1):
+            s = rng.uniform(4, 10)
+            while s < L - 5:
+                x, y, a = walk(r["p"], s)
+                s += rng.uniform(10.0, 14.0)
+                off = r["w"] / 2 + 3.4
+                tx, ty = x - math.sin(a) * off * side, y + math.cos(a) * off * side
+                if ok(tx, ty, 1.0) and rng.random() < 0.75 * min(1.0, tk + 0.3):
+                    trees.append(palm(rng, tx, ty))
+                    nr += 1
+    # the lake promenade: palms a few metres back from the water's edge
+    nl = 0
+    for p in mp.water:
+        if abs(area(p)) < 4000 or sum(x * x + y * y < (mp.R * 1.05) ** 2 for x, y in p) < 4:
+            continue
+        n = len(p)
+        for i in range(n):
+            (x0, y0), (x1, y1) = p[i], p[(i + 1) % n]
+            L = math.hypot(x1 - x0, y1 - y0)
+            if L < 4.0:
+                continue
+            nx, ny = -(y1 - y0) / L, (x1 - x0) / L
+            if mp.in_water((x0 + x1) / 2 + nx * 3.0, (y0 + y1) / 2 + ny * 3.0):
+                nx, ny = -nx, -ny
+            s = rng.uniform(1, 5)
+            while s < L:
+                x, y = x0 + (x1 - x0) * s / L + nx * 6.0, y0 + (y1 - y0) * s / L + ny * 6.0
+                s += rng.uniform(9.0, 13.0)
+                if ok(x, y, 1.2) and not mp.in_water(x + nx * 2, y + ny * 2) and rng.random() < 0.8:
+                    trees.append(palm(rng, x, y, 1.05))
+                    nl += 1
+    if len(bm.faces):
+        pf.mesh_obj("grass_hedges", bm, [hedge_mat, lawn_mat], smooth=False)
+    else:
+        bm.free()
+    pf.log("greenery: %d hedge runs, %d shrubs, %d medians, %d boulevard palms, %d lake palms" % (nh, nb, nm, nr, nl))
 
 
 def tree_protos():
@@ -1201,7 +1651,7 @@ def surfaces(mp):
                     pf.ribbon(bm, run, 0.1, 1.05, 0, off=sd * (hw + 0.4))
         pf.mesh_obj("bridges", bm, [concrete, asphalt, paver, pf.simple_mat("girder", (0.10, 0.11, 0.12), 0.6, 0.5)])
     mp.bridges = bridges
-    grass = pf.tex_mat("grass", "leafy_grass", 3.5, (0.55, 0.95, 0.40), (0.09, 0.16, 0.03), bump=0.5, vary=0.18)
+    grass = look.mat_lawn()
     mats = [grass, paver, pf.simple_mat("court", (0.04, 0.17, 0.26), 0.6), look.mat_water("pool", (0.04, 0.22, 0.30), 0.05, 0.3),
             pf.tex_mat("sand", "sand_01", 3.0, (1.0, 0.95, 0.85), (0.55, 0.47, 0.33), bump=0.3), asphalt,
             pf.simple_mat("woodland_floor", (0.05, 0.075, 0.025), 0.9, bump=0.3), pf.simple_mat("farmland", (0.20, 0.19, 0.09), 0.9, bump=0.2)]
@@ -1235,6 +1685,7 @@ def build(seed=1, keep_out=()):
     B = Blocks()
     n = osm_buildings(mp, B, rng)
     trees = place_trees(mp, rng)
+    greenery(mp, trees, rng)
     ni = infill(mp, B, trees, rng)
     nf = far_city(mp, B, trees, rng)
     pf.log("buildings: %d mapped, %d infill, %d far; trees %d" % (n, ni, nf, len(trees)))
@@ -1245,7 +1696,11 @@ def build(seed=1, keep_out=()):
 
 def finish(mp, B, trees, rng):
     """After the landmark has claimed its ground: drop trees it displaced, then make the big meshes."""
-    trees = [t for t in trees if not mp.kept_out(t[0], t[1], 2.0)]
+    n0 = len(trees)
+    trees = [t for t in trees if not mp.kept_out(t[0], t[1], 2.0) and not mp.in_water(t[0], t[1]) and not mp.in_building(t[0], t[1])]
+    pf.log("self-check: %d tree(s) dropped (landmark ground, water or a building)" % (n0 - len(trees)))
+    nbad, nrid, kinds, ex = B.floating()
+    pf.log("self-check: roof riders %d, floating (base not on a roof below) %d %s%s" % (nrid, nbad, kinds, " e.g. " + str(ex) if nbad else ""))
     mp.tops = B.tops
     B.build("city", look.mat_buildings())
     if trees:

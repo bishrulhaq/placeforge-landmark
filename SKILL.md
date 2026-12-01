@@ -266,6 +266,21 @@ photo to full size and write a table in `renders/LOOPS.md`: one row per small th
   honestly: fountain jets, boats, lifts, blinking lights. A frozen thing that should move is worse than no thing.
   Fountain jets registered with `pf.jet(...)` run the same show in the film and on the page.
 
+**The identity check (`pf inspect`) closes the detail pass.** Run `pf inspect <project> --pages` after every change to
+`landmark.py` or `neighbours.py` (and `pf web` first, so the page shows the current model). It must pass, and its
+sheets must be looked at by eye, before any render, page or film is shown to the user. Each modelled or named building
+is checked in Blender (loose parts that float, slabs that pierce another part or end inside one, large undersides with
+nothing below, flipped normals, z-fighting faces, height and footprint against the map) and shot from every direction on
+the page: 8 compass views at street level and at mid height, 4 high obliques, straight down, 4 ground-up views at the
+faces, and a close-up at each issue. Output in `renders/inspect/`: `<building>.json` (clustered issues plus the raw list),
+`<building>_sheet.jpg` (issues circled and numbered, a licensed `refs/cc_*` photo beside them), `index.html` with
+`--pages`. Exit code 2 means a blocking issue (floating or piercing part): fix the model, never the threshold, and rerun.
+`--only A,B` limits it to some buildings, `--blocks N` also audits generated blocks within N m, `--selftest` proves the
+checks still catch a deliberately floating box and piercing slabs. A part smaller than 1 m that floats is a warning,
+and a part within 20 cm of any surface counts as held by it. Mark an intended cantilever with the object property
+`pf_cantilever` or `inspect.cantilever` in place.json. Look at the sheets even when the exit code is 0: the geometry
+checks cannot see a crown of the wrong shape.
+
 ### What makes a render read as fake (check these before the detail pass)
 
 A scene can have every railing and still look like a model. These five decide it, in this order:
@@ -330,6 +345,21 @@ with nodes does not travel: give such materials an average colour with `pf.viewe
 mullions with `pf.viewer_facade(...)`; make arches, windows and bands real geometry (see the landmark reference and
 rule 9). Vehicle models are thinned to about 1,100 triangles for the page; people are kept whole (a thinned
 figure falls apart).
+
+**Baked Cycles light.** The page cannot path-trace, so `pf bake` lets Cycles do it once, at the project's day sun, and
+the page borrows the answer: sun, shadows, sky light, contact darkness and colour bounce, stored relative to open sunlit
+ground and multiplied by the page's own light (so its exposure stays). Three top-down maps (streets and lawns; roofs and
+terraces; the height that tells which surface is on top) plus light per vertex on every building and model inside
+the radius. It is on while the time slider sits at the bake's sun and the weather is Clear or Fair, fades out as the
+slider moves away (real-time shadows return), and never touches glass reflections, water, cars, people or the helicopter.
+`#bake=0` in the page URL shows the page without it.
+
+```bash
+pf gpu P up                   # once, if it runs remotely
+pf bake P --remote            # -> P/web/bake/ (ground.jpg, top.jpg, z.png, bake.json, bake.bin.gz). res=0.5 r=1000 samples=256 cell=4
+pf web P && pf shot P hero    # the page now carries it; run pf bake again after the city or a model changes
+```
+
 
 ## 9. Where renders run
 

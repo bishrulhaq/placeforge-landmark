@@ -66,3 +66,27 @@ improves from one use to the next.
   flipped to an aerial one. Open each view button in `pf shot` after adding views; do not assume they work.
 - Delegating the named neighbours to a second agent while the engine was reworked halved the wall time. Give it one
   file, the dated photo list and the free checks (`pf build`, `pf shot`), and render its work in Cycles yourself.
+- Bare lids were the loudest "no detail": every flat roof got a coping wall that follows the real outline (1 m, thin),
+  then equipment sized from reality (AC condensers 1 x 0.7 x 1.1 m in rows, chillers, 4 m cooling towers on big roofs,
+  lift overruns, white GRP tanks on low rise, turquoise rooftop pools with a deck, helipads on a few tall towers, patches
+  of gravel and dark membrane), placed inside the footprint with a margin, not on its bounding box. The far ring of
+  38,000 buildings got a parapet only inside 3 km and one box each, capped by `far.roof_boxes`, so the page grew little.
+- Anything added on top must stand on something: record every flat top and every rider, and check at the end of the
+  build that each rider's base z equals a roof below it and its corners are inside it ("self-check" in the log, 0 is
+  the target). It caught crowns shrunk about the centroid of a concave footprint, screen walls laid on the bounding
+  box, and far tanks given a 0.4 m "stand" that was never built.
+- Greenery read real as geometry plus a lawn shader: mowing stripes and sprinkler-patch tones in the lawn material, clipped
+  hedges and shrub mounds along park edges, grass-and-palm medians between opposite one-way carriageways, date palms
+  every 10 to 14 m on boulevards and 6 m back from the lake. Name the materials "grass..." so the page shades them green.
+- Water: a dark teal body (about 0.006, 0.06, 0.056 linear), a Fresnel tint toward grazing angles, broad deeper patches
+  and a fine fourth ripple scale. Sky: clouds painted into the world shader (cumulus on a plane 1.8 km up with a
+  sun-facing lit edge, thin cirrus at 8 km) cost nothing per frame and show from any camera height; volumes only for
+  the "cloudy" weather (soft shadows). `look.weather` = clear | fair | cloudy | dust. Turning the sun disc on must
+  come after the sky node's Vector input is linked, or Blender drops the input.
+- The licensed aerials show the Burj Lake pale turquoise from above (about 40, 200, 170 sRGB), not dark teal: a dark body
+  colour is right only at grazing angles. `region.water` is a mid teal-green with the Fresnel tint doing the depth.
+- Tone check with `pf compare P <render> --tone` against the same-subject photo found the cause of "no clarity" in numbers:
+  a washed, shadowless frame (5th percentile luma 130 vs 54 in the photo, contrast 27 vs 56). Lower sky fill (`look.sky_light`
+  0.2), sun 4.5, thinner haze and compositor contrast 20 with the Medium High AgX look brought contrast within 4 of the photo.
+- `pf inspect` on ring-shaped parts (balcony rings, rails, rims around a shaft) reports "sticks out of a concave face" because it samples the part's centroid, which lies inside the shaft. Build such rings as bays (arcs with 4 cm joints, see `arc_lathe`/`bays` in examples/lotus-tower/landmark.py) so each piece's centroid is on the ring. Close open lathe shells (floor, roof lid, top cap): an open shell breaks the inside test. Stack layered petals with a radial gap larger than the glass thickness (checked numerically), start them 0.2 m off the core, and keep decorative bumps 15 cm clear of a wall so no vertex welds by chance. Never run `pf inspect` through the heavy runner yourself: it wraps itself, and a second wrap deadlocks on the lock.
+- Lake colour on the page is `web.water` {deep, shallow} in place.json (linear RGB); the default teal suits Dubai, not a green-brown lake like Beira.

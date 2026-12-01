@@ -11,6 +11,7 @@
     anim=1 frames=a-b       film frames from film/shots.json into <project>/film/frames/
     anim=1 pick=12,200      single film frames as stills (look-dev of the shots)
     export=web              scene.bin + scene.json for the Three.js viewer in <project>/web/data/
+    bake=1                  Cycles lighting baked for the page into <project>/web/bake/ (pf bake; res= r= samples=)
     save=<file.blend>       keep the built scene
     device=CPU|CUDA|OPTIX|HIP|ONEAPI|METAL     force a render device
     look.exposure.day=0.6   any dotted key overrides place.json for this run (how the loop tunes)
@@ -62,6 +63,9 @@ def main():
         f0 = int((arg("frames") or arg("pick", "1")).replace("-", ",").split(",")[0])
         pf.ARGS["tod"] = next((s.get("tod", "day") for s in shots if s["a"] <= f0 <= s["b"]), "day")
     pf.log("place:", cfg("name"), "| time of day:", pf.tod())
+    if arg("bake") == "1":                         # pf bake: remember which faces of the city mesh belong to which box / footprint
+        import pf_bake
+        pf_bake.install()
     sc = look.scene()
     look.world(sc)
     look.sun_lamp()
@@ -99,6 +103,14 @@ def main():
         except Exception as e:
             pf.log("life skipped:", repr(e))
     pf.log("built in %.1f s" % (time.time() - t0))
+    if arg("inspect") == "1":                      # pf inspect: geometry checks of every modelled building, nothing rendered (engine/pf_inspect.py)
+        import pf_inspect
+        pf_inspect.run(mp)
+        return
+    if arg("bake") == "1":                         # Cycles lighting baked once for the web page (engine/pf_bake.py)
+        import pf_bake
+        pf_bake.run(sc, mp, B, trees, H)
+        return
     if arg("export") == "web":
         import pf_export
         pf_export.export(mp, B, trees, H, life)

@@ -4,7 +4,8 @@ import sys, json, time, subprocess, urllib.request, base64, tempfile, websocket
 url, out = sys.argv[1], sys.argv[2]
 settle = float(sys.argv[3]) if len(sys.argv) > 3 else 4.0
 W, H = (sys.argv[4] if len(sys.argv) > 4 else "1200x800").split("x")
-port = 9333
+import socket
+_s = socket.socket(); _s.bind(("127.0.0.1", 0)); port = _s.getsockname()[1]; _s.close()      # a free port: parallel runs must not share a Chrome
 prof = tempfile.mkdtemp()
 p = subprocess.Popen(["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "--headless=new", "--remote-debugging-port=%d" % port,
                       "--user-data-dir=" + prof, "--window-size=%s,%s" % (W, H), "--hide-scrollbars", "--remote-allow-origins=*", "about:blank"],

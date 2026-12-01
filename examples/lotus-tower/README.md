@@ -27,6 +27,16 @@ reference photos, a map pin and a 900 m radius.
 |---|---|
 | ![Sunset](media/film_sunset.jpg) | ![Night](media/film_night.jpg) |
 
+## After the engine upgrade (December 2026)
+
+The same scene rebuilt with the current engine: roof equipment and parapets on every building, hedges and palm rows,
+Colombo regional settings (terracotta roofs, roof water tanks, a green-brown lake), the bud's petal layers rebuilt so
+`pf inspect` finds no part floating or passing through another, and light baked into the page with `pf bake`.
+
+| Bud | Plaza | Drone |
+|---|---|---|
+| ![Bud](media/still_bud_v2.jpg) | ![Plaza](media/still_plaza_v2.jpg) | ![Drone](media/still_drone_v2.jpg) |
+
 ## The interactive page (Three.js)
 
 Built from the same scene description by `pf web`: orbit controls, view buttons, a time-of-day slider, traffic,

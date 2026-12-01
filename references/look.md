@@ -16,7 +16,8 @@ Fix in this order. Later items cannot rescue earlier ones.
 - The physical sky can come out pale at high sun. `look.sky = "gradient"` with `look.sky_stops` sampled from the
   photo is often closer. `look.sky_light` lower than `look.sky_camera` removes a cyan cast on walls.
 - `look.haze.<tod>` and `look.haze_top_m`: a haze layer that is too tall greys the low sky; 800 m keeps it blue.
-- `look.clouds`: volumetric clouds beat any painted sky. Keep `look.cloud_shadows` false when the photo is in full
+- `look.weather` (clear | fair | cloudy | dust, or `look.weather=cloudy` on the command) sets clouds, cloud shadows, sun, haze and exposure together. `look.clouds` is the coverage 0..1 of the sky-painted clouds (cheap); volumes only come with `look.cloud_volume` > 0 (cloudy).
+- Old note: volumetric clouds beat any painted sky. Keep `look.cloud_shadows` false when the photo is in full
   sun (one cloud shadow can land exactly on the landmark).
 - Sun: `pf sun P --when "<date time>" --tz <hours> --write day` if the photo's time is known; otherwise read the
   shadows (direction on the map gives the bearing, length over height gives the elevation).
@@ -44,3 +45,15 @@ Fix in this order. Later items cannot rescue earlier ones.
 - `edge match`: correlation of the edge maps, 1 = edges coincide. Fix geometry before colour while it is low.
 - Numbers find the gap; eyes decide. Open `_sbs.jpg` and `_blend.jpg` every loop.
 - Log every loop: `pf log P loop07 "what changed" "worst gap now"`. A diff that rises after a change is information.
+
+## 5. Finishing a still like a photograph (`look.photo`)
+
+All keys are optional; every one can be given on the render command line (`look.photo.grain=0`, `look.photo.bloom=0.08`).
+`samples_final` (640) and `noise_final` (0.01) apply to a render without `samples=` (a final): adaptive sampling,
+OpenImageDenoise with albedo and normal passes, accurate prefilter. `filter_px` (1.8) is the Blackman-Harris pixel
+filter width: a hair of lens softness. `bloom` (0.04) is a round highlight bloom (never streaks, stars or ghosts),
+`ca` (0.004) lens dispersion toward the edges, `vignette` (0.16), `grain` (0.025, luma), `warm` (0.035, warm
+highlights and neutral shadows by day), `look` = base | mh | high | punchy (the AgX look). `look.photo_refs` maps each
+view to the licensed photo (refs/cc_*) of the same subject and time of day; `pf compare P <render> --tone` prints the
+tone and colour of render and photo per band (mean, contrast, percentiles, saturation, warmth) for views that are not
+pixel-aligned. Never map a view to refs/web_*.

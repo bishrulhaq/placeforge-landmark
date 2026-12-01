@@ -15,6 +15,8 @@
   .row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
   button { background: rgba(255,255,255,.1); color: var(--ink); border: 1px solid rgba(255,255,255,.14); border-radius: 8px;
            padding: 6px 9px; font: inherit; cursor: pointer; text-transform: capitalize; }
+  select { background: rgba(255,255,255,.12); color: var(--ink); border: 1px solid rgba(255,255,255,.18); border-radius: 8px; padding: 4px 6px; font: inherit; }
+  select option { color: #111; }
   button:hover { background: rgba(255,255,255,.18); }
   button.on { background: var(--accent); border-color: var(--accent); }
   label { display: flex; align-items: center; gap: 8px; color: var(--muted); }
@@ -22,10 +24,24 @@
   #help { color: var(--muted); margin-top: 8px; font-size: 12px; }
   a.lnk { color: var(--ink); text-decoration: none; border: 1px solid rgba(255,255,255,.22); border-radius: 8px; padding: 6px 9px; background: rgba(224,69,123,.22); }
   a.lnk:hover { background: rgba(224,69,123,.4); }
-  #load { position: fixed; inset: 0; display: grid; place-items: center; background: #0b1116; z-index: 5; font-size: 14px; color: var(--muted); }
   #hide { position: absolute; right: 8px; top: 8px; padding: 2px 7px; }
   #ui.min > :not(h1):not(#hide) { display: none; }
   #credit { position: fixed; right: 10px; bottom: 8px; font-size: 11px; color: rgba(255,255,255,.7); text-shadow: 0 1px 2px #000; }
+  #load { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; background: #0b1116 var(--ldbg, none) center / cover no-repeat; overflow: hidden; color: #fff; font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; transition: opacity .7s ease; }
+  #load::before { content: ""; position: absolute; inset: -40px; background: inherit; filter: blur(34px) brightness(.42) saturate(1.1); }
+  #load .lc { position: relative; display: flex; align-items: center; gap: clamp(22px, 5vw, 64px); padding: 24px; max-width: 980px; }
+  #load .lt { width: clamp(150px, 26vw, 300px); aspect-ratio: 3 / 4; object-fit: cover; border-radius: 28px; border: 4px solid #fff; box-shadow: 0 24px 60px rgba(0,0,0,.55); background: #1a2430; }
+  #load .lk { letter-spacing: .32em; font-size: clamp(10px, 1.3vw, 14px); font-weight: 600; color: #e0457b; }
+  #load h2 { margin: 8px 0 14px; font-size: clamp(34px, 7vw, 76px); line-height: 1.02; font-weight: 750; letter-spacing: -.01em; color: #fff; }
+  #load .lp { display: flex; align-items: center; gap: 12px; font-size: clamp(15px, 2.3vw, 26px); font-weight: 500; }
+  #load .lp img { height: 1.25em; border-radius: 5px; box-shadow: 0 2px 8px rgba(0,0,0,.5); }
+  #load .lm { margin-top: 12px; color: rgba(255,255,255,.62); font-size: clamp(11px, 1.4vw, 15px); }
+  #load .lb { margin-top: 26px; height: 5px; width: min(340px, 60vw); border-radius: 3px; background: rgba(255,255,255,.16); overflow: hidden; }
+  #load .lb i { display: block; height: 100%; width: 38%; border-radius: 3px; background: #e0457b; animation: lbar 1.5s ease-in-out infinite; }
+  #load .ls { margin-top: 12px; color: rgba(255,255,255,.72); font-size: clamp(12px, 1.4vw, 15px); }
+  @keyframes lbar { 0% { transform: translateX(-110%); } 100% { transform: translateX(290%); } }
+  @media (max-width: 620px) { #load .lc { flex-direction: column; text-align: center; } #load .lp { justify-content: center; } #load .lb { margin-left: auto; margin-right: auto; } }
+  @media (prefers-reduced-motion: reduce) { #load .lb i { animation: none; width: 100%; opacity: .5; } }
 </style>
 <script type="importmap">
 { "imports": {
@@ -38,14 +54,16 @@
 </script>
 </head>
 <body>
-<div id="load">Building the place…</div>
+%%LOADER%%
 <div id="ui">
   <button id="hide" title="Hide panel">–</button>
   <h1 id="title"></h1>
   <div class="sub" id="sub"></div>
   <div class="row" id="views"></div>
+  <label>Weather <select id="wx"><option value="clear">Clear</option><option value="fair">Fair</option><option value="cloudy">Cloudy</option><option value="hazy">Hazy / dust</option></select>
+    <input id="wxAmt" type="range" min="0" max="1" step="0.01" title="Cloud amount"></label>
   <label>Time <input id="sun" type="range" min="-12" max="80" value="45"></label>
-  <div id="help">Drag to orbit · scroll to zoom · right-drag to pan</div>
+  <div id="help">Drag to orbit · scroll to zoom · right-drag to pan<br>WASD / arrows to move, Q/E up/down, Shift fast</div>
   <div class="row" id="links"></div>
 </div>
 <div id="credit"></div>
@@ -73,7 +91,8 @@ renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.AgXToneMapping;
 renderer.toneMappingExposure = 1.15;
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = THREE.PCFShadowMap;      // radius-controlled: weather sets the softness
+renderer.shadowMap.autoUpdate = true;
 document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 const ZUP = new THREE.Group();            // everything is authored in the engine's axes: x east, y north, z up
@@ -87,6 +106,17 @@ controls.dampingFactor = 0.08;
 controls.maxPolarAngle = Math.PI - 0.06;      // a camera at street level must be able to look up at a tower; the loop keeps it above the ground
 controls.minDistance = 8;
 controls.maxDistance = Math.max(FAR * 1.2, 4000);
+// Fog by what the ray passes through, not by raw distance: a haze layer that tops out at HAZE_TOP metres. A camera high above it looking
+// down sees through clear air; one inside it looking out sees the full haze. (Replaces three's fog depth, for every fogged material.)
+THREE.ShaderChunk.fog_pars_vertex = THREE.ShaderChunk.fog_pars_vertex + `
+#ifdef USE_FOG
+float pfHazeK(float y0, float y1) { float lo = min(y0, y1), hi = max(y0, y1); float top = HAZETOP.0;
+  float span = hi - lo; if (span < 1.0) return (lo < top) ? 1.0 : 0.15;
+  return mix(0.12, 1.0, clamp((min(hi, top) - max(lo, 0.0)) / span, 0.0, 1.0)); }
+#endif`.replace('HAZETOP', '450');
+THREE.ShaderChunk.fog_vertex = `#ifdef USE_FOG
+  { vec4 pfw = inverse(viewMatrix) * mvPosition; vFogDepth = -mvPosition.z * pfHazeK(cameraPosition.y, pfw.y); }
+#endif`;
 const lin = (c) => new THREE.Color().setRGB(c[0], c[1], c[2]);
 const nightU = { value: 0 }, timeU = { value: 0 };
 
@@ -97,21 +127,135 @@ float vnoise(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 *
              mix(mix(hash3(i + vec3(0,0,1)), hash3(i + vec3(1,0,1)), f.x), mix(hash3(i + vec3(0,1,1)), hash3(i + vec3(1,1,1)), f.x), f.y), f.z); }
 float fbm(vec3 p) { float a = 0.5, s = 0.0; for (int i = 0; i < 4; i++) { s += a * vnoise(p); p *= 2.03; a *= 0.5; } return s; }`;
 
+// Flat-roof and paving looks, drawn from world position (metres) so panels keep their real size. Detail that is under a pixel
+// fades to its average (fwidth), so a big roof is a tidy panel grid up close and a calm tone patchwork from far away.
+const GLSL_SURF = `
+float pfLine(float d, float w, float fw) { return (1.0 - smoothstep(w * 0.5, w * 0.5 + fw, d)) * clamp(w / max(fw, 1e-4), 0.0, 1.0); }
+vec3 pfRoof(vec2 p, vec3 base, float seed, float flatness) {
+  float fw = length(fwidth(p));
+  float big = fbm(vec3(p * 0.011, seed * 7.0)), mid = fbm(vec3(p * 0.06, seed * 3.0 + 1.0));
+  float tone = (0.84 + 0.30 * smoothstep(0.25, 0.75, big)) * (0.92 + 0.16 * mid);
+  vec3 c = base * tone;
+  vec2 sz = vec2(2.6 + 2.0 * fract(seed * 5.3), 4.4 + 2.4 * fract(seed * 9.1));
+  vec2 q = p / sz; q.x += 0.5 * mod(floor(q.y), 2.0);
+  vec2 id = floor(q), f = fract(q);
+  float pan = hash3(vec3(id, seed * 31.0));
+  c *= 1.0 + (pan - 0.5) * 0.10 * (1.0 - smoothstep(0.4, 2.5, fw));
+  float gz = smoothstep(0.60, 0.68, fbm(vec3(p * 0.024, seed * 5.0 + 9.0))) * flatness;
+  float gn = vnoise(vec3(p * 6.5, 1.0)) * 0.6 + vnoise(vec3(p * 21.0, 2.0)) * 0.4;
+  float gfade = 1.0 - smoothstep(0.08, 0.7, fw);
+  vec3 gravel = base * (0.80 + 0.30 * mix(0.5, gn, gfade)) * vec3(1.02, 0.98, 0.92);
+  float jl = pfLine(min(f.x, 1.0 - f.x) * sz.x, 0.07, fw) + pfLine(min(f.y, 1.0 - f.y) * sz.y, 0.07, fw);
+  c = mix(c, c * 0.52, clamp(jl, 0.0, 1.0) * (1.0 - gz) * flatness);
+  c = mix(c, gravel * tone, gz);
+  float st = smoothstep(0.56, 0.82, fbm(vec3(p * vec2(0.55, 0.09), seed * 11.0)));
+  c *= 1.0 - 0.20 * st * (1.0 - gz);
+  float st2 = smoothstep(0.62, 0.9, fbm(vec3(p * 0.2, seed * 13.0 + 3.0)));
+  c *= 1.0 - 0.12 * st2;
+  return c;
+}
+// coursed sandstone: 0.45 m courses, ~0.95 m blocks in running bond, fine joints, tone per block, grain, grime toward the ground
+// and in vertical streaks, a warm bounce near the ground. Wall space: u along the wall, v up (all in metres).
+vec3 pfStone(vec3 W3, vec3 nW, vec3 base) {
+  float wallk = 1.0 - smoothstep(0.35, 0.7, abs(nW.y));
+  vec3 tg = normalize(cross(nW, vec3(0.0, 1.0, 0.0)) + vec3(1e-5));
+  vec2 p = mix(W3.xz, vec2(dot(W3, tg), W3.y), wallk);
+  float fw = length(fwidth(p));
+  float course = 0.45, bw = 0.95;
+  float row = floor(p.y / course);
+  float off = fract(sin(row * 12.9898) * 43758.5453) * bw;
+  float bu = (p.x + off) / bw, id = floor(bu);
+  vec2 f = vec2(fract(bu) * bw, fract(p.y / course) * course);
+  float tone = hash3(vec3(id, row, 3.0));
+  float jl = pfLine(min(f.x, bw - f.x), 0.022, fw) + pfLine(min(f.y, course - f.y), 0.022, fw);
+  float fine = 1.0 - smoothstep(0.05, 0.6, fw);
+  float grain = vnoise(vec3(p * 38.0, 2.0)) * 0.6 + vnoise(vec3(p * 11.0, 5.0)) * 0.4;
+  float ptch = fbm(vec3(p * 0.45, 7.0));
+  vec3 c = base * (0.90 + 0.22 * ptch) * (1.0 + (tone - 0.5) * 0.17 * (1.0 - smoothstep(0.5, 3.0, fw)));
+  c *= 1.0 + (grain - 0.5) * 0.20 * fine;
+  c = mix(c, c * 0.55, clamp(jl, 0.0, 1.0) * wallk * 0.85);
+  float ht = max(W3.y, 0.0);
+  float streak = smoothstep(0.45, 0.85, fbm(vec3(p.x * 2.2, p.y * 0.12, 9.0)));
+  float grime = (0.20 * exp(-ht / 5.0) + 0.16 * streak * smoothstep(1.0, 12.0, ht + 6.0 * hash3(vec3(floor(p.x * 2.2), 1.0, 1.0)))) * wallk;
+  c *= 1.0 - grime;
+  c *= vec3(1.0) + vec3(0.12, 0.07, 0.02) * exp(-ht / 2.5) * wallk;
+  return c;
+}
+vec3 pfTimber(vec3 W3, vec3 base) {
+  float g = vnoise(vec3(W3.x * 2.0 + W3.z * 2.0, W3.y * 26.0, 3.0)) * 0.55 + vnoise(vec3(W3.x * 9.0 + W3.z * 9.0, W3.y * 70.0, 6.0)) * 0.3 + vnoise(vec3(W3.xz * 1.3, W3.y * 3.0)) * 0.15;
+  return base * (0.62 + 0.85 * g);
+}
+vec3 pfPave(vec2 p, vec3 base, float modw) {
+  float fw = length(fwidth(p));
+  vec2 q = p / vec2(modw, modw * 0.5); q.x += 0.5 * mod(floor(q.y), 2.0);
+  vec2 id = floor(q), f = fract(q);
+  float t = hash3(vec3(id, 3.0)), fine = 1.0 - smoothstep(0.15, 0.9, fw);
+  float big = fbm(vec3(p * 0.05, 8.0));
+  vec3 c = base * (0.88 + 0.22 * big) * (1.0 + (t - 0.5) * 0.14 * fine);
+  float jl = pfLine(min(f.x, 1.0 - f.x) * modw, 0.025, fw) + pfLine(min(f.y, 1.0 - f.y) * modw * 0.5, 0.025, fw);
+  return mix(c, c * 0.62, clamp(jl, 0.0, 1.0));
+}`;
+
 // ------------------------------------------------------------------ sky
-const skyU = { sunDir: { value: new THREE.Vector3(0, 1, 0) }, sunset: { value: 0 }, night: nightU };
+// weather: presets set sky cover, dust haze, sun strength, fog and fill light together (see applyWeather / setSun)
+const WEATHER = {
+  clear:  { cover: 0.00, cirrus: 0.00, haze: 0.00, sun: 1.00, fill: 1.00, fog: 1.00, soft: 1.5 },
+  fair:   { cover: 0.50, cirrus: 0.45, haze: 0.06, sun: 0.97, fill: 1.08, fog: 1.00, soft: 1.8 },
+  cloudy: { cover: 0.92, cirrus: 0.25, haze: 0.18, sun: 0.55, fill: 1.55, fog: 0.80, soft: 4.5 },
+  hazy:   { cover: 0.12, cirrus: 0.10, haze: 1.00, sun: 0.62, fill: 1.35, fog: 0.30, soft: 5.0 },
+};
+const wx = { name: 'fair', amount: 0.5 };
+{ let saved = {}; try { saved = JSON.parse(localStorage.getItem('pf_weather') || '{}'); } catch (e) {}
+  const hs = Object.fromEntries(location.hash.slice(1).split('&').filter(x => x.includes('=')).map(x => x.split('=')));
+  const nm = hs.weather || saved.name || (META.weather && META.weather.preset) || (META.look && META.look.weather) || 'fair';
+  wx.name = WEATHER[nm] ? nm : 'fair';
+  wx.amount = hs.amount !== undefined ? +hs.amount : (saved.name === wx.name && saved.amount !== undefined ? saved.amount : WEATHER[wx.name].cover); }
+const skyU = { uCover: { value: 0.5 }, uCirrus: { value: 0.4 }, uHaze: { value: 0 }, uPass: { value: 1 }, sunDir: { value: new THREE.Vector3(0, 1, 0) }, sunset: { value: 0 }, night: nightU, uTime: timeU };
 const skyMat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: skyU, fog: false,
   vertexShader: `varying vec3 vD; void main() { vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-  fragmentShader: `uniform vec3 sunDir; uniform float sunset, night; varying vec3 vD; ${GLSL_NOISE}
+  fragmentShader: `uniform vec3 sunDir; uniform float sunset, night, uTime, uCover, uCirrus, uHaze; varying vec3 vD; ${GLSL_NOISE}
+    float h21(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+      return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y); }
+    float fb2(vec2 p) { float a = 0.5, s = 0.0; for (int i = 0; i < 5; i++) { s += a * n2(p); p = p * 2.03 + vec2(1.7, 9.2); a *= 0.5; } return s; }
     void main() { vec3 d = normalize(vD); float h = max(d.y, 0.0);
-      vec3 zen = vec3(0.05, 0.22, 0.60), hor = vec3(0.50, 0.66, 0.78);
-      vec3 c = mix(hor, zen, pow(h, 0.45));
+      // clear desert sky: pale hazy horizon, mid blue, deep blue overhead
+      vec3 hor = vec3(0.60, 0.69, 0.76), mid = vec3(0.26, 0.45, 0.74), zen = vec3(0.07, 0.21, 0.58);
+      vec3 c = mix(hor, mid, smoothstep(0.0, 0.30, h));
+      c = mix(c, zen, smoothstep(0.22, 1.0, h));
       float sd = max(dot(d, sunDir), 0.0);
+      c += hor * pow(sd, 5.0) * 0.18 * (1.0 - night);                 // soft broad brightening round the sun
       vec3 warm = mix(vec3(1.0, 0.55, 0.22), vec3(1.0, 0.32, 0.12), sunset);
       c = mix(c, mix(vec3(0.20, 0.24, 0.42), warm, exp(-h * 5.0)), sunset * 0.85);
-      c += warm * (pow(sd, 48.0) * 0.6 + pow(sd, 900.0) * 6.0) * (1.0 - night);
+      // fair-weather clouds: a drifting cumulus deck near the horizon and thin high cirrus. Lit from the sun's side.
+      float sunUp = smoothstep(-0.05, 0.25, sunDir.y);
+      vec3 sunTint = mix(vec3(1.0, 0.97, 0.92), vec3(1.0, 0.60, 0.36), sunset);
+      vec2 wind = vec2(0.010, 0.0035) * uTime;
+      vec2 cu = d.xz / (h + 0.10) * 0.55;
+      float d0 = fb2(cu * 0.85 + wind) * 0.78 + fb2(cu * 3.1 + wind * 2.0) * 0.22;
+      vec2 so = normalize(sunDir.xz + vec2(1e-4)) * 0.07;
+      float d1 = fb2((cu + so) * 0.85 + wind) * 0.78 + fb2((cu + so) * 3.1 + wind * 2.0) * 0.22;
+      float thr = mix(0.78, 0.34, uCover);
+      float cov = smoothstep(thr, thr + 0.16, d0) * smoothstep(0.0, 0.06, uCover) * smoothstep(0.004, 0.10, h);
+      float thick = smoothstep(thr, thr + 0.45, d0);                    // thick towers are bright on top, dark underneath
+      float lit = clamp(0.62 + (d0 - d1) * 7.0, 0.0, 1.0);
+      vec3 cc = mix(vec3(0.50, 0.57, 0.68), sunTint * 1.75, lit) * mix(0.35, 1.0, sunUp);
+      cc *= mix(1.0, 0.62 + 0.38 * lit, thick * (0.4 + 0.6 * uCover));
+      cc = mix(cc, hor, smoothstep(0.10, 0.0, h) * 0.6);                // far clouds melt into the haze
+      c = mix(c, cc, cov * mix(0.92, 0.97, uCover) * (1.0 - 0.5 * sunset));
+      vec2 ci = d.xz / (h + 0.22); ci = vec2(ci.x * 0.9 + ci.y * 0.35, ci.y * 2.6 - ci.x * 0.2) * 0.55;
+      float cir = smoothstep(0.50, 0.88, fb2(ci * 1.3 + wind * 3.0)) * smoothstep(0.05, 0.4, h) * 0.38 * uCirrus * 2.0;
+      c = mix(c, sunTint * mix(0.45, 1.05, sunUp), cir * (1.0 - 0.4 * cov));
+      // overcast greys the whole dome; dust turns it warm beige and eats the blue
+      c = mix(c, vec3(dot(c, vec3(0.33))) * vec3(0.96, 0.98, 1.02), smoothstep(0.5, 1.0, uCover) * 0.45 * (1.0 - cov));
+      vec3 dust = mix(vec3(0.74, 0.64, 0.52), vec3(0.86, 0.60, 0.40), sunset) * mix(1.0, 0.7, night);
+      c = mix(c, dust, uHaze * (0.80 - 0.45 * pow(h, 0.5)));
+      // sun: a white disc and a round glow, nothing else (no rays, streaks or flare)
+      float disc = smoothstep(0.99985, 0.99994, sd);
+      c += (warm * (pow(sd, 64.0) * 0.55 + pow(sd, 900.0) * 1.4) + vec3(1.0, 0.98, 0.94) * disc * 7.0) * (1.0 - night) * (1.0 - cov * 0.8) * (1.0 - uHaze * 0.82) * mix(1.0, 0.45, smoothstep(0.5, 1.0, uCover) * 0.8);
       vec3 nc = mix(vec3(0.060, 0.042, 0.035), vec3(0.004, 0.006, 0.018), pow(h, 0.35));
       float st = step(0.9965, hash3(floor(d * 380.0))) * smoothstep(0.05, 0.3, h);
-      nc += vec3(st) * 0.8;
+      nc += vec3(st) * 0.8 * (1.0 - cov);
       c = mix(c, nc, night);
       if (d.y < 0.0) c = mix(c, c * 0.6, min(-d.y * 6.0, 1.0));
       gl_FragColor = vec4(c, 1.0); }` });
@@ -133,13 +277,13 @@ const SR = Math.min(Math.max(RG, 400), 1100);
 SC.left = SC.bottom = -SR; SC.right = SC.top = SR; SC.near = 10; SC.far = 12000;
 sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.6;
 scene.add(sun, sun.target);
-const hemi = new THREE.HemisphereLight(0xbfd8ff, 0x55603a, 0.2);
+const hemi = new THREE.HemisphereLight(0xdde6f0, 0x6a6040, 0.2);
 scene.add(hemi);
 scene.environmentIntensity = 0.4;
 scene.fog = new THREE.Fog(0xb7c6cf, Math.max(RG * 1.5, 1200), FAR * 2.2);
 const sunDirW = new THREE.Vector3();
 const nightHooks = [];
-let bloom = null;
+let bloom = null, sunBase = 3;
 function setSun(el) {
   const sb = THREE.MathUtils.degToRad(el < 12 ? (META.sun.sunset_bearing ?? 262) + (META.sun.bearing - (META.sun.sunset_bearing ?? 262)) * Math.max(el, 0) / 12 : META.sun.bearing);
   const e = THREE.MathUtils.degToRad(el);
@@ -149,14 +293,22 @@ function setSun(el) {
   nightU.value = nf;
   skyU.sunset.value = ss * (1 - nf);
   sun.color.setRGB(1.0, 0.92 - 0.35 * ss, 0.80 - 0.5 * ss);
-  sun.intensity = el > 0 ? 4.2 * (0.25 + 0.75 * Math.min(1, el / 20)) : 0;
+  const Wp = WEATHER[wx.name], cover = wx.amount;
+  skyU.uCover.value = cover; skyU.uCirrus.value = Wp.cirrus; skyU.uHaze.value = Wp.haze;
+  sunBase = el > 0 ? 4.2 * (0.25 + 0.75 * Math.min(1, el / 20)) * Wp.sun * (1 - 0.42 * cover * cover) : 0;
+  sun.intensity = sunBase;
+  sun.shadow.radius = Wp.soft;
   sun.castShadow = el > 0;
-  hemi.intensity = 0.2 * (0.5 + 0.5 * Math.min(1, Math.max(el, 0) / 25)) * (1 - nf) + 0.10 * nf;
-  scene.environmentIntensity = 0.4 * (1 - nf) + 0.15 * nf;
+  hemi.intensity = (0.2 * (0.5 + 0.5 * Math.min(1, Math.max(el, 0) / 25)) * (1 - nf) + 0.10 * nf) * (Wp.fill + 0.5 * cover * cover);
+  scene.environmentIntensity = (0.42 * (1 - nf) + 0.15 * nf) * (Wp.fill + 0.5 * cover * cover);
   renderer.toneMappingExposure = 1.15 + 0.15 * nf;
-  scene.fog.color.setRGB(0.40 + 0.4 * ss, 0.52 - 0.05 * ss, 0.60 - 0.25 * ss).multiplyScalar(0.85).lerp(new THREE.Color().setRGB(0.012, 0.014, 0.025), nf);
+  scene.fog.color.setRGB(0.40 + 0.4 * ss, 0.52 - 0.05 * ss, 0.60 - 0.25 * ss).multiplyScalar(0.85)
+    .lerp(new THREE.Color().setRGB(0.55, 0.47, 0.37).multiplyScalar(0.9 - 0.3 * ss), Wp.haze * 0.85).lerp(new THREE.Color().setRGB(0.52, 0.56, 0.60), cover * cover * 0.35 * (1 - Wp.haze))
+    .lerp(new THREE.Color().setRGB(0.012, 0.014, 0.025), nf);
+  scene.fog.near = Math.max(RG * 1.5, 1200) * Wp.fog; scene.fog.far = FAR * 2.2 * (0.35 + 0.65 * Wp.fog);
   if (bloom) { bloom.strength = 0.2 + 0.35 * nf; bloom.threshold = 1.1 - 0.3 * nf; bloom.radius = 0.55 - 0.2 * nf; }
   for (const f of nightHooks) f(nf);
+  bkUpdate(el);
   updateEnv();
 }
 
@@ -180,8 +332,59 @@ function worldVaryings(sh, extraV = '', extraF = '') {
         vW = (modelMatrix * vec4(transformed, 1.0)).xyz;
       #endif
       vNw = normalize(mat3(modelMatrix) * objectNormal);`);
-  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; varying vec3 vNw;\n' + GLSL_NOISE + extraF);
+  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; varying vec3 vNw;\n' + GLSL_NOISE + GLSL_SURF + extraF);
 }
+
+// ------------------------------------------------------------------ masks: lake depth, lawn edge, tree cover
+// One top-down map of the district, drawn once from the engine's own water, lawn and tree data and blurred, so shaders can
+// ask "how far from the shore", "how far inside the lawn", "under a tree?" without extra mesh data.
+const MASK_N = 2048, MASK_R = Math.max(RG * 1.2, 700);
+const maskTex = new THREE.DataTexture(new Uint8Array(MASK_N * MASK_N * 4), MASK_N, MASK_N);
+maskTex.minFilter = maskTex.magFilter = THREE.LinearFilter; maskTex.wrapS = maskTex.wrapT = THREE.ClampToEdgeWrapping; maskTex.needsUpdate = true;
+const maskU = { uMask: { value: maskTex }, uMaskR: { value: MASK_R } };
+let WATER_Y = 0.1;
+function boxBlur(a, n, r, passes) {                       // a: Uint8Array n*n -> Float32Array, separable box blur (outside = 0)
+  let src = Float32Array.from(a), dst = new Float32Array(n * n); const pre = new Float32Array(n + 1), w = 2 * r + 1;
+  for (let k = 0; k < passes; k++) {
+    for (let y = 0; y < n; y++) { for (let x = 0; x < n; x++) pre[x + 1] = pre[x] + src[y * n + x];
+      for (let x = 0; x < n; x++) dst[y * n + x] = (pre[Math.min(n - 1, x + r) + 1] - pre[Math.max(0, x - r)]) / w; }
+    [src, dst] = [dst, src];
+    for (let x = 0; x < n; x++) { for (let y = 0; y < n; y++) pre[y + 1] = pre[y] + src[y * n + x];
+      for (let y = 0; y < n; y++) dst[y * n + x] = (pre[Math.min(n - 1, y + r) + 1] - pre[Math.max(0, y - r)]) / w; }
+    [src, dst] = [dst, src];
+  }
+  return src;
+}
+function buildMasks(buf, T) {
+  const N = MASK_N, k = N / (2 * MASK_R), cv = document.createElement('canvas'); cv.width = cv.height = N;
+  const cx = cv.getContext('2d', { willReadFrequently: true });
+  const px = x => (x + MASK_R) * k, py = y => (MASK_R - y) * k;
+  const fillMeshes = (pick) => { cx.fillStyle = '#000'; cx.fillRect(0, 0, N, N); cx.fillStyle = '#fff'; cx.beginPath();
+    for (const o of META.meshes) for (const gr of o.groups) { if (!pick(o, gr)) continue;
+      const a = new Float32Array(buf, gr.off, gr.n * 6);
+      for (let i = 0; i < gr.n; i += 3) { const x0 = a[i * 6], y0 = a[i * 6 + 1], x1 = a[i * 6 + 6], y1 = a[i * 6 + 7], x2 = a[i * 6 + 12], y2 = a[i * 6 + 13];
+        if (Math.max(x0, x1, x2) < -MASK_R || Math.min(x0, x1, x2) > MASK_R || Math.max(y0, y1, y2) < -MASK_R || Math.min(y0, y1, y2) > MASK_R) continue;
+        cx.moveTo(px(x0), py(y0)); cx.lineTo(px(x1), py(y1)); cx.lineTo(px(x2), py(y2)); cx.closePath(); } }
+    cx.fill('nonzero'); const d = cx.getImageData(0, 0, N, N).data, r = new Uint8Array(N * N); for (let i = 0; i < r.length; i++) r[i] = d[i * 4]; return r; };
+  // water level from the lake mesh
+  for (const o of META.meshes) if (o.name === 'water') for (const gr of o.groups) { const a = new Float32Array(buf, gr.off, Math.min(gr.n, 3000) * 6); WATER_Y = a[2]; }
+  const wm = fillMeshes((o, gr) => o.name === 'water' && gr.mat.kind === 'water');
+  const gm = fillMeshes((o, gr) => gr.mat.kind === 'grass');
+  const tr = new Uint8Array(N * N);
+  cx.fillStyle = '#000'; cx.fillRect(0, 0, N, N);
+  for (let i = 0; i < T.length / 5; i++) { const x = T[i * 5], y = T[i * 5 + 1], s = T[i * 5 + 2], kd = Math.round(T[i * 5 + 3]);
+    const g = cx.createRadialGradient(px(x), py(y), 0, px(x), py(y), (kd === 3 ? 3.2 : 3.6) * s * k + 0.5); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    cx.fillStyle = g; cx.globalCompositeOperation = 'lighter'; cx.fillRect(px(x) - 40, py(y) - 40, 80, 80); }
+  { const d = cx.getImageData(0, 0, N, N).data; for (let i = 0; i < tr.length; i++) tr[i] = d[i * 4]; }
+  const wB = boxBlur(wm, N, 2, 2), gB = boxBlur(gm, N, 2, 2);        // ~1.2 m per texel: the shallow band stays 2 to 3 m wide
+  const out = maskTex.image.data;
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = y * N + x, o = ((N - 1 - y) * N + x) * 4;      // texture row 0 = south
+    out[o] = Math.min(255, wB[i] * 1.0); out[o + 1] = gB[i]; out[o + 2] = tr[i]; out[o + 3] = wm[i]; }
+  maskTex.needsUpdate = true;
+}
+const MASK_GLSL = `uniform sampler2D uMask; uniform float uMaskR;
+vec4 pfMask(vec2 p) { vec2 u = (p + uMaskR) / (2.0 * uMaskR); float inside = step(0.0, u.x) * step(u.x, 1.0) * step(0.0, u.y) * step(u.y, 1.0);
+  return mix(vec4(0.7, 0.35, 0.0, 0.0), texture2D(uMask, u), inside); }\n`;
 
 // ------------------------------------------------------------------ ground
 function buildGround() {
@@ -190,14 +393,18 @@ function buildGround() {
   const GND = META.ground ? [META.ground[0], META.ground[1], META.ground[0], META.ground[1]]
                           : [[0.06, 0.09, 0.025], [0.19, 0.16, 0.11], [0.05, 0.09, 0.03], [0.35, 0.14, 0.08]];
   const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95 });
-  m.onBeforeCompile = sh => { worldVaryings(sh);
+  m.onBeforeCompile = sh => { Object.assign(sh.uniforms, maskU); worldVaryings(sh, '', MASK_GLSL);
     sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       vec2 p = vec2(vW.x, -vW.z); float n = fbm(vec3(p * 0.02, 1.0)) * 0.7 + fbm(vec3(p * 0.15, 3.0)) * 0.3;
       vec3 c = mix(${G3(GND[0])}, ${G3(GND[1])}, smoothstep(0.3, 0.7, n));
       float far = smoothstep(${(FAR * 0.9).toFixed(1)}, ${(FAR * 1.3).toFixed(1)}, length(p));
       float cell = hash3(vec3(floor(p / 22.0), 2.0));
       vec3 mos = cell < 0.4 ? ${G3(GND[2])} : cell < 0.75 ? vec3(0.5, 0.48, 0.44) : ${G3(GND[3])};
-      diffuseColor.rgb = mix(c, mos, far * 0.85);`); };
+      diffuseColor.rgb = mix(c, mos, far * 0.85);
+      { float fwp = length(fwidth(p)); float rip = vnoise(vec3(p * vec2(0.9, 0.35), 2.0)) * 0.5 + vnoise(vec3(p * vec2(3.0, 1.2), 6.0)) * 0.5;
+        diffuseColor.rgb *= 0.93 + 0.14 * mix(0.5, rip, 1.0 - smoothstep(0.3, 2.0, fwp));              // faint wind-blown sand ripples
+        vec4 mk = pfMask(p); diffuseColor.rgb *= 1.0 - 0.35 * smoothstep(0.1, 0.8, mk.b); }`); };
+  bkWrap(m);
   const g = new THREE.Mesh(new THREE.CircleGeometry(Math.max(FAR * 8, 30000), 96), m);
   g.receiveShadow = true;
   ZUP.add(g);
@@ -240,8 +447,8 @@ function buildCity(D) {
         vec3 tg = normalize(cross(N, vec3(0.0, 0.0, 1.0)) + vec3(1e-5));
         float hc = dot(P, tg);
         float fz = fract(P.z / FLh + rnd * 0.7), fh = fract(hc / 3.4 + rnd * 13.7);
-        float ww = 0.08 + fract(rnd * 7.3) * 0.16, wtop = 0.82 + fract(rnd * 3.1) * 0.1;
-        float win = step(0.30, fz) * step(fz, wtop) * step(ww, fh) * step(fh, 1.0 - ww) * step(2.8, P.z);
+        float ww = 0.035 + fract(rnd * 7.3) * 0.07, wtop = 0.88 + fract(rnd * 3.1) * 0.07;
+        float win = step(0.24, fz) * step(fz, wtop) * step(ww, fh) * step(fh, 1.0 - ww) * step(2.8, P.z);
         float gu = hc / 1.5 + rnd * 3.3, gh = fract(gu), gz = fract(P.z / FLh), style = fract(rnd * 11.13);
         float sp = step(gz, 0.18 + 0.2 * fract(rnd * 2.9)), mv = step(gh, 0.035 + 0.05 * step(0.7, style)), ribbon = step(style, 0.35);
         float cw = glass * wall * step(0.05, rnd) * (1.0 - roof);
@@ -252,11 +459,11 @@ function buildCity(D) {
         float cr = hash3(cellv);
         float streak = fbm(vec3(P.xy * 0.25, P.z * 0.035));
         float shade = mix(1.0, 0.72, smoothstep(0.45, 0.75, streak)) * mix(0.7, 1.0, smoothstep(0.0, 2.5, P.z)) + step(fz, 0.07) * 0.14 * wall;
-        float rpatch = mix(0.6, 1.05, smoothstep(0.3, 0.7, fbm(vec3(P.xy * 0.35, 5.0))));
-        diffuseColor.rgb *= mix(shade, rpatch, roof);
+        diffuseColor.rgb *= shade * (1.0 - roof) + roof;
+        if (roof > 0.5) diffuseColor.rgb = pfRoof(P.xy, diffuseColor.rgb, rnd, smoothstep(0.80, 0.95, N.z));
         float shed = 1.0 - step(0.05, rnd);
         diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.68, shed * step(fract(hc / 0.9), 0.1) * wall * lod);
-        vec3 gc = mix(vec3(0.05, 0.06, 0.065), vec3(0.16, 0.18, 0.19), cr);
+        vec3 gc = mix(vec3(0.07, 0.10, 0.14), vec3(0.20, 0.27, 0.34), cr) * mix(0.9, 1.15, fract(cr * 7.0));
         diffuseColor.rgb = mix(diffuseColor.rgb, mix(diffuseColor.rgb * 0.8, gc, lod), win);
         // curtain walls: a tinted mirror, one tint per tower; spandrel bands, mullions, a few blinds (as pf_look.mat_buildings)
         float tq = fract(rnd * 5.71) * 5.0;
@@ -273,12 +480,13 @@ function buildCity(D) {
         vec3 lc = mix(vec3(1.0, 0.60, 0.28), vec3(0.75, 0.86, 1.0), step(0.9, hash3(cellv + 5.0)));
         float floorOn = glass * step(0.91, hash3(vec3(7.0, floor(P.z / FLh), rnd * 53.0))) * (1.0 - lit);
         pfLit = (lc * lit * mix(0.18, 1.0, hash3(cellv + 9.0)) * 0.9 + vec3(0.80, 0.90, 1.0) * floorOn * 0.22) * win * uNight * mix(0.4, 1.2, lod); }`)
-      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(mix(roughnessFactor, 0.08, pfWin), pfRough, pfCw);')
-      .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor = mix(metalnessFactor, pfMetal, pfCw);')
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(mix(roughnessFactor, 0.06, pfWin), pfRough, pfCw);')
+      .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor = mix(mix(metalnessFactor, 0.45, pfWin), pfMetal, pfCw);')
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += pfLit;'); };
   const mesh = new THREE.Mesh(g, m);
   mesh.castShadow = mesh.receiveShadow = true;
   ZUP.add(mesh);
+  bkCity(m, D.buf);
   return pos.length / 9;
 }
 
@@ -302,30 +510,54 @@ function trunk(h, r, colr = [0.10, 0.08, 0.06]) {
   g.deleteAttribute('uv');
   return g;
 }
+// one palm frond: a long arched leaf with a folded midrib, tapering to a point, as a strip of triangles (vertex colours dark at the base, bright at the tip)
+const Float32BufferAttribute_ = (n, c) => new THREE.Float32BufferAttribute(Array.from({ length: n * 3 }, (_, i) => c[i % 3]), 3);
+function frond(len, wid, rise, droop, ang, z0, colr, tilt = 0) {
+  const seg = 7, pos = [], idx = [], col = [], ca = Math.cos(ang), sa = Math.sin(ang);
+  for (let i = 0; i <= seg; i++) {
+    const t = i / seg, x = 0.3 + len * t, z = z0 + rise * Math.sin(Math.min(t * 1.6, 1.57)) - droop * len * t * t;
+    const w = wid * (0.30 + 0.70 * Math.sin(Math.PI * Math.min(0.12 + t * 0.9, 1))) * (1 - 0.72 * t * t), fold = w * 0.22 * (1 - t * 0.5);
+    const sh = 0.55 + 0.55 * t;
+    for (const [y, dz] of [[-w, -fold], [0, 0], [w, -fold]]) {
+      const yy = y + tilt * t * len * 0.15; pos.push(x * ca - yy * sa, x * sa + yy * ca, z + dz); col.push(colr[0] * sh * (y === 0 ? 1.1 : 1), colr[1] * sh * (y === 0 ? 1.1 : 1), colr[2] * sh);
+    }
+    if (i) { const a = (i - 1) * 3, b = i * 3; idx.push(a, b, a + 1, a + 1, b, b + 1, a + 1, b + 1, a + 2, a + 2, b + 1, b + 2); }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx);
+  return g;
+}
 function treeGeo(kind, simple) {
-  const G = [0.10, 0.17, 0.035], rnd = (i) => { const s = Math.sin(i * 91.7 + kind * 13.1) * 43758.5; return s - Math.floor(s); };
+  const G = [0.07, 0.19, 0.04], rnd = (i) => { const s = Math.sin(i * 91.7 + kind * 13.1) * 43758.5; return s - Math.floor(s); };
   const parts = [], det = simple ? 0 : 1;
   if (kind === 4) {                                           // conifer
     parts.push(trunk(4, 0.3));
     for (let i = 0; i < (simple ? 2 : 5); i++) { const z = 2.2 + i * (simple ? 5 : 2.3), rr = 3.3 * (1 - i / (simple ? 2.6 : 5.6));
       const c = new THREE.ConeGeometry(rr, simple ? 7 : 3.4, 8).rotateX(Math.PI / 2).translate(0, 0, z + 1.5);
       c.setAttribute('color', new THREE.Float32BufferAttribute(new Array(c.attributes.position.count * 3).fill(0).map((_, k) => [0.03, 0.075, 0.03][k % 3]), 3)); c.deleteAttribute('uv'); parts.push(c); }
-  } else if (kind === 3) {                                    // palm
-    parts.push(trunk(13, 0.24));
-    for (let i = 0; i < (simple ? 5 : 11); i++) { const a = i / (simple ? 5 : 11) * 6.283; parts.push(blob(1.0, Math.cos(a) * 2.2, Math.sin(a) * 2.2, 12.6 - 0.4 * rnd(i), 0.18, i, 0, G).scale(1, 1, 1)); }
-    parts.push(blob(1.1, 0, 0, 13.0, 0.6, 3, 0, G));
+  } else if (kind === 3) {                                    // palm: tapered curved trunk, a dense crown of arched fronds, a few dates
+    const th = 12.5, tg = new THREE.CylinderGeometry(0.17, 0.30, th, 6, 1).rotateX(Math.PI / 2).translate(0, 0, th / 2);
+    { const p = tg.attributes.position; for (let i = 0; i < p.count; i++) { const z = p.getZ(i) / th; p.setX(i, p.getX(i) + 0.9 * z * z); } }
+    tg.setAttribute('color', Float32BufferAttribute_(tg.attributes.position.count, [0.20, 0.16, 0.11])); tg.deleteAttribute('uv'); parts.push(tg);
+    const nf = simple ? 7 : 13, top = th - 0.2;
+    for (let i = 0; i < nf; i++) { const r1 = rnd(i), r2 = rnd(i + 30), ang = i / nf * 6.283 + r1 * 0.4, up = i % 3 === 0;
+      parts.push(frond(up ? 3.4 + r2 * 0.8 : 4.6 + r2 * 1.5, up ? 0.55 : 0.85, up ? 2.6 : 1.4 + r1, up ? 0.12 : 0.34 + 0.12 * r2, ang, top + (up ? 0.3 : 0), G).translate(0.9, 0, 0)); }
+    if (!simple) for (let i = 0; i < 3; i++) parts.push(blob(0.28, 0.9 + Math.cos(i * 2.1) * 0.4, Math.sin(i * 2.1) * 0.4, top - 0.35, 1, i, 0, [0.30, 0.17, 0.05]));
   } else {
     const [cz, spread, flat, nb, rad] = [[7.0, 4.6, 0.6, 7, 3.3], [5.0, 2.2, 0.9, 5, 2.5], [8.0, 1.5, 1.4, 5, 2.1]][kind] || [6, 3, 0.8, 5, 2.6];
     parts.push(trunk(cz, 0.33));
     if (simple) parts.push(blob(rad * 1.7, 0, 0, cz + 0.5, flat, kind, 0, G));
     else for (let i = 0; i < nb; i++) parts.push(blob(rad * (0.65 + 0.35 * rnd(i)), (rnd(i + 20) - 0.5) * spread, (rnd(i + 40) - 0.5) * spread, cz + (rnd(i + 60) - 0.5) * 2.4 * flat, flat, i, det, G));
   }
-  return mergeGeometries(parts.map(p => p.index ? p.toNonIndexed() : p));
+  return mergeGeometries(parts.map(p => { const q = p.index ? p.toNonIndexed() : p; q.deleteAttribute('normal'); q.deleteAttribute('uv'); return q; }));
 }
 function buildTrees(T) {
   const n = T.length / 5, groups = {};
   for (let i = 0; i < n; i++) { const x = T[i * 5], y = T[i * 5 + 1], k = Math.round(T[i * 5 + 3]) * 2 + (Math.hypot(x, y) > RG * 1.05 ? 1 : 0); (groups[k] ||= []).push(i); }
-  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, flatShading: false });
+  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, flatShading: false, side: THREE.DoubleSide });
+  mat.onBeforeCompile = sh => { worldVaryings(sh);                         // leaf-scale light and dark so a crown reads as foliage, not a smooth blob
+    sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      { float lf = 1.0 - smoothstep(60.0, 500.0, distance(vW, cameraPosition)); float lv = vnoise(vW * 2.3) * 0.65 + vnoise(vW * 6.1) * 0.35;
+        diffuseColor.rgb *= mix(1.0, 0.62 + 0.75 * lv, lf); }`); };
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), zAxis = new THREE.Vector3(0, 0, 1), col = new THREE.Color();
   for (const [key, ids] of Object.entries(groups)) {
     const kind = key >> 1, simple = (key & 1) === 1;
@@ -349,26 +581,125 @@ function waterNormals() {
       hgt[y * S + x] += amp * (Math.sin(u * f + ph[0] + Math.sin(v * f * 0.5 + ph[1])) + Math.sin(v * f + ph[2] + Math.sin(u * f * 0.5 + ph[3]))) ; } }
   for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const i = y * S + x, dx = hgt[y * S + (x + 1) % S] - hgt[i], dy = hgt[((y + 1) % S) * S + x] - hgt[i];
     const n = new THREE.Vector3(-dx * 2, -dy * 2, 1).normalize(); d[i * 4] = (n.x * 0.5 + 0.5) * 255; d[i * 4 + 1] = (n.y * 0.5 + 0.5) * 255; d[i * 4 + 2] = (n.z * 0.5 + 0.5) * 255; d[i * 4 + 3] = 255; }
-  const t = new THREE.DataTexture(d, S, S); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.needsUpdate = true; return t;
+  const t = new THREE.DataTexture(d, S, S); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); t.needsUpdate = true; return t;
 }
-const waterMats = [];
+// planar reflection of the lake: the scene drawn again from a camera mirrored in the water plane, at half resolution
+const Q = { reflScale: 0.75, reflEvery: 1, level: 0, adapt: !location.hash.includes('q=high') };      // quality knobs the frame-rate governor turns down
+const reflRT = new THREE.WebGLRenderTarget(512, 512, { type: THREE.HalfFloatType, samples: 0 });
+const reflU = { tex: { value: reflRT.texture }, mat: { value: new THREE.Matrix4() }, on: { value: 0 } };
+const reflCam = new THREE.PerspectiveCamera(), waterMeshes = [];
+const _tm = new THREE.Matrix4(), _p = new THREE.Vector3(), _t = new THREE.Vector3(), _u = new THREE.Vector3(), _q = new THREE.Quaternion();
+let reflFrame = 0;
+function renderReflection() {
+  const wy = WATER_Y, camY = camera.position.y;
+  if (camY < wy + 0.5 || camY > 2200 || location.hash.includes('refl=0')) { reflU.on.value = 0; return; }
+  if (reflFrame++ % Q.reflEvery) return;                         // skipped frames reuse the last reflection: ripples hide the lag
+  const w = Math.max(256, Math.round(innerWidth * renderer.getPixelRatio() * Q.reflScale)), h = Math.max(256, Math.round(innerHeight * renderer.getPixelRatio() * Q.reflScale));
+  if (reflRT.width !== w || reflRT.height !== h) reflRT.setSize(w, h);
+  camera.updateMatrixWorld();
+  _p.copy(camera.position); _p.y = 2 * wy - _p.y;
+  _t.set(0, 0, -1).applyQuaternion(camera.getWorldQuaternion(_q)).add(camera.position); _t.y = 2 * wy - _t.y;
+  _u.set(0, 1, 0).applyQuaternion(_q); _u.y = -_u.y;
+  reflCam.position.copy(_p); reflCam.up.copy(_u); reflCam.lookAt(_t);
+  reflCam.fov = camera.fov; reflCam.aspect = camera.aspect; reflCam.near = camera.near; reflCam.far = camera.far;
+  reflCam.updateProjectionMatrix(); reflCam.updateMatrixWorld();
+  reflU.mat.value.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(reflCam.projectionMatrix).multiply(reflCam.matrixWorldInverse);
+  for (const o of waterMeshes) o.visible = false;
+  const sa = renderer.shadowMap.autoUpdate, tgt = renderer.getRenderTarget(), bl = bloom;
+  renderer.shadowMap.autoUpdate = false;
+  renderer.setRenderTarget(reflRT); renderer.clear(); renderer.render(scene, reflCam);
+  renderer.setRenderTarget(tgt); renderer.shadowMap.autoUpdate = sa;
+  for (const o of waterMeshes) o.visible = true;
+  reflU.on.value = 1;
+}
 function material(info) {
   if (info.kind === 'water') {
-    const m = new THREE.MeshStandardMaterial({ color: lin(info.color).multiplyScalar(1.6), roughness: 0.07, metalness: 0.0, normalMap: waterNormals(), normalScale: new THREE.Vector2(0.35, 0.35), envMapIntensity: 2.2 });
-    m.onBeforeCompile = sh => { sh.uniforms.uT = timeU; worldVaryings(sh, '', 'uniform float uT;');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_maps>', `
-        { vec2 p = vec2(vW.x, -vW.z); vec3 n1 = texture2D(normalMap, p / 31.0 + vec2(uT * 0.012, uT * 0.007)).xyz * 2.0 - 1.0, n2 = texture2D(normalMap, p / 7.3 - vec2(uT * 0.02, uT * 0.011)).xyz * 2.0 - 1.0;
-          vec3 nn = normalize(vec3((n1.xy + n2.xy * 0.6) * normalScale, 1.0)); normal = normalize((viewMatrix * vec4(nn.x, nn.z, -nn.y, 0.0)).xyz); }`); };
-    waterMats.push([m, lin(info.color).multiplyScalar(1.6)]);
+    // lake: deep green-teal body, turquoise only over the shallows, planar reflection of the sky and towers with Fresnel,
+    // two moving ripple layers. pool: bright turquoise. sea: darker blue.
+    const kind = info.name === 'pool' ? 2 : info.name === 'sea' ? 1 : 0;
+    const deep = kind === 2 ? lin(info.color).multiplyScalar(1.3) : kind === 1 ? new THREE.Color().setRGB(0.008, 0.045, 0.075) : new THREE.Color().setRGB(0.010, 0.075, 0.085);
+    const shal = kind === 2 ? new THREE.Color().setRGB(0.07, 0.42, 0.50) : kind === 1 ? new THREE.Color().setRGB(0.03, 0.18, 0.22) : new THREE.Color().setRGB(0.08, 0.40, 0.36);
+    const ww = META.water || {};     // place.json web.water {deep:[r,g,b], shallow:[r,g,b]} (linear): a brown-green lake instead of the default teal
+    if (kind === 0 && ww.deep) deep.setRGB(...ww.deep);
+    if (kind === 0 && ww.shallow) shal.setRGB(...ww.shallow);
+    const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.10, metalness: 0.0, normalMap: waterNormals(), normalScale: new THREE.Vector2(0.22, 0.22) });
+    const U = { uDeep: { value: deep }, uShal: { value: shal }, uKind: { value: kind }, uNight: nightU, uT: timeU, ...maskU, uRefl: reflU.tex, uReflM: reflU.mat, uReflOn: reflU.on };
+    m.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
+      worldVaryings(sh, '', 'uniform float uT, uKind, uNight, uReflOn; uniform vec3 uDeep, uShal; uniform sampler2D uRefl; uniform mat4 uReflM;\n' + MASK_GLSL + 'vec3 pfWn; vec3 pfBody;\n');
+      sh.fragmentShader = sh.fragmentShader
+        .replace('#include <color_fragment>', `#include <color_fragment>
+          { vec2 p = vec2(vW.x, -vW.z); float dist = distance(vW, cameraPosition);
+            float dep = uKind < 0.5 ? smoothstep(0.55, 0.93, pfMask(p).r) : (uKind < 1.5 ? 0.85 : 0.0);
+            float vary = fbm(vec3(p * 0.025, 4.0));
+            pfBody = mix(uShal, uDeep, dep) * (0.80 + 0.40 * vary);
+            if (uKind < 1.5) pfBody = mix(pfBody, uDeep * 0.7, smoothstep(0.5, 1.0, vary) * 0.4 * dep);
+            diffuseColor.rgb = pfBody * 0.35; }`)
+        .replace('#include <normal_fragment_maps>', `
+          { vec2 p = vec2(vW.x, -vW.z); float dist = distance(vW, cameraPosition);
+            vec3 n1 = texture2D(normalMap, p / 31.0 + vec2(uT * 0.012, uT * 0.007)).xyz * 2.0 - 1.0, n2 = texture2D(normalMap, p / 7.3 - vec2(uT * 0.02, uT * 0.011)).xyz * 2.0 - 1.0,
+                 n3 = texture2D(normalMap, p / 2.3 + vec2(uT * 0.03, -uT * 0.02)).xyz * 2.0 - 1.0;
+            float calm = uKind > 1.5 ? 0.55 : 1.0, far = 1.0 - smoothstep(30.0, 450.0, dist);
+            vec3 nn = normalize(vec3((n1.xy * mix(0.35, 1.0, far) + (n2.xy * 0.6 + n3.xy * 0.35) * far) * normalScale * calm, 1.0));
+            pfWn = vec3(nn.x, nn.z, -nn.y);
+            normal = normalize((viewMatrix * vec4(pfWn, 0.0)).xyz); }`)
+        .replace('#include <aomap_fragment>', `#include <aomap_fragment>
+          reflectedLight.indirectSpecular *= 0.0;`)
+        .replace('#include <opaque_fragment>', `
+          { vec3 V = normalize(cameraPosition - vW); float cv = clamp(dot(pfWn, V), 0.0, 1.0);
+            float F = 0.02 + 0.98 * pow(1.0 - cv, 5.0);
+            vec4 rc = uReflM * vec4(vW, 1.0); float dd = distance(vW, cameraPosition); vec2 ruv = rc.xy / rc.w + pfWn.xz * 0.025 / (1.0 + dd / 50.0);
+            vec2 bl = vec2(0.0035, 0.0035 * 1.5) * (0.5 + 1.5 * (1.0 - cv)); vec3 rf = texture2D(uRefl, clamp(ruv, 0.001, 0.999)).rgb * 0.36;     // soft: five taps, wider at grazing angles
+            rf += texture2D(uRefl, clamp(ruv + vec2(bl.x, 0.0), 0.001, 0.999)).rgb * 0.16 + texture2D(uRefl, clamp(ruv - vec2(bl.x, 0.0), 0.001, 0.999)).rgb * 0.16
+                + texture2D(uRefl, clamp(ruv + vec2(0.0, bl.y), 0.001, 0.999)).rgb * 0.16 + texture2D(uRefl, clamp(ruv - vec2(0.0, bl.y), 0.001, 0.999)).rgb * 0.16;
+            vec3 sky = mix(vec3(0.20, 0.30, 0.42) * (1.0 - uNight) + 0.01, rf, uReflOn);
+            outgoingLight += sky * F * 0.8; }
+          #include <opaque_fragment>`);
+      // body colour scattered from the sky: not lost in a building's shadow, gone at night
+      sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += pfBody * 0.42 * (1.0 - uNight);'); };
+    m.customProgramCacheKey = () => 'water' + kind;
     return m;
   }
   const m = new THREE.MeshStandardMaterial({ color: lin(info.color), roughness: info.rough, metalness: info.metal, side: THREE.DoubleSide });
   if (info.alpha < 0.99) { m.transparent = true; m.opacity = info.alpha; }
   if (info.emit[0] + info.emit[1] + info.emit[2] > 0) { m.emissive = lin(info.emit.map(v => Math.min(v, 4))); m.emissiveIntensity = 0; nightHooks.push(nf => { m.emissiveIntensity = nf; }); }
-  if (info.kind === 'grass') m.onBeforeCompile = sh => { worldVaryings(sh);
+  if (info.kind === 'grass') { const wood = info.name === 'woodland_floor', k = wood ? 0.6 : 1.0;
+    m.roughness = 0.95;
+    m.onBeforeCompile = sh => { Object.assign(sh.uniforms, maskU); worldVaryings(sh, '', MASK_GLSL);
     sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
-      { vec2 p = vec2(vW.x, -vW.z); float n1 = fbm(vec3(p * 0.08, 1.0)), n2 = fbm(vec3(p * 0.6, 4.0));
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.16, 0.15, 0.06), smoothstep(0.55, 0.75, n1) * 0.5); diffuseColor.rgb *= 0.8 + 0.35 * n2; }`); };
+      { vec2 p = vec2(vW.x, -vW.z); float dist = distance(vW, cameraPosition); float fwp = length(fwidth(p));
+        float n1 = fbm(vec3(p * 0.045, 1.0)), n2 = fbm(vec3(p * 0.30, 4.0)), n3 = vnoise(vec3(p * 2.4, 7.0));
+        vec4 mk = pfMask(p);
+        // irrigated lawn: rich green that drifts between a fresh and a deeper tone, a few drier patches
+        vec3 lawn = mix(vec3(0.050, 0.170, 0.030), vec3(0.120, 0.300, 0.050), smoothstep(0.30, 0.70, n1)) * ${k.toFixed(2)};
+        lawn = mix(lawn, vec3(0.20, 0.27, 0.07) * ${k.toFixed(2)}, smoothstep(0.60, 0.80, n2) * 0.45);
+        lawn *= 0.90 + 0.20 * n2 + 0.10 * (n3 - 0.5) * (1.0 - smoothstep(0.3, 1.5, fwp));
+        // mowing stripes on the big lawns: alternating 3 m bands, the direction picked per lawn block
+        vec2 blk = floor(p / 90.0); float ang = floor(hash3(vec3(blk, 5.0)) * 4.0) * 0.7854 + 0.2;
+        float sc = dot(p, vec2(cos(ang), sin(ang))) / 3.0; float band = smoothstep(0.38, 0.62, abs(fract(sc) - 0.5) * 2.0);
+        float stripeAmt = ${wood ? '0.0' : '1.0'} * smoothstep(0.25, 0.7, mk.g) * (1.0 - smoothstep(0.3, 1.2, fwp * 0.5));
+        lawn *= 1.0 + (band - 0.5) * 0.20 * stripeAmt;
+        // sandy, drier at the edges; darker under trees
+        lawn = mix(lawn, vec3(0.30, 0.25, 0.13), (1.0 - smoothstep(0.05, 0.40, mk.g)) * (0.35 + 0.35 * n2));
+        lawn *= 1.0 - 0.38 * smoothstep(0.1, 0.85, mk.b);
+        diffuseColor.rgb = lawn; }`); };
+  }
+  if (!info.facade && info.kind === 'solid' && /(^|_)(roof|slab|terrace|garden)(_|$)/.test(info.name)) m.onBeforeCompile = sh => { worldVaryings(sh);
+    sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      if (vNw.y > 0.85) { vec2 p = vec2(vW.x, -vW.z); diffuseColor.rgb = pfRoof(p, diffuseColor.rgb, ${(0.1 + (info.color[0] * 3.1 + info.color[1] * 5.7) % 0.8).toFixed(3)}, 1.0); }`); };
+  if (!info.facade && info.kind === 'solid' && /(stone|sandstone|plaster|render|arabesque|trim|quay)/.test(info.name)) { m.roughness = Math.max(m.roughness, 0.9);
+    m.onBeforeCompile = sh => { worldVaryings(sh);
+      sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = pfStone(vW, normalize(vNw), diffuseColor.rgb);'); }; }
+  if (!info.facade && info.kind === 'solid' && /(timber|lattice|wood|pergola|mashrabiya|bench)/.test(info.name)) m.onBeforeCompile = sh => { worldVaryings(sh);
+    sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = pfTimber(vW, diffuseColor.rgb);'); };
+  if (!info.facade && /(glazing|glass)/.test(info.name) && info.kind !== 'glass') { m.roughness = 0.05; m.metalness = 0.25;     // dark glass that mirrors the sky, strongest at grazing angles
+    m.onBeforeCompile = sh => { worldVaryings(sh);
+      sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+        { vec3 nW = normalize(vNw); vec3 tg = normalize(cross(nW, vec3(0.0, 1.0, 0.0)) + vec3(1e-5)); vec2 q = floor(vec2(dot(vW, tg) / 1.1, vW.y / 1.6));
+          float pr = hash3(vec3(q, 4.0)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.05, 0.09, 0.13), 0.55) * (0.8 + 0.5 * pr) + vec3(0.0, 0.01, 0.02) * pr; }`)
+        .replace('#include <aomap_fragment>', '#include <aomap_fragment>\nreflectedLight.indirectSpecular *= 3.2;'); }; }
+  if (!info.facade && info.kind === 'solid' && (info.name === 'paver' || info.name === 'embankment')) m.onBeforeCompile = sh => { worldVaryings(sh);
+    sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      if (vNw.y > 0.85) diffuseColor.rgb = pfPave(vec2(vW.x, -vW.z), diffuseColor.rgb, ${info.name === 'paver' ? '0.9' : '1.6'});`); };
   if (info.kind === 'glass') { m.roughness = Math.min(info.rough, 0.12); m.envMapIntensity = 1.6; }
   if (info.facade) facadeShader(m, info.facade);
   return m;
@@ -409,10 +740,11 @@ function buildMeshes(buf) {
     const ib = new THREE.InterleavedBuffer(a, 6), g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.InterleavedBufferAttribute(ib, 3, 0));
     g.setAttribute('normal', new THREE.InterleavedBufferAttribute(ib, 3, 3));
-    const mesh = new THREE.Mesh(g, material(gr.mat));
+    const mm = material(gr.mat), mesh = new THREE.Mesh(g, gr.mat.kind === 'water' ? mm : bkWrap(mm));      // baked light on ground-level faces
     const flatGround = /^(roads|rails|areas|water|sea|islands|shore|bridges)$/.test(o.name);
     mesh.castShadow = !flatGround || o.name === 'bridges'; mesh.receiveShadow = true;
     mesh.name = o.name;
+    if (gr.mat.kind === 'water' && gr.mat.name !== 'pool') waterMeshes.push(mesh);
     ZUP.add(mesh);
     tris += gr.n / 3;
   }
@@ -527,15 +859,33 @@ function buildLife(buf) {
 // fountain jets: the same show as the film (engine/pf_core.py jet_k): a wave along the nozzles, big shooters in bursts
 function buildJets(J) {
   if (!J || !J.length) return 0;
-  const g = new THREE.CylinderGeometry(0.04, 0.17, 1, 8, 1, true).rotateX(Math.PI / 2).translate(0, 0, 0.5);
-  const m = new THREE.MeshBasicMaterial({ color: 0xf2f7ff, transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide, fog: true });
-  const im = new THREE.InstancedMesh(g, m, J.length); im.frustumCulled = false; ZUP.add(im);
-  const o = new THREE.Object3D();
+  // spray, not pipes: a translucent column whose edges and top fade out, a brighter core, droplet shimmer that rises, and a soft mist cloud at the foot
+  const mk = (mist) => { const m = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: true });
+    m.onBeforeCompile = sh => { sh.uniforms.uT = timeU;
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vLoc, vNv, vVp;')
+        .replace('#include <project_vertex>', '#include <project_vertex>\nvLoc = position; vNv = normalize(normalMatrix * normal); vVp = mvPosition.xyz;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vLoc, vNv, vVp; uniform float uT;\n' + GLSL_NOISE)
+        .replace('#include <color_fragment>', `#include <color_fragment>
+          { float ndv = abs(dot(normalize(vNv), normalize(-vVp)));
+            ${mist ? `float a = pow(ndv, 1.3) * 0.30 * (0.7 + 0.6 * vnoise(vLoc * 3.0 + vec3(uT * 0.4)));` :
+            `float z = clamp(vLoc.z, 0.0, 1.0), ang = atan(vLoc.y, vLoc.x);
+            float core = pow(ndv, 2.2), body = pow(ndv, 0.9);
+            float drops = vnoise(vec3(ang * 3.0, z * 22.0 - uT * 9.0, 1.0)) * 0.6 + vnoise(vec3(ang * 7.0, z * 55.0 - uT * 14.0, 2.0)) * 0.4;
+            float a = (0.10 * body + 0.34 * core) * (0.55 + 0.9 * drops) * smoothstep(0.0, 0.06, z) * (1.0 - smoothstep(0.55, 1.0, z) * 0.9);`}
+            diffuseColor.a = clamp(a, 0.0, 0.8); diffuseColor.rgb *= mix(vec3(0.92, 0.96, 1.0), vec3(1.0), ndv); } `); };
+    m.customProgramCacheKey = () => 'spray' + mist; return m; };
+  const g = new THREE.CylinderGeometry(0.05, 0.20, 1, 10, 1, true).rotateX(Math.PI / 2).translate(0, 0, 0.5);
+  const im = new THREE.InstancedMesh(g, mk(false), J.length); im.frustumCulled = false; im.renderOrder = 5; ZUP.add(im);
+  const mg = new THREE.SphereGeometry(1, 12, 8), mi = new THREE.InstancedMesh(mg, mk(true), J.length); mi.frustumCulled = false; mi.renderOrder = 5; ZUP.add(mi);
+  const o = new THREE.Object3D(), m0 = im.material, m1 = mi.material;
   tick.push(t => { J.forEach(([x, y, z, h, ph, burst], i) => { let k;
       if (burst) { const c = (t + 2) % 12; k = c < 4 ? Math.pow(Math.sin(Math.PI * c / 4), 0.6) : 0; } else k = 0.30 + 0.70 * Math.abs(Math.sin(0.9 * t - ph));
-      const sz = Math.max(h * k, 0.01), w = 1 + sz * 0.03;
-      o.position.set(x, y, z); o.scale.set(w, w, sz); o.updateMatrix(); im.setMatrixAt(i, o.matrix); });
-    im.instanceMatrix.needsUpdate = true; m.color.setRGB(0.95 - 0.35 * nightU.value, 0.97 - 0.42 * nightU.value, 1.0 - 0.55 * nightU.value); });
+      const sz = Math.max(h * k, 0.01), w = 1 + sz * 0.035;
+      o.position.set(x, y, z); o.rotation.set(0, 0, 0); o.scale.set(w, w, sz); o.updateMatrix(); im.setMatrixAt(i, o.matrix);
+      const mr = (0.8 + h * 0.07) * (0.5 + 0.7 * k);
+      o.position.set(x, y, z + mr * 0.25); o.scale.set(mr, mr, mr * 0.45); o.updateMatrix(); mi.setMatrixAt(i, o.matrix); });
+    im.instanceMatrix.needsUpdate = true; mi.instanceMatrix.needsUpdate = true;
+    const c = new THREE.Color().setRGB(0.95 - 0.35 * nightU.value, 0.97 - 0.42 * nightU.value, 1.0 - 0.55 * nightU.value); m0.color.copy(c); m1.color.copy(c); });
   return J.length;
 }
 
@@ -568,16 +918,155 @@ const sunIn = document.getElementById('sun');
 sunIn.max = Math.max(20, Math.round(META.sun.elevation));
 sunIn.value = META.sun.elevation;
 sunIn.oninput = () => setSun(+sunIn.value);
+const wxSel = document.getElementById('wx'), wxAmt = document.getElementById('wxAmt');
+wxSel.value = wx.name; wxAmt.value = wx.amount;
+let wxT = 0;
+const wxSave = () => { try { localStorage.setItem('pf_weather', JSON.stringify(wx)); } catch (e) {} };
+wxSel.onchange = () => { wx.name = wxSel.value; wx.amount = WEATHER[wx.name].cover; wxAmt.value = wx.amount; wxSave(); setSun(+sunIn.value); };
+wxAmt.oninput = () => { wx.amount = +wxAmt.value; clearTimeout(wxT); wxT = setTimeout(() => { wxSave(); setSun(+sunIn.value); }, 90); };
+
+// ------------------------------------------------------------------ baked light (engine/pf_bake.py, `pf bake`)
+// Cycles' sun, shadows, sky light, contact darkness and bounce, baked once at the project's day sun. Stored relative to an
+// unshadowed horizontal surface in full sun, so it is multiplied by THIS page's own open-ground light (sun + hemisphere + sky
+// probe, read in the shader) and the page keeps its exposure. Ground (streets, lawns, plazas): a top-down map by world XY.
+// Buildings and hand-built models inside the baked radius: light per vertex. It replaces the real-time sun shadow and the
+// indirect light where it applies, and fades out as the time slider leaves the bake's sun or the weather is not clear / fair;
+// real-time shadows and screen-space AO come back then. Things that move (cars, people, the helicopter) stay real-time.
+const BK = META.bake || null;
+const bkZs = { value: 64 }, bkDbg = { value: 0 };
+const bkU = { value: 0 }, bkMapU = { value: null }, bkTopU = { value: null }, bkZU = { value: null }, bkMapOn = { value: 0 }, bkRect = { value: new THREE.Vector4(0, 0, 1, 1) };
+const BKGLSL_FN = `
+uniform float uBk, uBkMapOn, uBkDbg; uniform sampler2D uBkMap, uBkTop, uBkZ; uniform vec4 uBkRect; uniform float uBkZs;
+vec3 pfBkOpen(out float sunShare) {      // what an unshadowed horizontal white surface gets here, now: the sun, the hemisphere light, the sky probe
+  vec3 up = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz), e = vec3(0.0);
+  #if NUM_DIR_LIGHTS > 0
+    e += directionalLights[0].color * max(dot(up, directionalLights[0].direction), 0.0);
+  #endif
+  float sunLum = dot(e, vec3(0.333));
+  #if NUM_HEMI_LIGHTS > 0
+    e += getHemisphereLightIrradiance(hemisphereLights[0], up);
+  #endif
+  #if defined(USE_ENVMAP) && defined(ENVMAP_TYPE_CUBE_UV)
+    e += getIBLIrradiance(up);
+  #endif
+  sunShare = clamp(sunLum / max(dot(e, vec3(0.333)), 1e-4), 0.0, 1.0);
+  return e * RECIPROCAL_PI;
+}`;
+function bkShader(sh, vert) {
+  sh.uniforms.uBk = bkU; sh.uniforms.uBkMap = bkMapU; sh.uniforms.uBkTop = bkTopU; sh.uniforms.uBkZ = bkZU; sh.uniforms.uBkMapOn = bkMapOn; sh.uniforms.uBkRect = bkRect; sh.uniforms.uBkZs = bkZs; sh.uniforms.uBkDbg = bkDbg;
+  if (!sh.vertexShader.includes('varying vec3 vW;')) worldVaryings(sh);
+  if (vert) sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 aBk; varying vec3 vBkL;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvBkL = aBk.rgb;');
+  sh.fragmentShader = sh.fragmentShader.replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + BKGLSL_FN + (vert ? '\nvarying vec3 vBkL;' : ''))
+    .replace('#include <aomap_fragment>', `#include <aomap_fragment>
+    if (uBk > 0.001) {
+      vec3 R = vec3(0.0); float have = 0.0;
+      ${vert ? 'R = 2.0 * vBkL * vBkL; have = 1.0;' : ''}
+      vec2 gu = (vec2(vW.x, -vW.z) - uBkRect.xy) * uBkRect.zw, ed = min(gu, 1.0 - gu);
+      vec3 g = texture2D(uBkMap, gu).rgb, tp = texture2D(uBkTop, gu).rgb; g = 2.0 * g * g; tp = 2.0 * tp * tp;
+      vec3 zc = floor(texture2D(uBkZ, gu).rgb * 255.0 + 0.5); float zt = (zc.r * 256.0 + zc.g) / uBkZs;
+      float ny = normalize(vNw).y, inM = uBkMapOn * smoothstep(0.0, 0.03, min(ed.x, ed.y));
+      // roofs, slabs, terraces and slopes: the top-down map holds the light of whatever is on top at this spot, so use it where this surface IS that
+      float tol = 0.7 + 0.8 * sqrt(max(1.0 - ny * ny, 0.0)) / max(ny, 0.2);
+      float useT = inM * smoothstep(0.2, 0.45, ny) * (1.0 - smoothstep(tol, tol * 1.6, abs(vW.y - zt))) * smoothstep(1.8, 3.4, vW.y);
+      float useG = inM * smoothstep(0.5, 0.8, ny) * (1.0 - smoothstep(1.8, 3.4, vW.y));      // streets, lawns, plazas
+      R = mix(R, tp, useT); R = mix(R, g, useG); have = max(have, max(useT, useG));
+      float k = uBk * have;
+      float fsun; vec3 Eo = pfBkOpen(fsun), bk = material.diffuseColor * R * Eo;
+      // things that move still cast the real-time sun shadow: on ground that Cycles says is sunlit it darkens the baked light (a car's shadow)
+      #if NUM_DIR_LIGHTS > 0
+        float sdyn = clamp(dot(reflectedLight.directDiffuse, vec3(0.333)) / max(dot(directionalLights[0].color * max(dot(normal, directionalLights[0].direction), 0.0) * RECIPROCAL_PI * material.diffuseColor, vec3(0.333)), 1e-4), 0.0, 1.0);
+        bk *= 1.0 - (1.0 - sdyn) * fsun * useG * smoothstep(0.6, 0.9, dot(R, vec3(0.333))) * 0.85;
+      #endif
+      reflectedLight.directDiffuse = mix(reflectedLight.directDiffuse, bk, k);
+      reflectedLight.indirectDiffuse *= 1.0 - k;
+      if (uBkDbg > 0.5) { reflectedLight.directDiffuse = vec3(useT, useG, clamp(zt / 100.0, 0.0, 1.0)) * 0.5; reflectedLight.indirectDiffuse = vec3(0.0); }     // #bake=dbg: red = top map, green = ground map, blue = its height
+    }`);
+}
+// vert: the geometry carries per-vertex light (aBk). Without it the material only takes the ground map.
+function bkWrap(m, vert = false) {
+  if (!BK) return m;
+  const prev = m.onBeforeCompile, key = m.customProgramCacheKey();
+  m.onBeforeCompile = (sh, r) => { prev.call(m, sh, r); bkShader(sh, vert); };
+  m.customProgramCacheKey = () => key + (vert ? 'bkv' : 'bkg');
+  return m;
+}
+async function bkLoad(D) {
+  if (!BK) return;
+  if (BK.ground) {
+    const g = BK.ground, tex = async (k, mime, smooth) => {
+      const bmp = await createImageBitmap(new Blob([new Uint8Array(D.buf, g[k + '_off'], g[k + '_len'])], { type: mime }), { imageOrientation: 'flipY', colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+      const t = new THREE.Texture(bmp); t.colorSpace = THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+      t.generateMipmaps = smooth; t.minFilter = smooth ? THREE.LinearMipmapLinearFilter : THREE.NearestFilter; t.magFilter = smooth ? THREE.LinearFilter : THREE.NearestFilter;
+      if (smooth) t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      t.needsUpdate = true; return t; };
+    [bkMapU.value, bkTopU.value, bkZU.value] = await Promise.all([tex('ground', 'image/jpeg', true), tex('top', 'image/jpeg', true), tex('z', 'image/png', false)]);
+    bkZs.value = g.zscale; bkMapOn.value = 1; bkRect.value.set(g.x0, g.y0, 1 / g.size, 1 / g.size);
+  }
+}
+function bkGeo(buf, g, kind) {
+  const nv = g.nv, B0 = BK.base, q = new Uint16Array(buf, B0 + g.pos, nv * 3), pos = new Float32Array(nv * 3), lit = new Uint8Array(nv * 4);
+  const sx = (g.hi[0] - g.lo[0]) / 65535, sy = (g.hi[1] - g.lo[1]) / 65535, sz = (g.hi[2] - g.lo[2]) / 65535, l3 = new Uint8Array(buf, B0 + g.lit, nv * 3);
+  let px = 0, py = 0, pz = 0;                                // positions and indices are stored as steps from the one before
+  for (let i = 0; i < nv; i++) { px = (px + q[i * 3]) & 0xffff; py = (py + q[i * 3 + 1]) & 0xffff; pz = (pz + q[i * 3 + 2]) & 0xffff;
+    pos[i * 3] = g.lo[0] + px * sx; pos[i * 3 + 1] = g.lo[1] + py * sy; pos[i * 3 + 2] = g.lo[2] + pz * sz;
+    lit[i * 4] = l3[i * 3]; lit[i * 4 + 1] = l3[i * 3 + 1]; lit[i * 4 + 2] = l3[i * 3 + 2]; lit[i * 4 + 3] = 255; }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('aBk', new THREE.BufferAttribute(lit, 4, true));
+  const di = new Int32Array(buf, B0 + g.idx, g.nt * 3), idx = new Uint32Array(g.nt * 3);
+  for (let i = 0, a = 0; i < idx.length; i++) { a += di[i]; idx[i] = a; }
+  geo.setIndex(new THREE.BufferAttribute(idx, 1));
+  if (kind === 'city') {
+    const c = new Uint8Array(buf, B0 + g.col, nv * 3), a = new Uint16Array(buf, B0 + g.att, nv * 3), att = new Float32Array(nv * 3);
+    for (let i = 0; i < nv; i++) { att[i * 3] = a[i * 3] / 255; att[i * 3 + 1] = a[i * 3 + 1] / 255; att[i * 3 + 2] = a[i * 3 + 2] / 65535; }
+    geo.setAttribute('color', new THREE.BufferAttribute(c, 3, true));
+    geo.setAttribute('aAtt', new THREE.BufferAttribute(att, 3));
+    geo.computeVertexNormals();
+  } else geo.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(buf, B0 + g.nrm, nv * 3), 3, true));
+  return geo;
+}
+// the near city: a copy of the buildings material (windows, roofs and tint from world position) that also reads the baked light
+function bkCity(m, buf) {
+  if (!BK || !BK.city) return 0;
+  const mb = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 }), key = m.customProgramCacheKey();
+  mb.onBeforeCompile = m.onBeforeCompile; mb.customProgramCacheKey = () => key;
+  bkWrap(mb, true);
+  const mesh = new THREE.Mesh(bkGeo(buf, BK.city, 'city'), mb);
+  mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false;
+  ZUP.add(mesh);
+  return BK.city.nt;
+}
+function bkMeshes(buf) {
+  let tris = 0;
+  if (!BK) return 0;
+  for (const o of BK.meshes) for (const gr of o.groups) {
+    const mm = material(gr.mat), mesh = new THREE.Mesh(bkGeo(buf, gr, 'mesh'), gr.mat.kind === 'water' ? mm : bkWrap(mm, true));
+    mesh.castShadow = mesh.receiveShadow = true; mesh.name = o.name; mesh.frustumCulled = false;
+    if (gr.mat.kind === 'water' && gr.mat.name !== 'pool') waterMeshes.push(mesh);
+    ZUP.add(mesh); tris += gr.nt;
+  }
+  return tris;
+}
+const bkParam = new URLSearchParams(location.hash.slice(1)).get('bake'); bkDbg.value = bkParam === 'dbg' ? 1 : 0;      // #bake=0 switches the baked light off (to compare)
+function bkUpdate(el) {
+  if (!BK) return;
+  const ok = (wx.name === 'clear' || wx.name === 'fair') && wx.amount <= 0.7 && el > 0 && bkParam !== '0';
+  const k = ok ? 1 - THREE.MathUtils.smoothstep(Math.abs(el - BK.el), 2, 9) : 0;
+  bkU.value = k;
+  try { ao.configuration.intensity = 2.2 * (1 - 0.7 * k); } catch (e) {}
+}
 
 // ------------------------------------------------------------------ go
 const D = await load();
+await bkLoad(D);
+buildMasks(D.buf, D.trees);
 buildGround();
 const stats = { cityVerts: buildCity(D), trees: buildTrees(D.trees), tris: buildMeshes(D.buf) };
+stats.baked = bkMeshes(D.buf);
 buildLamps(D.lamps);
 if (META.life) stats.life = buildLife(D.buf);
 stats.jets = buildJets(META.jets);
-nightHooks.push(nf => { for (const [m, c] of waterMats) m.color.copy(c).multiplyScalar(0.1 + 0.9 * (1 - nf)); });
-const composer = new EffectComposer(renderer);
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth * renderer.getPixelRatio(), innerHeight * renderer.getPixelRatio(), { type: THREE.HalfFloatType, samples: +(new URLSearchParams(location.search).get('msaa') ?? 2) }));
 composer.addPass(new RenderPass(scene, camera));
 const ao = new N8AOPass(scene, camera, innerWidth, innerHeight);
 ao.configuration.aoRadius = 6; ao.configuration.distanceFalloff = 1.2; ao.configuration.intensity = 2.2; ao.configuration.halfRes = true; ao.configuration.gammaCorrection = false;
@@ -594,22 +1083,65 @@ controls.addEventListener('start', () => setFollow(false));
 if (hv.follow === 'heli') { setFollow(true); camera.fov = 38; camera.updateProjectionMatrix(); }
 if (hv.cam) { const c = hv.cam.split(',').map(Number); camera.position.copy(W(c[0], c[1], c[2])); controls.target.copy(W(c[3], c[4], c[5])); controls.update(); }
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); });
+// keyboard flight: WASD / arrows move along the view direction on the ground, Q/E (PageDown/PageUp) down/up, Shift fast.
+// The orbit target moves with the camera so dragging still orbits afterwards.
+const keys = new Set();
+const typing = e => /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '') && e.target.type !== 'range';
+addEventListener('keydown', e => { if (typing(e) || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  if ('wasdqe'.includes(k) && k.length === 1 || /^(Arrow(Up|Down|Left|Right)|PageUp|PageDown|Shift)$/.test(k)) { keys.add(k); if (k !== 'Shift') e.preventDefault(); setFollow(false); } });
+addEventListener('keyup', e => { keys.delete(e.key.length === 1 ? e.key.toLowerCase() : e.key); if (e.key === 'Shift') keys.delete('Shift'); });
+addEventListener('blur', () => keys.clear());
+const _f = new THREE.Vector3(), _r = new THREE.Vector3(), _mv = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
+function flyKeys(dt) {
+  if (!keys.size) return;
+  const has = (...a) => a.some(k => keys.has(k));
+  const fwd = (has('w', 'ArrowUp') ? 1 : 0) - (has('s', 'ArrowDown') ? 1 : 0), side = (has('d', 'ArrowRight') ? 1 : 0) - (has('a', 'ArrowLeft') ? 1 : 0), vert = (has('e', 'PageUp') ? 1 : 0) - (has('q', 'PageDown') ? 1 : 0);
+  if (!fwd && !side && !vert) return;
+  camera.getWorldDirection(_f); _f.y = 0; if (_f.lengthSq() < 1e-6) _f.set(0, 0, -1).applyQuaternion(camera.quaternion).setY(0); _f.normalize();   // looking straight down: use the screen's up
+  _r.crossVectors(_f, UP).normalize();
+  const speed = (8 + camera.position.y * 0.5) * (keys.has("Shift") ? 3 : 1);
+  _mv.set(0, 0, 0).addScaledVector(_f, fwd).addScaledVector(_r, side); if (_mv.lengthSq() > 0) _mv.normalize().multiplyScalar(speed * dt);
+  _mv.y += vert * speed * 0.7 * dt;
+  if (camera.position.y + _mv.y < 2) _mv.y = 2 - camera.position.y;
+  camera.position.add(_mv); controls.target.add(_mv);
+}
 const T0 = +(hv.time || 0);            // #view&time=12 starts the life 12 s in (testing)
 const clock = new THREE.Clock();
-let frames = 0;
+let lastT = performance.now();
+let frames = 0, qN = 0, qT0 = performance.now();
 renderer.setAnimationLoop(() => {
   timeU.value = clock.getElapsedTime();
+  { const w = wx.amount, tt = timeU.value;                   // a cloud drifts across the sun now and then
+    sun.intensity = sunBase * (1 - 0.55 * w * w * Math.max(0, Math.sin(tt * 0.11) * Math.sin(tt * 0.037 + 1.3))); }
+  { const now = performance.now(); flyKeys(Math.min((now - lastT) / 1000, 0.1)); lastT = now; }
   for (const f of tick) f(timeU.value + T0);
   if (follow) chase();
   controls.update();
   if (camera.position.y < 1.5) camera.position.y = 1.5;
+  // fit the shadow map to what is on screen: a close camera gets crisp shadows, a far one covers the district
+  { const dd = camera.position.distanceTo(controls.target), r = Math.min(SR, Math.max(160, dd * 0.8 + 120)), q = Math.round(r / 20) * 20;
+    if (q !== SC.right) { SC.left = SC.bottom = -q; SC.right = SC.top = q; SC.updateProjectionMatrix(); } }
   sun.target.position.copy(controls.target);
   sun.position.copy(controls.target).addScaledVector(sunDirW, 4000);
   sky.position.copy(camera.position);
+  renderReflection();
   composer.render();
-  if (++frames === 3) { document.getElementById('load').remove(); window.__ready = true; }
+  if (frames === 21) { qN = 0; qT0 = performance.now(); }
+  if (Q.adapt && frames > 20) {      // governor: if the page runs under 30 fps over 2 s, drop MSAA, then reflection cost, then AO quality
+    qN++; const dt = performance.now() - qT0;
+    if (dt >= 2000) { const fps = qN / (dt / 1000); window.__fps = fps; qN = 0; qT0 = performance.now();
+      if (fps < 30 && Q.level < 3 && !document.hidden) { Q.level++;
+        if (Q.level === 1) { for (const t of [composer.renderTarget1, composer.renderTarget2]) { t.samples = 0; t.dispose(); } }
+        if (Q.level === 2) { Q.reflScale = 0.5; Q.reflEvery = 2; }
+        if (Q.level === 3) { try { ao.setQualityMode('Low'); } catch (e) { ao.configuration.aoSamples = 8; ao.configuration.denoiseSamples = 4; } }
+        window.__quality = Q.level; } } }
+  else if (!Q.adapt) qT0 = performance.now();
+  if (++frames === 3) {                                        // the loading card (viewer/build.py) fades once the city has drawn
+    const ld = document.getElementById('load');
+    if (ld) { ld.style.opacity = '0'; ld.style.pointerEvents = 'none'; setTimeout(() => ld.remove(), 800); }
+    window.__ready = true; }
 });
-window.__dbg = { renderer, scene, camera, controls, stats, setSun, setView, composer, ao, bloom, sun, hemi };
+window.__dbg = { Q, renderer, scene, camera, controls, stats, setSun, setView, composer, ao, bloom, sun, hemi };
 </script>
 </body>
 </html>

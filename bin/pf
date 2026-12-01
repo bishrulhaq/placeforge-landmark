@@ -22,6 +22,13 @@
   pf film encode <project> [--music FILE --music-start S] [--out NAME]
   pf web <project>                          Blender -> Three.js: web/index.html (one file)
   pf shot <project> [view] [out.png] [--t SUN]     screenshot of the viewer (headless Chrome)
+  pf bake <project> [--remote] [res=0.5] [r=M] [samples=128] [gsamples=64] [meshes=landmark|all|none] [cell=4]
+                                            bake Cycles lighting (sun, shadows, sky light, contact shadows, bounce) once for the page:
+                                            web/bake/. Then pf web puts it in the page. --remote: on the rented GPU (pf gpu P up first)
+  pf inspect <project> [--only A,B] [--pages] [--blocks N] [--web] [--no-views] [--reuse] [--selftest]
+                                            identity checker: every modelled building checked in Blender (floating, piercing, overhangs,
+                                            normals, height, outline) and shot from all directions on the web page -> renders/inspect/;
+                                            exit 2 on a blocking issue. Must pass, and its sheets be looked at, before a result is shown.
   pf gpu <project> status|offers|up|run|bg|log|down ...     the rented / remote render machine
 
 Where renders run comes from <project>/.env: PF_COMPUTE=local (this machine: GPU if it has one, else CPU),
@@ -453,12 +460,62 @@ def cmd_render(args):
 
 
 # ---------------------------------------------------------------- compare, log
+def tone_stats(im):
+    """Per band (top third = sky, middle, bottom) and overall: mean sRGB, luma mean, contrast (luma std), 5/50/95 % luma,
+    mean saturation, warmth (R/B). No alignment needed: it is how the picture is exposed and graded."""
+    import numpy as np
+    a = np.asarray(im.convert("RGB").resize((640, int(640 * im.height / im.width))), dtype=np.float32) / 255.0
+    out = {}
+    H = a.shape[0]
+    for k, (y0, y1) in (("sky/top", (0, H // 3)), ("middle", (H // 3, 2 * H // 3)), ("bottom", (2 * H // 3, H)), ("all", (0, H))):
+        r = a[y0:y1].reshape(-1, 3)
+        luma = r @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
+        mx, mn = r.max(1), r.min(1)
+        sat = np.where(mx > 1e-4, (mx - mn) / np.maximum(mx, 1e-4), 0)
+        p = np.percentile(luma, [5, 50, 95])
+        out[k] = dict(rgb=[round(float(v) * 255) for v in r.mean(0)], luma=round(float(luma.mean()) * 255), contrast=round(float(luma.std()) * 255, 1),
+                      p5=round(float(p[0]) * 255), p50=round(float(p[1]) * 255), p95=round(float(p[2]) * 255), sat=round(float(sat.mean()), 3),
+                      warm=round(float(r[:, 0].mean() / max(r[:, 2].mean(), 1e-4)), 3))
+    return out
+
+
+def cmd_tone(proj, args):
+    from PIL import Image
+    if not args:
+        die("pf compare <project> <render> --tone [--ref <photo>]")
+    ref = opt(args, "--ref")
+    rp = args[0]
+    if not os.path.exists(rp):
+        c = [f for e in (".png", ".jpg") for f in glob.glob(os.path.join(proj, "renders", rp + e))]
+        if not c:
+            die("no render '%s' in %s/renders" % (rp, proj))
+        rp = c[0]
+    if not ref:
+        view = os.path.splitext(os.path.basename(rp))[0].split("_")[-1]
+        ref = (place(proj).get("look", {}).get("photo_refs") or {}).get(view)
+        if not ref:
+            die("no look.photo_refs entry for view '%s' in place.json (or pass --ref refs/cc_xx.jpg)" % view)
+    ref = ref if os.path.isabs(ref) or os.path.exists(ref) else os.path.join(proj, "refs", ref)
+    if os.path.basename(ref).startswith("web_"):
+        die("refs/web_* photos have no known licence: never compared or shown")
+    A, B = tone_stats(Image.open(ref)), tone_stats(Image.open(rp))
+    print("tone of %s (photo) vs %s (render)" % (os.path.basename(ref), os.path.basename(rp)))
+    print("%-8s %-16s %-6s %-6s %-14s %-6s %-6s" % ("band", "mean rgb", "luma", "contr", "p5/p50/p95", "sat", "warm"))
+    for k in A:
+        for tag, d in (("photo", A[k]), ("render", B[k])):
+            print("%-8s %-16s %-6s %-6s %-14s %-6s %-6s  %s" % (k, d["rgb"], d["luma"], d["contrast"], "%d/%d/%d" % (d["p5"], d["p50"], d["p95"]), d["sat"], d["warm"], tag))
+        print("%-8s delta: luma %+d  contrast %+.1f  sat %+.3f  warm %+.3f  p95 %+d" % ("", B[k]["luma"] - A[k]["luma"], B[k]["contrast"] - A[k]["contrast"], B[k]["sat"] - A[k]["sat"], B[k]["warm"] - A[k]["warm"], B[k]["p95"] - A[k]["p95"]))
+    json.dump({"photo": A, "render": B, "ref": ref}, open(os.path.splitext(rp)[0] + "_tone.json", "w"))
+
+
 def cmd_compare(args):
     from PIL import Image, ImageDraw, ImageStat, ImageFilter, ImageChops
     proj = project(args)
+    if opt(args, "--tone", flag=True):
+        return cmd_tone(proj, args)
     tgt = target_of(proj, opt(args, "--target"))
     if not args:
-        die("pf compare <project> <render name or file>")
+        die("pf compare <project> <render name or file>   (--tone [--ref refs/cc_xx.jpg]: tone and colour only, for views that are not pixel-aligned)")
     rp = args[0]
     if not os.path.exists(rp):
         c = [f for e in (".png", ".jpg") for f in glob.glob(os.path.join(proj, "renders", rp + e))]
@@ -662,6 +719,24 @@ def cmd_web(args):
     print("open %s/web/index.html   (check it: pf shot %s hero)" % (proj, proj))
 
 
+def cmd_bake(args):
+    """Cycles lighting baked for the web page (engine/pf_bake.py) into <project>/web/bake/; pf web reads it."""
+    proj = project(args)
+    remote = opt(args, "--remote", flag=True)
+    kv = ["bake=1", "life=0", "grade=0", "haze=0"] + args
+    if remote:
+        remote_sync(proj)
+    out = run_blender(proj, kv, remote=remote, quiet=True)
+    if "BAKED" not in out:
+        die("bake failed (see the lines above)")
+    if remote:
+        got = remote_pull(proj, "web/bake")
+        print("pulled:", ", ".join(got) or "nothing (check: pf gpu %s status)" % proj)
+        if "bake.json" not in got:
+            die("the bake files did not come down")
+    print("next: pf web %s && pf shot %s hero   (#bake=0 in the URL shows the same page without it)" % (proj, proj))
+
+
 def cmd_shot(args):
     proj = project(args)
     t = opt(args, "--t")
@@ -670,6 +745,11 @@ def cmd_shot(args):
     url = "file://%s/web/index.html#%s%s" % (urllib.parse.quote(proj), view, "&t=" + t if t else "")
     subprocess.run([sys.executable, os.path.join(TOOLS, "shot.py"), url, out, "3", "1500x1000"])
     print("screenshot:", out)
+
+
+def cmd_inspect(args):
+    r = subprocess.run([sys.executable, os.path.join(TOOLS, "inspect.py")] + args)
+    sys.exit(r.returncode)
 
 
 def cmd_assets(args):
@@ -774,7 +854,7 @@ def cmd_map(args):
 
 CMDS = {"neighbours": cmd_neighbours, "photos": cmd_photos, "doctor": cmd_doctor, "locate": cmd_locate, "init": cmd_init, "map": cmd_map, "refs": cmd_refs, "sun": cmd_sun,
         "camera": cmd_camera, "assets": cmd_assets, "build": cmd_build, "render": cmd_render, "compare": cmd_compare,
-        "log": cmd_log, "film": cmd_film, "web": cmd_web, "shot": cmd_shot, "gpu": cmd_gpu}
+        "log": cmd_log, "film": cmd_film, "web": cmd_web, "shot": cmd_shot, "bake": cmd_bake, "inspect": cmd_inspect, "gpu": cmd_gpu}
 
 if __name__ == "__main__":
     a = sys.argv[1:]

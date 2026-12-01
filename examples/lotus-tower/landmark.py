@@ -185,12 +185,40 @@ def petals(bm, uvl, n, phase, half_w, z0, z1, off0, off1, ridge, mat, kind="goth
                     loop[uvl].uv = ((x[1] + 1) / 2, x[2])
 
 
+def shaft_r(z):
+    """The shaft's radius at height z (the straight taper 30 m to 198.6 m)."""
+    return 12.2 + (7.6 - 12.2) * (z - 30.0) / (198.6 - 30.0)
+
+
+BAYS = 8            # a balcony is built in bays with 4 cm expansion joints: each bay is its own piece, resting on the wall it wraps
+
+
+def arc_lathe(bm, prof, a0, a1, seg, mat=0):
+    """Like lathe, but only from angle a0 to a1 (an open strip of the surface of revolution)."""
+    rings = []
+    for r, z in prof:
+        rings.append([bm.verts.new((r * math.cos(a0 + (a1 - a0) * i / seg), r * math.sin(a0 + (a1 - a0) * i / seg), z))
+                      for i in range(seg + 1)])
+    for a, b in zip(rings, rings[1:]):
+        for i in range(seg):
+            bm.faces.new((a[i], a[i + 1], b[i + 1], b[i])).material_index = mat
+
+
+def bays(r, n=BAYS):
+    """(a0, a1) of each bay: separated by a 4 cm joint at radius r."""
+    j = 0.04 / r
+    return [(2 * math.pi * k / n + j / 2, 2 * math.pi * (k + 1) / n - j / 2) for k in range(n)]
+
+
 def railing(bm, r, z, h=1.1, n=96, mat=0):
-    """A balcony railing: posts and a top rail."""
-    for k in range(n):
-        a = 2 * math.pi * k / n
-        beam(bm, (r * math.cos(a), r * math.sin(a), z), (r * math.cos(a), r * math.sin(a), z + h), 0.08, mat=mat)
-    lathe(bm, [(r - 0.05, z + h - 0.06), (r + 0.05, z + h - 0.06), (r + 0.05, z + h), (r - 0.05, z + h)], seg=n, mat=mat)
+    """A balcony railing: posts and a top rail, in bays (see BAYS)."""
+    for a0, a1 in bays(r):
+        m = max(1, n // BAYS)
+        p0, p1 = a0 + 0.12 / r, a1 - 0.12 / r                  # end posts stand 12 cm in from the joint
+        for k in range(m + 1):
+            a = p0 + (p1 - p0) * k / m
+            beam(bm, (r * math.cos(a), r * math.sin(a), z), (r * math.cos(a), r * math.sin(a), z + h - 0.06), 0.08, mat=mat)
+        arc_lathe(bm, [(r - 0.05, z + h - 0.06), (r + 0.05, z + h - 0.06), (r + 0.05, z + h), (r - 0.05, z + h)], a0, a1, m * 2, mat=mat)
 
 
 def tower():
@@ -214,24 +242,22 @@ def tower():
 
     # podium: two inverted cones of glass, a white scalloped rim (white lotus petals), a flat roof
     bm = bmesh.new()
-    lathe(bm, [(33.5, 0.0), (37.6, 8.6)], mat=0)
+    lathe(bm, [(33.54, 0.08), (37.6, 8.6)], mat=0, cap_bottom=True)     # a floor under the cone: the podium is a closed volume
     lathe(bm, [(37.6, 8.6), (36.4, 8.6), (36.4, 9.4)], mat=2)
     lathe(bm, [(36.4, 9.4), (40.4, 17.6)], mat=1)
     lathe(bm, [(40.4, 17.6), (41.4, 17.8), (41.4, 20.6), (40.6, 20.9)], mat=2)     # the roof disc is its own object (no coplanar twin)
     for k in range(132):
         a = 2 * math.pi * k / 132
-        m = (Matrix.Translation((41.6 * math.cos(a), 41.6 * math.sin(a), 18.6)) @ Matrix.Rotation(a, 4, "Z")
-             @ Matrix.Diagonal((0.45, 0.95, 1.2, 1)))
+        m = (Matrix.Translation((41.95 * math.cos(a), 41.95 * math.sin(a), 18.6)) @ Matrix.Rotation(a, 4, "Z")
+             @ Matrix.Diagonal((0.45, 0.9, 1.2, 1)))
         r = bmesh.ops.create_uvsphere(bm, u_segments=10, v_segments=6, radius=1.0, matrix=m)
         for f in {f for v in r["verts"] for f in v.link_faces}:
             f.material_index = 2
     for a, rr, s in ((0.3, 22, (7, 5, 3.2)), (1.9, 24, (6, 6, 3.0)), (3.4, 21, (8, 5, 3.4)), (4.8, 23, (5, 7, 3.0)),
                      (5.6, 30, (4, 3, 2.2))):        # rooftop plant rooms
-        cube(bm, (rr * math.cos(a), rr * math.sin(a), 20.9 + s[2] / 2), s, a, mat=2)
-    mesh_obj("podium", bm, [glass_lo, glass_hi, white], loc=T)
-    bm = bmesh.new()
-    lathe(bm, [(40.6, 20.92), (13.6, 20.92)], mat=0)
-    mesh_obj("podium_roof", bm, [roofm], loc=T)
+        cube(bm, (rr * math.cos(a), rr * math.sin(a), 20.93 + s[2] / 2), s, a, mat=2)      # 3 cm above the lid
+    lathe(bm, [(40.6, 20.9), (0.0, 20.9)], mat=3)        # the roof lid, closing the volume (the shaft's skirt stands on it)
+    mesh_obj("podium", bm, [glass_lo, glass_hi, white, roofm], loc=T)
     # roof garden (drone photo): square planters with shrubs scattered between the plant rooms
     bm = bmesh.new()
     prng = random.Random(41)
@@ -239,7 +265,7 @@ def tower():
         a, r = prng.uniform(0, 6.283), prng.uniform(17.5, 38.0)
         if any(abs(a - aa) < 0.35 and abs(r - rr) < 6 for aa, rr, _ in ((0.3, 22, 0), (1.9, 24, 0), (3.4, 21, 0), (4.8, 23, 0), (5.6, 30, 0))):
             continue
-        cube(bm, (r * math.cos(a), r * math.sin(a), 21.3), (1.3, 1.3, 0.7), a, mat=0)
+        cube(bm, (r * math.cos(a), r * math.sin(a), 21.27), (1.3, 1.3, 0.7), a, mat=0)
         sp = bmesh.ops.create_icosphere(bm, subdivisions=2, radius=0.8, matrix=Matrix.Translation((r * math.cos(a), r * math.sin(a), 22.2)) @ Matrix.Diagonal((1.0, 1.0, 0.85, 1.0)))
         for f in {f for v in sp["verts"] for f in v.link_faces}:
             f.material_index = 1
@@ -247,17 +273,20 @@ def tower():
 
     # shaft: a flared skirt on the podium roof, then a straight taper to the neck
     bm = bmesh.new()
-    lathe(bm, [(14.2, 20.9), (12.9, 25.0), (12.2, 30.0), (7.6, 198.6)], seg=160)
+    lathe(bm, [(14.2, 20.9), (12.9, 25.0), (12.2, 30.0), (7.6, 198.6)], seg=160, cap_top=True)
     mesh_obj("shaft", bm, [green], smooth=True, loc=T)
     # two balcony rings under the calyx
     bm = bmesh.new()
-    for z, r0, r1 in ((190.7, 7.7, 10.2), (198.2, 7.6, 9.7)):
-        lathe(bm, [(r0, z - 0.45), (r1, z - 0.45), (r1, z + 0.15), (r0, z + 0.15)], seg=160)
-        railing(bm, r1 - 0.15, z + 0.15, 1.1, 120)
+    for z, r1, hr in ((190.7, 10.2, 1.1), (197.4, 9.7, 1.1)):     # the upper ring sits low so its rail stays under the cup
+        r0 = shaft_r(z - 0.45)                                    # starts on the shaft's skin, not inside it
+        for a0, a1 in bays(r1):
+            arc_lathe(bm, [(r0, z - 0.45), (r1, z - 0.45), (r1, z + 0.15), (r0, z + 0.15)], a0, a1, 20)
+        railing(bm, r1 - 0.15, z + 0.15, hr, 120)
     mesh_obj("rings", bm, [grey], loc=T)
 
     # bud: core (green cup below, dark glass above), a green cup of ten rounded lobes, three tiers of ten
-    # faceted mirror-glass petals (flat panels: the patchy reflections of the real glazing)
+    # faceted mirror-glass petals (flat panels: the patchy reflections of the real glazing). The four layers never cross:
+    # each one stands clear of the next by more than the glass thickness (offsets checked numerically, gap >= 0.25 m)
     bm = bmesh.new()
     uvl = bm.loops.layers.uv.new("UVMap")
     zc = 214.0
@@ -267,16 +296,16 @@ def tower():
         for loop in f.loops:
             loop[uvl].uv = (0.5, 0.05)
     hw = math.pi / NP * 1.03
-    petals(bm, uvl, NP, math.pi / NP, hw * 1.08, 209.0, 232.0, 0.0, 1.4, 1.5, 0, nu=6, nv=10, flare=0.8)   # tier 1
-    petals(bm, uvl, NP, 0.0, hw, 216.0, 240.6, 0.0, 0.85, 1.2, 0, nu=6, nv=10, flare=1.0)          # tier 2
-    petals(bm, uvl, NP, math.pi / NP, hw, 228.0, 252.6, 0.0, 0.45, 0.9, 0, nu=6, nv=10, flare=1.8) # tier 3 crown
-    petals(bm, uvl, NP, 0.0, math.pi / NP * 1.04, 199.6, 225.0, 0.0, 2.2, 0.0, 1, kind="sepal", nv=14)  # cup lobes (outermost)
+    petals(bm, uvl, NP, math.pi / NP, hw * 1.08, 209.0, 232.0, 0.2, 2.5, 1.5, 0, nu=6, nv=10, flare=0.8)   # tier 1
+    petals(bm, uvl, NP, 0.0, hw, 216.0, 240.6, 0.2, 1.4, 1.2, 0, nu=6, nv=10, flare=1.0)          # tier 2
+    petals(bm, uvl, NP, math.pi / NP, hw, 228.0, 252.6, 0.2, 0.45, 0.9, 0, nu=6, nv=10, flare=1.8) # tier 3 crown
+    petals(bm, uvl, NP, 0.0, math.pi / NP * 1.04, 199.6, 225.0, 0.2, 3.8, 0.0, 1, kind="sepal", nv=14)  # cup lobes (outermost)
     bo = mesh_obj("bud", bm, [petal, calyx, core], smooth=False, loc=T)
     s = bo.modifiers.new("thick", "SOLIDIFY")
-    s.thickness = 0.3
+    s.thickness = 0.12
     s.offset = -1.0
     bm = bmesh.new()
-    lathe(bm, [(12.4, 250.4), (9.5, 255.3), (0.5, 255.4)], seg=160)
+    lathe(bm, [(bud_r(250.7), 250.7), (9.5, 255.3), (0.5, 255.4)], seg=160)
     mesh_obj("bud_top", bm, [mat_glass("bud_top_glass", (0.05, 0.05, 0.055), 1.2)], loc=T)
 
     # cap: a white drum with a balcony, a narrower white drum with a railing
@@ -302,8 +331,7 @@ def tower():
     pave = pf.tex_mat("pave", "concrete_pavers", 3.0, (1.0, 0.98, 0.95), (0.36, 0.34, 0.31))
     lawn = simple_mat("lawn", (0.05, 0.13, 0.025), 0.9, bump=0.3, bscale=3.0)
     bm = bmesh.new()
-    bmesh.ops.create_circle(bm, cap_ends=True, segments=96, radius=54.0,
-                            matrix=Matrix.Translation((0, 0, 0.08)))
+    lathe(bm, [(54.0, 0.08), (33.45, 0.08)], seg=96)      # a ring: the podium stands on it, nothing passes through the cones
     mesh_obj("plaza", bm, [pave], loc=T)
 
 def build(mp):
