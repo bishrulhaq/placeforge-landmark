@@ -1,0 +1,49 @@
+name: Bug report
+description: Something in pf, the scene, the film or the viewer does not work.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected and what you got.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and error
+      description: The exact pf command and the error output.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `bin/pf doctor`
+      render: shell
+  - type: dropdown
+    id: compute
+    attributes:
+      label: Where it ran
+      options:
+        - local (GPU)
+        - local (CPU)
+        - Vast.ai
+        - SSH machine
+        - not a render problem
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: Place
+      description: Name, pin and radius, if the problem depends on the place.
+      placeholder: Eiffel Tower, 48.8584,2.2945, 800 m
+  - type: textarea
+    id: shots
+    attributes:
+      label: Screenshots or renders
+  - type: markdown
+    attributes:
+      value: "Remove API keys, SSH details and IP addresses from anything you paste."

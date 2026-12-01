@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest a new feature or an improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you want to do
+      description: The goal, and what stops you today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How it could work. Commands, options or examples help.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - map data
+        - landmark modelling
+        - materials and lighting
+        - film and life (traffic, people)
+        - web viewer
+        - rendering and compute
+        - photos and references
+        - other

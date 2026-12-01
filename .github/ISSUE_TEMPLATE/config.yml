@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Read the article
+    url: https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d
+    about: How the skill works, with the Lotus Tower example.
+  - name: Report a security problem
+    url: https://github.com/bishrulhaq/placeforge-landmark/security/advisories/new
+    about: Please report security problems privately, not as an issue.

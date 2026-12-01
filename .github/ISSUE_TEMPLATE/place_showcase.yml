@@ -1,0 +1,21 @@
+name: Place showcase
+description: Share a place you rebuilt with placeforge-landmark.
+labels: [showcase]
+body:
+  - type: input
+    id: place
+    attributes:
+      label: Place
+      placeholder: Eiffel Tower, Paris
+    validations:
+      required: true
+  - type: textarea
+    id: media
+    attributes:
+      label: Renders, film or viewer link
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: What worked and what was hard
