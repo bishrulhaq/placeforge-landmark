@@ -251,6 +251,37 @@ def hub_of(me):
     return (lo + hi) / 2
 
 
+def mast_up(body, rotor, r=0.11):
+    """Some models leave air between the cabin roof and the rotor hub (no mast): the rotor then floats. Add a short
+    dark metal shaft from the roof under the hub up into the hub. rotor: its hub at its origin (hub_of applied)."""
+    me = rotor.data
+    hub = [me.vertices[i].co for p in me.polygons if p.material_index < len(me.materials) and me.materials[p.material_index]
+           and "hub" in me.materials[p.material_index].name.lower() for i in p.vertices] or [v.co for v in me.vertices]
+    hx, hy, hz = rotor.location
+    h_lo = hz + min(c.z for c in hub)
+    near = [v.co.z for v in body.data.vertices if math.hypot(v.co.x - hx, v.co.y - hy) < 0.6]
+    if not near:
+        return
+    top = max(near)
+    if h_lo - top < 0.02:
+        return
+    bm = bmesh.new()
+    bm.from_mesh(body.data)
+    m = pf.simple_mat("heli_mast", (0.10, 0.10, 0.11), 0.35, 0.8)
+    if m.name not in body.data.materials:
+        body.data.materials.append(m)
+    mi = list(body.data.materials).index(m)
+    z0, z1 = top - 0.08, h_lo + 0.06
+    g = bmesh.ops.create_cone(bm, cap_ends=True, segments=16, radius1=r * 1.25, radius2=r, depth=z1 - z0,
+                              matrix=Matrix.Translation((hx, hy, (z0 + z1) / 2)))
+    for f in {f for v in g["verts"] for f in v.link_faces}:
+        f.material_index = mi
+        f.smooth = True
+    bm.to_mesh(body.data)
+    bm.free()
+    pf.log("helicopter: mast added (%.2f m of air between roof and hub)" % (h_lo - top))
+
+
 def rotor_disc(o, coll, nb=4, axis=2, rps=6.3, fps=24.0):
     """A turning rotor as a camera sees it. At 24 frames a second a blade moves a quarter turn between frames: sharp
     blades stand still or jump, which reads as a model on a string. The blades are taken off (the hub stays) and a
@@ -504,6 +535,7 @@ def build(mp, rng, H=60.0):
                 hub = hub_of(o.data)
                 o.data.transform(Matrix.Translation(-hub))
                 o.location = hub
+            mast_up(body, main)
             dims = [max(v.co[i] for v in tl.data.vertices) - min(v.co[i] for v in tl.data.vertices) for i in range(3)]
             for o in (body, main, tl):
                 o.parent = root

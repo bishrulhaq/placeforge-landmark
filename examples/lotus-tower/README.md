@@ -7,7 +7,7 @@ reference photos, a map pin and a 900 m radius.
 
 [![Play the Lotus Tower film](media/film_play.jpg)](media/lotus_tower_film.mp4)
 
-**The film** (50 s: a one-second opening card with the map, then day, sunset and night): [`media/lotus_tower_film.mp4`](media/lotus_tower_film.mp4)
+**The film** (50 s: the opening card with the map over the sunset, then day and night): [`media/lotus_tower_film.mp4`](media/lotus_tower_film.mp4)
 
 ## Stills (Blender Cycles)
 

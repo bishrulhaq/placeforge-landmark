@@ -9,7 +9,7 @@ weather presets, the photographic finish, `pf inspect` and `pf bake`.
 
 [![Play the Burj Khalifa film](media/intro_card.jpg)](media/burj_khalifa_film.mp4)
 
-**The film** (31 s: the opening card, then day, sunset and night, rendered on six rented RTX 4090s at once): [`media/burj_khalifa_film.mp4`](media/burj_khalifa_film.mp4). Music: "Titan" by Scott Buckley, CC BY 4.0, www.scottbuckley.com.au.
+**The film** (51 s: the opening card, then sunset, day and night, rendered on four rented RTX 4090s at once): [`media/burj_khalifa_film.mp4`](media/burj_khalifa_film.mp4). Music: "Titan" by Scott Buckley, CC BY 4.0, www.scottbuckley.com.au.
 
 ![All final stills](media/finals_sheet.jpg)
 

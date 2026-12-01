@@ -77,7 +77,8 @@ install() {
   local f=blender-${BLENDER_VER}-linux-x64.tar.xz d=Blender${BLENDER_VER%.*} k
   local script="SUDO=; [ \"\$(id -u)\" = 0 ] || SUDO=sudo
 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader 2>/dev/null || echo 'no NVIDIA GPU seen (CPU or another vendor)'
-command -v rsync >/dev/null || (\$SUDO apt-get update -qq && \$SUDO apt-get install -y -qq rsync >/dev/null)
+\$SUDO apt-get update -qq >/dev/null 2>&1 || true        # always: an image with rsync already on it still needs fresh package lists
+command -v rsync >/dev/null || \$SUDO apt-get install -y -qq rsync >/dev/null
 \$SUDO apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 libglu1-mesa xz-utils ffmpeg >/dev/null 2>&1 || true
 if ! command -v blender >/dev/null; then
   for u in https://download.blender.org/release/$d/$f https://mirror.nju.edu.cn/blender/release/$d/$f https://mirrors.aliyun.com/blender/release/$d/$f; do

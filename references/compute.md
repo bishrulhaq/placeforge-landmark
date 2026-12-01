@@ -56,3 +56,14 @@ million vertices and three orthographic renders. `samples=` (vertex light, defau
 `res=` (metres per map pixel, default 0.5), `r=` (radius, default the project's), `cell=` (wall cells, default 4 m).
 Run it again after the city or a model changes; `pf web` warns when the bake no longer matches the scene.
 
+
+## Rented GPUs that fail OptiX, and blinking films (2026-12-01)
+
+- Three of five RTX 4090 hosts in one day failed `OPTIX_ERROR_INTERNAL_COMPILER_ERROR` and rendered nothing. `pf` now
+  tests OptiX once per rented machine (a 16 px render) and, when it fails, adds `device=CUDA` to every render there
+  (`.pf/gpu/device` remembers the answer for that instance). CUDA gives the same image, more slowly.
+- `apt-get update` now always runs before the library install: an image that already had `rsync` skipped it, the
+  install failed quietly and Blender died on `libSM.so.6`.
+- Two Blender processes on one GPU once drew every other frame with black roads: the film blinked. Films now
+  render with one process per GPU (`--jobs` to change it), and `pf film check` (run by `pf film encode`) refuses a
+  film whose odd and even frames differ, or that has a single-frame flash.

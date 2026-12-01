@@ -101,7 +101,7 @@ the skill reads before the next place.
 ## Gallery: the Burj Khalifa
 
 <p align="center">
-  <a href="https://bishrulhaq.com/demos/burj-khalifa-3d.html"><img src="examples/burj-khalifa/media/still_hero.jpg" width="900" alt="The Burj Khalifa and Downtown Dubai rendered in Blender Cycles under scattered cumulus"></a>
+  <a href="https://bishrulhaq.com/demos/burj-khalifa-3d.html"><img src="examples/burj-khalifa/media/still_hero.jpg" width="900" alt="The Burj Khalifa and Downtown Dubai rendered in Blender Cycles under a clear sky"></a>
 </p>
 
 <div align="center">

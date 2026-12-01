@@ -318,10 +318,20 @@ Ask: seconds, aspect, times of day, music. Then:
 ```bash
 pf film plan P --seconds 30 --tod day,sunset,night   # -> P/film/shots.json: edit the shots
 pf build P anim=1                                     # checks every shot and the per-frame update
-pf film render P pick=1,150,400                       # stills of chosen frames: look before paying for all of them
+pf film render P pick=1,150,400                       # stills of chosen frames, while you work on a shot
+pf film preview P                                     # one frame from the middle of every shot -> renders/film_preview.jpg
 pf film render P                                      # all frames (on a rented GPU: runs in the background)
 pf film encode P --music track.mp3 --music-start 12   # -> P/film/<name>_film.mp4, fades in and out
 ```
+
+**Preview before every big render, on this machine or a rented one.** `pf film preview P` renders one frame from the
+middle of every shot onto one sheet. Show the sheet to the user and wait for their OK; only then run the full
+`pf film render P`. The command enforces it: it refuses while `film/shots.json`, `place.json`, `landmark.py` or
+`neighbours.py` differ from what the last preview was made from (a fresh preview after every change), and it refuses
+options it does not know. `--confirmed` skips the check only when the user has said to go ahead without one. The same
+goes for a batch of 4K finals: show one first. Check each preview frame for: the camera inside a tree or a building
+(a flash of leaves), a move that ends on empty sky, a sun behind the landmark (its glare eats it), and low flight over
+the generated land outside the mapped radius (it reads as empty sand).
 
 Shots are `orbit`, `dolly`, `topdown`, `photo` or `heli` moves in metres and compass bearings (`engine/pf_cam.py` has the
 fields). One Blender process renders one time of day; frames can render in any order on several machines because

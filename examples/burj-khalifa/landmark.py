@@ -280,15 +280,16 @@ def mat_facade():
     p = principled(nt, c, rough, metal, spec=0.8, normal=b.outputs[0])
     nt.links.new(p.outputs[0], out.inputs[0])
     if NIGHT or SUNSET:
-        # Cool white flood light climbing each tier, strongest on the fins and high up; scattered lit rooms low down.
+        # At night the glass stays dark and mirrors the city; cool white light runs up the fins (the tower's edges), a
+        # little stronger high up; warm lit rooms are scattered all the way up (hotel and flats). Not a white glow.
         k = float(pf.arg("facadek", 1.2)) * (1.0 if NIGHT else 0.12)
-        up = maprange(nt, pz, 100.0, 600.0, 0.6, 2.2)
-        wash = M(nt, "MULTIPLY", up, M(nt, "ADD", 0.10, M(nt, "ADD", M(nt, "MULTIPLY", fin, 1.5), M(nt, "MULTIPLY", span, 0.25))))
+        up = maprange(nt, pz, 100.0, 600.0, 0.8, 1.4)
+        wash = M(nt, "MULTIPLY", up, M(nt, "ADD", 0.012, M(nt, "ADD", M(nt, "MULTIPLY", fin, 1.1), M(nt, "MULTIPLY", span, 0.04))))
         wash = M(nt, "MULTIPLY", wash, M(nt, "SUBTRACT", 1.0, M(nt, "MULTIPLY", mech, 0.85)))
-        room = M(nt, "MULTIPLY", M(nt, "GREATER_THAN", rnd, 0.94), M(nt, "MULTIPLY", M(nt, "SUBTRACT", 1.0, span), M(nt, "LESS_THAN", pz, 420.0)))
+        room = M(nt, "MULTIPLY", M(nt, "GREATER_THAN", rnd, 0.90), M(nt, "MULTIPLY", M(nt, "SUBTRACT", 1.0, span), M(nt, "LESS_THAN", pz, 585.0)))
         room = M(nt, "MULTIPLY", room, M(nt, "SUBTRACT", 1.0, mech))
         ecol = mix(nt, M(nt, "MINIMUM", M(nt, "MULTIPLY", room, 1.0), 1.0), (0.80, 0.90, 1.0, 1), (1.0, 0.72, 0.42, 1))
-        e = M(nt, "ADD", M(nt, "MULTIPLY", wash, facing_k(nt, 0.85, 1.0)), M(nt, "MULTIPLY", room, 0.5))
+        e = M(nt, "ADD", M(nt, "MULTIPLY", wash, facing_k(nt, 0.85, 1.0)), M(nt, "MULTIPLY", room, 0.7))
         add_emission(m, ecol, M(nt, "MULTIPLY", e, k))
     pf.viewer_color(m, (0.42, 0.50, 0.59), 0.14, 0.8)
     pf.viewer_emission(m, (0.80, 0.90, 1.0), 0.32)

@@ -1,682 +1,700 @@
 {
-  "name": "Burj Khalifa",
-  "lat": 25.1972198,
-  "lon": 55.2741563,
-  "radius_m": 1000.0,
-  "far_radius_m": 6000,
-  "landmark": {
-    "height_m": 829.8,
-    "clear_radius_m": 0
+ "name": "Burj Khalifa",
+ "lat": 25.1972198,
+ "lon": 55.2741563,
+ "radius_m": 1000.0,
+ "far_radius_m": 6000,
+ "landmark": {
+  "height_m": 829.8,
+  "clear_radius_m": 0
+ },
+ "refs": {
+  "target": "refs/cc_67_openverse.jpg",
+  "since": 2018
+ },
+ "camera": {
+  "ref_w": 1024,
+  "ref_h": 767,
+  "focal_px": 303.0,
+  "horizon_row": 628.0,
+  "height_m": 3.1,
+  "distance_m": 471.7,
+  "bearing_deg": 299.5,
+  "offset_right_m": -1.6,
+  "hfov_deg": 118.8
+ },
+ "views": {
+  "lake": {
+   "from": [
+    70,
+    -430,
+    3
+   ],
+   "to": [
+    0,
+    0,
+    345
+   ],
+   "lens": 15,
+   "level": true
   },
-  "refs": {
-    "target": "refs/cc_67_openverse.jpg",
-    "since": 2018
+  "base": {
+   "from": [
+    95,
+    -140,
+    2.5
+   ],
+   "to": [
+    0,
+    0,
+    120
+   ],
+   "lens": 18
   },
-  "camera": {
-    "ref_w": 1024,
-    "ref_h": 767,
-    "focal_px": 303.0,
-    "horizon_row": 628.0,
-    "height_m": 3.1,
-    "distance_m": 471.7,
-    "bearing_deg": 299.5,
-    "offset_right_m": -1.6,
-    "hfov_deg": 118.8
+  "crown": {
+   "from": [
+    -260,
+    -420,
+    520
+   ],
+   "to": [
+    0,
+    0,
+    640
+   ],
+   "lens": 70
   },
-  "views": {
-    "lake": {
-      "from": [
-        70,
-        -430,
-        3
-      ],
-      "to": [
-        0,
-        0,
-        345
-      ],
-      "lens": 15,
-      "level": true
-    },
-    "base": {
-      "from": [
-        95,
-        -140,
-        2.5
-      ],
-      "to": [
-        0,
-        0,
-        120
-      ],
-      "lens": 18
-    },
-    "crown": {
-      "from": [
-        -260,
-        -420,
-        520
-      ],
-      "to": [
-        0,
-        0,
-        640
-      ],
-      "lens": 70
-    },
-    "fountain": {
-      "from": [
-        310,
-        -140,
-        6
-      ],
-      "to": [
-        60,
-        -215,
-        60
-      ],
-      "lens": 24,
-      "level": true
-    },
-    "souk": {
-      "from": [
-        150,
-        -150,
-        2.2
-      ],
-      "to": [
-        250,
-        -265,
-        9
-      ],
-      "lens": 28,
-      "level": true
-    },
-    "address": {
-      "from": [
-        250,
-        -170,
-        3
-      ],
-      "to": [
-        478,
-        -352,
-        130
-      ],
-      "lens": 24,
-      "level": true
-    },
-    "opera": {
-      "from": [
-        -70,
-        -120,
-        6
-      ],
-      "to": [
-        -219,
-        -175,
-        18
-      ],
-      "lens": 28,
-      "level": true
-    },
-    "mall": {
-      "from": [
-        200,
-        -215,
-        2.5
-      ],
-      "to": [
-        330,
-        -120,
-        8
-      ],
-      "lens": 24,
-      "level": true
-    },
-    "hero": {
-      "from": [
-        -320,
-        -1210,
-        300
-      ],
-      "to": [
-        0,
-        0,
-        380
-      ],
-      "lens": 26,
-      "level": true
-    },
-    "skyline": {
-      "from": [
-        -2600,
-        -1500,
-        420
-      ],
-      "to": [
-        0,
-        0,
-        300
-      ],
-      "lens": 50,
-      "level": true
-    },
-    "mallplan": {
-      "from": [
-        430,
-        -90,
-        620
-      ],
-      "to": [
-        430,
-        0,
-        0
-      ],
-      "lens": 30
-    },
-    "mallroof": {
-      "from": [
-        60,
-        -520,
-        250
-      ],
-      "to": [
-        430,
-        0,
-        20
-      ],
-      "lens": 30
-    },
-    "skyview": {
-      "from": [
-        -120,
-        300,
-        290
-      ],
-      "to": [
-        -335,
-        490,
-        225
-      ],
-      "lens": 40
-    },
-    "kempinski": {
-      "from": [
-        60,
-        160,
-        420
-      ],
-      "to": [
-        205,
-        404,
-        330
-      ],
-      "lens": 40
-    },
-    "ilprimo": {
-      "from": [
-        -40,
-        -20,
-        430
-      ],
-      "to": [
-        -215,
-        -103,
-        340
-      ],
-      "lens": 40
-    },
-    "fountainviews": {
-      "from": [
-        560,
-        -120,
-        380
-      ],
-      "to": [
-        820,
-        -290,
-        300
-      ],
-      "lens": 40
-    },
-    "addressmall": {
-      "from": [
-        190,
-        100,
-        270
-      ],
-      "to": [
-        340,
-        259,
-        185
-      ],
-      "lens": 40
-    },
-    "addresscrown": {
-      "from": [
-        60,
-        -40,
-        262
-      ],
-      "to": [
-        478,
-        -352,
-        262
-      ],
-      "lens": 50
-    },
-    "podium": {
-      "from": [
-        120,
-        -230,
-        170
-      ],
-      "to": [
-        0,
-        -40,
-        2
-      ],
-      "lens": 32
-    },
-    "addressjunction": {
-      "from": [
-        405,
-        -285,
-        232
-      ],
-      "to": [
-        476,
-        -350,
-        214
-      ],
-      "lens": 45
-    },
-    "addresscmp": {
-      "from": [
-        110,
-        -90,
-        3
-      ],
-      "to": [
-        478,
-        -352,
-        215
-      ],
-      "lens": 32
-    }
+  "fountain": {
+   "from": [
+    310,
+    -140,
+    6
+   ],
+   "to": [
+    60,
+    -215,
+    60
+   ],
+   "lens": 24,
+   "level": true
   },
-  "time": {
-    "tod": "day",
-    "day": {
-      "sun_elevation": 36.0,
-      "sun_bearing": 266.2
-    },
-    "sunset": {
-      "sun_elevation": 3.1,
-      "sun_bearing": 247.6
-    }
+  "souk": {
+   "from": [
+    150,
+    -150,
+    2.2
+   ],
+   "to": [
+    250,
+    -265,
+    9
+   ],
+   "lens": 28,
+   "level": true
   },
-  "look": {
-    "haze": {
-      "day": 2.5e-05,
-      "sunset": 4.5e-05,
-      "night": 0.0
-    },
-    "haze_top_m": 2500,
-    "clouds": 0.4,
-    "cloud_shadows": false,
-    "aerosol": 0.9,
-    "exposure": {
-      "day": -0.75,
-      "sunset": -0.4,
-      "night": 0.9
-    },
-    "sun_strength": {
-      "day": 4.5,
-      "sunset": 4.0,
-      "night": 0.25
-    },
-    "haze_glow": {
-      "day": 0.3,
-      "sunset": 0.6,
-      "night": 0.0
-    },
-    "night_glow": 2.2,
-    "sun_disc": true,
-    "photo": {
-      "samples_final": 640,
-      "noise_final": 0.01,
-      "filter_px": 1.8,
-      "bloom": 0.04,
-      "ca": 0.004,
-      "vignette": 0.16,
-      "grain": 0.025,
-      "warm": 0.035,
-      "look": "mh"
-    },
-    "photo_refs": {
-      "hero": "cc_01_wikidata.jpg",
-      "skyline": "cc_21_commons.jpg",
-      "lake": "cc_21_commons.jpg",
-      "top": "cc_06_commons.jpg",
-      "address": "cc_22_commons.jpg",
-      "crown": "cc_01_wikidata.jpg",
-      "mallplan": "cc_10_commons.jpg",
-      "skyview": "cc_59_commons.jpg",
-      "base": "cc_06_commons.jpg",
-      "fountain": "cc_06_commons.jpg"
-    },
-    "sky_light": 0.55,
-    "contrast": 12,
-    "cloud_gain": 0.4
+  "address": {
+   "from": [
+    250,
+    -170,
+    3
+   ],
+   "to": [
+    478,
+    -352,
+    130
+   ],
+   "lens": 24,
+   "level": true
   },
-  "region": {
-    "drive": "right",
-    "roof_tanks": 0.0,
-    "weathering": 0.05,
-    "pitched_share": 0.0,
-    "glass_share": 0.75,
-    "trees": {
-      "palm": 0.7,
-      "round": 0.2,
-      "broad": 0.1,
-      "tall": 0.0,
-      "conifer": 0.0
-    },
-    "water": [
-      0.006,
-      0.085,
-      0.078
-    ],
-    "shore": "wall",
-    "ground": [
-      [
-        0.24,
-        0.2,
-        0.14
-      ],
-      [
-        0.42,
-        0.36,
-        0.26
-      ]
-    ],
-    "floor_m": 3.6,
-    "default_floors": [
-      2,
-      8
-    ],
-    "walls": [
-      [
-        [
-          0.46,
-          0.38,
-          0.27
-        ],
-        30
-      ],
-      [
-        [
-          0.52,
-          0.45,
-          0.34
-        ],
-        22
-      ],
-      [
-        [
-          0.38,
-          0.31,
-          0.22
-        ],
-        14
-      ],
-      [
-        [
-          0.55,
-          0.53,
-          0.49
-        ],
-        12
-      ],
-      [
-        [
-          0.3,
-          0.33,
-          0.36
-        ],
-        12
-      ],
-      [
-        [
-          0.22,
-          0.25,
-          0.28
-        ],
-        10
-      ]
-    ],
-    "roofs_flat": [
-      [
-        [
-          0.42,
-          0.39,
-          0.34
-        ],
-        40
-      ],
-      [
-        [
-          0.33,
-          0.32,
-          0.3
-        ],
-        30
-      ],
-      [
-        [
-          0.5,
-          0.46,
-          0.39
-        ],
-        20
-      ],
-      [
-        [
-          0.24,
-          0.24,
-          0.25
-        ],
-        10
-      ]
-    ],
-    "tree_density": 0.9,
-    "wind_bearing": 315,
-    "sea": [
-      0.008,
-      0.05,
-      0.115
-    ]
+  "opera": {
+   "from": [
+    -70,
+    -120,
+    6
+   ],
+   "to": [
+    -219,
+    -175,
+    18
+   ],
+   "lens": 28,
+   "level": true
   },
-  "infill": {
-    "density": 0
+  "mall": {
+   "from": [
+    200,
+    -215,
+    2.5
+   ],
+   "to": [
+    330,
+    -120,
+    8
+   ],
+   "lens": 24,
+   "level": true
   },
-  "far": {
-    "urban": 0.9,
-    "trees": 0.08,
-    "roof_boxes": 48000
+  "hero": {
+   "from": [
+    -320,
+    -1210,
+    300
+   ],
+   "to": [
+    0,
+    0,
+    380
+   ],
+   "lens": 26,
+   "level": true
   },
-  "life": {
-    "heli_radius": 430,
-    "heli_height": 360,
-    "heli_bearing": 150
+  "skyline": {
+   "from": [
+    -2600,
+    -1500,
+    420
+   ],
+   "to": [
+    0,
+    0,
+    300
+   ],
+   "lens": 50,
+   "level": true
   },
-  "neighbours": [
-    {
-      "match": "Kempinski",
-      "part": true,
-      "drop": true
-    },
-    {
-      "match": "Il Primo",
-      "part": true,
-      "drop": true
-    },
-    {
-      "match": "Souk Al Bahar",
-      "drop": true
-    },
-    {
-      "match": "The Address - Downtown Dubai",
-      "part": true,
-      "drop": true
-    },
-    {
-      "match": "The Address - Downtown Dubai",
-      "part": false,
-      "walls": [
-        0.555,
-        0.527,
-        0.462
-      ],
-      "glass": 0
-    },
-    {
-      "at": [
-        -219,
-        -177
-      ],
-      "drop": true
-    },
-    {
-      "match": "The Dubai Mall",
-      "walls": [
-        0.549,
-        0.457,
-        0.305
-      ],
-      "roof": [
-        0.374,
-        0.374,
-        0.358
-      ],
-      "glass": 0,
-      "drop": true
-    },
-    {
-      "match": "The Address - Dubai Mall",
-      "walls": [
-        0.555,
-        0.527,
-        0.462
-      ],
-      "glass": 0,
-      "plain": true
-    },
-    {
-      "match": "Kempinski",
-      "walls": [
-        0.466,
-        0.481,
-        0.491
-      ],
-      "glass": 1,
-      "part": false
-    },
-    {
-      "match": "Il Primo",
-      "height_m": 356,
-      "walls": [
-        0.112,
-        0.212,
-        0.305
-      ],
-      "glass": 1
-    },
-    {
-      "match": "Address Residences Dubai Opera",
-      "walls": [
-        0.147,
-        0.262,
-        0.352
-      ],
-      "glass": 1,
-      "plain": true
-    },
-    {
-      "match": "Opera Grand",
-      "walls": [
-        0.147,
-        0.262,
-        0.352
-      ],
-      "glass": 1,
-      "plain": true
-    },
-    {
-      "match": "Grande",
-      "walls": [
-        0.147,
-        0.262,
-        0.352
-      ],
-      "glass": 1,
-      "plain": true
-    },
-    {
-      "match": "Burj Vista",
-      "walls": [
-        0.582,
-        0.559,
-        0.504
-      ],
-      "glass": 1,
-      "plain": true
-    },
-    {
-      "match": "Fountain Views",
-      "walls": [
-        0.57,
-        0.57,
-        0.548
-      ],
-      "glass": 1
-    },
-    {
-      "match": "The Palace",
-      "walls": [
-        0.538,
-        0.412,
-        0.251
-      ],
-      "roof": [
-        0.404,
-        0.331,
-        0.226
-      ],
-      "glass": 0
-    },
-    {
-      "match": "Zaabeel Parking",
-      "drop": true
-    },
-    {
-      "match": "Cinema Parking",
-      "drop": true
-    }
-  ],
-  "inspect": {
-    "refs": {
-      "Address Downtown": "cc_215"
-    },
-    "groups": {
-      "opera": {
-        "name": "Dubai Opera",
-        "osm": [
-          "\u062f\u0627\u0631 \u062f\u0628\u064a \u0644\u0644\u0623\u0648\u0628\u0631\u0627"
-        ]
-      }
-    }
+  "mallplan": {
+   "from": [
+    430,
+    -90,
+    620
+   ],
+   "to": [
+    430,
+    0,
+    0
+   ],
+   "lens": 30
+  },
+  "mallroof": {
+   "from": [
+    60,
+    -520,
+    250
+   ],
+   "to": [
+    430,
+    0,
+    20
+   ],
+   "lens": 30
+  },
+  "skyview": {
+   "from": [
+    -120,
+    300,
+    290
+   ],
+   "to": [
+    -335,
+    490,
+    225
+   ],
+   "lens": 40
+  },
+  "kempinski": {
+   "from": [
+    60,
+    160,
+    420
+   ],
+   "to": [
+    205,
+    404,
+    330
+   ],
+   "lens": 40
+  },
+  "ilprimo": {
+   "from": [
+    -40,
+    -20,
+    430
+   ],
+   "to": [
+    -215,
+    -103,
+    340
+   ],
+   "lens": 40
+  },
+  "fountainviews": {
+   "from": [
+    560,
+    -120,
+    380
+   ],
+   "to": [
+    820,
+    -290,
+    300
+   ],
+   "lens": 40
+  },
+  "addressmall": {
+   "from": [
+    190,
+    100,
+    270
+   ],
+   "to": [
+    340,
+    259,
+    185
+   ],
+   "lens": 40
+  },
+  "addresscrown": {
+   "from": [
+    60,
+    -40,
+    262
+   ],
+   "to": [
+    478,
+    -352,
+    262
+   ],
+   "lens": 50
+  },
+  "podium": {
+   "from": [
+    120,
+    -230,
+    170
+   ],
+   "to": [
+    0,
+    -40,
+    2
+   ],
+   "lens": 32
+  },
+  "addressjunction": {
+   "from": [
+    405,
+    -285,
+    232
+   ],
+   "to": [
+    476,
+    -350,
+    214
+   ],
+   "lens": 45
+  },
+  "addresscmp": {
+   "from": [
+    110,
+    -90,
+    3
+   ],
+   "to": [
+    478,
+    -352,
+    215
+   ],
+   "lens": 32
   }
+ },
+ "time": {
+  "tod": "day",
+  "day": {
+   "sun_elevation": 36.0,
+   "sun_bearing": 266.2
+  },
+  "sunset": {
+   "sun_elevation": 3.1,
+   "sun_bearing": 247.6
+  }
+ },
+ "look": {
+  "haze": {
+   "day": 1.6e-05,
+   "sunset": 3.5e-05,
+   "night": 1.2e-05
+  },
+  "haze_top_m": 900,
+  "cloud_shadows": false,
+  "aerosol": 0.6,
+  "exposure": {
+   "day": 0.8,
+   "sunset": -0.4,
+   "night": 1.7
+  },
+  "sun_strength": {
+   "day": 4.5,
+   "sunset": 4.0,
+   "night": 0.25
+  },
+  "haze_glow": {
+   "day": 0.15,
+   "sunset": 0.4,
+   "night": 0.4
+  },
+  "night_glow": 3.2,
+  "sun_disc": true,
+  "photo": {
+   "samples_final": 640,
+   "noise_final": 0.01,
+   "filter_px": 1.8,
+   "bloom": 0.04,
+   "ca": 0.004,
+   "vignette": 0.16,
+   "grain": 0.025,
+   "warm": 0.035,
+   "look": "mh"
+  },
+  "photo_refs": {
+   "hero": "cc_01_wikidata.jpg",
+   "skyline": "cc_21_commons.jpg",
+   "lake": "cc_21_commons.jpg",
+   "top": "cc_06_commons.jpg",
+   "address": "cc_22_commons.jpg",
+   "crown": "cc_01_wikidata.jpg",
+   "mallplan": "cc_10_commons.jpg",
+   "skyview": "cc_59_commons.jpg",
+   "base": "cc_06_commons.jpg",
+   "fountain": "cc_06_commons.jpg"
+  },
+  "sky_light": 1.2,
+  "contrast": 6,
+  "cloud_gain": 1.0,
+  "weather": "fair",
+  "sky": "gradient",
+  "sky_camera": 0.85,
+  "saturation": 1.15,
+  "window_light": 0.6,
+  "cloud_amount": 0.0
+ },
+ "region": {
+  "drive": "right",
+  "roof_tanks": 0.0,
+  "weathering": 0.05,
+  "pitched_share": 0.0,
+  "glass_share": 0.75,
+  "trees": {
+   "palm": 0.7,
+   "round": 0.2,
+   "broad": 0.1,
+   "tall": 0.0,
+   "conifer": 0.0
+  },
+  "water": [
+   0.006,
+   0.085,
+   0.078
+  ],
+  "shore": "wall",
+  "ground": [
+   [
+    0.16,
+    0.13,
+    0.09
+   ],
+   [
+    0.3,
+    0.25,
+    0.18
+   ]
+  ],
+  "floor_m": 3.6,
+  "default_floors": [
+   2,
+   8
+  ],
+  "walls": [
+   [
+    [
+     0.46,
+     0.38,
+     0.27
+    ],
+    30
+   ],
+   [
+    [
+     0.52,
+     0.45,
+     0.34
+    ],
+    22
+   ],
+   [
+    [
+     0.38,
+     0.31,
+     0.22
+    ],
+    14
+   ],
+   [
+    [
+     0.55,
+     0.53,
+     0.49
+    ],
+    12
+   ],
+   [
+    [
+     0.3,
+     0.33,
+     0.36
+    ],
+    12
+   ],
+   [
+    [
+     0.22,
+     0.25,
+     0.28
+    ],
+    10
+   ]
+  ],
+  "roofs_flat": [
+   [
+    [
+     0.42,
+     0.39,
+     0.34
+    ],
+    40
+   ],
+   [
+    [
+     0.33,
+     0.32,
+     0.3
+    ],
+    30
+   ],
+   [
+    [
+     0.5,
+     0.46,
+     0.39
+    ],
+    20
+   ],
+   [
+    [
+     0.24,
+     0.24,
+     0.25
+    ],
+    10
+   ]
+  ],
+  "tree_density": 0.9,
+  "wind_bearing": 315,
+  "sea": [
+   0.008,
+   0.05,
+   0.115
+  ]
+ },
+ "infill": {
+  "density": 0
+ },
+ "far": {
+  "urban": 0.9,
+  "trees": 0.08,
+  "roof_boxes": 48000
+ },
+ "life": {
+  "heli_radius": 430,
+  "heli_height": 360,
+  "heli_bearing": 150
+ },
+ "neighbours": [
+  {
+   "match": "Kempinski",
+   "part": true,
+   "drop": true
+  },
+  {
+   "match": "Il Primo",
+   "part": true,
+   "drop": true
+  },
+  {
+   "match": "Souk Al Bahar",
+   "drop": true
+  },
+  {
+   "match": "The Address - Downtown Dubai",
+   "part": true,
+   "drop": true
+  },
+  {
+   "match": "The Address - Downtown Dubai",
+   "part": false,
+   "walls": [
+    0.555,
+    0.527,
+    0.462
+   ],
+   "glass": 0
+  },
+  {
+   "at": [
+    -219,
+    -177
+   ],
+   "drop": true
+  },
+  {
+   "match": "The Dubai Mall",
+   "walls": [
+    0.549,
+    0.457,
+    0.305
+   ],
+   "roof": [
+    0.374,
+    0.374,
+    0.358
+   ],
+   "glass": 0,
+   "drop": true
+  },
+  {
+   "match": "The Address - Dubai Mall",
+   "walls": [
+    0.555,
+    0.527,
+    0.462
+   ],
+   "glass": 0,
+   "plain": true
+  },
+  {
+   "match": "Kempinski",
+   "walls": [
+    0.466,
+    0.481,
+    0.491
+   ],
+   "glass": 1,
+   "part": false
+  },
+  {
+   "match": "Il Primo",
+   "height_m": 356,
+   "walls": [
+    0.112,
+    0.212,
+    0.305
+   ],
+   "glass": 1
+  },
+  {
+   "match": "Address Residences Dubai Opera",
+   "walls": [
+    0.147,
+    0.262,
+    0.352
+   ],
+   "glass": 1,
+   "plain": true
+  },
+  {
+   "match": "Opera Grand",
+   "walls": [
+    0.147,
+    0.262,
+    0.352
+   ],
+   "glass": 1,
+   "plain": true
+  },
+  {
+   "match": "Grande",
+   "walls": [
+    0.147,
+    0.262,
+    0.352
+   ],
+   "glass": 1,
+   "plain": true
+  },
+  {
+   "match": "Burj Vista",
+   "walls": [
+    0.582,
+    0.559,
+    0.504
+   ],
+   "glass": 1,
+   "plain": true
+  },
+  {
+   "match": "Fountain Views",
+   "walls": [
+    0.57,
+    0.57,
+    0.548
+   ],
+   "glass": 1
+  },
+  {
+   "match": "The Palace",
+   "walls": [
+    0.538,
+    0.412,
+    0.251
+   ],
+   "roof": [
+    0.404,
+    0.331,
+    0.226
+   ],
+   "glass": 0
+  },
+  {
+   "match": "Zaabeel Parking",
+   "drop": true
+  },
+  {
+   "match": "Cinema Parking",
+   "drop": true
+  }
+ ],
+ "inspect": {
+  "refs": {
+   "Address Downtown": "cc_215"
+  },
+  "groups": {
+   "opera": {
+    "name": "Dubai Opera",
+    "osm": [
+     "\u062f\u0627\u0631 \u062f\u0628\u064a \u0644\u0644\u0623\u0648\u0628\u0631\u0627"
+    ]
+   }
+  }
+ },
+ "web": {
+  "links": {
+   "How this was built": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+   "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+  },
+  "loader": {
+   "place": "Dubai, United Arab Emirates",
+   "flag": "web/flag.png",
+   "thumb": "renders/final5_hero.png",
+   "thumb_x": 0.5,
+   "status": "Building Dubai... streets, lake, 3D city."
+  }
+ }
 }

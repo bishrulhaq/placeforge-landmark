@@ -13,6 +13,7 @@ from pf_core import nd, put, M, VM, mix, sep, comb, noise_t, noise4, ramp, mapra
 WEATHER = {
     "clear": dict(clouds=0.0, vol=0.0, shadows=False, sun=1.0, haze=1.0, exp=0.0, tint=None, glow=None),
     "fair": dict(clouds=0.4, vol=0.0, shadows=False, sun=1.0, haze=1.0, exp=0.0, tint=None, glow=None),
+    "scattered": dict(clouds=0.55, vol=0.7, shadows=True, sun=0.95, haze=0.85, exp=0.0, tint=None, glow=None),   # fair-weather cumulus that cast shadows
     "cloudy": dict(clouds=0.9, vol=1.0, shadows=True, sun=0.55, haze=1.4, exp=0.4, tint=(0.80, 0.84, 0.92), glow=None),
     "dust": dict(clouds=0.12, vol=0.0, shadows=False, sun=0.6, haze=3.8, exp=0.5, tint=(0.80, 0.70, 0.56), glow=1.2),
 }
@@ -22,7 +23,7 @@ def apply_weather():
     name = str(cfg("look.weather", "fair")).lower()
     w = WEATHER.get(name)
     if w is None:
-        pf.log("weather: unknown '%s' (clear, fair, cloudy, dust): using fair" % name)
+        pf.log("weather: unknown '%s' (clear, fair, scattered, cloudy, dust): using fair" % name)
         name, w = "fair", WEATHER["fair"]
     L = pf.CFG.setdefault("look", {})
     L["weather"] = name
@@ -35,6 +36,8 @@ def apply_weather():
 
     if mine("clouds"):
         L["clouds"] = w["clouds"]
+        if cfg("look.cloud_amount", None) is not None:      # a project's own amount on top of the weather (place.json)
+            L["clouds"] = float(cfg("look.cloud_amount"))
     if mine("cloud_volume"):
         L["cloud_volume"] = w["vol"]
     if mine("cloud_shadows"):
@@ -319,6 +322,10 @@ def clouds(reach):
     c = float(arg("clouds", cfg("look.clouds", 0.35)))
     v = float(cfg("look.cloud_volume", 0.0))
     if c <= 0 or v <= 0 or pf.tod() == "night":
+        return
+    if str(cfg("look.weather", "fair")).lower() == "scattered":    # fair-weather cumulus: separate heaps 1-2 km apart, flat bases
+        cov = float(cfg("look.cloud_cover", 0.50))                # lower = more cloud
+        cloud_layer("clouds_low", 900, 1500, reach, 260.0, 1800.0, cov, 0.03)
         return
     cloud_layer("clouds_low", 1100, 1600, reach, 520.0, 6000.0, 0.70 - 0.25 * min(c, 1.0) * v, 0.02)
 
@@ -617,13 +624,15 @@ def mat_lawn(name="grass"):
     a = math.radians(32.0)
     u = M(nt, "ADD", M(nt, "MULTIPLY", px, math.cos(a)), M(nt, "MULTIPLY", py, math.sin(a)))
     lush = maprange(nt, noise_t(nt, P, 0.03, 4, 0.55), 0.32, 0.72)
-    base = ramp(nt, lush, [(0.0, (0.15, 0.25, 0.05)), (0.45, (0.085, 0.27, 0.045)), (1.0, (0.045, 0.24, 0.032))])
+    base = ramp(nt, lush, [(0.0, (0.15, 0.15, 0.06)), (0.35, (0.085, 0.14, 0.038)), (0.7, (0.052, 0.12, 0.030)), (1.0, (0.040, 0.10, 0.026))])   # olive, not neon
     stripe = M(nt, "SUBTRACT", M(nt, "MULTIPLY", M(nt, "LESS_THAN", M(nt, "ABSOLUTE", M(nt, "SUBTRACT", M(nt, "FRACT", M(nt, "DIVIDE", u, 6.0)), 0.5)), 0.25), 2.0), 1.0)
-    strength = maprange(nt, noise_t(nt, P, 0.013, 2, 0.5), 0.35, 0.62, 0.02, 0.2)
+    strength = maprange(nt, noise_t(nt, P, 0.013, 2, 0.5), 0.45, 0.70, 0.0, 0.07)       # faint: only kept sports lawns show stripes from the air
     mow = M(nt, "ADD", 1.0, M(nt, "MULTIPLY", stripe, strength))
     blade = maprange(nt, noise_t(nt, P, 22.0, 3, 0.6), 0.3, 0.7, 0.82, 1.18)
     patch = maprange(nt, noise_t(nt, P, 0.35, 3, 0.55), 0.3, 0.7, 0.88, 1.12)
     c = mix(nt, 1.0, base, M(nt, "MULTIPLY", M(nt, "MULTIPLY", mow, blade), patch), "MULTIPLY")
+    worn = maprange(nt, noise_t(nt, P, 0.09, 4, 0.6), 0.58, 0.74, 0.0, 0.55)              # worn and dry patches: bare soil shows
+    c = mix(nt, worn, c, (0.17, 0.13, 0.08, 1))
     d = pf.tex_path("leafy_grass", "diff")
     if d:                                                  # the photographed grass adds close-up structure only
         mp = nd(nt, "ShaderNodeMapping")

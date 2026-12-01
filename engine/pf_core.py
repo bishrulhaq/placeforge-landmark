@@ -377,6 +377,28 @@ def viewer_facade(m, floor=3.6, panel=1.5, sill=0.27, fin=0.065, spandrel=(0.6, 
     return m
 
 
+def viewer_panels(m, cols=3, rows=9, mull=0.05, transom=0.06, frame=0.86, ridge=0.035, glass=((0.36, 0.035, 0.10), (0.60, 0.08, 0.20)),
+                  low=(0.22, 0.02, 0.07), line=(0.88, 0.30, 0.45), led_line=3.0, led_glass=0.7, metal=0.55):
+    """Glazed panels drawn from the mesh's UVs in the Three.js viewer (u across a panel 0..1, v along it 0..1): `cols`
+    mullions per half of u, `rows` transoms along v, a light frame where |2u-1| > `frame`, a ridge where |2u-1| < `ridge`,
+    each pane a shade between the two `glass` colours, darker toward v = 0 (`low`), panes `metal` metallic. At night the frames light at
+    `led_line` and the glass at `led_glass`, in the material's viewer emission colour (or its show, viewer_show).
+    Give the same numbers as the Cycles shader uses; the exporter then sends this material's UVs."""
+    m["pf_panels"] = {"cols": float(cols), "rows": float(rows), "mull": float(mull), "transom": float(transom), "frame": float(frame),
+                      "ridge": float(ridge), "glass_a": [float(c) for c in glass[0][:3]], "glass_b": [float(c) for c in glass[1][:3]],
+                      "low": [float(c) for c in low[:3]], "line": [float(c) for c in line[:3]],
+                      "led_line": float(led_line), "led_glass": float(led_glass), "metal": float(metal)}
+    return m
+
+
+def viewer_show(m, colors, step=1.1, fade=0.35, strength=0.35):
+    """A light show in the Three.js viewer at night: the material's emission holds each colour `step` s and cross-fades
+    over `fade` s, cycling (the same timing as a Cycles colour driven through pf.TIMED)."""
+    m["pf_show"] = {"colors": [[float(c) for c in col[:3]] for col in colors], "step": float(step), "fade": float(fade),
+                    "strength": float(strength)}
+    return m
+
+
 def viewer_emission(m, color, strength=1.0):
     """The light a node-driven material gives off at night in the Three.js viewer (the viewer fades it in after dusk)."""
     m["pf_emit"] = [c * strength for c in color[:3]]

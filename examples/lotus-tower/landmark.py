@@ -224,7 +224,7 @@ def railing(bm, r, z, h=1.1, n=96, mat=0):
 def tower():
     T = Vector((0.0, 0.0, 0.0))
     green = mat_tower_green()
-    calyx = mat_tower_green("tower_calyx", (0.008, 0.13, 0.065))
+    calyx = mat_tower_green("tower_calyx", (0.02, 0.16, 0.10))       # teal-mint in the close-ups
     petal = mat_petal()
     core = simple_mat("bud_core", (0.14, 0.008, 0.04), 0.15, 0.2, coat=0.3)
     if NIGHT:
@@ -343,14 +343,24 @@ def build(mp):
             o.rotation_euler.z += TURN
     # the viewer cannot run these node shaders: give each an honest average colour
     for name, col, rough, metal in (("petal", (0.50, 0.06, 0.16), 0.15, 0.5), ("tower_green", (0.004, 0.17, 0.042), 0.32, 0.0),
-                                    ("tower_calyx", (0.008, 0.13, 0.065), 0.32, 0.0), ("mast", (0.42, 0.36, 0.26), 0.6, 0.0),
+                                    ("tower_calyx", (0.03, 0.19, 0.13), 0.32, 0.0), ("mast", (0.42, 0.36, 0.26), 0.6, 0.0),
                                     ("podium_glass_lo", (0.07, 0.22, 0.50), 0.06, 0.2), ("podium_glass_hi", (0.11, 0.17, 0.18), 0.06, 0.2),
                                     ("bud_top_glass", (0.05, 0.05, 0.055), 0.06, 0.2), ("lm_leaves", (0.09, 0.16, 0.035), 0.8, 0.0)):
         if name in bpy.data.materials:
             pf.viewer_color(bpy.data.materials[name], col, rough, metal)
-    for name, col, k in (("petal", (1.0, 0.10, 0.45), 1.6), ("tower_green", (0.35, 0.95, 0.55), 0.35), ("tower_calyx", (0.10, 1.0, 0.22), 0.8),
+    for name, col, k in (("petal", (1.0, 0.10, 0.45), 1.6), ("tower_green", (0.35, 0.95, 0.55), 0.35), ("tower_calyx", (0.10, 1.0, 0.30), 0.18),
                          ("mast", (1.0, 0.42, 0.04), 1.4), ("tower_white", (1.0, 0.97, 0.92), 0.8), ("podium_glass_lo", (0.45, 0.6, 1.0), 1.2),
                          ("podium_glass_hi", (1.0, 0.78, 0.5), 1.0)):
         if name in bpy.data.materials:
             pf.viewer_emission(bpy.data.materials[name], col, k * 0.22)      # low: saturated light goes white
+    if "petal" in bpy.data.materials:   # the page draws the petal's panes, frames and ridge from its UVs, and runs the same LED show
+        pm = bpy.data.materials["petal"]
+        pf.viewer_panels(pm, cols=3, rows=9, mull=0.05, transom=0.06, frame=0.86, ridge=0.035,
+                         glass=((0.32, 0.022, 0.10), (0.58, 0.045, 0.21)), low=(0.16, 0.010, 0.055), line=(0.88, 0.30, 0.45), metal=0.3,
+                         led_line=3.0, led_glass=0.25)
+        pf.viewer_show(pm, BUD_SHOW, step=1.1, fade=0.35, strength=0.35)
+    if "bud_core" in bpy.data.materials:    # the glazed core between the petals: crimson glass by day (photos), the show's colour, dimmer, at night
+        cm = bpy.data.materials["bud_core"]
+        pf.viewer_color(cm, (0.20, 0.015, 0.055), 0.12, 0.3)
+        pf.viewer_show(cm, BUD_SHOW, step=1.1, fade=0.35, strength=0.10)
     return {"height": 351.5}

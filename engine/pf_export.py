@@ -26,6 +26,11 @@ def mat_info(m, obj_name):
     d["color"] = [round(c, 4) for c in m.diffuse_color[:3]]
     if "pf_facade" in m:                # floors and mullions the viewer draws itself (pf.viewer_facade)
         d["facade"] = {k: (list(v) if hasattr(v, "__len__") else float(v)) for k, v in m["pf_facade"].to_dict().items()}
+    if "pf_panels" in m:                # glazed panels drawn from UVs (pf.viewer_panels)
+        d["panels"] = {k: (list(v) if hasattr(v, "__len__") else float(v)) for k, v in m["pf_panels"].to_dict().items()}
+    if "pf_show" in m:                  # a cycling light show at night (pf.viewer_show)
+        s = m["pf_show"].to_dict()
+        d["show"] = {"colors": [list(c) for c in s["colors"]], "step": float(s["step"]), "fade": float(s["fade"]), "strength": float(s["strength"])}
     nt = m.node_tree
     p = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None) if nt else None
     if p:
@@ -95,7 +100,9 @@ def export(mp, B, trees, H, life=None):
     for o in bpy.context.scene.objects:
         if o.type != "MESH" or o.name in SKIP or o.name.startswith(("ll", "life_", "pf_tmp")) or not o.visible_get():
             continue
-        if bk and o.name in bk.skip_mesh:               # baked: pf_bake.attach writes it with its light
+        panelled = lambda m: bool(m) and "pf_panels" in m
+        baked = bool(bk) and o.name in bk.skip_mesh     # baked: pf_bake.attach writes it with its light, except panelled
+        if baked and not any(panelled(m) for m in o.data.materials):      # groups, which need their UVs and come here
             continue
         if any(md.type == "NODES" for md in o.modifiers):
             continue
@@ -105,20 +112,29 @@ def export(mp, B, trees, H, life=None):
             continue
         mw = o.matrix_world
         nm = mw.to_3x3().inverted_safe().transposed()
-        by_mat = {}
+        by_mat, by_uv = {}, {}
         vs = me.vertices
+        uvd = me.uv_layers.active.data if me.uv_layers.active else None
+        want = {i for i, m in enumerate(me.materials) if panelled(m)} if uvd else set()
         for t in me.loop_triangles:
+            if baked and t.material_index not in want:
+                continue
             L = by_mat.setdefault(t.material_index, [])
             for k in range(3):
                 co = mw @ vs[t.vertices[k]].co
                 n = (nm @ Vector(t.split_normals[k] if t.use_smooth else t.normal)).normalized()
                 L += [co.x, co.y, co.z, n[0], n[1], n[2]]
+            if t.material_index in want:
+                by_uv.setdefault(t.material_index, []).extend(c for k in range(3) for c in uvd[t.loops[k]].uv)
         groups = []
         for mi in sorted(by_mat):
             m = me.materials[mi] if mi < len(me.materials) else None
             a = array("f", by_mat[mi])
             groups.append({"mat": mat_info(m, o.name), "off": len(buf), "n": len(a) // 6})
             buf.extend(a.tobytes())
+            if mi in by_uv:
+                groups[-1]["uv"] = len(buf)
+                buf.extend(array("f", by_uv[mi]).tobytes())
         meshes.append({"name": o.name, "groups": groups})
         o.evaluated_get(dg).to_mesh_clear()
     lf = None

@@ -670,14 +670,15 @@ function material(info) {
         float n1 = fbm(vec3(p * 0.045, 1.0)), n2 = fbm(vec3(p * 0.30, 4.0)), n3 = vnoise(vec3(p * 2.4, 7.0));
         vec4 mk = pfMask(p);
         // irrigated lawn: rich green that drifts between a fresh and a deeper tone, a few drier patches
-        vec3 lawn = mix(vec3(0.050, 0.170, 0.030), vec3(0.120, 0.300, 0.050), smoothstep(0.30, 0.70, n1)) * ${k.toFixed(2)};
+        vec3 lawn = mix(vec3(0.045, 0.105, 0.028), vec3(0.090, 0.150, 0.040), smoothstep(0.30, 0.70, n1)) * ${k.toFixed(2)};
         lawn = mix(lawn, vec3(0.20, 0.27, 0.07) * ${k.toFixed(2)}, smoothstep(0.60, 0.80, n2) * 0.45);
         lawn *= 0.90 + 0.20 * n2 + 0.10 * (n3 - 0.5) * (1.0 - smoothstep(0.3, 1.5, fwp));
         // mowing stripes on the big lawns: alternating 3 m bands, the direction picked per lawn block
         vec2 blk = floor(p / 90.0); float ang = floor(hash3(vec3(blk, 5.0)) * 4.0) * 0.7854 + 0.2;
         float sc = dot(p, vec2(cos(ang), sin(ang))) / 3.0; float band = smoothstep(0.38, 0.62, abs(fract(sc) - 0.5) * 2.0);
         float stripeAmt = ${wood ? '0.0' : '1.0'} * smoothstep(0.25, 0.7, mk.g) * (1.0 - smoothstep(0.3, 1.2, fwp * 0.5));
-        lawn *= 1.0 + (band - 0.5) * 0.20 * stripeAmt;
+        lawn *= 1.0 + (band - 0.5) * 0.06 * stripeAmt;
+        lawn = mix(lawn, vec3(0.17, 0.13, 0.08), smoothstep(0.58, 0.74, fbm(vec3(p * 0.09, 2.0))) * 0.55);
         // sandy, drier at the edges; darker under trees
         lawn = mix(lawn, vec3(0.30, 0.25, 0.13), (1.0 - smoothstep(0.05, 0.40, mk.g)) * (0.35 + 0.35 * n2));
         lawn *= 1.0 - 0.38 * smoothstep(0.1, 0.85, mk.b);
@@ -702,7 +703,50 @@ function material(info) {
       if (vNw.y > 0.85) diffuseColor.rgb = pfPave(vec2(vW.x, -vW.z), diffuseColor.rgb, ${info.name === 'paver' ? '0.9' : '1.6'});`); };
   if (info.kind === 'glass') { m.roughness = Math.min(info.rough, 0.12); m.envMapIntensity = 1.6; }
   if (info.facade) facadeShader(m, info.facade);
+  if (info.panels) panelShader(m, info.panels);
+  if (info.show) showLights(m, info.show, info.emit[0] + info.emit[1] + info.emit[2] > 0);
   return m;
+}
+// Glazed panels drawn from the mesh's UVs (engine: pf.viewer_panels), the same grid as the Cycles shader: a mullion every
+// 1/cols of each half, a transom every 1/rows, a light frame at the edges and a ridge down the middle, each pane its own
+// shade, darker toward the base. At night the frames glow brighter than the glass, in the emission colour (or the show's).
+function panelShader(m, P) {
+  const f = x => Number(x).toFixed(4), v3 = a => 'vec3(' + a.map(f).join(', ') + ')';
+  m.flatShading = true;
+  m.onBeforeCompile = sh => {
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vPfUv;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvPfUv = uv;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vPfUv; float pnLine, pnGlass;\nfloat pnHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\n')
+      .replace('#include <color_fragment>', `#include <color_fragment>
+      { float uc = (vPfUv.x - 0.5) * 2.0, v = vPfUv.y, fu = uc * ${f(P.cols)}, fv = v * ${f(P.rows)};
+        float wu = fwidth(fu), wv = fwidth(fv), wc = fwidth(uc) + 1e-4;
+        float aU = clamp(1.0 - wu * 1.2, 0.0, 1.0), aV = clamp(1.0 - wv * 1.2, 0.0, 1.0);
+        float mu = 1.0 - smoothstep(${f(P.mull)} - wu * 0.7, ${f(P.mull)} + wu * 0.7, fract(fu));
+        float tv = 1.0 - smoothstep(${f(P.transom)} - wv * 0.7, ${f(P.transom)} + wv * 0.7, fract(fv));
+        float lat = max(mix(${f(P.mull)}, mu, aU), mix(${f(P.transom)}, tv, aV));
+        float rim = smoothstep(${f(P.frame)} - wc, ${f(P.frame)} + wc, abs(uc));
+        float vein = 1.0 - smoothstep(${f(P.ridge)} - wc, ${f(P.ridge)} + wc, abs(uc));
+        pnLine = max(max(lat * 0.35, rim), vein * 0.7);
+        float cell = pnHash(vec2(floor(fu), floor(fv)) + 3.0);
+        vec3 pane = mix(mix(${v3(P.glass_a)}, ${v3(P.glass_b)}, cell), ${v3(P.low)}, clamp(0.25 * (1.0 - v), 0.0, 1.0));
+        pnGlass = (0.45 + 0.55 * cell) * mix(1.0, 0.55, v);
+        diffuseColor.rgb = mix(pane, ${v3(P.line)}, pnLine); }`)
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = 0.05 + 0.35 * pnLine;')
+      .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor = (1.0 - min(pnLine * 2.0, 1.0)) * ' + f(P.metal ?? 0.55) + ';')
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        { vec3 e = totalEmissiveRadiance; float nk = max(e.r, max(e.g, e.b));
+          totalEmissiveRadiance = mix(e, vec3(nk), min(pnLine * 2.0, 1.0) * 0.3) * (pnLine * ${f(P.led_line)} + pnGlass * ${f(P.led_glass)}); }`); };
+  m.customProgramCacheKey = () => 'panels' + JSON.stringify(P);
+}
+// A light show at night (engine: pf.viewer_show): hold each colour `step` s, cross-fade over `fade` s, cycling.
+function showLights(m, S, hooked) {
+  const n = S.colors.length, cur = [0, 0, 0];
+  if (!hooked) { m.emissiveIntensity = 0; nightHooks.push(nf => { m.emissiveIntensity = nf; }); }
+  tick.push(t => {
+    const k = Math.floor(t / S.step), u = Math.min(Math.max((t - k * S.step - (S.step - S.fade)) / S.fade, 0), 1);
+    const a = S.colors[((k % n) + n) % n], b = S.colors[(((k + 1) % n) + n) % n];
+    for (let i = 0; i < 3; i++) cur[i] = (a[i] + (b[i] - a[i]) * u) * S.strength;
+    m.emissive.setRGB(cur[0], cur[1], cur[2], THREE.LinearSRGBColorSpace); });
 }
 // A curtain wall drawn from world position (engine: pf.viewer_facade): a spandrel band at every floor, a fin on every
 // mullion, panes that differ a little, lit rooms after dusk. Detail fades to its average where a cell is under two
@@ -740,6 +784,7 @@ function buildMeshes(buf) {
     const ib = new THREE.InterleavedBuffer(a, 6), g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.InterleavedBufferAttribute(ib, 3, 0));
     g.setAttribute('normal', new THREE.InterleavedBufferAttribute(ib, 3, 3));
+    if (gr.uv !== undefined) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(buf, gr.uv, gr.n * 2), 2));      // panelled glass (pf.viewer_panels)
     const mm = material(gr.mat), mesh = new THREE.Mesh(g, gr.mat.kind === 'water' ? mm : bkWrap(mm));      // baked light on ground-level faces
     const flatGround = /^(roads|rails|areas|water|sea|islands|shore|bridges)$/.test(o.name);
     mesh.castShadow = !flatGround || o.name === 'bridges'; mesh.receiveShadow = true;
@@ -1040,6 +1085,7 @@ function bkMeshes(buf) {
   let tris = 0;
   if (!BK) return 0;
   for (const o of BK.meshes) for (const gr of o.groups) {
+    if (gr.mat.panels) continue;      // panelled glass comes with its UVs through buildMeshes
     const mm = material(gr.mat), mesh = new THREE.Mesh(bkGeo(buf, gr, 'mesh'), gr.mat.kind === 'water' ? mm : bkWrap(mm, true));
     mesh.castShadow = mesh.receiveShadow = true; mesh.name = o.name; mesh.frustumCulled = false;
     if (gr.mat.kind === 'water' && gr.mat.name !== 'pool') waterMeshes.push(mesh);

@@ -409,6 +409,40 @@ def remote_pull(proj, sub, name=None, pattern=None):
     return got
 
 
+PROBE = ("import bpy; s=bpy.context.scene; s.render.engine='CYCLES'; s.render.resolution_x=s.render.resolution_y=16; "
+         "s.cycles.samples=1; p=bpy.context.preferences.addons['cycles'].preferences; p.compute_device_type='OPTIX'; "
+         "p.get_devices(); [setattr(d,'use',True) for d in p.devices]; s.cycles.device='GPU'; bpy.ops.render.render()")
+
+
+def remote_device(proj):
+    """Some rented GPUs fail OptiX (OPTIX_ERROR_INTERNAL_COMPILER_ERROR) and render nothing. Test it once per rented
+    machine with a 16 px render and remember the answer; on a failure every render there uses CUDA."""
+    if mode(proj) != "vast":
+        return None
+    d = os.path.join(proj, ".pf", "gpu" + ("-" + os.environ["PF_GPU_NAME"] if os.environ.get("PF_GPU_NAME") else ""))
+    inst = open(os.path.join(d, "instance")).read().strip() if os.path.exists(os.path.join(d, "instance")) else ""
+    f = os.path.join(d, "device")
+    if inst and os.path.exists(f):
+        got = open(f).read().split()
+        if len(got) == 2 and got[0] == inst:
+            return got[1]
+    if not inst:
+        return None
+    r = gpu(proj, "run", "blender -b --factory-startup --python-expr \"%s\" 2>&1 | grep -c OPTIX_ERROR || true" % PROBE, capture=True)
+    dev = "CUDA" if (r.stdout.strip().splitlines() or ["0"])[-1].strip() not in ("0", "") else "OPTIX"
+    open(f, "w").write("%s %s\n" % (inst, dev))
+    if dev == "CUDA":
+        print("pf: OptiX fails on this rented GPU: rendering with CUDA (slower, same image)")
+    return dev
+
+
+def with_device(proj, kv):
+    if any(a.startswith("device=") for a in kv):
+        return kv
+    dev = remote_device(proj)
+    return kv + ["device=CUDA"] if dev == "CUDA" else kv
+
+
 def run_blender(proj, kv, remote=None, quiet=True):
     """Run the engine with key=value args, here or on the render machine. Returns the output text."""
     remote = mode(proj) != "local" if remote is None else remote
@@ -425,7 +459,7 @@ def run_blender(proj, kv, remote=None, quiet=True):
                 print(line.rstrip())
         p.wait()
         return "".join(out)
-    q = " ".join("'%s'" % a.replace("'", "") for a in kv)
+    q = " ".join("'%s'" % a.replace("'", "") for a in with_device(proj, kv))
     r = gpu(proj, "run", "blender -b --python $HOME/pf/engine/pf_scene.py -- project=$HOME/pf/proj/%s %s 2>&1 | grep -E '^pf:|Error|Traceback|^  File'" % (slug(proj), q), capture=True)
     print(r.stdout.strip())
     if r.returncode not in (0, 1) or not r.stdout.strip():
@@ -591,9 +625,83 @@ def cmd_log(args):
 
 
 # ---------------------------------------------------------------- film
+FILM_INPUTS = ("film/shots.json", "place.json", "landmark.py", "neighbours.py")
+
+
+def film_stamp(proj):
+    """A fingerprint of what decides the film's look: a preview counts only for the files it was rendered from."""
+    import hashlib
+    h = hashlib.sha1()
+    for f in FILM_INPUTS:
+        p = os.path.join(proj, f)
+        if os.path.exists(p):
+            h.update(f.encode())
+            h.update(open(p, "rb").read())
+    return h.hexdigest()
+
+
+def film_sheet(proj, picks, names):
+    """renders/film_preview.jpg: the preview frames on one sheet, labelled. None when Pillow is missing."""
+    try:
+        from PIL import Image, ImageDraw
+    except ImportError:
+        return None
+    ims = []
+    for f, nm in zip(picks, names):
+        p = os.path.join(proj, "renders", "film_f%05d.jpg" % f)
+        if os.path.exists(p):
+            im = Image.open(p).convert("RGB").resize((640, 360))
+            d = ImageDraw.Draw(im)
+            d.rectangle((0, 0, 640, 22), fill=(0, 0, 0))
+            d.text((6, 5), "%s  frame %d" % (nm, f), fill=(255, 255, 255))
+            ims.append(im)
+    if not ims:
+        return None
+    cols = 3
+    W = Image.new("RGB", (cols * 640, ((len(ims) + cols - 1) // cols) * 360))
+    for i, im in enumerate(ims):
+        W.paste(im, ((i % cols) * 640, (i // cols) * 360))
+    out = os.path.join(proj, "renders", "film_preview.jpg")
+    W.save(out, quality=88)
+    return out
+
+
+def film_check(proj, video, strict=False):
+    """Frame-to-frame faults a still preview cannot show: every other frame different (two render processes that
+    disagree, e.g. one drew the roads black) and single frames that jump away from both neighbours (a flash).
+    Reads the encoded frames small; returns the list of problems, and dies on them when strict."""
+    if not os.path.exists(video):
+        die("no %s to check" % video)
+    w, h = 320, 180
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", video, "-vf", "scale=%d:%d" % (w, h), "-f", "rawvideo", "-pix_fmt", "gray", "-"],
+                         capture_output=True).stdout
+    n = len(raw) // (w * h)
+    fr = [raw[i * w * h:(i + 1) * w * h] for i in range(n)]
+    dark = [sum(1 for b in f[::7] if b < 22) / (len(f) / 7) * 100 for f in fr]
+    mean = [sum(f[::7]) / (len(f) / 7) for f in fr]
+    bad = []
+    for a in range(0, n - 24, 24):                          # one second at a time: odd frames against even ones
+        for name, v, lim in (("dark share", dark, 0.6), ("brightness", mean, 2.5)):
+            o, e = v[a:a + 24:2], v[a + 1:a + 24:2]
+            gap = abs(sum(o) / len(o) - sum(e) / len(e))
+            steady = sum(abs(v[k + 2] - v[k]) for k in range(a, a + 22)) / 22
+            if gap > lim and gap > 3 * steady:
+                bad.append("frames %d-%d: every other frame differs (%s %.2f): two render processes disagree" % (a + 1, a + 24, name, gap))
+                break
+    for k in range(1, n - 1):                              # a single frame away from both neighbours
+        if abs(mean[k] - mean[k - 1]) > 12 and abs(mean[k] - mean[k + 1]) > 12 and abs(mean[k - 1] - mean[k + 1]) < 4:
+            bad.append("frame %d: a flash (brightness %.0f between %.0f and %.0f)" % (k + 1, mean[k], mean[k - 1], mean[k + 1]))
+    print("film check: %d frames, %s" % (n, "no flicker or flashes found" if not bad else "%d problem(s)" % len(bad)))
+    for b in bad[:20]:
+        print("  " + b)
+    if bad and strict:
+        die("fix these before the film goes out (re-render the frames named; one Blender per GPU)")
+    return bad
+
+
 def cmd_film(args):
-    if not args or args[0] not in ("plan", "render", "encode"):
-        die("pf film plan|render|encode <project> ...")
+    if not args or args[0] not in ("plan", "preview", "render", "check", "encode"):
+        die("pf film plan|preview|render|check|encode <project> ...")
     sub = args.pop(0)
     proj = project(args)
     P = place(proj)
@@ -608,12 +716,17 @@ def cmd_film(args):
         r0 = round(1.5 * Hh + 80)
         day = [("establish", 0.22, {"move": "photo", "push": 0.18, "target": mid} if P.get("camera", {}).get("distance_m") else
                 {"move": "dolly", "from": [-r0 * 1.9, -r0 * 2.2, round(0.5 * Hh + 30)], "to": [-r0 * 1.3, -r0 * 1.6, round(0.6 * Hh + 30)], "look_from": mid, "look_to": mid, "lens": [28, 32]}),
-               ("approach", 0.2, {"move": "dolly", "from": [r0 * 1.6, r0 * 1.8, 12], "to": [r0 * 0.7, r0 * 0.8, round(0.2 * Hh + 14)], "look_from": [0, 0, round(0.15 * Hh)], "look_to": top, "lens": 22}),
+               # inside the mapped radius (outside it the land is generated filler) and high enough to clear trees; look_to low
+               # enough that the end of the move still holds the ground (a tilt into the sky reads empty). Lotus Tower lessons.
+               ("approach", 0.2, {"move": "dolly", "from": [round(min(r0 * 1.6, R * 0.47)), round(min(r0 * 1.8, R * 0.53)), round(max(30, 0.08 * Hh))],
+                                  "to": [round(min(r0 * 0.7, R * 0.24)), round(min(r0 * 0.8, R * 0.27)), round(max(45, 0.2 * Hh + 14))],
+                                  "look_from": [0, 0, round(0.17 * Hh)], "look_to": [0, 0, round(0.37 * Hh)], "lens": 24}),
                ("crown_orbit", 0.2, {"move": "orbit", "target": top, "radius": [round(0.55 * Hh + 60), round(0.5 * Hh + 50)], "height": [round(0.8 * Hh), round(0.95 * Hh)], "bearing": [200, 262], "lens": 38}),
                ("top_down", 0.16, {"move": "topdown", "height": [round(1.6 * Hh + 220), round(1.3 * Hh + 180)], "turn": [-20, 30], "lens": 24}),
                ("pull_back", 0.22, {"move": "orbit", "target": mid, "radius": [round(2.2 * Hh + 150), round(3.4 * Hh + 300)], "height": [round(0.5 * Hh + 30), round(0.9 * Hh + 80)], "bearing": [150, 200], "lens": 30})]
         sunset = [("sunset", 1.0, {"move": "orbit", "target": [0, 0, round(0.6 * Hh, 1)], "radius": [round(2.0 * Hh + 160), round(1.6 * Hh + 130)], "height": [round(0.4 * Hh + 30), round(0.55 * Hh + 40)],
-                                   "bearing": [P.get("time", {}).get("sunset", {}).get("sun_bearing", 262) - 190, P.get("time", {}).get("sunset", {}).get("sun_bearing", 262) - 172], "lens": 35})]
+                                   # the sun 15-35 degrees left of the landmark, never behind it (its glare eats the landmark)
+                                   "bearing": [P.get("time", {}).get("sunset", {}).get("sun_bearing", 262) - 165, P.get("time", {}).get("sunset", {}).get("sun_bearing", 262) - 145], "lens": 35})]
         night = [("night_orbit", 0.55, {"move": "orbit", "target": [0, 0, round(0.55 * Hh, 1)], "radius": [round(2.4 * Hh + 180), round(1.9 * Hh + 150)], "height": [round(0.45 * Hh + 30), round(0.6 * Hh + 50)], "bearing": [215, 262], "lens": 30}),
                  ("night_wide", 0.45, {"move": "orbit", "target": mid, "radius": [round(2.6 * Hh + 200), round(3.8 * Hh + 350)], "height": [round(0.6 * Hh + 40), round(1.0 * Hh + 90)], "bearing": [160, 195], "lens": 28})]
         share = {"day": 1.0, "sunset": 0.3, "night": 0.55}
@@ -627,7 +740,7 @@ def cmd_film(args):
             s["seconds"] = round(s["seconds"] * k, 2)
         json.dump({"fps": fps, "note": "Edit freely. Each shot: name, seconds, tod (day|sunset|night), move (orbit|dolly|topdown|photo|heli). Bearings are compass degrees; positions are metres east, north, up from the pin.", "shots": shots}, open(sp, "w"), indent=1)
         print("film plan: %s  (%d shots, %.1f s, %d frames at %d fps)" % (sp, len(shots), secs, round(secs * fps), fps))
-        print("check it without rendering: pf build %s anim=1   then stills of each shot: pf render ... or `pf film render %s pick=1,100,...`" % (proj, proj))
+        print("next: pf build %s anim=1 (checks every shot), then pf film preview %s (one frame per shot on one sheet: show it to the user)" % (proj, proj))
         return
     if not os.path.exists(sp):
         die("no film plan (pf film plan %s --seconds 30)" % proj)
@@ -641,10 +754,32 @@ def cmd_film(args):
             segs.append([f, f + n - 1, s.get("tod", "day")])
         f += n
     total = f - 1
+    if sub == "preview":
+        # one frame from the middle of every shot, the same way on this machine or a rented one, on one sheet
+        picks, names, tods, f = [], [], [], 1
+        for s in shots:
+            n = max(2, int(round(float(s["seconds"]) * fps)))
+            picks.append(f + n // 2)
+            names.append(s.get("name", "shot"))
+            tods.append(s.get("tod", "day"))
+            f += n
+        for t in dict.fromkeys(tods):       # one Blender run renders one time of day (its first frame's): one run per tod
+            cmd_film(["render", proj, "pick=" + ",".join(str(p) for p, tt in zip(picks, tods) if tt == t)] + args)
+        sheet = film_sheet(proj, picks, names)
+        os.makedirs(os.path.join(proj, ".pf"), exist_ok=True)
+        json.dump({"stamp": film_stamp(proj), "frames": picks, "time": time.strftime("%Y-%m-%d %H:%M")},
+                  open(os.path.join(proj, ".pf", "film_preview.json"), "w"))
+        print("preview: %s" % (sheet or ", ".join("renders/film_f%05d.jpg" % p for p in picks)))
+        print("show it to the user and wait for their OK; then: pf film render %s" % proj)
+        return
     if sub == "render":
         pick = next((a for a in args if a.startswith("pick=")), None)
+        confirmed = opt(args, "--confirmed", flag=True)
+        bad = [a for a in args if a.startswith("-") and a != "--jobs"]
+        if bad:
+            die("unknown option(s) for pf film render: %s (pick=N,..., key=value, --jobs N, --confirmed)" % " ".join(bad))
         remote = mode(proj) != "local"
-        jobs = int(opt(args, "--jobs", 2 if remote else 1))
+        jobs = int(opt(args, "--jobs", 1))      # one Blender per GPU: two once drew every other frame with black roads (2026-12-01)
         film = P.get("film", {})
         base = ["anim=1", "w=%d" % film.get("w", 1920), "h=%d" % film.get("h", 1080), "samples=%d" % film.get("samples", 64), "noise=0.02"]
         if pick:
@@ -654,6 +789,11 @@ def cmd_film(args):
             if remote:
                 print("pulled:", ", ".join(remote_pull(proj, "renders", pattern="film_f*")))
             return
+        st = os.path.join(proj, ".pf", "film_preview.json")
+        seen = json.load(open(st)) if os.path.exists(st) else {}
+        if seen.get("stamp") != film_stamp(proj) and not confirmed:
+            die("no preview of this version of the film: run pf film preview %s, show renders/film_preview.jpg to the user and "
+                "get their OK first (%s changed since the last preview). --confirmed skips this when the user has said so." % (proj, ", ".join(FILM_INPUTS)))
         print("film: %d frames, %d time-of-day segment(s), %d Blender process(es) at a time on %s" % (total, len(segs), jobs, mode(proj)))
         if not remote:
             b = blender() or die("Blender not found")
@@ -664,13 +804,16 @@ def cmd_film(args):
                     p.wait()
         else:
             remote_sync(proj)
-            q = " ".join("'%s'" % a for a in base + args)
+            q = " ".join("'%s'" % a for a in with_device(proj, base + args))
             line = "cd $HOME/pf/proj/%s && find film/frames -size -1k -delete 2>/dev/null; " % slug(proj)
             for a, e, t in segs:
                 line += "for j in $(seq %d); do blender -b --python $HOME/pf/engine/pf_scene.py -- project=$HOME/pf/proj/%s %s frames=%d-%d > $HOME/film_%d_$j.log 2>&1 & done; wait; " % (jobs, slug(proj), q, a, e, a)
             line += "ffmpeg -y -loglevel error -framerate %d -start_number 1 -i film/frames/f%%05d.png -c:v libx264 -crf 14 -pix_fmt yuv420p film/film_raw.mp4; ls film/frames | wc -l; echo FILM DONE" % fps
             gpu(proj, "bg", "film", line)
             print("started on the render machine. Watch: pf gpu %s log film   (ends with FILM DONE)\nthen: pf film encode %s   (pulls film_raw.mp4), and pf gpu %s down" % (proj, proj, proj))
+        return
+    if sub == "check":
+        film_check(proj, os.path.join(proj, "film", "film_raw.mp4"), strict=True)
         return
     # encode
     if not shutil.which("ffmpeg"):
@@ -689,6 +832,8 @@ def cmd_film(args):
         elif os.path.exists(raw):
             print("no render machine is up: encoding the film_raw.mp4 already here (%s)" % time.strftime("%Y-%m-%d %H:%M", time.localtime(os.path.getmtime(raw))))
     if os.path.exists(raw):
+        if film_check(proj, raw) and not opt(args, "--confirmed", flag=True):
+            die("film_raw.mp4 fails the frame check (above). Re-render those frames, or pass --confirmed if the user accepts it")
         src = ["-i", raw]
     elif frames:
         bad = [f for f in frames if os.path.getsize(f) < 1000]
