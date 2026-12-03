@@ -35,7 +35,7 @@ Positions are metres east, north, up from the pin. Bearings are compass degrees 
 | `region.weathering` | 0 clean, 1 monsoon streaks and patchy roofs |
 | `region.trees` | Mix of `broad`, `round`, `tall`, `palm`, `conifer`. `region.tree_density`: multiplier. `region.street_tree`: the kind planted in rows along boulevards, medians and the waterfront (default `palm`) |
 | `region.ground` | `[dark, light]`: bare land, when the default earth and worn grass is wrong (desert cities: sand) |
-| `region.water`, `region.sea` | Body colours. `region.shore`: `soft` or `wall`. `region.wind_bearing` |
+| `region.water`, `region.sea` | Body colours. `region.shore`: `soft` or `wall`. `region.wind_bearing`. `region.water_rough` (0.05, a still lake; 0.15 to 0.25 for a busy, choppy river) and `region.water_wave` (2.0) |
 | `neighbours` | A list of overrides for single mapped buildings: `{"match": "part of its name"}` or `{"at": [x, y], "r": 0}`, optionally `"part": true` or `false` (only a mapped 3D part, or only an outline, when both carry the name), then any of `height_m`, `walls` and `roof` (linear RGB), `glass` (0 or 1), `drop` (true: `neighbours.py` models it by hand). `pf neighbours P` lists the candidates |
 | `infill.density` | `"auto"`, 0 (off) to 1: lots along streets the map shows without buildings |
 | `infill.lot_m`, `infill.floors` | Lot size range and floors of generated buildings |
@@ -48,6 +48,8 @@ Positions are metres east, north, up from the pin. Bearings are compass degrees 
 | `life.rotor_blur` | 1: helicopter blades as a smeared disc, the way a camera sees them; 0: sharp blades |
 | `life.vehicles`, `life.people` | 0 to 1. `life.street_lamps`: true or false |
 | `life.helicopter` | 1 or 0. `life.heli_radius`, `life.heli_height` in metres (0 = from the landmark's height), `life.heli_bearing`: where on its circle it is at time 0, `life.heli_speed` (30 m/s), `life.heli_clear_m` (60): the distance it keeps from the landmark and from buildings; the circle is widened or raised to hold it |
+| `life.boat_lanes` | River traffic: a list of centre lines `[[x, y], ...]` drawn along a river; boats (assets with role `boat`) run both ways in two lanes each side. `life.boats` (0.5): how many, 0 to 1. `life.boat_draft` (1.6 m): how deep the hull sits |
+| `web.water` | `{"deep": [r, g, b], "shallow": [r, g, b]}` (linear): the page's lake and river body colours, for brown or green water instead of the default teal |
 | `web.links` | Links shown in the Three.js page's panel: `{"Read the article": "https://...", "GitHub": "https://..."}` |
 | `render.w`, `render.h`, `render.samples`, `render.preview_pct`, `render.preview_samples` | Stills |
 | `film.fps`, `film.w`, `film.h`, `film.samples` | Films |

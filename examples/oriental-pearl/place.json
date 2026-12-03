@@ -1,0 +1,422 @@
+{
+ "name": "Oriental Pearl Tower",
+ "lat": 31.2418955,
+ "lon": 121.4952604,
+ "radius_m": 1200.0,
+ "far_radius_m": 6000,
+ "landmark": {
+  "height_m": 468.0,
+  "clear_radius_m": 0
+ },
+ "refs": {
+  "target": "refs/cc_07_commons.jpg",
+  "since": 2016
+ },
+ "camera": {
+  "ref_w": 1920,
+  "ref_h": 2653,
+  "focal_px": 1280.0,
+  "horizon_row": 2310.0,
+  "height_m": 9.0,
+  "distance_m": 275.3,
+  "bearing_deg": 320.0,
+  "offset_right_m": -7.7,
+  "hfov_deg": 73.7
+ },
+ "views": {
+  "fromthebund": {
+   "from": [
+    -860,
+    -120,
+    6
+   ],
+   "to": [
+    0,
+    0,
+    200
+   ],
+   "lens": 30,
+   "level": true
+  },
+  "base": {
+   "from": [
+    60,
+    -95,
+    2.0
+   ],
+   "to": [
+    0,
+    0,
+    120
+   ],
+   "lens": 16,
+   "level": true
+  },
+  "spheres": {
+   "from": [
+    -180,
+    -300,
+    250
+   ],
+   "to": [
+    0,
+    0,
+    270
+   ],
+   "lens": 60
+  },
+  "shtower": {
+   "from": [
+    0,
+    -760,
+    40
+   ],
+   "to": [
+    572,
+    -700,
+    330
+   ],
+   "lens": 22,
+   "level": true
+  },
+  "swfc": {
+   "from": [
+    1010,
+    -840,
+    30
+   ],
+   "to": [
+    741,
+    -588,
+    430
+   ],
+   "lens": 24,
+   "level": true
+  },
+  "jinmao": {
+   "from": [
+    470,
+    -250,
+    25
+   ],
+   "to": [
+    584,
+    -514,
+    260
+   ],
+   "lens": 26,
+   "level": true
+  },
+  "bund": {
+   "from": [
+    -420,
+    -250,
+    60
+   ],
+   "to": [
+    -950,
+    -330,
+    45
+   ],
+   "lens": 40,
+   "level": true
+  },
+  "river": {
+   "from": [
+    -560,
+    -260,
+    30
+   ],
+   "to": [
+    -560,
+    100,
+    0
+   ],
+   "lens": 35
+  }
+ },
+ "time": {
+  "tod": "day",
+  "day": {
+   "sun_elevation": 21.2,
+   "sun_bearing": 243.4
+  },
+  "sunset": {
+   "sun_elevation": 3.2,
+   "sun_bearing": 256.6
+  }
+ },
+ "look": {
+  "weather": "fair",
+  "haze": {
+   "day": 2e-05,
+   "sunset": 5e-05,
+   "night": 2e-05
+  },
+  "haze_top_m": 1100,
+  "haze_glow": {
+   "day": 0.15,
+   "sunset": 0.5,
+   "night": 0.4
+  },
+  "night_glow": 3.2,
+  "window_light": 0.7,
+  "agx": "mh",
+  "sky_light": 0.3,
+  "contrast": 20,
+  "photo_refs": {
+   "fromthebund": "cc_17_commons.jpg",
+   "spheres": "cc_23_commons.jpg",
+   "base": "cc_20_commons.jpg",
+   "photo": "cc_07_commons.jpg",
+   "hero": "cc_17_commons.jpg"
+  },
+  "exposure": {
+   "day": -0.4,
+   "night": 1.4,
+   "sunset": -0.3
+  },
+  "sun_strength": {
+   "night": 0.25
+  }
+ },
+ "region": {
+  "drive": "right",
+  "floor_m": 3.4,
+  "default_floors": [
+   4,
+   12
+  ],
+  "pitched_share": 0.04,
+  "glass_share": 0.6,
+  "roof_tanks": 0.05,
+  "weathering": 0.25,
+  "trees": {
+   "broad": 0.6,
+   "round": 0.3,
+   "tall": 0.05,
+   "conifer": 0.05,
+   "palm": 0.0
+  },
+  "street_tree": "broad",
+  "water": [
+   0.09,
+   0.08,
+   0.05
+  ],
+  "shore": "wall",
+  "walls": [
+   [
+    [
+     0.42,
+     0.41,
+     0.39
+    ],
+    3
+   ],
+   [
+    [
+     0.55,
+     0.52,
+     0.47
+    ],
+    2
+   ],
+   [
+    [
+     0.3,
+     0.31,
+     0.32
+    ],
+    2
+   ],
+   [
+    [
+     0.48,
+     0.4,
+     0.32
+    ],
+    1
+   ],
+   [
+    [
+     0.62,
+     0.6,
+     0.56
+    ],
+    1
+   ]
+  ],
+  "roofs_flat": [
+   [
+    [
+     0.33,
+     0.33,
+     0.32
+    ],
+    3
+   ],
+   [
+    [
+     0.22,
+     0.23,
+     0.24
+    ],
+    2
+   ],
+   [
+    [
+     0.4,
+     0.38,
+     0.35
+    ],
+    1
+   ]
+  ],
+  "roofs_pitched": [
+   [
+    [
+     0.2,
+     0.2,
+     0.22
+    ],
+    2
+   ],
+   [
+    [
+     0.3,
+     0.14,
+     0.1
+    ],
+    1
+   ]
+  ],
+  "water_rough": 0.18,
+  "water_wave": 2.5
+ },
+ "web": {
+  "water": {
+   "deep": [
+    0.045,
+    0.04,
+    0.026
+   ],
+   "shallow": [
+    0.1,
+    0.09,
+    0.06
+   ]
+  },
+  "links": {
+   "How this was built": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+   "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+  },
+  "loader": {
+   "place": "Shanghai, China",
+   "status": "Building Shanghai... Lujiazui, the Huangpu, the Bund."
+  }
+ },
+ "life": {
+  "helicopter": 1,
+  "heli_clear_m": 60,
+  "boats": 0.6,
+  "boat_lanes": [
+   [
+    [
+     -24,
+     -1078
+    ],
+    [
+     -238,
+     -869
+    ],
+    [
+     -446,
+     -658
+    ],
+    [
+     -605,
+     -425
+    ],
+    [
+     -645,
+     -155
+    ],
+    [
+     -561,
+     113
+    ],
+    [
+     -380,
+     305
+    ],
+    [
+     -199,
+     420
+    ],
+    [
+     16,
+     519
+    ],
+    [
+     303,
+     652
+    ],
+    [
+     641,
+     748
+    ],
+    [
+     879,
+     763
+    ]
+   ]
+  ],
+  "boat_draft": 1.4
+ },
+ "neighbours": [
+  {
+   "at": [
+    572,
+    -700
+   ],
+   "r": 60,
+   "part": true,
+   "drop": true
+  },
+  {
+   "at": [
+    741,
+    -588
+   ],
+   "r": 55,
+   "part": true,
+   "drop": true
+  },
+  {
+   "at": [
+    584,
+    -514
+   ],
+   "r": 25,
+   "part": true,
+   "drop": true
+  },
+  {
+   "match": "Two International Finance Center",
+   "drop": true
+  },
+  {
+   "match": "Fairmont Peace Hotel",
+   "drop": true
+  },
+  {
+   "match": "Shanghai Customs",
+   "drop": true
+  },
+  {
+   "match": "Pudong Development Bank",
+   "drop": true
+  }
+ ]
+}

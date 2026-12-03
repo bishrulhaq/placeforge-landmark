@@ -1515,7 +1515,7 @@ def ground(mp):
     bm = bmesh.new()
     bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=R)
     pf.mesh_obj("ground", bm, [look.mat_ground(mp.R, mp.FR)])
-    lake = look.mat_water("water", tuple(cfg("region.water")), 0.05, 2.0)
+    lake = look.mat_water("water", tuple(cfg("region.water")), float(cfg("region.water_rough", 0.05)), float(cfg("region.water_wave", 2.0)))
     sea = look.mat_water("sea", tuple(cfg("region.sea")), 0.12, 0.6)
     if mp.water or mp.waterways:
         bm = bmesh.new()

@@ -698,7 +698,7 @@ def run(sc, mp, B, trees, H):
         near, V, Tri, Col, Att, ob = city
         L = smooth_light(Tri, read_light(ob) / np.maximum(ref, 1e-6))
         g = group_record(bn, V, None, L, Tri, Col, Att)
-        meta["city"] = {"group": g, "boxes": [box_sig(B.params[i]) for k, i, a, b in near if k == "b"],
+        meta["city"] = {"group": g, "rb": rb, "boxes": [box_sig(B.params[i]) for k, i, a, b in near if k == "b"],
                         "polys": [poly_sig(B.polys[i]) for k, i, a, b in near if k == "p"]}
         log("city light relative: p5 %.2f p50 %.2f p95 %.2f" % tuple(np.percentile(L.mean(axis=1), (5, 50, 95))))
     ml = []
@@ -753,10 +753,22 @@ def load(B):
         pf.log("bake: city %d of %d baked boxes and %d of %d baked footprints found again in this scene" % (
             len(L.skip_box), len(bs), len(L.skip_poly), len(ps)))
         if len(L.skip_box) < len(bs) * 0.98 or len(L.skip_poly) < len(ps) * 0.98:
-            pf.log("bake: WARNING the city changed since the bake (%d boxes, %d footprints not found): run pf bake again; the baked city is left out" % (
-                len(bs) - len(L.skip_box), len(ps) - len(L.skip_poly)))
-            meta.pop("city")
-            L.skip_box, L.skip_poly = set(), set()
+            # The render machine built a slightly different generic city (its shared random sequence drifted from this
+            # machine's: x86 and ARM maths libraries differ in the last bit, and one changed branch shifts every later
+            # draw). The baked city carries its own geometry, so show it as baked and leave out every local building
+            # inside the bake's radius (the bake took them by distance alone), instead of dropping the baked light.
+            rb = meta["city"].get("rb") or max([math.hypot(s[0], s[1]) for s in bs] + [math.hypot(s[0], s[1]) for s in ps]) + 0.05
+            L.skip_box = {i for i, q in enumerate(B.params) if q[0] * q[0] + q[1] * q[1] <= rb * rb}
+            L.skip_poly = set()
+            for i, q in enumerate(B.polys):
+                fl = q[10]
+                cx, cy = sum(fl[0::2]) / (len(fl) / 2), sum(fl[1::2]) / (len(fl) / 2)
+                if cx * cx + cy * cy <= rb * rb:
+                    L.skip_poly.add(i)
+            pf.log("bake: the city here differs from the baked one (%d boxes, %d footprints not found): the baked city is used "
+                   "as built on the render machine; %d boxes and %d footprints inside %.0f m left out here" % (
+                       len(bs) - len(set(map(tuple, (box_sig(B.params[i]) for i in L.skip_box))) & bs), len(ps) - len(set(map(tuple, (poly_sig(B.polys[i]) for i in L.skip_poly))) & ps),
+                       len(L.skip_box), len(L.skip_poly), rb))
     keep = []
     for m in meta.get("meshes", []):
         o = bpy.data.objects.get(m["name"])

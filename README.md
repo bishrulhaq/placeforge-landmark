@@ -15,6 +15,8 @@
   <a href="examples/lotus-tower"><b>Lotus Tower example</b></a>
   &nbsp;·&nbsp;
   <a href="examples/burj-khalifa"><b>Burj Khalifa example</b></a>
+  &nbsp;·&nbsp;
+  <a href="examples/oriental-pearl"><b>Oriental Pearl Tower example</b></a>
 </p>
 
 <p align="center">
@@ -121,6 +123,26 @@ the skill reads before the next place.
 
 <p align="center">
   <a href="https://bishrulhaq.com/demos/burj-khalifa-3d.html"><b>Open the live page</b></a> &nbsp;·&nbsp; all 23 stills and the run steps: <a href="examples/burj-khalifa"><b>examples/burj-khalifa</b></a>
+</p>
+
+## Gallery: the Oriental Pearl Tower
+
+<p align="center">
+  <a href="https://bishrulhaq.com/demos/oriental-pearl-3d.html"><img src="examples/oriental-pearl/media/still_sunset.jpg" width="900" alt="The Oriental Pearl Tower and the Pudong skyline across the Huangpu River at sunset, rendered in Blender Cycles"></a>
+</p>
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="examples/oriental-pearl/media/still_night.jpg" alt="The tower at night with its spheres lit pink"><br><sub>Night: the sphere light show, the same on the page</sub></td>
+    <td align="center" width="33%"><img src="examples/oriental-pearl/media/still_spheres.jpg" alt="The upper sphere and the lattice bands up close"><br><sub>Spheres, lattices and links, inspected to zero faults</sub></td>
+    <td align="center" width="33%"><img src="examples/oriental-pearl/media/viewer_hero.jpg" alt="The interactive page of Lujiazui with the river and boats"><br><sub>The page: baked light, river traffic</sub></td>
+  </tr>
+</table>
+</div>
+
+<p align="center">
+  <a href="https://bishrulhaq.com/demos/oriental-pearl-3d.html"><b>Open the live page</b></a> &nbsp;·&nbsp; the stills, the film and the run steps: <a href="examples/oriental-pearl"><b>examples/oriental-pearl</b></a>
 </p>
 
 ## What you need

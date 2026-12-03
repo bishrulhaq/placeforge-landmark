@@ -371,7 +371,7 @@ class Life:
     def export(self):
         """Everything the Three.js viewer needs to replay the same life: light meshes and the motion's numbers."""
         d = {"poses": POSES, "protos": [], "people": [], "heli": None}
-        tgt = {"car": 1100, "van": 1300, "bus": 2200, "loco": 2600, "coach": 2200}
+        tgt = {"car": 1100, "van": 1300, "bus": 2200, "loco": 2600, "coach": 2200, "boat": 3200}
         for me, role in zip(self.protos, self.roles):
             d["protos"].append({"role": role, "soup": soup(me, tgt.get(role, 1200))})
         for poses in self.people:
@@ -439,6 +439,12 @@ def build(mp, rng, H=60.0):
                         pf.add_emission(m, (1.0, 0.9, 0.7), 6.0)
                     elif "taillight" in nm or "tail_l" in nm:
                         pf.add_emission(m, (1.0, 0.08, 0.04), 2.5)
+        for me, role in zip(L_.protos, L_.roles):           # boats: cabins lit, decks outlined
+            if role == "boat":
+                for m in me.materials:
+                    if m and "window" in m.name.lower() and m.name not in seen:
+                        seen.add(m.name)
+                        pf.add_emission(m, (1.0, 0.82, 0.55), 4.0)
     side = -1.0 if cfg("region.drive", "right") == "right" else 1.0       # offset to the left of travel is positive
     cars = by_role.get("car", []) + by_role.get("van", [])
     if cars and kv > 0:
@@ -489,6 +495,27 @@ def build(mp, rng, H=60.0):
                 o = bpy.data.objects.new("ll_car", ld)
                 lc.objects.link(o)
                 L_.lamps_live.append((o, ci))
+    boats, blanes = by_role.get("boat", []), cfg("life.boat_lanes", []) or []
+    kb = float(cfg("life.boats", 0.5))
+    if boats and blanes and kb > 0:              # river traffic: hand-drawn centre lines (place.json life.boat_lanes)
+        nb0 = len(L_.cars)
+        draft = float(cfg("life.boat_draft", 1.6))
+        for path in blanes:
+            path = [tuple(map(float, q)) for q in path]
+            Lb = city.length(path)
+            for pth, off in ((path, side * 70.0), (path, side * 150.0), (path[::-1], side * 70.0), (path[::-1], side * 150.0)):
+                li = len(L_.lanes)
+                L_.lanes.append((pth, Lb))
+                v = rng.uniform(2.5, 5.0)
+                s = rng.uniform(0, 300)
+                while s < Lb:
+                    if rng.random() < kb:
+                        pi = rng.choice(boats)
+                        o = bpy.data.objects.new("life_boat", L_.protos[pi])
+                        coll.objects.link(o)
+                        L_.cars.append([o, pi, li, s, v, off + rng.uniform(-15, 15), 0.10 - draft])
+                    s += rng.uniform(260, 620)
+        pf.log("life: %d boats on %d river lane(s)" % (len(L_.cars) - nb0, len(blanes)))
     if L_.people and kp > 0:
         near = min(mp.R, 600.0)
         paths = [(r["p"], 0.0) for r in mp.roads if r["foot"] and city.length(r["p"]) > 25]

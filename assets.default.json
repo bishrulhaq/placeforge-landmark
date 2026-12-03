@@ -125,6 +125,26 @@
    "author": "Grab3D",
    "licence": "CC0 1.0",
    "page": "https://grab3d.com/models/vehicles/helicopter/"
+  },
+  "ferry": {
+   "role": "boat",
+   "file": "ferry.glb",
+   "url": "https://grab3d.com/dl/ferry/ferry.glb",
+   "yaw": 90,
+   "length": 45.0,
+   "author": "Grab3D",
+   "licence": "CC0 1.0",
+   "page": "https://grab3d.com/models/vehicles/ferry/"
+  },
+  "cargo_ship": {
+   "role": "boat",
+   "file": "cargo-ship.glb",
+   "url": "https://grab3d.com/dl/cargo-ship/cargo-ship.glb",
+   "yaw": 90,
+   "length": 50.0,
+   "author": "Grab3D",
+   "licence": "CC0 1.0",
+   "page": "https://grab3d.com/models/vehicles/cargo-ship/"
   }
  },
  "textures": [
