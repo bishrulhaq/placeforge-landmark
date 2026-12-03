@@ -261,7 +261,7 @@ def main():
         refs, n = os.path.join(proj, "refs"), 0
         os.makedirs(os.path.join(refs, "_rejected"), exist_ok=True)
         for f in sorted(os.listdir(refs)):
-            if any(f.startswith(k.strip()) for k in opt("--drop").split(",") if k.strip()) and os.path.isfile(os.path.join(refs, f)):
+            if any(f == k.strip() or f.startswith(k.strip() + "_") or f.startswith(k.strip() + ".") for k in opt("--drop").split(",") if k.strip()) and os.path.isfile(os.path.join(refs, f)):
                 os.replace(os.path.join(refs, f), os.path.join(refs, "_rejected", f))
                 n += 1
         print("set aside %d photo(s) in refs/_rejected/ (pf refs skips them)" % n)

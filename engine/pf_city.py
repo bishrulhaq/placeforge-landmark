@@ -1171,6 +1171,15 @@ def palm(rng, x, y, k=1.0):
     return (x, y, 0.0, k * rng.choice((rng.uniform(0.8, 1.05), rng.uniform(0.95, 1.3), rng.uniform(1.1, 1.45))), 3, rng.uniform(0, 6.283))
 
 
+def street_tree(rng, x, y, k=1.0):
+    """The tree planted in rows along boulevards, medians and the waterfront: `region.street_tree` (a KINDS name;
+    default palm, as in the Gulf; Shanghai: broad, its plane trees)."""
+    kind = str(cfg("region.street_tree", "palm"))
+    if kind == "palm":
+        return palm(rng, x, y, k)
+    return (x, y, 0.0, k * rng.uniform(0.85, 1.2), KINDS.index(kind) if kind in KINDS else 0, rng.uniform(0, 6.283))
+
+
 def hedge(bm, pts, hw, h, mat, rng):
     """A clipped hedge along a polyline: a flat top and two faces, height and width wandering a little."""
     for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
@@ -1295,7 +1304,7 @@ def greenery(mp, trees, rng):
             x, y, _ = walk(pts, s)
             s += rng.uniform(9.0, 12.5)
             if ok(x, y, 0.2) and gap > 2.4 and rng.random() < 0.85 * min(1.0, tk + 0.3):
-                trees.append(palm(rng, x, y, 0.95))
+                trees.append(street_tree(rng, x, y, 0.95))
         nm += 1
     # date palms in rows along boulevards, both sides
     nr = 0
@@ -1311,7 +1320,7 @@ def greenery(mp, trees, rng):
                 off = r["w"] / 2 + 3.4
                 tx, ty = x - math.sin(a) * off * side, y + math.cos(a) * off * side
                 if ok(tx, ty, 1.0) and rng.random() < 0.75 * min(1.0, tk + 0.3):
-                    trees.append(palm(rng, tx, ty))
+                    trees.append(street_tree(rng, tx, ty))
                     nr += 1
     # the lake promenade: palms a few metres back from the water's edge
     nl = 0
@@ -1332,13 +1341,13 @@ def greenery(mp, trees, rng):
                 x, y = x0 + (x1 - x0) * s / L + nx * 6.0, y0 + (y1 - y0) * s / L + ny * 6.0
                 s += rng.uniform(9.0, 13.0)
                 if ok(x, y, 1.2) and not mp.in_water(x + nx * 2, y + ny * 2) and rng.random() < 0.8:
-                    trees.append(palm(rng, x, y, 1.05))
+                    trees.append(street_tree(rng, x, y, 1.05))
                     nl += 1
     if len(bm.faces):
         pf.mesh_obj("grass_hedges", bm, [hedge_mat, lawn_mat], smooth=False)
     else:
         bm.free()
-    pf.log("greenery: %d hedge runs, %d shrubs, %d medians, %d boulevard palms, %d lake palms" % (nh, nb, nm, nr, nl))
+    pf.log("greenery: %d hedge runs, %d shrubs, %d medians, %d boulevard trees, %d waterfront trees" % (nh, nb, nm, nr, nl))
 
 
 def tree_protos():

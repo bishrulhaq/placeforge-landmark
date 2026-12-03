@@ -33,7 +33,7 @@ Positions are metres east, north, up from the pin. Bearings are compass degrees 
 | `region.pitched_share` | Share of small buildings with pitched roofs. `region.glass_share`: tall buildings as curtain wall |
 | `region.roof_tanks` | 0 to 1: rooftop water tanks (South Asia, Mediterranean, Latin America) |
 | `region.weathering` | 0 clean, 1 monsoon streaks and patchy roofs |
-| `region.trees` | Mix of `broad`, `round`, `tall`, `palm`, `conifer`. `region.tree_density`: multiplier |
+| `region.trees` | Mix of `broad`, `round`, `tall`, `palm`, `conifer`. `region.tree_density`: multiplier. `region.street_tree`: the kind planted in rows along boulevards, medians and the waterfront (default `palm`) |
 | `region.ground` | `[dark, light]`: bare land, when the default earth and worn grass is wrong (desert cities: sand) |
 | `region.water`, `region.sea` | Body colours. `region.shore`: `soft` or `wall`. `region.wind_bearing` |
 | `neighbours` | A list of overrides for single mapped buildings: `{"match": "part of its name"}` or `{"at": [x, y], "r": 0}`, optionally `"part": true` or `false` (only a mapped 3D part, or only an outline, when both carry the name), then any of `height_m`, `walls` and `roof` (linear RGB), `glass` (0 or 1), `drop` (true: `neighbours.py` models it by hand). `pf neighbours P` lists the candidates |

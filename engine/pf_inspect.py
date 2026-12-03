@@ -140,9 +140,12 @@ def is_cantilever(o, group):
     return any(c.lower() in group.lower() or c.lower() in o.name.lower() for c in (cfg("inspect.cantilever") or []))
 
 
+LANDMARK_NAMES = set()     # objects landmark.py made (pf.LANDMARK), whatever their prefix
+
+
 def group_of(oname, centroid, footprints):
     base = re.sub(r"^(nb|bk)_", "", oname)
-    if oname.startswith("bk_"):
+    if oname.startswith("bk_") or oname in LANDMARK_NAMES:
         return cfg("name") or "Landmark"
     if FOOTPRINT_OBJ.search(oname):
         best, ba = None, 1e18
@@ -333,6 +336,7 @@ def run(mp=None, audited=None, outdir=None):
     only = [s.strip().lower() for s in (arg("only") or "").split(",") if s.strip()]
     blocks = float(arg("blocks", 0) or 0)
     audited = audited or {o.name for o in list(getattr(pf, "LANDMARK", [])) + list(getattr(pf, "NEIGHBOURS", [])) if not SKIP.match(o.name)}
+    LANDMARK_NAMES.update(o.name for o in getattr(pf, "LANDMARK", []))
     if blocks:
         audited.add("city")
     S = Scene(audited)
