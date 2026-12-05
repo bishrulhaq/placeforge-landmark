@@ -31,7 +31,7 @@
   <a href="examples/lotus-tower/media/lotus_tower_film.mp4"><img src="examples/lotus-tower/media/preview.gif" width="900" alt="The Lotus Tower, Colombo, rebuilt in 3D: day, close-up, aerial, sunset and night"></a>
 </p>
 
-<p align="center"><sub>The Lotus Tower, Colombo, rebuilt from a few photos, a map pin and a 900 m radius. Not a photograph. Click for the 50-second film with sound.</sub></p>
+<p align="center"><sub>The Lotus Tower, Colombo, rebuilt from a few photos, a map pin and a 900 m radius. Every frame is a Blender render. Click for the 50-second film with sound.</sub></p>
 
 <p align="center">
   <a href="https://x.com/bishrulhaq/status/2126147732389957939">
@@ -102,16 +102,15 @@ or on any render command. The web page has a **Look** switch and a **Save image*
 | **Oriental Pearl** | <img src="examples/oriental-pearl/media/style_diorama.jpg" width="420" alt="Lujiazui as a miniature diorama"> | <img src="examples/oriental-pearl/media/style_watercolour.jpg" width="420" alt="Lujiazui as a watercolour painting"> |
 | **Eiffel Tower** | <img src="examples/eiffel-tower/media/style_diorama.jpg" width="420" alt="Paris as a miniature diorama"> | <img src="examples/eiffel-tower/media/style_watercolour.jpg" width="420" alt="Paris as a watercolour painting"> |
 
-- **Photo** (default): physically based light, matched to your reference photo.
-- **Diorama**: a miniature model city. Clean walls, saturated colour, soft sun, round puffy trees, teal water and a
-  tilt-shift blur that fades out at street level.
-- **Watercolour**: a painted sketch. Brush patches, wandering wet edges, pigment along the edges, uneven washes,
-  paper grain and a ragged paper border.
+Photo, the default, uses physically based light and is matched to your reference photo. Diorama turns the place
+into a model city on a table: clean walls, saturated colour, a soft sun, round puffy trees, teal water and a
+tilt-shift blur that fades out at street level. Watercolour paints it as a sketch, with brush patches, wet edges
+that wander, pigment along the edges, uneven washes, paper grain and a ragged paper border.
 
 Cars, buses, trains, boats, people and the helicopter follow the look too: toy plastic in the diorama, matte paint
 in the watercolour. The images above are from the web page (`#view&style=diorama`); Cycles renders the same styles.
 
-## The loop that makes it real
+## The render and compare loop
 
 <p align="center">
   <img src="examples/lotus-tower/media/loop_progress.jpg" width="900" alt="Four renders of the same view, from loop 1 to loop 22, each with what changed and its difference from the reference photo">
@@ -252,7 +251,7 @@ pf web lotus            # open lotus/web/index.html, then try Look: diorama
 The Burj Khalifa works the same way with `place.json`, `landmark.py` and `neighbours.py` from
 `examples/burj-khalifa` (pin 25.1972198, 55.2741563, radius 1000, height 829.8).
 
-## Honest limits
+## Limits
 
 - The ground is flat unless you fetch its heights with `pf terrain` (IGN RGE ALTI in France, coarser open terrain tiles elsewhere).
 - Flyovers and tunnels are drawn at grade. Bridges over water get a deck.
@@ -260,7 +259,7 @@ The Burj Khalifa works the same way with `place.json`, `landmark.py` and `neighb
 - Claude models the landmark from your photos. Its quality depends on the photos (close-ups matter most) and on
   how many loops you let it run.
 - Traffic follows lanes without junction rules; people only walk.
-- The diorama and watercolour looks are finishes on the same 3D models, not hand-painted art. The watercolour
+- The diorama and watercolour looks are filters and material changes on the same 3D models. The watercolour
   page is heavier to draw than the others.
 
 ## Credits and licences
