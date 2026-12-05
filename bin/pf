@@ -7,6 +7,7 @@
   pf map <project> [--api] [--reuse]        real map data inside the radius -> map/osm.json + map/preview.png
   pf photos <project> [--query Q] [--max N] [--browser]     find reference photos when the user gave none:
                                             licensed sources first; --browser adds a web image search (opt-in)
+  pf terrain <project> [--source auto|ign|terrarium]    ground heights -> map/terrain.json (hilly places; IGN in France)
   pf neighbours <project> [--top 25]        the notable buildings round the pin, most prominent first -> map/neighbours.md
   pf refs <project>                         contact sheet of the photos + the target with a pixel grid (for measuring)
   pf sun <project> --when "2021-03-14 15:30" --tz 5.5 [--write day|sunset]
@@ -375,7 +376,7 @@ def stage(proj):
     os.makedirs(os.path.join(dst, "map"))
     for f in glob.glob(os.path.join(proj, "*.json")) + glob.glob(os.path.join(proj, "*.py")):
         shutil.copy2(f, dst)
-    for rel in ("map/osm.json", "film/shots.json", "assets/assets.json"):
+    for rel in ("map/osm.json", "map/terrain.json", "map/osm_raw.json", "film/shots.json", "assets/assets.json"):
         if os.path.exists(os.path.join(proj, rel)):
             os.makedirs(os.path.dirname(os.path.join(dst, rel)), exist_ok=True)
             shutil.copy2(os.path.join(proj, rel), os.path.join(dst, rel))
@@ -908,6 +909,14 @@ def cmd_assets(args):
     for t in A.get("textures", []):
         for k in ("diff", "rough"):
             jobs.append(("tex/%s_%s_1k.jpg" % (t, k), "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/%s/%s_%s_1k.jpg" % (t, t, k)))
+    # wall surfaces for the building shader: place.json region.facades, else the engine's default set (2K colour + height)
+    try:
+        fac = json.load(open(os.path.join(proj, "place.json"))).get("region", {}).get("facades")
+    except Exception:
+        fac = None
+    for f in fac or [["concrete_wall_008"], ["sandstone_blocks_08"], ["red_brick_03"]]:
+        for k in ("diff", "disp"):
+            jobs.append(("tex/%s_%s_2k.jpg" % (f[0], k), "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/%s/%s_%s_2k.jpg" % (f[0], f[0], k)))
     if remote:
         remote_sync(proj)
         sh = "cd $HOME/pf/proj/%s/assets && mkdir -p models tex; " % slug(proj)
@@ -997,7 +1006,12 @@ def cmd_map(args):
     sys.exit(subprocess.run([sys.executable, os.path.join(TOOLS, "osm_fetch.py"), proj] + args).returncode)
 
 
-CMDS = {"neighbours": cmd_neighbours, "photos": cmd_photos, "doctor": cmd_doctor, "locate": cmd_locate, "init": cmd_init, "map": cmd_map, "refs": cmd_refs, "sun": cmd_sun,
+def cmd_terrain(args):
+    proj = project(args)
+    sys.exit(subprocess.run([sys.executable, os.path.join(TOOLS, "terrain_fetch.py"), proj] + args).returncode)
+
+
+CMDS = {"terrain": cmd_terrain, "neighbours": cmd_neighbours, "photos": cmd_photos, "doctor": cmd_doctor, "locate": cmd_locate, "init": cmd_init, "map": cmd_map, "refs": cmd_refs, "sun": cmd_sun,
         "camera": cmd_camera, "assets": cmd_assets, "build": cmd_build, "render": cmd_render, "compare": cmd_compare,
         "log": cmd_log, "film": cmd_film, "web": cmd_web, "shot": cmd_shot, "bake": cmd_bake, "inspect": cmd_inspect, "gpu": cmd_gpu}
 

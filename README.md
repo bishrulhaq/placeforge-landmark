@@ -17,6 +17,8 @@
   <a href="examples/burj-khalifa"><b>Burj Khalifa example</b></a>
   &nbsp;·&nbsp;
   <a href="examples/oriental-pearl"><b>Oriental Pearl Tower example</b></a>
+  &nbsp;·&nbsp;
+  <a href="examples/eiffel-tower"><b>Eiffel Tower example</b></a>
 </p>
 
 <p align="center">
@@ -145,6 +147,26 @@ the skill reads before the next place.
   <a href="https://bishrulhaq.com/demos/oriental-pearl-3d.html"><b>Open the live page</b></a> &nbsp;·&nbsp; the stills, the film and the run steps: <a href="examples/oriental-pearl"><b>examples/oriental-pearl</b></a>
 </p>
 
+## Gallery: the Eiffel Tower
+
+<p align="center">
+  <a href="examples/eiffel-tower/media/eiffel_tower_film.mp4"><img src="examples/eiffel-tower/media/film_sunset.jpg" width="900" alt="The Eiffel Tower lit by a low sun over the roofs of Paris, seen from the Trocadero, rendered in Blender Cycles"></a>
+</p>
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="examples/eiffel-tower/media/film_legs.jpg" alt="Looking up from under the tower through the first floor"><br><sub>32,263 lattice bars, seen from under the tower</sub></td>
+    <td align="center" width="33%"><img src="examples/eiffel-tower/media/film_top.jpg" alt="The Champ de Mars and the Seine from straight above"><br><sub>Real ground heights from <code>pf terrain</code> (IGN)</sub></td>
+    <td align="center" width="33%"><img src="examples/eiffel-tower/media/film_night.jpg" alt="The tower glowing gold at night with the sparkle and the beacon"><br><sub>Night: the sparkle and the turning beacon</sub></td>
+  </tr>
+</table>
+</div>
+
+<p align="center">
+  <a href="examples/eiffel-tower/media/eiffel_tower_film.mp4"><b>Watch the film</b></a> &nbsp;·&nbsp; the frames, the files and the run steps: <a href="examples/eiffel-tower"><b>examples/eiffel-tower</b></a>
+</p>
+
 ## What you need
 
 - [Claude Code](https://claude.com/claude-code)
@@ -177,6 +199,7 @@ the steps below.
 | Start a project | `pf init P --lat .. --lon .. --radius 900 --photos DIR` | `place.json`, `.env`, `landmark.py` |
 | No photos? | `pf photos P` | Licensed photos near the pin and by name (Wikimedia Commons, Wikidata, Openverse), with credits. Opt-in `--browser` adds a web image search for references |
 | Real map | `pf map P` | Streets, footprints, heights, water, coast, railways, parks, trees inside the radius |
+| Ground heights | `pf terrain P` | A 5 m grid of real ground heights over the radius (IGN in France, open terrain tiles elsewhere): streets, water, trees and buildings follow it |
 | Read the photos | `pf refs P` | Contact sheet and a pixel grid on the target photo |
 | Match the camera | `pf camera P --horizon .. --base-row .. --top-row ..` | Camera distance, height, lens and compass from one photo |
 | Model the landmark | edit `P/landmark.py` | The one hand-made part, measured from the photos |
@@ -214,7 +237,7 @@ The Burj Khalifa works the same way with three files: `place.json`, `landmark.py
 
 ## Honest limits
 
-- The ground is flat; hilly sites need terrain, which is not built yet.
+- The ground is flat unless you fetch its heights with `pf terrain` (IGN RGE ALTI in France, open terrain tiles elsewhere, which are coarser).
 - Flyovers and tunnels are drawn at grade. Bridges over water get a deck.
 - Beyond the detailed radius the city is generated, not mapped building by building.
 - The landmark is modelled by Claude from your photos. Its quality depends on the photos (close-ups matter most)

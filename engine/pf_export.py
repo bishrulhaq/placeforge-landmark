@@ -95,10 +95,21 @@ def export(mp, B, trees, H, life=None):
     put("polys", pv, 9)
     put("trees", [v for t in trees for v in (t[0], t[1], t[3], t[4], t[5])], 5)
     put("lamps", [v for t in getattr(mp, "lamps", []) for v in (t[0], t[1], t[5])], 3)
+    terr = None
+    if pf.TERRAIN:                      # the dry ground field for the page: trees, lamps, cars and people stand on it
+        terr = {"scale": pf.TERRAIN["scale"]}
+        for k in ("fine", "coarse"):
+            g = pf.TERRAIN.get(k)
+            if g:
+                put("terrain_" + k, [float(v) for v in g["dry"].ravel()], 1)
+                terr[k] = {"x0": g["x0"], "y0": g["y0"], "step": g["step"], "nx": g["nx"], "ny": g["ny"], "chunk": "terrain_" + k}
+        gg = pf.TERRAIN.get("coarse") or pf.TERRAIN.get("fine")
+        import numpy as np
+        terr["edge"] = float(np.median(np.concatenate([gg["z"][0], gg["z"][-1], gg["z"][:, 0], gg["z"][:, -1]]))) * pf.TERRAIN["scale"]
     dg = bpy.context.evaluated_depsgraph_get()
     meshes = []
     for o in bpy.context.scene.objects:
-        if o.type != "MESH" or o.name in SKIP or o.name.startswith(("ll", "life_", "pf_tmp")) or not o.visible_get():
+        if o.type != "MESH" or (o.name in SKIP and not (o.name == "ground" and pf.TERRAIN)) or o.name.startswith(("ll", "life_", "pf_tmp")) or not o.visible_get():
             continue
         panelled = lambda m: bool(m) and "pf_panels" in m
         baked = bool(bk) and o.name in bk.skip_mesh     # baked: pf_bake.attach writes it with its light, except panelled
@@ -160,7 +171,7 @@ def export(mp, B, trees, H, life=None):
             "sun": {"elevation": cfg("time.day.sun_elevation"), "bearing": cfg("time.day.sun_bearing"),
                     "sunset_bearing": cfg("time.sunset.sun_bearing")},
             "water": cfg("region.water"), "sea": cfg("region.sea"), "ground": cfg("region.ground", None), "chunks": chunks, "meshes": meshes,
-            "tree_kinds": ["broad", "round", "tall", "palm", "conifer"], "life": lf,
+            "tree_kinds": ["broad", "round", "tall", "palm", "conifer"], "life": lf, "terrain": terr,
             "jets": [[round(float(v), 2) for v in (x, y, z, h, ph, 1.0 if burst else 0.0)] for _, x, y, z, h, ph, burst in pf.JETS]}
     if bk:
         pf_bake.attach(bk, buf, meta, mat_info)

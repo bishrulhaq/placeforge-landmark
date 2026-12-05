@@ -253,6 +253,9 @@ def sun_lamp():
     l = bpy.data.lights.new("sun", "SUN")
     l.energy = float(arg("sunk", pf.by_tod("look.sun_strength", 6.0)))
     l.color = {"day": (1.0, 0.92, 0.80), "sunset": (1.0, 0.48, 0.18), "night": (0.55, 0.66, 1.0)}[t]
+    sc_ = pf.by_tod("look.sun_color", None)          # a low sun is warmer than the default day colour: [r, g, b]
+    if isinstance(sc_, (list, tuple)) and len(sc_) == 3:
+        l.color = tuple(float(c) for c in sc_)
     l.angle = math.radians(0.6)
     o = pf.link_obj(bpy.data.objects.new("sun", l))
     o.rotation_euler = (-pf.sun_dir()).to_track_quat("-Z", "Y").to_euler()
@@ -467,6 +470,57 @@ def grade(sc):
 GLASS_TINTS = [(0.42, 0.56, 0.72), (0.30, 0.48, 0.50), (0.62, 0.66, 0.70), (0.20, 0.26, 0.32), (0.50, 0.40, 0.26), (0.36, 0.52, 0.66)]
 
 
+def _mean_lum(img):
+    """Mean luminance of a texture, read from a small copy (so the detail map averages to 1 over the facade)."""
+    try:
+        import numpy as np
+        im = img.copy()
+        im.scale(64, 64)
+        px = np.empty(64 * 64 * 4, dtype=np.float32)
+        im.pixels.foreach_get(px)
+        bpy.data.images.remove(im)
+        px = px.reshape(-1, 4)
+        return float(max(1e-3, (px[:, :3] @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)).mean()))
+    except Exception:
+        return 0.5
+
+
+def facade_maps(nt, hc, pz, rnd):
+    """Photographed wall surfaces laid on every facade in its own plane (across the facade, up the wall), one per
+    building picked by weight from region.facades. Returns (detail multiplier about 1, relief height) or (None, None)
+    when no texture is on disk (pf assets fetches them)."""
+    have = []
+    for f in cfg("region.facades", []) or []:
+        d = pf.tex_path(f[0], "diff", "2k")
+        if d:
+            have.append((d, pf.tex_path(f[0], "disp", "2k"), float(f[1]) if len(f) > 1 else 3.0, float(f[2]) if len(f) > 2 else 1.0))
+    if not have:
+        return None, None
+    tot = sum(h[3] for h in have)
+    sel = M(nt, "FRACT", M(nt, "MULTIPLY", rnd, 17.31))
+    k = float(cfg("region.facade_strength", 0.8))
+    det, hgt, acc = None, None, 0.0
+    for dp, hp, size, w in have:
+        lo, acc = acc, acc + w / tot
+        m_ = M(nt, "MULTIPLY", M(nt, "GREATER_THAN", sel, lo - 1e-4), M(nt, "LESS_THAN", sel, acc + (1e-4 if acc > 0.999 else 0.0)))
+        vec = comb(nt, M(nt, "DIVIDE", hc, size), M(nt, "DIVIDE", pz, size), M(nt, "MULTIPLY", rnd, 7.0))
+        im = nt.nodes.new("ShaderNodeTexImage")
+        im.image = bpy.data.images.load(dp, check_existing=True)
+        nt.links.new(vec, im.inputs["Vector"])
+        lum = nd(nt, "ShaderNodeRGBToBW", {"Color": im.outputs["Color"]}).outputs[0]
+        rel = M(nt, "MINIMUM", M(nt, "MAXIMUM", M(nt, "DIVIDE", lum, _mean_lum(im.image)), 0.45), 1.6)
+        d_ = M(nt, "MULTIPLY", m_, M(nt, "ADD", 1.0, M(nt, "MULTIPLY", M(nt, "SUBTRACT", rel, 1.0), k)))
+        det = d_ if det is None else M(nt, "ADD", det, d_)
+        if hp:
+            hi = nt.nodes.new("ShaderNodeTexImage")
+            hi.image = bpy.data.images.load(hp, check_existing=True)
+            hi.image.colorspace_settings.name = "Non-Color"
+            nt.links.new(vec, hi.inputs["Vector"])
+            h_ = M(nt, "MULTIPLY", m_, hi.outputs["Color"])
+            hgt = h_ if hgt is None else M(nt, "ADD", hgt, h_)
+    return det, hgt
+
+
 def mat_buildings():
     """Every ordinary building is one mesh with face attributes: col (wall or roof colour), roof (1 on roofs),
     glass (curtain wall), rnd (per building; below 0.05 = shed without windows). The shader draws floors, window
@@ -520,6 +574,16 @@ def mat_buildings():
     shade = M(nt, "ADD", M(nt, "MULTIPLY", M(nt, "MULTIPLY", dirt, ground_dirt), sill), M(nt, "MULTIPLY", slab, 0.18))
     under = M(nt, "MULTIPLY", M(nt, "MULTIPLY", wh, M(nt, "LESS_THAN", fz, 0.30)), M(nt, "MULTIPLY", above, has_win))
     shade = M(nt, "MULTIPLY", shade, M(nt, "SUBTRACT", 1.0, M(nt, "MULTIPLY", under, maprange(nt, fz, 0.0, 0.3, 0.05, 0.35 * wk))))
+    fdet, fhgt = facade_maps(nt, hc, pz, rnd)
+    if fdet is not None:                                         # photographed stone, concrete or brick over the colour
+        shade = M(nt, "MULTIPLY", shade, M(nt, "ADD", 1.0, M(nt, "MULTIPLY", M(nt, "MULTIPLY", wall, not_roof), M(nt, "SUBTRACT", fdet, 1.0))))
+    gk = float(cfg("region.grime", 0.5))
+    if gk > 0:                                                   # contact grime: dark where surfaces meet (wall foot,
+        ao = nd(nt, "ShaderNodeAmbientOcclusion", samples=4)      # parapet corners, setbacks), the clean-CG giveaway
+        ao.inputs["Distance"].default_value = 1.6
+        grime = maprange(nt, ao.outputs["AO"], 0.15, 1.0, 1.0 - 0.55 * gk, 1.0)
+        shade = M(nt, "MULTIPLY", shade, grime)
+        patch = M(nt, "MULTIPLY", patch, grime)
     wc = mix(nt, 1.0, col, shade, "MULTIPLY")
     wc = mix(nt, M(nt, "MULTIPLY", frame, 0.75), wc, (0.80, 0.79, 0.75, 1))
     rc = mix(nt, 1.0, col, patch, "MULTIPLY")
@@ -533,7 +597,13 @@ def mat_buildings():
     door = M(nt, "MULTIPLY", M(nt, "MULTIPLY", M(nt, "GREATER_THAN", dfr, 0.42), M(nt, "LESS_THAN", dfr, 0.60)),
              M(nt, "MULTIPLY", M(nt, "LESS_THAN", pz, 4.6), M(nt, "MULTIPLY", wall, M(nt, "MULTIPLY", shed, not_roof))))
     base = mix(nt, door, base, (0.06, 0.07, 0.08, 1))
-    wallb = principled(nt, base, 0.85)
+    wnorm = None
+    if fhgt is not None:
+        bmp = nd(nt, "ShaderNodeBump", {"Distance": 0.02})
+        put(nt, bmp.inputs["Strength"], M(nt, "MULTIPLY", M(nt, "MULTIPLY", wall, not_roof), 0.6))
+        nt.links.new(fhgt, bmp.inputs["Height"])
+        wnorm = bmp.outputs[0]
+    wallb = principled(nt, base, 0.85, normal=wnorm)
     wn = nd(nt, "ShaderNodeTexWhiteNoise", noise_dimensions="3D")
     cell = comb(nt, M(nt, "FLOOR", M(nt, "DIVIDE", hc, 3.4)), M(nt, "FLOOR", M(nt, "DIVIDE", pz, FL)), M(nt, "MULTIPLY", rnd, 97.0))
     nt.links.new(cell, wn.inputs["Vector"])

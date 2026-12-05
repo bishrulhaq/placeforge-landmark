@@ -5,6 +5,7 @@ turned into geometry. Mapped things are drawn as mapped; the generator only fill
 Data (c) OpenStreetMap contributors, ODbL.
 """
 import bpy, bmesh, json, math, os, random
+import numpy as np
 from mathutils import Vector, Matrix, noise
 from mathutils.geometry import tessellate_polygon
 import pf_core as pf
@@ -436,6 +437,23 @@ class Blocks:
         self.tops = []            # (x, y, reach, top z) of every building: what a flight path must clear
         self.rider = False        # True while roof equipment, parapets and crowns are added: they are checked to stand on something
         self.sup, self.rid = {}, []
+        self.dz, self.dz_box = 0.0, None   # terrain: the ground under the current building, and its bounds
+
+    def _ground(self, P, z0):
+        """Terrain offset for a box or footprint. A part standing on the ground (z0 about 0) starts a building: its
+        walls start at the lowest ground under it. Anything higher (setbacks, crowns, roof gear, parapets) stays on
+        the building it belongs to, unless it is outside that building's bounds (a part of another building)."""
+        if not pf.TERRAIN:
+            return 0.0
+        cx, cy = sum(q[0] for q in P) / len(P), sum(q[1] for q in P) / len(P)
+        bb = self.dz_box
+        inb = bb and bb[0] - 1 <= cx <= bb[2] + 1 and bb[1] - 1 <= cy <= bb[3] + 1
+        if (z0 < 0.5 and not self.rider) or not inb:
+            self.dz = pf.gz_min(P)
+            xs, ys = [q[0] for q in P], [q[1] for q in P]
+            if not self.rider:              # a building, or a part of one in the air: its riders follow it
+                self.dz_box = (min(xs), min(ys), max(xs), max(ys))
+        return self.dz
 
     def _note(self, P, z0, h, flat):
         """Self-check bookkeeping: every flat top is a support; every rider must stand on one at its own base height."""
@@ -478,10 +496,11 @@ class Blocks:
         self.rnd.append(rnd)
 
     def box(self, cx, cy, w, d, h, rot, wall, roofc, glass=0.0, rnd=0.5, z0=0.0, pitch=0.0, top=True):
-        self.params.append((cx, cy, z0, w, d, h, rot, pitch, 1.0 if top else 0.0, *wall, *roofc, glass, rnd))
-        self.tops.append((cx, cy, 0.5 * math.hypot(w, d), z0 + h))
         c, s = math.cos(rot), math.sin(rot)
         P = [(cx + x * c - y * s, cy + x * s + y * c) for x, y in ((-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2))]
+        z0 = z0 + self._ground(P, z0)
+        self.params.append((cx, cy, z0, w, d, h, rot, pitch, 1.0 if top else 0.0, *wall, *roofc, glass, rnd))
+        self.tops.append((cx, cy, 0.5 * math.hypot(w, d), z0 + h))
         self._note(P, z0, h, pitch <= 0 and top)
         b = len(self.v)
         self.v += [(x, y, z0) for x, y in P] + [(x, y, z0 + h) for x, y in P]
@@ -507,6 +526,7 @@ class Blocks:
 
     def poly(self, pts, h, wall, roofc, glass=0.0, rnd=0.5, z0=0.0):
         """A footprint (counter-clockwise) extruded to a flat roof."""
+        z0 = z0 + self._ground(pts, z0)
         mx, my = sum(q[0] for q in pts) / len(pts), sum(q[1] for q in pts) / len(pts)
         self.tops.append((mx, my, max(math.hypot(q[0] - mx, q[1] - my) for q in pts), z0 + h))
         self._note(pts, z0, h, True)
@@ -969,6 +989,7 @@ def osm_buildings(mp, B, rng):
     for nb in rules:
         if id(nb) not in used:
             pf.log("neighbours: no mapped building matches", nb.get("match") or nb.get("at"), "(see: pf neighbours)")
+            pf.check(False, "neighbours: no mapped building matches %r (see: pf neighbours)" % (nb.get("match") or nb.get("at")))
     return n
 
 
@@ -1051,7 +1072,10 @@ def far_city(mp, B, trees, rng):
         # (where the towers stand, where the low houses are, where there is nothing) is what a generated ring cannot give.
         gshare = float(cfg("region.glass_share", 0.5))
         lim = mp.FR ** 2
+        drops = [tuple(map(float, q)) for q in (cfg("far.drop", []) or [])]     # [x, y, r]: modelled in neighbours.py
         for fb in mp.far_buildings:
+            if drops and any((fb[0] - a) ** 2 + (fb[1] - b_) ** 2 < r_ * r_ for a, b_, r_ in drops):
+                continue
             x, y, w, d, rot, h, lv = fb[:7]
             if x * x + y * y > lim or mp.bld_dist(x, y) < 8.0:
                 continue
@@ -1136,6 +1160,12 @@ def tree_at(rng, x, y, k=1.0):
     return (x, y, 0.0, k * (rng.uniform(1.3, 1.65) if u < 0.1 else rng.uniform(0.5, 0.7) if u < 0.28 else rng.uniform(0.8, 1.25)), kind, rng.uniform(0, 6.283))
 
 
+def mapped_here(mp, a):
+    """How many mapped single trees stand inside an area."""
+    bb = a["bb"]
+    return sum(1 for x, y in mp.trees if bb[0] <= x <= bb[2] and bb[1] <= y <= bb[3] and inside(a["p"], x, y))
+
+
 def place_trees(mp, rng):
     """Mapped trees first, then woods, parks and street trees where the map says there is green."""
     tk = float(cfg("region.tree_density", 1.0))
@@ -1146,6 +1176,8 @@ def place_trees(mp, rng):
             continue
         bb = a["bb"]
         n = min(5000, int((bb[2] - bb[0]) * (bb[3] - bb[1]) / per[a["k"]] * tk))
+        if mapped_here(mp, a) >= 0.25 * abs(area(a["p"])) / per[a["k"]]:
+            continue                    # the mapper has drawn this park's trees one by one: they are where they are
         for _ in range(n):
             x, y = rng.uniform(bb[0], bb[2]), rng.uniform(bb[1], bb[3])
             if x * x + y * y < (mp.R * 1.05) ** 2 and inside(a["p"], x, y) and mp.free(x, y, 1.5):
@@ -1350,43 +1382,125 @@ def greenery(mp, trees, rng):
     pf.log("greenery: %d hedge runs, %d shrubs, %d medians, %d boulevard trees, %d waterfront trees" % (nh, nb, nm, nr, nl))
 
 
+# Broadleaf crowns, grown as branches: trunk, limbs, twigs, leaf sprays on the twigs and small leaf masses inside
+# for body. Sizes are the proto's (the scatter scales each tree 0.5 to 1.65). trunk = clear stem height, h = total
+# height, w = crown width, angle = how far limbs lean out (degrees), depth = branching orders, kids = per branch.
+BROAD = dict(trunk=3.0, r=0.34, h=12.5, w=11.0, crown=0.62, angle=48, depth=4, kids=4, limbs=5, droop=0.10)   # plane, chestnut
+ROUND = dict(trunk=2.2, r=0.24, h=8.5, w=7.0, crown=0.70, angle=42, depth=4, kids=3, limbs=4, droop=0.06)    # lime, maple, small street trees
+TALL = dict(trunk=1.4, r=0.22, h=13.0, w=4.2, crown=0.88, angle=18, depth=3, kids=4, limbs=7, droop=0.02)    # poplar, cypress-like columns
+
+
+def branch_tree(name, sp, mats, coll):
+    """One broadleaf tree as geometry: a tapering trunk, limbs spread round it by the golden angle, each branch
+    bending a little and ending inside the crown's ellipsoid, twigs carrying leaf-spray cards, and a few leaf
+    masses round the second-order branches so the crown has body from afar. Limbs show through the gaps."""
+    rng = random.Random(sum(map(ord, name)) * 31)
+    bm = bmesh.new()
+    uvl = bm.loops.layers.uv.new("UVMap")
+    H, W, T = sp["h"], sp["w"], sp["trunk"]
+    cz = T + (H - T) * 0.5                              # crown centre
+    ax, az = W / 2, (H - T) / 2
+
+    def inside(v):
+        return (v.x / ax) ** 2 + (v.y / ax) ** 2 + ((v.z - cz) / az) ** 2 <= 1.0
+
+    def tube(pts, r0, r1, seg):
+        """A tapering tube along pts; ring frames carried along the curve (parallel transport) so it never twists."""
+        n = len(pts)
+        rings = []
+        t1 = None
+        for i, p in enumerate(pts):
+            d = (pts[min(i + 1, n - 1)] - pts[max(i - 1, 0)]).normalized()
+            if t1 is None:
+                t1 = d.cross(Vector((0.31, 0.17, 0.93)) if abs(d.z) < 0.9 else Vector((1, 0, 0))).normalized()
+            else:
+                t1 = (t1 - d * t1.dot(d)).normalized()
+            t2 = d.cross(t1)
+            r = r0 + (r1 - r0) * i / max(n - 1, 1)
+            rings.append([bm.verts.new(p + (t1 * math.cos(2 * math.pi * k / seg) + t2 * math.sin(2 * math.pi * k / seg)) * r) for k in range(seg)])
+        for ra, rb in zip(rings, rings[1:]):
+            for k in range(seg):
+                f = bm.faces.new((ra[k], ra[(k + 1) % seg], rb[(k + 1) % seg], rb[k]))
+                f.material_index = 1
+        if n > 1:
+            f = bm.faces.new(list(reversed(rings[-1])))     # cap the tip
+            f.material_index = 1
+
+    def card(o, nrm, sz):
+        t1 = nrm.cross(Vector((0, 0, 1)))
+        t1 = t1.normalized() if t1.length > 1e-3 else Vector((1, 0, 0))
+        t2 = nrm.cross(t1)
+        a_ = rng.uniform(0, 6.283)
+        u = (t1 * math.cos(a_) + t2 * math.sin(a_)) * sz
+        w = nrm.cross(u).normalized() * sz * 0.8
+        f = bm.faces.new([bm.verts.new(o - u - w), bm.verts.new(o + u - w), bm.verts.new(o + u + w), bm.verts.new(o - u + w)])
+        f.material_index = 2
+        for loop, uvc in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
+            loop[uvl].uv = uvc
+
+    def spray(c, rr, n):
+        """A cluster of leaf-spray cards filling a small sphere: foliage with body and a broken edge."""
+        for _ in range(n):
+            v = Vector((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1)))
+            v = v.normalized() * rr * rng.random() ** 0.4
+            o = c + v
+            nrm = (v.normalized() * 0.7 + Vector((rng.uniform(-.6, .6), rng.uniform(-.6, .6), rng.uniform(0, .9)))).normalized()
+            card(o, nrm, rng.uniform(0.4, 0.75))
+
+    def grow(p0, d, L, r0, depth):
+        nseg = max(3, int(L / 0.7))
+        pts, p, dd = [p0], p0.copy(), d.copy()
+        for i in range(nseg):
+            dd = (dd + Vector((rng.gauss(0, 0.12), rng.gauss(0, 0.12), rng.gauss(0, 0.08) - sp["droop"] * (depth / sp["depth"])))).normalized()
+            q = p + dd * (L / nseg)
+            if depth > 0 and not inside(q) and i > 0:     # the crown's outline stops it
+                break
+            pts.append(q)
+            p = q
+        r1 = max(0.012, r0 * 0.55)
+        tube(pts, r0, r1, 6 if depth == 0 else 5 if depth == 1 else 3)
+        if depth >= sp["depth"] - 1:                       # twigs: leaf sprays along them, a cluster at the tip
+            for i in range(1, len(pts)):
+                spray(pts[i], 0.55, 4)
+            spray(pts[-1], rng.uniform(0.8, 1.2), 16)
+        if depth >= sp["depth"]:
+            return
+        nk = sp["kids"] if depth else sp["limbs"]
+        for k in range(nk):
+            f = rng.uniform(0.35, 0.95) if depth else 1.0
+            at = pts[min(len(pts) - 1, max(1, int(f * (len(pts) - 1))))]
+            az_ = 2.39996 * k + rng.uniform(-0.3, 0.3)
+            up = math.radians(90 - sp["angle"] * rng.uniform(0.75, 1.2) * (1.0 if depth < 2 else 1.25))
+            side = Vector((math.cos(az_), math.sin(az_), 0))
+            nd_ = (side * math.cos(up) + Vector((0, 0, math.sin(up)))) if depth == 0 else (d * 0.55 + side * math.cos(up) + Vector((0, 0, math.sin(up) * 0.5))).normalized()
+            grow(at, nd_.normalized(), L * rng.uniform(0.55, 0.75) * (1.25 if depth == 0 else 1.0), r1 * 0.85 if depth == 0 else r1 * 0.7, depth + 1)
+
+    # trunk to the crown base, then limbs from there; the trunk carries on as a leader into the crown
+    lean = Vector((rng.gauss(0, 0.03), rng.gauss(0, 0.03), 0))
+    trunk = [Vector((0, 0, T * i / 4)) + lean * (T * i / 4) for i in range(5)]
+    tube(trunk, sp["r"], sp["r"] * 0.8, 8)
+    grow(trunk[-1], Vector((0, 0, 1)), (H - T) * 0.62, sp["r"] * 0.75, 1)
+    for k in range(sp["limbs"]):
+        a_ = 2.39996 * k
+        z = T + (H - T) * 0.12 * rng.random()
+        up = math.radians(90 - sp["angle"] * rng.uniform(0.8, 1.15))
+        d = Vector((math.cos(a_) * math.cos(up), math.sin(a_) * math.cos(up), math.sin(up)))
+        grow(Vector((0, 0, z)), d, max(W, H - T) * 0.62, sp["r"] * 0.6, 1)
+    # a shaded core inside the crown (smooth, well inside the sprays): from afar the crown has depth, not sky
+    core = bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1.0, matrix=Matrix.Translation((0, 0, cz + az * 0.1)))
+    for v in core["verts"]:
+        q = v.co - Vector((0, 0, cz + az * 0.1))
+        v.co = Vector((0, 0, cz + az * 0.1)) + Vector((q.x * ax * 0.62, q.y * ax * 0.62, q.z * az * 0.62)) * (1 + 0.15 * noise.noise(v.co * 0.5))
+    pf.mesh_obj(name, bm, mats, coll=coll, smooth=True)
+
+
 def tree_protos():
     """Tree shapes in a collection left out of the view layer; the scatter instances them. Names sort in KINDS order."""
     coll = pf.collection("tree_protos")
     leaves, cards, bark = look.mat_leaves(), look.mat_leaf_cards(), pf.simple_mat("bark", (0.10, 0.08, 0.06), 0.9)
     dark = look.mat_leaves("needles", [(0.0, (0.020, 0.055, 0.025)), (0.5, (0.030, 0.075, 0.030)), (1.0, (0.045, 0.095, 0.035))])
-    for name, cz, spread, flat, nb, rad in (("p0_broad", 7.0, 5.5, 0.55, 20, 3.4), ("p1_round", 5.0, 3.0, 0.85, 14, 2.5), ("p2_tall", 8.0, 2.2, 1.35, 14, 2.2)):
-        rng = random.Random(sum(map(ord, name)))
-        bm = bmesh.new()
-        uvl = bm.loops.layers.uv.new("UVMap")
-        r = bmesh.ops.create_cone(bm, cap_ends=False, segments=6, radius1=0.35, radius2=0.22, depth=cz, matrix=Matrix.Translation((0, 0, cz / 2)))
-        for f in {f for v in r["verts"] for f in v.link_faces}:
-            f.material_index = 1
-        for k in range(nb):
-            c = Vector((rng.gauss(0, spread * 0.45), rng.gauss(0, spread * 0.45), cz + rng.gauss(0, 1.2) * flat))
-            rr = rad * rng.uniform(0.6, 1.0)
-            ico = bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1.0, matrix=Matrix.Translation(c))
-            for v in ico["verts"]:
-                nrm = (v.co - c).normalized()
-                disp = (1 + 0.30 * noise.noise(v.co * 0.45 + Vector((k, 0, 0))) + 0.16 * noise.noise(v.co * 1.6 + Vector((0, k, 0))) + 0.07 * noise.noise(v.co * 4.0))
-                v.co = c + Vector((nrm.x * rr, nrm.y * rr, nrm.z * rr * flat)) * disp * 0.9
-            for q in range(200):                                # leaf sprays standing off the clump
-                th, cz2 = rng.uniform(0, 6.283), rng.uniform(-0.55, 1.0)
-                sr = math.sqrt(max(0.0, 1 - cz2 * cz2))
-                dv = Vector((math.cos(th) * sr, math.sin(th) * sr, cz2))
-                o_ = c + Vector((dv.x * rr, dv.y * rr, dv.z * rr * flat)) * rng.uniform(0.86, 1.12)
-                nrm = (dv + Vector((rng.uniform(-0.6, 0.6), rng.uniform(-0.6, 0.6), rng.uniform(-0.2, 0.7)))).normalized()
-                t1 = nrm.cross(Vector((0, 0, 1)))
-                t1 = t1.normalized() if t1.length > 1e-3 else Vector((1, 0, 0))
-                t2 = nrm.cross(t1)
-                a_, sz = rng.uniform(0, 6.283), rng.uniform(0.55, 1.05)
-                u = (t1 * math.cos(a_) + t2 * math.sin(a_)) * sz
-                w = nrm.cross(u).normalized() * sz * 0.8
-                f = bm.faces.new([bm.verts.new(o_ - u - w), bm.verts.new(o_ + u - w), bm.verts.new(o_ + u + w), bm.verts.new(o_ - u + w)])
-                f.material_index = 2
-                for loop, uvc in zip(f.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
-                    loop[uvl].uv = uvc
-        pf.mesh_obj(name, bm, [leaves, bark, cards], coll=coll)
+    for name, sp in (("p0_broad", BROAD), ("p1_round", ROUND), ("p2_tall", TALL)):
+        branch_tree(name, sp, [leaves, bark, cards], coll)
     bm = bmesh.new()                                            # palm
     pts = [Vector((0.6 * math.sin(i / 10 * 1.2) * i / 10, 0, 13.0 * i / 10)) for i in range(11)]
     for a, b in zip(pts, pts[1:]):
@@ -1510,11 +1624,53 @@ def street_lamps(mp, rng):
 
 
 # ---------------------------------------------------------------- ground, water, roads, railways
+def terrain_ground(mp, mat, R):
+    """The ground as the terrain: the fine grid over the radius, the coarse one round it (its cells under the fine
+    grid left out) and the world beyond at the coarse grid's edge height. Under water the bed is a little below the
+    surface."""
+    T = pf.TERRAIN
+    bm = bmesh.new()
+    fine = T.get("fine")
+    for key in ("fine", "coarse"):
+        g = T.get(key)
+        if not g:
+            continue
+        nx, ny, st, x0, y0 = g["nx"], g["ny"], g["step"], g["x0"], g["y0"]
+        sc = T["scale"]
+        vs = [[bm.verts.new((x0 + i * st, y0 + j * st, float(g["bed"][j, i]) * sc)) for i in range(nx)] for j in range(ny)]
+        for j in range(ny - 1):
+            for i in range(nx - 1):
+                if key == "coarse" and fine:
+                    fx0, fy0 = fine["x0"], fine["y0"]
+                    fx1, fy1 = fx0 + (fine["nx"] - 1) * fine["step"], fy0 + (fine["ny"] - 1) * fine["step"]
+                    ax, ay = x0 + i * st, y0 + j * st
+                    if ax >= fx0 and ay >= fy0 and ax + st <= fx1 and ay + st <= fy1:
+                        continue
+                bm.faces.new((vs[j][i], vs[j][i + 1], vs[j + 1][i + 1]))      # split on the diagonal pf.gz samples
+                bm.faces.new((vs[j][i], vs[j + 1][i + 1], vs[j + 1][i]))
+    g = T.get("coarse") or fine
+    edge = float(np.median(np.concatenate([g["z"][0], g["z"][-1], g["z"][:, 0], g["z"][:, -1]]))) * T["scale"] - 0.3
+    e0, e1 = g["x0"], g["x0"] + (g["nx"] - 1) * g["step"]
+    f0, f1 = g["y0"], g["y0"] + (g["ny"] - 1) * g["step"]
+    ring = [(-R, -R), (R, -R), (R, R), (-R, R)]
+    inner = [(e0, f0), (e1, f0), (e1, f1), (e0, f1)]
+    ov = [bm.verts.new((x, y, edge)) for x, y in ring]
+    iv = [bm.verts.new((x, y, edge)) for x, y in inner]
+    for k in range(4):
+        bm.faces.new((ov[k], ov[(k + 1) % 4], iv[(k + 1) % 4], iv[k]))
+    nf = len(bm.faces)
+    pf.mesh_obj("ground", bm, [mat], smooth=True)
+    pf.log("terrain: ground mesh %d faces, world beyond at %.1f m" % (nf, edge))
+
+
 def ground(mp):
     R = max(mp.FR * 6.0, 200000.0)          # past the horizon of a camera 2 km up: no edge of the world in the frame
-    bm = bmesh.new()
-    bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=R)
-    pf.mesh_obj("ground", bm, [look.mat_ground(mp.R, mp.FR)])
+    if pf.TERRAIN:
+        terrain_ground(mp, look.mat_ground(mp.R, mp.FR), R)
+    else:
+        bm = bmesh.new()
+        bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=R)
+        pf.mesh_obj("ground", bm, [look.mat_ground(mp.R, mp.FR)])
     lake = look.mat_water("water", tuple(cfg("region.water")), float(cfg("region.water_rough", 0.05)), float(cfg("region.water_wave", 2.0)))
     sea = look.mat_water("sea", tuple(cfg("region.sea")), 0.12, 0.6)
     if mp.water or mp.waterways:
@@ -1542,7 +1698,20 @@ def ground(mp):
             (x0, y0), (x1, y1) = p[i], p[(i + 1) % n]
             if max(x0 * x0 + y0 * y0, x1 * x1 + y1 * y1) > (mp.R * 1.1) ** 2 or math.hypot(x1 - x0, y1 - y0) < 0.3:
                 continue
-            if shore == "wall":
+            if shore == "wall" and pf.TERRAIN:                 # a quay wall from the water up to the bank
+                L = math.hypot(x1 - x0, y1 - y0)
+                nx, ny = -(y1 - y0) / L, (x1 - x0) / L
+                mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+                if mp.in_water(mx + nx * 2.5, my + ny * 2.5):
+                    nx, ny = -nx, -ny
+                zw = pf.gz(mx - nx * 3.0, my - ny * 3.0, "z")
+                zb = max(pf.gz(mx + nx * 3.0, my + ny * 3.0, "z"), pf.gz(mx + nx * 6.0, my + ny * 6.0, "z"))
+                if zb - zw > 0.8:
+                    pf.wall(bm, [(x0, y0), (x1, y1)], 0.0, zw - 0.6, zb + 0.4)
+                    pf.wall(bm, [(x0 + nx * 0.5, y0 + ny * 0.5), (x1 + nx * 0.5, y1 + ny * 0.5)], 0.0, zb - 0.2, zb + 0.4)
+                else:
+                    pf.wall(bm, [(x0, y0), (x1, y1)], 0.0, zw, zw + 1.0)
+            elif shore == "wall":
                 pf.wall(bm, [(x0, y0), (x1, y1)], 0.0, 0.0, 1.0)
             else:                                               # a damp margin just outside the waterline
                 L = math.hypot(x1 - x0, y1 - y0)
@@ -1687,6 +1856,7 @@ def build(seed=1, keep_out=()):
     rng = random.Random(seed)
     mp = Map(path)
     mp.keep_out += [tuple(k) for k in keep_out]
+    pf.terrain_dry(mp.in_water)
     pf.log("map: %d buildings, %d roads, %d rails, %d water, sea %d, radius %.0f m, far %.0f m (%s)" % (
         len(mp.buildings), len(mp.roads), len(mp.rails), len(mp.water), len(mp.sea), mp.R, mp.FR, "mapped" if mp.has_far else "procedural"))
     ground(mp)
@@ -1710,9 +1880,22 @@ def finish(mp, B, trees, rng):
     pf.log("self-check: %d tree(s) dropped (landmark ground, water or a building)" % (n0 - len(trees)))
     nbad, nrid, kinds, ex = B.floating()
     pf.log("self-check: roof riders %d, floating (base not on a roof below) %d %s%s" % (nrid, nbad, kinds, " e.g. " + str(ex) if nbad else ""))
+    pf.check(nbad == 0, "%d roof rider(s) float above the roof below them %s" % (nbad, kinds))
+    pf.check(n0 == 0 or (n0 - len(trees)) < 0.4 * n0, "%d of %d trees were dropped (landmark ground, water or a building): is a water polygon covering land?" % (n0 - len(trees), n0), hard=False)
     mp.tops = B.tops
     B.build("city", look.mat_buildings())
+    if pf.TERRAIN:
+        trees = [(t[0], t[1], t[2] + pf.gz(t[0], t[1]), *t[3:]) for t in trees]
     if trees:
         scatter("trees", trees, tree_protos())
     mp.lamps = street_lamps(mp, rng)
+    if pf.TERRAIN:                      # everything laid flat on the ground follows it: streets on the dry field
+        for name, field in (("roads", "dry"), ("areas", "dry"), ("bridges", "dry"), ("rails", "dry"), ("grass_hedges", "dry"),
+                            ("street_lamps", "dry"), ("islands", "dry"), ("water", "z"), ("sea", "z")) + ((("shore", "z"),) if cfg("region.shore", "soft") != "wall" else ()):
+            pf.drape(bpy.data.objects.get(name), field, cut=name in ("roads", "areas", "rails", "grass_hedges", "islands"))
+        for o in bpy.data.objects:
+            if o.name.startswith("ll") and o.type == "LIGHT":
+                pf.drape(o, keep_shape=True)
+        nm = pf.sink_ground(bpy.data.objects.get("ground"), [bpy.data.objects.get(n) for n in ("roads", "areas", "rails", "islands")])
+        pf.log("terrain: streets, water, trees and lamps laid on the ground; %d ground points lowered under them" % nm)
     return trees

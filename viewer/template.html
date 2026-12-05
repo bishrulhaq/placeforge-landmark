@@ -343,6 +343,22 @@ const maskTex = new THREE.DataTexture(new Uint8Array(MASK_N * MASK_N * 4), MASK_
 maskTex.minFilter = maskTex.magFilter = THREE.LinearFilter; maskTex.wrapS = maskTex.wrapT = THREE.ClampToEdgeWrapping; maskTex.needsUpdate = true;
 const maskU = { uMask: { value: maskTex }, uMaskR: { value: MASK_R } };
 let WATER_Y = 0.1;
+// terrain (pf terrain): ground height at (x, y) from the dry field Blender used; 0 on a flat place
+let GZ = () => 0;
+function initTerrain(buf) {
+  const T = META.terrain; if (!T) return;
+  const grids = ['fine', 'coarse'].filter(k => T[k]).map(k => { const g = T[k], c = META.chunks[g.chunk];
+    return Object.assign({ z: new Float32Array(buf, c.off, c.n) }, g); });
+  GZ = (x, y) => {
+    for (const g of grids) {
+      const fx = (x - g.x0) / g.step, fy = (y - g.y0) / g.step;
+      if (fx < 0 || fy < 0 || fx > g.nx - 1 || fy > g.ny - 1) continue;
+      const i = Math.min(Math.floor(fx), g.nx - 2), j = Math.min(Math.floor(fy), g.ny - 2), a = fx - i, b = fy - j, z = g.z, n = g.nx;
+      return ((z[j * n + i] * (1 - a) + z[j * n + i + 1] * a) * (1 - b) + (z[(j + 1) * n + i] * (1 - a) + z[(j + 1) * n + i + 1] * a) * b) * T.scale;
+    }
+    return T.edge;
+  };
+}
 function boxBlur(a, n, r, passes) {                       // a: Uint8Array n*n -> Float32Array, separable box blur (outside = 0)
   let src = Float32Array.from(a), dst = new Float32Array(n * n); const pre = new Float32Array(n + 1), w = 2 * r + 1;
   for (let k = 0; k < passes; k++) {
@@ -405,10 +421,13 @@ function buildGround() {
         diffuseColor.rgb *= 0.93 + 0.14 * mix(0.5, rip, 1.0 - smoothstep(0.3, 2.0, fwp));              // faint wind-blown sand ripples
         vec4 mk = pfMask(p); diffuseColor.rgb *= 1.0 - 0.35 * smoothstep(0.1, 0.8, mk.b); }`); };
   bkWrap(m);
+  GROUND_MAT = m;
   const g = new THREE.Mesh(new THREE.CircleGeometry(Math.max(FAR * 8, 30000), 96), m);
   g.receiveShadow = true;
+  if (META.terrain) g.position.z = META.terrain.edge - 0.6;      // the terrain mesh (exported) lies over it
   ZUP.add(g);
 }
+let GROUND_MAT = null;
 
 // ------------------------------------------------------------------ buildings (boxes + mapped footprints -> one mesh)
 function buildCity(D) {
@@ -564,7 +583,7 @@ function buildTrees(T) {
     const g = treeGeo(kind, simple); g.computeVertexNormals();
     const im = new THREE.InstancedMesh(g, mat, ids.length);
     ids.forEach((i, j) => { const s = T[i * 5 + 2]; q.setFromAxisAngle(zAxis, T[i * 5 + 4]);
-      m4.compose(new THREE.Vector3(T[i * 5], T[i * 5 + 1], 0), q, new THREE.Vector3(s, s, s)); im.setMatrixAt(j, m4);
+      m4.compose(new THREE.Vector3(T[i * 5], T[i * 5 + 1], GZ(T[i * 5], T[i * 5 + 1])), q, new THREE.Vector3(s, s, s)); im.setMatrixAt(j, m4);
       const h = Math.sin(i * 12.9898) * 43758.5453, r = h - Math.floor(h);
       im.setColorAt(j, col.setRGB(0.75 + 0.6 * r, 0.8 + 0.45 * r, 0.7 + 0.5 * r)); });
     im.castShadow = !simple; im.receiveShadow = true; im.frustumCulled = false;
@@ -785,7 +804,8 @@ function buildMeshes(buf) {
     g.setAttribute('position', new THREE.InterleavedBufferAttribute(ib, 3, 0));
     g.setAttribute('normal', new THREE.InterleavedBufferAttribute(ib, 3, 3));
     if (gr.uv !== undefined) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(buf, gr.uv, gr.n * 2), 2));      // panelled glass (pf.viewer_panels)
-    const mm = material(gr.mat), mesh = new THREE.Mesh(g, gr.mat.kind === 'water' ? mm : bkWrap(mm));      // baked light on ground-level faces
+    const mm = o.name === 'ground' && GROUND_MAT ? GROUND_MAT : material(gr.mat);
+    const mesh = new THREE.Mesh(g, gr.mat.kind === 'water' || mm === GROUND_MAT ? mm : bkWrap(mm));      // baked light on ground-level faces
     const flatGround = /^(roads|rails|areas|water|sea|islands|shore|bridges)$/.test(o.name);
     mesh.castShadow = !flatGround || o.name === 'bridges'; mesh.receiveShadow = true;
     mesh.name = o.name;
@@ -801,8 +821,8 @@ function buildLamps(L) {
   const arm = new THREE.BoxGeometry(1.8, 0.09, 0.09).translate(0.9, 0, 8.1);
   const im = new THREE.InstancedMesh(mergeGeometries([pole.toNonIndexed(), arm.toNonIndexed()]), new THREE.MeshStandardMaterial({ color: 0x3a3c3e, roughness: 0.5, metalness: 0.6 }), n);
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), z = new THREE.Vector3(0, 0, 1), heads = [];
-  for (let i = 0; i < n; i++) { q.setFromAxisAngle(z, L[i * 3 + 2]); m4.compose(new THREE.Vector3(L[i * 3], L[i * 3 + 1], 0), q, new THREE.Vector3(1, 1, 1)); im.setMatrixAt(i, m4);
-    heads.push(L[i * 3] + Math.cos(L[i * 3 + 2]) * 1.7, L[i * 3 + 1] + Math.sin(L[i * 3 + 2]) * 1.7, 8.0); }
+  for (let i = 0; i < n; i++) { q.setFromAxisAngle(z, L[i * 3 + 2]); m4.compose(new THREE.Vector3(L[i * 3], L[i * 3 + 1], GZ(L[i * 3], L[i * 3 + 1])), q, new THREE.Vector3(1, 1, 1)); im.setMatrixAt(i, m4);
+    heads.push(L[i * 3] + Math.cos(L[i * 3 + 2]) * 1.7, L[i * 3 + 1] + Math.sin(L[i * 3 + 2]) * 1.7, 8.0 + GZ(L[i * 3], L[i * 3 + 1])); }
   im.frustumCulled = false; ZUP.add(im);
   const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(heads, 3));
   const cv = document.createElement('canvas'); cv.width = cv.height = 64; const cx = cv.getContext('2d'), gr = cx.createRadialGradient(32, 32, 0, 32, 32, 32);
@@ -834,13 +854,13 @@ function buildLife(buf) {
   const paint = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.42, metalness: 0.15 });
   const cloth = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 });
   const inst = (geo, mat, n) => { const im = new THREE.InstancedMesh(geo, mat, n); im.castShadow = im.receiveShadow = true; im.frustumCulled = false; ZUP.add(im); return im; };
-  const place = (im, j, x, y, z, a) => { m4.makeRotationZ(a); m4.setPosition(x, y, z); im.setMatrixAt(j, m4); };
+  const place = (im, j, x, y, z, a, wet) => { m4.makeRotationZ(a); m4.setPosition(x, y, z + (wet ? WATER_Y - 0.1 : GZ(x, y))); im.setMatrixAt(j, m4); };
   const geos = Lf.protos.map(p => soupGeo(buf, p.soup));
   const lanes = Lf.lanes.map(mkPath), paths = Lf.paths.map(mkPath), tracks = Lf.tracks.map(mkPath);
   // moving vehicles, grouped by model
   const C = Lf.cars, nc = C.length / 6, byP = {};
   for (let i = 0; i < nc; i++) (byP[C[i * 6]] ||= []).push(i);
-  const fleets = Object.entries(byP).map(([pi, ids]) => ({ ids, im: inst(geos[pi], paint, ids.length) }));
+  const fleets = Object.entries(byP).map(([pi, ids]) => ({ ids, im: inst(geos[pi], paint, ids.length), wet: Lf.protos[pi] && Lf.protos[pi].role === 'boat' }));
   const heads = new Float32Array(nc * 3), hg = new THREE.BufferGeometry();
   hg.setAttribute('position', new THREE.BufferAttribute(heads, 3));
   const cv = document.createElement('canvas'); cv.width = cv.height = 64; const cx = cv.getContext('2d'), gr = cx.createRadialGradient(32, 32, 0, 32, 32, 32);
@@ -850,8 +870,8 @@ function buildLife(buf) {
   nightHooks.push(nf => { hm.opacity = nf; hp.visible = nf > 0.02; });
   tick.push(t => { for (const fl of fleets) { fl.ids.forEach((i, j) => { const P = lanes[C[i * 6 + 1]], off = C[i * 6 + 4];
       pathAt(P, mod(C[i * 6 + 2] + C[i * 6 + 3] * t, P.len), o);
-      const x = o[0] - Math.sin(o[2]) * off, y = o[1] + Math.cos(o[2]) * off; place(fl.im, j, x, y, C[i * 6 + 5], o[2]);
-      heads[i * 3] = x + Math.cos(o[2]) * 2.1; heads[i * 3 + 1] = y + Math.sin(o[2]) * 2.1; heads[i * 3 + 2] = 0.75; }); fl.im.instanceMatrix.needsUpdate = true; }
+      const x = o[0] - Math.sin(o[2]) * off, y = o[1] + Math.cos(o[2]) * off; place(fl.im, j, x, y, C[i * 6 + 5], o[2], fl.wet);
+      heads[i * 3] = x + Math.cos(o[2]) * 2.1; heads[i * 3 + 1] = y + Math.sin(o[2]) * 2.1; heads[i * 3 + 2] = 0.75 + GZ(x, y); }); fl.im.instanceMatrix.needsUpdate = true; }
     if (hp.visible) hg.attributes.position.needsUpdate = true; });
   // parked cars
   const K = Lf.parked, byK = {};
@@ -1106,6 +1126,7 @@ function bkUpdate(el) {
 const D = await load();
 await bkLoad(D);
 buildMasks(D.buf, D.trees);
+initTerrain(D.buf);
 buildGround();
 const stats = { cityVerts: buildCity(D), trees: buildTrees(D.trees), tris: buildMeshes(D.buf) };
 stats.baked = bkMeshes(D.buf);

@@ -151,6 +151,21 @@ is often down; the OpenStreetMap API is the fallback (complete inside the radius
 later adds the far ring (coast, big water, land use out to `far_radius_m`) when Overpass answers. If the report
 says only a few buildings are mapped, the generator fills the streets; raise `infill.density`.
 
+### Ground heights, checks and the finish the engine adds
+
+- `pf terrain P` fetches ground heights (a 5 m grid over the radius, 40 m out to the far ring) to `P/map/terrain.json`. Streets,
+  buildings (each on the lowest ground under its footprint), trees, lamps, cars and people stand on it, and water keeps its
+  own level. Views with `"ground": true` add the ground height to their camera. Run it for any site with a slope, a terrace
+  or quays; credit the source printed at the end.
+- Every build ends with checks (`check ...` in the log): named buildings of the map missing from the scene, the water share,
+  the landmark's height and footing against `landmark.height_m`, life placed, the far ring filled. A failed check stops the
+  build; `checks.skip` names checks to skip, `checks.strict=0` only reports.
+- Buildings carry real facade textures (`region.facades`: CC0 Poly Haven sets, fetched by `pf assets`) and grime in their corners.
+- Films have motion blur (`film.motion_blur`, `film.shutter` in frames). A shot can add `"exposure"` (stops), for a look up into
+  shaded steel against the sky. Objects that are light only (beams, flash cards) carry the property `pf_fx`: no height check,
+  no flight clearance.
+- River boats: `life.boat_lanes` (centre lines), `life.boat_offsets` (metres each side), `life.skip_models` for models wrong for the place.
+
 ## 4. Match the camera to the target photo
 
 Read four numbers off `refs/_target_grid.jpg`: the horizon row, the row where the landmark meets the ground, the
@@ -387,7 +402,7 @@ Traps and their fixes (slow hosts, OptiX failures, killed jobs, transfers): [ref
 
 ## Limits to state plainly
 
-- Ground is flat. Hilly sites need terrain; not built yet.
+- Ground heights come from `pf terrain` (IGN RGE ALTI in France, AWS Terrain Tiles elsewhere; credit the source). Without it the ground is flat. Terrain tiles are coarser than IGN and in cities can carry roof heights; they are smoothed.
 - Flyovers and tunnels are drawn at grade; only bridges over water get a deck.
 - The far ring uses every building the map has out to `far_radius_m`, as its smallest enclosing box (towers: their
   footprint) at the mapped height; where the map gives no height, low ones are guessed from the footprint. Where

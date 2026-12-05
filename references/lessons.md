@@ -96,3 +96,21 @@ improves from one use to the next.
 - The rented x86 machine and an ARM Mac build different generic cities from the same seed (about 10 % of boxes; one last-bit maths difference changes a branch, and every later draw from the shared random stream shifts). `pf web` now uses the baked city as the render machine built it and leaves out the local buildings inside the bake's radius, instead of dropping the baked light.
 - From straight above, a river and building shadows read nearly black in Cycles (no sky fill reaches them). Raising exposure does not fix it: leave top-down stills out or add fill light.
 - Check free disk space before a film: an encode or a pull that fails with "No space left on device" can look like an ffmpeg error (exit 228) or a silent partial file.
+
+## Eiffel Tower, Paris (Dec 2026; 6 loops, terrain, film)
+
+- An open lattice landmark shows everything under it. The engine's vehicle source models sat visible at the origin, which every solid landmark had hidden; they now live in an excluded collection. Look under and through an open landmark in the first loop.
+- Measure the outline of a curved tower on the target photo (the width at each floor and the merge height) and build it from exponential segments between those points. The first guessed curve read thin and wrong from 640 m.
+- Colour grading gave nothing after the shapes matched. AgX Medium High with contrast 20 crushed the trees, and a hand-set sky gradient came out grey (AgX desaturates strong blues). The default look plus a warmer low sun (`look.sun_color`) scored best: 1287 against 1771 at the start.
+- Hilly or terraced ground needs `pf terrain`. The Trocadero terrace is 27 m above the tower's foot. With a flat ground the photo camera's height and every street view were wrong.
+- Light effects (beacon beams, flash cards) must carry the object property `pf_fx`. Otherwise the height check reads the beam's end and fails, and the helicopter's orbit is pushed out to clear a 2.4 km "landmark".
+- A camera looking steeply up (more than about 78 degrees) was turned to face straight down, because only the topdown move was expected there; it rendered a full-frame lawn. Steep views now track normally; only straight-down views use the topdown rotation.
+- A floor seen from straight below reads as a silhouette against the sky, as it does in real photos from there. A test view from the side shows whether its material and light are right before you chase a "black" underside.
+- Beacon beams as emissive cones read as solid white bars. Make them dim, thin, faded with distance and soft at the edges (Layer Weight facing), tilted a degree or two up.
+- River boats need `life.boat_lanes` traced from the water polygon, and `life.boat_offsets` sized to the river (20 m for the Seine; the default 70 and 150 m suit the Huangpu). Use `life.skip_models` for models that do not belong (no container ships in central Paris).
+
+- Roads laid on terrain by their corners alone cut through the ground between them: a 50 m road quad runs straight
+  through every hump, and the ground showed through the Eiffel quays as light patches from the top-down shot. Now the
+  flat layers are split to 8 m edges before draping (`pf.cut_to_grid`), the ground grid is split on the same diagonal
+  `pf.gz` samples, and the ground is lowered 12 cm under every road, plaza, rail and lawn (`pf.sink_ground`). Exact
+  per-face cutting along every grid line was tried first and never finished on the whole city: keep it bulk.

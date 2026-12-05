@@ -76,7 +76,8 @@ def main():
         before = set(bpy.data.objects)
         info = lm.build(mp) or {}
         H = float(info.get("height", H) or H)
-        pf.LANDMARK = [o for o in bpy.data.objects if o not in before and o.type == "MESH"]
+        # light effects (beams, flash cards: object property pf_fx) are not structure: no height check, no flight clearance
+        pf.LANDMARK = [o for o in bpy.data.objects if o not in before and o.type == "MESH" and not o.get("pf_fx")]
     nbp = os.path.join(pf.PROJECT, "neighbours.py")
     if os.path.exists(nbp):                        # the named buildings nearby, modelled by hand like the landmark
         spec = importlib.util.spec_from_file_location("neighbours", nbp)
@@ -103,7 +104,9 @@ def main():
         except Exception as e:
             pf.log("life skipped:", repr(e))
     pf.log("built in %.1f s" % (time.time() - t0))
-    if arg("inspect") == "1":                      # pf inspect: geometry checks of every modelled building, nothing rendered (engine/pf_inspect.py)
+    import pf_checks                               # the silent failures of earlier places, stopped before a render
+    pf_checks.run(mp, life, H)
+    if arg("inspect") == "1":                     # pf inspect: geometry checks of every modelled building, nothing rendered (engine/pf_inspect.py)
         import pf_inspect
         pf_inspect.run(mp)
         return
@@ -125,11 +128,20 @@ def main():
         poses = cam.animate(sc, o, shots, fps)
         c = o
 
+    state = {"base": None, "exp": sc.view_settings.exposure}
+
+    def shot_exposure(f):
+        """A shot may carry "exposure": stops added to the scene's (a look up into shadowed steel against the sky)."""
+        if poses and shots:
+            i = poses.get("shot", {}).get(f)
+            sc.view_settings.exposure = state["exp"] + (float(shots[i].get("exposure", 0.0)) if i is not None else 0.0)
+
     def update(f):
-        """Everything that moves, placed for frame f (frames render one at a time, in any order, on any machine)."""
+        """Everything that moves, placed for frame f (frames render one at a time, in any order, on any machine).
+        f may be fractional: the motion blur keys sample the shutter round the frame being rendered."""
         t = (f - 1) / float(fps or 24)
         if poses:
-            cam.set_frame(c, poses, f)
+            cam.set_frame(c, poses, f, state["base"])
         for sock, fn in pf.TIMED:
             sock.default_value = fn(t)
         pf.jets_update(t)
@@ -137,6 +149,44 @@ def main():
             life.update(f, t)
         if lm and hasattr(lm, "update"):
             lm.update(f, t)
+
+    blur = None
+    if anim and cfg("film.motion_blur", True) not in (False, 0, "0", "false"):
+        # Motion blur from keys, not from a Python frame handler (a handler called inside a Cycles render deadlocks).
+        # Before each frame every mover gets three keys, at the shutter's open, middle and close; Cycles reads the
+        # curves between them. Movers are found by moving the clock and seeing what moved: cars, trains, people,
+        # boats, the helicopter and its rotors, head lamps and the camera.
+        sh = float(cfg("film.shutter", 0.5))
+        sc.render.use_motion_blur = True
+        sc.render.motion_blur_shutter = sh
+        bpy.context.preferences.edit.keyframe_new_interpolation_type = "LINEAR"
+        objs = [o for o in bpy.data.objects if o.type in ("MESH", "EMPTY", "CAMERA", "LIGHT")]
+
+        def pose_of(o):
+            return (tuple(o.location), tuple(o.rotation_euler), tuple(o.rotation_quaternion), tuple(o.scale))
+
+        f0 = shots[0]["a"]
+        update(f0)
+        p0 = [pose_of(o) for o in objs]
+        update(f0 + max(2, int(fps or 24)))
+        moving = [o for o, p in zip(objs, p0) if pose_of(o) != p]
+        for o in moving:
+            if o.type == "MESH" and hasattr(o, "cycles"):
+                o.cycles.use_deform_motion = False      # people swap pose meshes: object motion only
+
+        def blur(f):
+            for o in moving:
+                o.animation_data_clear()
+            if poses:
+                c.data.animation_data_clear()
+            for ff in (f - sh / 2, f + sh / 2, f):
+                update(ff)
+                for o in moving:
+                    o.keyframe_insert("location", frame=ff)
+                    o.keyframe_insert("rotation_quaternion" if o.rotation_mode == "QUATERNION" else "rotation_euler", frame=ff)
+                if poses:
+                    c.data.keyframe_insert("lens", frame=ff)
+        pf.log("film: motion blur on, shutter %.2f of a frame, %d moving object(s)" % (sh, len(moving)))
 
     if arg("save"):
         bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(arg("save")))
@@ -162,6 +212,10 @@ def main():
                 if os.path.exists(fp):          # another process has claimed it
                     continue
                 open(fp, "w").close()
+                state["base"] = f
+                shot_exposure(f)
+                if blur:
+                    blur(f)
                 sc.frame_set(f)
                 update(f)
                 sc.render.filepath = fp
@@ -170,6 +224,10 @@ def main():
             pf.log("FRAMES DONE %d-%d" % (a, b))
         else:
             for f in (int(x) for x in arg("pick", "1").split(",")):
+                state["base"] = f
+                shot_exposure(f)
+                if blur:
+                    blur(f)
                 sc.frame_set(f)
                 update(f)
                 render_still(sc, arg("name", "film") + "_f%05d" % f)

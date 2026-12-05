@@ -24,6 +24,10 @@ DEFAULTS = {
              "haze": {"day": 0.00005, "sunset": 0.000045, "night": 0.0}, "haze_top_m": 800,
              "clouds": 0.35, "cloud_shadows": False, "aerosol": 0.5},
     "region": {"drive": "right", "floor_m": 3.2, "default_floors": [1, 4], "weathering": 0.6,
+               # photographed wall surfaces (Poly Haven CC0, 2K, pf assets): [texture, metres per tile, weight]. Their
+               # light and dark (stone joints, formwork, brick courses) and relief go over each building's own colour
+               "facades": [["concrete_wall_008", 3.6, 4], ["sandstone_blocks_08", 2.2, 3], ["red_brick_03", 1.1, 2]],
+               "facade_strength": 0.8, "grime": 0.5,
                "walls": [[[0.47, 0.45, 0.40], 30], [[0.50, 0.44, 0.35], 14], [[0.40, 0.39, 0.36], 16], [[0.53, 0.48, 0.40], 12],
                          [[0.60, 0.58, 0.54], 12], [[0.42, 0.33, 0.27], 8], [[0.36, 0.40, 0.42], 8]],
                "roofs_flat": [[[0.26, 0.25, 0.23], 34], [[0.34, 0.33, 0.30], 22], [[0.46, 0.46, 0.44], 6], [[0.18, 0.19, 0.20], 16]],
@@ -51,6 +55,7 @@ TIMED = []          # (socket, f(t seconds)): shader values the film sets every 
 HELI = None         # the helicopter's orbit once the life is built (heli_orbit); the film camera follows it
 LANDMARK = []       # the landmark's mesh objects (pf_scene fills it): flight paths keep clear of them
 NEIGHBOURS = []     # hand-modelled neighbours (neighbours.py): obstacles too
+CHECKS = []         # (hard, message): problems the build found; pf_checks stops a hard one before anything renders
 JETS = []           # fountain jets (object or None, x, y, z, height m, phase, burst): one show for the film and the viewer
 
 
@@ -158,7 +163,227 @@ def init(project):
                     break
             else:
                 d[parts[-1]] = _coerce(v)
+    terrain_load()
     return CFG
+
+
+# ---------------------------------------------------------------- terrain (pf terrain -> map/terrain.json)
+TERRAIN = None      # {"fine": grid, "coarse": grid}; each grid: x0, y0, step, nx, ny, z (numpy, metres relative to the pin)
+
+
+def terrain_load():
+    """Load map/terrain.json when it is there and terrain.on is not false. Builds two fields per grid: the real
+    ground (water at its surface) and a dry one, where water cells take the level of the banks round them: streets,
+    bridges and everything on them follow the dry field, so a bridge stays at its deck and not down at the river."""
+    global TERRAIN
+    TERRAIN = None
+    path = os.path.join(PROJECT, "map", "terrain.json")
+    if not os.path.exists(path) or cfg("terrain.on", True) in (False, 0, "0", "false"):
+        return
+    import numpy as np
+    d = json.load(open(path))
+    T = {}
+    for k in ("fine", "coarse"):
+        g = d.get(k)
+        if g:
+            z = np.array(g["z"], dtype=np.float64).reshape(g["ny"], g["nx"])
+            T[k] = dict(x0=g["x0"], y0=g["y0"], step=g["step"], nx=g["nx"], ny=g["ny"], z=z, dry=z.copy())
+    T["scale"] = float(cfg("terrain.scale", 1.0))
+    T["source"], T["attribution"] = d.get("source"), d.get("attribution")
+    TERRAIN = T
+    log("terrain: %s, %s" % (d.get("source"), ", ".join("%s %dx%d at %.0f m" % (k, T[k]["nx"], T[k]["ny"], T[k]["step"]) for k in ("fine", "coarse") if k in T)))
+
+
+def terrain_dry(in_water):
+    """After the map is read: fill the water cells of the dry field from the banks (repeated averaging of dry
+    neighbours), and push the real ground a little under the water surface so the two never fight."""
+    if not TERRAIN:
+        return
+    import numpy as np
+    for k in ("fine", "coarse"):
+        g = TERRAIN.get(k)
+        if not g:
+            continue
+        ny, nx, st = g["ny"], g["nx"], g["step"]
+        wet = np.zeros((ny, nx), bool)
+        for j in range(ny):
+            y = g["y0"] + j * st
+            for i in range(nx):
+                wet[j, i] = in_water(g["x0"] + i * st, y)
+        dry = g["z"].copy()
+        known = ~wet
+        if wet.any() and known.any():
+            for _ in range(400):
+                miss = ~known
+                if not miss.any():
+                    break
+                acc = np.zeros_like(dry)
+                cnt = np.zeros_like(dry)
+                for dj, di in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    sh = np.roll(np.roll(dry * known, dj, 0), di, 1)
+                    sk = np.roll(np.roll(known, dj, 0), di, 1)
+                    acc += sh
+                    cnt += sk
+                new = miss & (cnt > 0)
+                dry[new] = acc[new] / cnt[new]
+                known = known | new
+        g["dry"] = dry
+        g["wet"] = wet
+        # the river bed: a little under the water's surface, so the water mesh lies on top of the ground
+        z = g["z"].copy()
+        z[wet] -= 1.5
+        g["bed"] = z
+    log("terrain: water cells filled from the banks for streets and bridges (fine grid %d wet cells)" % int(TERRAIN["fine"]["wet"].sum()) if "fine" in TERRAIN else "")
+
+
+def _sample(g, field, x, y):
+    fx, fy = (x - g["x0"]) / g["step"], (y - g["y0"]) / g["step"]
+    if fx < 0 or fy < 0 or fx > g["nx"] - 1 or fy > g["ny"] - 1:
+        return None
+    i, j = min(int(fx), g["nx"] - 2), min(int(fy), g["ny"] - 2)
+    a, b = fx - i, fy - j
+    z = g[field]
+    # the plane of the ground mesh's own triangle (each cell is split on its (i, j)-(i+1, j+1) diagonal), not a
+    # bilinear patch: whatever is laid on the ground then meets it exactly at every grid line it is cut along
+    if a >= b:
+        return z[j, i] + a * (z[j, i + 1] - z[j, i]) + b * (z[j + 1, i + 1] - z[j, i + 1])
+    return z[j, i] + b * (z[j + 1, i] - z[j, i]) + a * (z[j + 1, i + 1] - z[j + 1, i])
+
+
+def gz(x, y, field="dry"):
+    """Ground height at (x, y), metres relative to the pin's ground. field: dry (streets, buildings, trees, people),
+    z (the real ground with water at its surface), bed (the ground mesh: under water a little below the surface)."""
+    if not TERRAIN:
+        return 0.0
+    for k in ("fine", "coarse"):
+        g = TERRAIN.get(k)
+        if g:
+            f = field if field in g else "z"
+            v = _sample(g, f, x, y)
+            if v is not None:
+                return float(v) * TERRAIN["scale"]
+    g = TERRAIN.get("coarse") or TERRAIN.get("fine")      # past the grids: the nearest edge value
+    f = field if field in g else "z"
+    i = max(0, min(g["nx"] - 1, int(round((x - g["x0"]) / g["step"]))))
+    j = max(0, min(g["ny"] - 1, int(round((y - g["y0"]) / g["step"]))))
+    return float(g[f][j, i]) * TERRAIN["scale"]
+
+
+def gz_min(pts):
+    """The lowest ground under a footprint (corners, edge midpoints and centre): where its walls start."""
+    if not TERRAIN:
+        return 0.0
+    n = len(pts)
+    cx, cy = sum(q[0] for q in pts) / n, sum(q[1] for q in pts) / n
+    s = [gz(cx, cy)] + [gz(x, y) for x, y in pts[:: max(1, n // 12)]]
+    s += [gz((pts[i][0] + pts[(i + 1) % n][0]) / 2, (pts[i][1] + pts[(i + 1) % n][1]) / 2) for i in range(0, n, max(1, n // 6))]
+    return min(s)
+
+
+def cut_to_grid(me, fine_len=8.0, coarse_len=40.0):
+    """Split a flat mesh until no edge is longer than the terrain can bend under it (fine_len inside the fine grid,
+    coarse_len outside), so that once draped it follows the ground. A road quad 50 m long draped by its four corners
+    alone runs straight through the hump between them, and the ground shows through it in patches (the Eiffel Tower
+    film's quays). Bulk midpoint splits in C, a few passes: exact grid cutting per face took over 20 minutes."""
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    n0 = len(bm.faces)
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    f = TERRAIN.get("fine")
+    fx0, fy0 = (f["x0"], f["y0"]) if f else (0.0, 0.0)
+    fx1, fy1 = (fx0 + (f["nx"] - 1) * f["step"], fy0 + (f["ny"] - 1) * f["step"]) if f else (0.0, 0.0)
+    for _ in range(14):
+        long_ = []
+        for e in bm.edges:
+            a, b = e.verts[0].co, e.verts[1].co
+            L = math.hypot(a.x - b.x, a.y - b.y)
+            mx, my = (a.x + b.x) / 2, (a.y + b.y) / 2
+            lim = fine_len if (f and fx0 <= mx <= fx1 and fy0 <= my <= fy1) else coarse_len
+            if L > lim:
+                long_.append(e)
+        if not long_:
+            break
+        bmesh.ops.subdivide_edges(bm, edges=long_, cuts=1, use_grid_fill=False)
+        bmesh.ops.triangulate(bm, faces=[x for x in bm.faces if len(x.verts) > 3])
+    n1 = len(bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    return n0, n1
+
+
+def sink_ground(ground, covers, below=0.12):
+    """After the flat surfaces are draped: lower every ground vertex that lies under one of them to `below` metres
+    under its surface, so the ground can never show through a road, plaza or lawn between their vertices (the light
+    patches on the Eiffel Tower film's quays: the DEM steps up to a metre inside a 5 m cell at the quay walls)."""
+    if not TERRAIN or ground is None:
+        return 0
+    import numpy as np
+    from mathutils.bvhtree import BVHTree
+    vs, ps = [], []
+    for o in covers:
+        if o is None or o.type != "MESH":
+            continue
+        mw = o.matrix_world
+        k = len(vs)
+        vs += [mw @ v.co for v in o.data.vertices]
+        ps += [[k + i for i in p.vertices] for p in o.data.polygons]
+    if not ps:
+        return 0
+    tree = BVHTree.FromPolygons(vs, ps)
+    me = ground.data
+    n = len(me.vertices)
+    co = np.empty(n * 3)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    top = max(v.z for v in vs) + 50.0
+    xs = [v.x for v in vs]
+    ys = [v.y for v in vs]
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    down = Vector((0.0, 0.0, -1.0))
+    moved = 0
+    for i in np.nonzero((co[:, 0] >= x0) & (co[:, 0] <= x1) & (co[:, 1] >= y0) & (co[:, 1] <= y1))[0]:
+        x, y, z = co[i]
+        # the point and four round it half a cell away: a ground point just outside a road's edge also tilts the
+        # ground triangles that reach under it
+        lo = None
+        for dx, dy in ((0.0, 0.0), (2.5, 0.0), (-2.5, 0.0), (0.0, 2.5), (0.0, -2.5)):
+            hit = tree.ray_cast(Vector((x + dx, y + dy, top)), down)
+            if hit[0] is not None and (lo is None or hit[0].z < lo):
+                lo = hit[0].z
+        if lo is not None and z > lo - below:
+            co[i, 2] = lo - below
+            moved += 1
+    me.vertices.foreach_set("co", co.ravel())
+    me.update()
+    return moved
+
+
+def drape(obj, field="dry", keep_shape=False, cut=False):
+    """Lay a flat mesh on the ground: every vertex rises by the ground under it (keep_shape: the whole object by the
+    ground at its origin). cut: first cut it along the terrain grid (cut_to_grid), so it bends with the ground."""
+    if not TERRAIN or obj is None:
+        return
+    if keep_shape or obj.type != "MESH":
+        obj.location.z += gz(obj.location.x, obj.location.y, field)
+        return
+    import numpy as np
+    me = obj.data
+    if cut:
+        import time as _t
+        t0 = _t.time()
+        n0, n1 = cut_to_grid(me)
+        log("terrain: %s cut to the grid, %d -> %d faces in %.1f s" % (obj.name, n0, n1, _t.time() - t0))
+    n = len(me.vertices)
+    co = np.empty(n * 3)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    mw = obj.matrix_world
+    ox, oy = mw.translation.x, mw.translation.y
+    co[:, 2] += np.array([gz(x + ox, y + oy, field) for x, y in co[:, :2]]) + (0.08 if cut else 0.0)
+    me.vertices.foreach_set("co", co.ravel())
+    me.update()
 
 
 def cfg(path, default=None):
@@ -426,9 +651,9 @@ def emit_mat(name, color, strength):
     return m
 
 
-def tex_path(tex, kind):
-    """A photographed surface map (Poly Haven CC0, fetched by `pf assets`): <project>/assets/tex/<id>_<kind>_1k.jpg."""
-    p = os.path.join(PROJECT, "assets", "tex", "%s_%s_1k.jpg" % (tex, kind))
+def tex_path(tex, kind, res="1k"):
+    """A photographed surface map (Poly Haven CC0, fetched by `pf assets`): <project>/assets/tex/<id>_<kind>_<res>.jpg."""
+    p = os.path.join(PROJECT, "assets", "tex", "%s_%s_%s.jpg" % (tex, kind, res))
     return p if os.path.exists(p) else None
 
 
@@ -611,3 +836,10 @@ def fill(bm, pts, z, mat=0):
 
 def log(*a):
     print("pf:", *a, flush=True)
+
+
+def check(ok, msg, hard=True):
+    """Record a build check. A failed hard check stops the build before any render (pf_checks.report)."""
+    if not ok:
+        CHECKS.append((hard, msg))
+    return ok

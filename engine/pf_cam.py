@@ -46,9 +46,15 @@ def views(mp, H):
     if best:
         _, x, y, w = best
         k = (w / 2 + 1.2) / max(math.hypot(x, y), 1.0)
-        v["street"] = {"from": [x * (1 + k), y * (1 + k), 1.7], "to": [0, 0, 0.45 * H], "lens": 22}
+        v["street"] = {"from": [x * (1 + k), y * (1 + k), 1.7], "to": [0, 0, 0.45 * H], "lens": 22, "ground": True}
     for name, d in (cfg("views") or {}).items():
         v[name] = d
+    if pf.TERRAIN:          # "ground": true = the from point's z is above the ground there (an eye on a hill)
+        for name, d in list(v.items()):
+            if d.get("ground"):
+                f = list(d["from"])
+                f[2] += pf.gz(f[0], f[1])
+                v[name] = dict(d, **{"from": f, "ground": False})
     return v
 
 
@@ -177,14 +183,34 @@ def animate(sc, o, shots, fps):
         for f in range(s["a"], s["b"] + 1):
             loc, look, lens = shot_pose(s, f)
             d = look - loc
-            q = d.to_track_quat("-Z", "Y") if abs(d.normalized().z) < 0.98 else Matrix.Rotation(math.atan2(-d.x, d.y), 4, "Z").to_quaternion()
+            dz = d.normalized().z
+            if dz <= -0.98:                    # straight down (topdown): heading from the horizontal part, no roll flip
+                q = Matrix.Rotation(math.atan2(-d.x, d.y), 4, "Z").to_quaternion()
+            elif dz >= 0.9999:                 # straight up: face up, top of the frame to the north
+                q = Matrix.Rotation(math.pi, 4, "X").to_quaternion()
+            else:                              # anything else, steep looks up between a tower's legs included
+                q = d.to_track_quat("-Z", "Y")
             if prev is not None and prev.dot(q) < 0:
                 q.negate()
             prev = q.copy()
             poses[f] = (loc.copy(), q, lens)
+    poses["shot"] = {f: i for i, s in enumerate(shots) for f in range(s["a"], s["b"] + 1)}
     return poses
 
 
-def set_frame(o, poses, f):
-    loc, q, lens = poses[f]
+def set_frame(o, poses, f, base=None):
+    """The camera at frame f. A fractional f (motion blur samples the shutter between frames) blends the two frames
+    round it, but never across a cut: a sample that falls in the next or the last shot holds the base frame's shot."""
+    fi = int(math.floor(f))
+    base = fi if base is None else base
+    shot = poses.get("shot", {})
+    a, b = fi, fi + 1
+    k = f - fi
+    if a not in poses or shot.get(a) != shot.get(base):
+        a, k = base, 0.0
+    if b not in poses or shot.get(b) != shot.get(base) or k <= 1e-6:
+        loc, q, lens = poses[a]
+    else:
+        (l0, q0, n0), (l1, q1, n1) = poses[a], poses[b]
+        loc, q, lens = l0.lerp(l1, k), q0.slerp(q1, k), n0 + (n1 - n0) * k
     o.location, o.rotation_quaternion, o.data.lens = loc, q, lens

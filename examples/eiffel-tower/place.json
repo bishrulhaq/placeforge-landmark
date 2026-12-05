@@ -1,0 +1,398 @@
+{
+  "name": "Eiffel Tower",
+  "lat": 48.85826,
+  "lon": 2.2945,
+  "radius_m": 900.0,
+  "far_radius_m": "auto",
+  "landmark": {
+    "height_m": 330.0,
+    "clear_radius_m": 0
+  },
+  "refs": {
+    "target": "refs/cc_09_openverse.jpg",
+    "since": 2016
+  },
+  "camera": {
+    "ref_w": 1024,
+    "ref_h": 683,
+    "focal_px": 1166.2,
+    "horizon_row": 535.0,
+    "height_m": 42.4,
+    "distance_m": 641.4,
+    "bearing_deg": 134.0,
+    "offset_right_m": 1.1,
+    "hfov_deg": 47.4
+  },
+  "views": {
+    "trocadero": {
+      "from": [
+        -468,
+        458,
+        1.7
+      ],
+      "to": [
+        0,
+        0,
+        140
+      ],
+      "lens": 28,
+      "level": true,
+      "ground": true
+    },
+    "seine": {
+      "from": [
+        420,
+        560,
+        70
+      ],
+      "to": [
+        -150,
+        80,
+        0
+      ],
+      "lens": 30
+    }
+  },
+  "time": {
+    "tod": "day",
+    "day": {
+      "sun_elevation": 22,
+      "sun_bearing": 272
+    },
+    "sunset": {
+      "sun_elevation": 3.0,
+      "sun_bearing": 303.5,
+      "note": "21 June 2026 about 21:33 CEST (pf sun: 21:35 el 2.2, bearing 304.1)"
+    }
+  },
+  "look": {
+    "haze": {
+      "day": 2.2e-05,
+      "sunset": 3e-05,
+      "night": 0.0
+    },
+    "sun_color": {
+      "day": [
+        1.0,
+        0.86,
+        0.68
+      ]
+    },
+    "haze_glow": {
+      "day": 0.15,
+      "sunset": 0.5,
+      "night": 0.4
+    },
+    "night_glow": 3.0,
+    "window_light": 0.7,
+    "exposure": {
+      "night": 1.4
+    }
+  },
+  "region": {
+    "facades": [
+      [
+        "sandstone_blocks_08",
+        2.2,
+        8
+      ],
+      [
+        "concrete_wall_008",
+        3.6,
+        1
+      ],
+      [
+        "red_brick_03",
+        1.1,
+        1
+      ]
+    ],
+    "street_tree": "broad",
+    "trees": {
+      "broad": 6,
+      "round": 3,
+      "tall": 0.6,
+      "palm": 0,
+      "conifer": 0.3
+    },
+    "walls": [
+      [
+        [
+          0.51,
+          0.442,
+          0.323
+        ],
+        40
+      ],
+      [
+        [
+          0.4675,
+          0.408,
+          0.306
+        ],
+        22
+      ],
+      [
+        [
+          0.561,
+          0.49299999999999994,
+          0.374
+        ],
+        14
+      ],
+      [
+        [
+          0.408,
+          0.374,
+          0.323
+        ],
+        10
+      ],
+      [
+        [
+          0.442,
+          0.3825,
+          0.2805
+        ],
+        8
+      ],
+      [
+        [
+          0.34,
+          0.3145,
+          0.2805
+        ],
+        6
+      ]
+    ],
+    "roofs_pitched": [
+      [
+        [
+          0.16,
+          0.18,
+          0.2
+        ],
+        55
+      ],
+      [
+        [
+          0.12,
+          0.13,
+          0.15
+        ],
+        25
+      ],
+      [
+        [
+          0.22,
+          0.23,
+          0.24
+        ],
+        12
+      ],
+      [
+        [
+          0.3,
+          0.14,
+          0.08
+        ],
+        8
+      ]
+    ],
+    "roofs_flat": [
+      [
+        [
+          0.2,
+          0.21,
+          0.22
+        ],
+        40
+      ],
+      [
+        [
+          0.28,
+          0.28,
+          0.27
+        ],
+        30
+      ],
+      [
+        [
+          0.16,
+          0.17,
+          0.18
+        ],
+        20
+      ],
+      [
+        [
+          0.36,
+          0.35,
+          0.33
+        ],
+        10
+      ]
+    ],
+    "pitched_share": 0.55,
+    "glass_share": 0.06,
+    "floor_m": 3.3,
+    "default_floors": [
+      5,
+      7
+    ],
+    "shore": "wall",
+    "water": [
+      0.035,
+      0.055,
+      0.045
+    ],
+    "water_rough": 0.12
+  },
+  "far": {
+    "drop": [
+      [
+        1321,
+        -355,
+        42
+      ]
+    ]
+  },
+  "neighbours": [
+    {
+      "match": "Palais de Chaillot",
+      "walls": [
+        0.62,
+        0.56,
+        0.44
+      ],
+      "roof": [
+        0.55,
+        0.52,
+        0.45
+      ],
+      "glass": 0,
+      "plain": true
+    },
+    {
+      "match": "Centre émetteur TDF",
+      "height_m": 3
+    },
+    {
+      "at": [
+        231,
+        280
+      ],
+      "walls": [
+        0.3,
+        0.12,
+        0.07
+      ],
+      "glass": 0
+    },
+    {
+      "match": "Palais de l'Alma",
+      "walls": [
+        0.6,
+        0.54,
+        0.42
+      ],
+      "roof": [
+        0.18,
+        0.19,
+        0.21
+      ]
+    },
+    {
+      "match": "Palais d'Iéna",
+      "height_m": 21,
+      "walls": [
+        0.62,
+        0.58,
+        0.48
+      ],
+      "glass": 0
+    },
+    {
+      "match": "Modern Art Museum",
+      "walls": [
+        0.63,
+        0.59,
+        0.5
+      ],
+      "glass": 0
+    },
+    {
+      "match": "Musée Guimet",
+      "height_m": 20,
+      "walls": [
+        0.6,
+        0.54,
+        0.42
+      ]
+    }
+  ],
+  "life": {
+    "boat_lanes": [
+      [
+        [
+          -885,
+          -694
+        ],
+        [
+          -749,
+          -547
+        ],
+        [
+          -614,
+          -399
+        ],
+        [
+          -485,
+          -245
+        ],
+        [
+          -389,
+          -65
+        ],
+        [
+          -262,
+          89
+        ],
+        [
+          -133,
+          242
+        ],
+        [
+          4,
+          388
+        ],
+        [
+          191,
+          492
+        ],
+        [
+          415,
+          566
+        ],
+        [
+          709,
+          580
+        ],
+        [
+          1009,
+          589
+        ]
+      ]
+    ],
+    "boat_offsets": [
+      20
+    ],
+    "boat_jitter": 4,
+    "boats": 0.55,
+    "skip_models": [
+      "cargo_ship"
+    ],
+    "boat_draft": 1.2,
+    "note_boats": "Seine centre line traced from the OSM water polygon 'La Seine'; tour boats (ferry model) 20 m each side of it; no container ships in central Paris"
+  }
+}

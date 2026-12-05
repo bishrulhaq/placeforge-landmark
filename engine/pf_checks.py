@@ -1,0 +1,165 @@
+"""Build checks: the silent failures earlier places hit, caught before anything renders.
+
+Each one cost a render before it was seen: a coast that closed into a sea over the city (no people placed, no
+error), a named mall the fetcher dropped, a neighbours entry that matched nothing, a landmark at the wrong height.
+pf_scene runs these after the build; a failed hard check stops the run with exit code 3 before any render, export
+or bake. place.json "checks": {"strict": false} turns the stop into a warning; "checks": {"skip": ["named"]}
+skips single checks (names: named, water, landmark, life, far).
+"""
+import json, math, os
+
+import pf_core as pf
+from pf_core import cfg
+
+
+def _xy(lat0, lon0):
+    ky, kx = 110574.0, 111320.0 * math.cos(math.radians(lat0))
+    return lambda n: ((n["lon"] - lon0) * kx, (n["lat"] - lat0) * ky)
+
+
+def named(mp):
+    """Every named building in the raw map download that stands inside the radius must be in the scene: a footprint
+    of it, or of one of its parts, must cover its centre. Catches what the converter or the fetcher dropped."""
+    raw = os.path.join(pf.PROJECT, "map", "osm_raw.json")
+    if not os.path.exists(raw):
+        return
+    d = json.load(open(raw))
+    el = d.get("elements", [])
+    nodes = {e["id"]: e for e in el if e["type"] == "node"}
+    ways = {e["id"]: e for e in el if e["type"] == "way"}
+    xy = _xy(float(cfg("lat")), float(cfg("lon")))
+    import pf_city as city
+    boxes = []
+    for b in mp.buildings:
+        xs, ys = [q[0] for q in b["p"]], [q[1] for q in b["p"]]
+        boxes.append((min(xs) - 6, min(ys) - 6, max(xs) + 6, max(ys) + 6, b["p"]))
+
+    def near_any(x, y):
+        for x0, y0, x1, y1, p in boxes:
+            if x0 <= x <= x1 and y0 <= y <= y1 and (city.inside(p, x, y) or min(math.hypot(x - a, y - b_) for a, b_ in p) < 6.0):
+                return True
+        return False
+
+    def covered(pts):
+        """Half the outline's corners touch a scene footprint. Not the centre: a courtyard block or a palace of two
+        wings has its centre in the open."""
+        step = max(1, len(pts) // 24)
+        sample = pts[::step]
+        return sum(near_any(x, y) for x, y in sample) >= 0.5 * len(sample)
+
+    skip_kinds = {"boat", "no", "ruins", "construction", "roof", "carport"}
+    missing = []
+    for e in el:
+        t = e.get("tags", {})
+        kind = t.get("building") or t.get("building:part")
+        if e["type"] not in ("way", "relation") or not kind or kind in skip_kinds or not (t.get("name") or t.get("name:en")):
+            continue
+        if t.get("location") == "underground" or str(t.get("layer", "0")).lstrip("-").isdigit() and int(t.get("layer", "0")) < 0:
+            continue
+        if e["type"] == "way":
+            pts = [xy(nodes[i]) for i in e.get("nodes", []) if i in nodes]
+        else:
+            pts = [xy(nodes[i]) for m in e.get("members", []) if m["type"] == "way" and m.get("role") != "inner"
+                   for i in ways.get(m["ref"], {}).get("nodes", []) if i in nodes]
+        if len(pts) < 3:
+            continue
+        cx, cy = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+        if cx * cx + cy * cy > (mp.R * 0.97) ** 2 or mp.kept_out(cx, cy):
+            continue
+        if not covered(pts):
+            missing.append("%s (%s %d, %.0f, %.0f)" % (t.get("name:en") or t.get("name"), e["type"], e["id"], cx, cy))
+    pf.log("check named: %d named building(s) of the raw map missing from the scene" % len(missing))
+    pf.check(not missing, "named buildings in the raw map but not in the scene: " + "; ".join(missing[:8]) +
+             (" and %d more" % (len(missing) - 8) if len(missing) > 8 else "") + " (fix tools/osm_fetch.py or add them by hand)")
+
+
+def water(mp):
+    """Share of the full-detail disc that is water. A coast or riverbank that closed the wrong way floods the city."""
+    n = w = 0
+    step = mp.R / 30.0
+    k = -30
+    while k <= 30:
+        j = -30
+        while j <= 30:
+            x, y = k * step, j * step
+            if x * x + y * y <= mp.R * mp.R:
+                n += 1
+                w += mp.in_water(x, y)
+            j += 1
+        k += 1
+    share = w / max(n, 1)
+    nb = len(mp.buildings)
+    pf.log("check water: %.0f%% of the radius is water, %d mapped buildings" % (share * 100, nb))
+    pf.check(not (share > 0.6 and nb > 150), "%.0f%% of the radius is water although %d buildings are mapped: a coast or "
+             "riverbank polygon has closed over the land" % (share * 100, nb))
+    pf.check(not mp.in_water(0.0, 0.0) or cfg("landmark.on_water", False), "the pin (0, 0) is in water: move the pin, or set landmark.on_water")
+
+
+def landmark(H):
+    """The modelled landmark: present, at the stated height, standing on the pin."""
+    objs = [o for o in pf.LANDMARK if o.type == "MESH"]
+    script = os.path.join(pf.PROJECT, cfg("landmark.script", "landmark.py"))
+    if not objs:
+        pf.check(not os.path.exists(script) or "return None" not in open(script).read().split("def build", 1)[-1][:400],
+                 "landmark.py builds nothing yet: the map's footprint stands in", hard=False)
+        return
+    zs, xs, ys = [], [], []
+    for o in objs:
+        for c in o.bound_box:
+            v = o.matrix_world @ __import__("mathutils").Vector(c)
+            xs.append(v.x)
+            ys.append(v.y)
+            zs.append(v.z)
+    top, bot = max(zs), min(zs)
+    want = float(cfg("landmark.height_m", 0) or 0)
+    pf.log("check landmark: %d object(s), %.1f to %.1f m high (stated %.1f m), centre (%.1f, %.1f)" % (
+        len(objs), bot, top, want, (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2))
+    if want > 0:
+        pf.check(abs(top - want) <= max(0.04 * want, 2.0), "the landmark tops out at %.1f m but landmark.height_m says %.1f m" % (top, want))
+    pf.check(bot > -1.0 and bot < 3.0, "the landmark's lowest point is at %.1f m: it floats or is sunk" % bot)
+    cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    pf.check(math.hypot(cx, cy) < max(20.0, 0.15 * (max(xs) - min(xs))), "the landmark's centre is %.0f m from the pin" % math.hypot(cx, cy), hard=False)
+
+
+def life(mp, L):
+    """Vehicles and people placed when their models are there and the map has streets for them."""
+    adir = os.path.join(pf.PROJECT, "assets")
+    if L is None or not os.path.isdir(adir):
+        return
+    files = set(os.listdir(adir))
+    try:
+        man = json.load(open(os.path.join(adir, "assets.json"))).get("models", {})
+    except Exception:
+        return
+    roles = {m.get("role") for m in man.values() if m.get("file") in files}
+    if "car" in roles and len(mp.drive) > 5:
+        pf.check(len(L.cars) > 0, "car models are there and %d streets are drivable, but no vehicle was placed" % len(mp.drive))
+    if "person" in roles:
+        pf.check(len(L.walkers) > 0, "people models are there but nobody was placed: is the ground covered by water or the keep-out?")
+
+
+def far(mp):
+    if mp.has_far and mp.far_buildings == [] and mp.FR > mp.R * 1.5:
+        pf.check(False, "the far ring has no mapped buildings: run pf map --reuse when Overpass answers", hard=False)
+
+
+def run(mp, L, H):
+    skip = set(cfg("checks.skip", []) or [])
+    for name, fn in (("named", lambda: named(mp)), ("water", lambda: water(mp)), ("landmark", lambda: landmark(H)),
+                     ("life", lambda: life(mp, L)), ("far", lambda: far(mp))):
+        if name in skip:
+            continue
+        try:
+            fn()
+        except Exception as e:                       # a broken check must not hide the others
+            pf.check(False, "check %s crashed: %r" % (name, e), hard=False)
+    hard = [m for h, m in pf.CHECKS if h]
+    soft = [m for h, m in pf.CHECKS if not h]
+    for m in soft:
+        pf.log("CHECK WARN:", m)
+    for m in hard:
+        pf.log("CHECK FAIL:", m)
+    pf.log("checks: %d failed, %d warning(s)" % (len(hard), len(soft)))
+    if hard and cfg("checks.strict", True) not in (False, 0, "0", "false"):
+        pf.log("STOPPED: fix the failed checks first (or checks.strict=0 for this run)")
+        raise SystemExit(3)

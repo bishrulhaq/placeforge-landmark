@@ -343,23 +343,28 @@ class Life:
         return x - math.sin(a) * off, y + math.cos(a) * off, a
 
     def update(self, f, t):
+        gz = pf.gz if pf.TERRAIN else (lambda x, y, field="dry": 0.0)
+        boat = getattr(self, "_boat", None)
+        if boat is None:
+            boat = self._boat = {i for i, r in enumerate(self.roles) if r == "boat"}
         for c in self.cars:
             x, y, a = self.car_xy(c, t)
-            c[0].location, c[0].rotation_euler = (x, y, c[6]), (0, 0, a)
+            c[0].location, c[0].rotation_euler = (x, y, c[6] + gz(x, y, "z" if c[1] in boat else "dry")), (0, 0, a)
         for lo, ci in self.lamps_live:
             x, y, a = self.car_xy(self.cars[ci], t)
-            lo.location = (x + math.cos(a) * 3.2, y + math.sin(a) * 3.2, 0.7)
+            lo.location = (x + math.cos(a) * 3.2, y + math.sin(a) * 3.2, 0.7 + gz(x, y))
         for o, mi, pi, s0, v, off, ph in self.walkers:
             p, L = self.paths[pi]
             s = (s0 + abs(v) * t) % L
             x, y, a = city.walk(p, s if v > 0 else L - s)
-            o.location = (x - math.sin(a) * off, y + math.cos(a) * off, 0.16)
+            px_, py_ = x - math.sin(a) * off, y + math.cos(a) * off
+            o.location = (px_, py_, 0.16 + gz(px_, py_))
             o.rotation_euler = (0, 0, a if v > 0 else a + math.pi)
             o.data = self.people[mi][int((t * 1.9 + ph) * POSES) % POSES]
         for o, pi, ti, s0, v in self.trains:
             p, L = self.tracks[ti]
             x, y, a = city.walk(p, (s0 + v * t) % L)
-            o.location, o.rotation_euler = (x, y, 0.30), (0, 0, a)
+            o.location, o.rotation_euler = (x, y, 0.30 + gz(x, y)), (0, 0, a)
         h = self.heli
         if h:
             x, y, z, ang = pf.heli_at(h, t)                # clockwise seen from above, nose first
@@ -397,13 +402,14 @@ def build(mp, rng, H=60.0):
         return None
     spec = json.load(open(p)).get("models", {})
     mdir = os.path.join(pf.PROJECT, "assets", "models")
-    have = {k: m for k, m in spec.items() if os.path.exists(os.path.join(mdir, m["file"]))}
+    skipm = set(cfg("life.skip_models", []) or [])        # models wrong for the place (a container ship on the Seine)
+    have = {k: m for k, m in spec.items() if k not in skipm and os.path.exists(os.path.join(mdir, m["file"]))}
     if not have:
         pf.log("life: no model files yet (pf assets): no vehicles, people or helicopter")
         return None
     kv, kp = float(cfg("life.vehicles", 0.6)), float(cfg("life.people", 0.5))
     night = pf.tod() == "night"
-    protos = pf.collection("life_protos")
+    protos = pf.collection("life_protos", hidden=True)    # the source models sit at the origin: never rendered (an open landmark showed them)
     coll = pf.collection("life")
     L_ = Life()
     by_role = {}
@@ -482,7 +488,7 @@ def build(mp, rng, H=60.0):
                         pi = rng.choice(cars)
                         o = bpy.data.objects.new("life_parked", L_.protos[pi])
                         ra = rot + math.pi / 2 + (math.pi if rng.random() < 0.5 else 0)
-                        o.location, o.rotation_euler = (x, y, 0.04), (0, 0, ra)
+                        o.location, o.rotation_euler = (x, y, 0.04 + pf.gz(x, y)), (0, 0, ra)
                         coll.objects.link(o)
                         L_.parked.append((pi, round(x, 2), round(y, 2), round(ra, 3)))
                 u += 2.7
@@ -503,7 +509,8 @@ def build(mp, rng, H=60.0):
         for path in blanes:
             path = [tuple(map(float, q)) for q in path]
             Lb = city.length(path)
-            for pth, off in ((path, side * 70.0), (path, side * 150.0), (path[::-1], side * 70.0), (path[::-1], side * 150.0)):
+            offs = [float(o) for o in (cfg("life.boat_offsets", [70, 150]) or [70, 150])]   # metres off the centre line, each way
+            for pth, off in [(q, side * o) for q in (path, path[::-1]) for o in offs]:
                 li = len(L_.lanes)
                 L_.lanes.append((pth, Lb))
                 v = rng.uniform(2.5, 5.0)
@@ -513,7 +520,7 @@ def build(mp, rng, H=60.0):
                         pi = rng.choice(boats)
                         o = bpy.data.objects.new("life_boat", L_.protos[pi])
                         coll.objects.link(o)
-                        L_.cars.append([o, pi, li, s, v, off + rng.uniform(-15, 15), 0.10 - draft])
+                        L_.cars.append([o, pi, li, s, v, off + rng.uniform(-1, 1) * float(cfg("life.boat_jitter", 15)), 0.10 - draft])
                     s += rng.uniform(260, 620)
         pf.log("life: %d boats on %d river lane(s)" % (len(L_.cars) - nb0, len(blanes)))
     if L_.people and kp > 0:
