@@ -20,6 +20,11 @@ Positions are metres east, north, up from the pin. Bearings are compass degrees 
 | `time.tod` | `day`, `sunset` or `night` (or `tod=night` per run) |
 | `time.<tod>.sun_elevation`, `.sun_bearing` | Where the sun (moon at night) is. `pf sun P --when ... --tz ... --write day` computes it |
 | `look.exposure` | Per time of day, in stops |
+| `look.style` | `photo` (default), `diorama` or `watercolour`. diorama: the miniature toy-city look (clean walls, saturated colour, soft sun, puffy trees, teal water, tilt-shift). Sets the keys below and others; a key on the command line still wins |
+| `look.paint.amount`, `.size`, `.edges`, `.wobble`, `.paper`, `.border` | Watercolour finish (0 = off; the watercolour style sets 1): brush patch size and edge wobble as shares of the width, edge pigment, paper grain, the ragged paper border |
+| `look.tilt_shift.blur`, `.focus`, `.band` | Tilt-shift: blur as a share of the image width (0 = off), the sharp band's centre (0 bottom, 1 top) and half height |
+| `look.sun_angle` | Sun disc size in degrees (0.6). Bigger = softer shadows |
+| `region.trees_style` | `branch` (grown branches, default) or `puff` (round toy crowns, set by the diorama style) |
 | `look.agx` | `base`, `mh`, `punchy`, `none` (processed tourist photos: punchy) |
 | `look.saturation`, `look.contrast` | Compositor finish |
 | `look.sky` | `physical`, or `gradient` with `look.sky_stops` `[[height 0..1, [r, g, b]], ...]` matched to the photo |

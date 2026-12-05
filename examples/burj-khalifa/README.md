@@ -71,3 +71,12 @@ Map data (c) OpenStreetMap contributors (ODbL). The reference photo on `media/in
 "The Address, Dubai" by PlannedCity, CC BY-ND 2.0 (https://www.flickr.com/photos/52746393@N02/7190320806), shown
 unmodified. Vehicle, people and helicopter models: see the project's `assets/assets.json` (CC0 / CC-BY as listed).
 Comments in `neighbours.py` name reference photos by their local file names; those photos are not included.
+
+## Looks: diorama and watercolour
+
+The same scene with `look.style=diorama` and `look.style=watercolour` (web page, `#view&style=...`; Cycles renders
+the same styles). On the page: the **Look** switch, and **Save image** for a PNG up to 4K.
+
+| Diorama | Watercolour |
+|---|---|
+| ![Downtown Dubai as a miniature diorama](media/style_diorama.jpg) | ![Downtown Dubai as a watercolour painting](media/style_watercolour.jpg) |

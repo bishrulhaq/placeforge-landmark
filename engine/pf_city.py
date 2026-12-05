@@ -1390,6 +1390,37 @@ ROUND = dict(trunk=2.2, r=0.24, h=8.5, w=7.0, crown=0.70, angle=42, depth=4, kid
 TALL = dict(trunk=1.4, r=0.22, h=13.0, w=4.2, crown=0.88, angle=18, depth=3, kids=4, limbs=7, droop=0.02)    # poplar, cypress-like columns
 
 
+def puff_tree(name, sp, mats, coll):
+    """A diorama tree: a short trunk and a crown of a few smooth, overlapping balls, like a model-railway tree. Same
+    height and width as the branch tree of the same kind, so the scatter's scales still fit."""
+    rng = random.Random(hash(name) & 0xFFFF)
+    bm = bmesh.new()
+    h, w, tz = sp["h"], sp["w"], sp["trunk"]
+    r = bmesh.ops.create_cone(bm, cap_ends=True, segments=8, radius1=sp["r"] * 1.1, radius2=sp["r"] * 0.7,
+                              depth=tz + 1.5, matrix=Matrix.Translation((0, 0, (tz + 1.5) / 2)))
+    for f in {f for v in r["verts"] for f in v.link_faces}:
+        f.material_index = 1
+    cz, ch = tz + (h - tz) / 2, (h - tz)
+    rx, rz = w / 2, ch / 2
+    balls = [(0.0, 0.0, 0.0, 0.62)]
+    n = 7 if w / max(ch, 0.1) > 0.7 else 5
+    for k in range(n):                                          # a ring of balls round the middle, a few on top
+        a = 2 * math.pi * k / n + rng.uniform(-0.3, 0.3)
+        up = rng.uniform(-0.45, 0.55)
+        balls.append((math.cos(a) * 0.52, math.sin(a) * 0.52, up, rng.uniform(0.40, 0.52)))
+    for k in range(3):
+        a = rng.uniform(0, 2 * math.pi)
+        balls.append((math.cos(a) * 0.2, math.sin(a) * 0.2, 0.55, rng.uniform(0.36, 0.46)))
+    for bx, by, bz, br in balls:
+        rr = br * min(rx, rz) if rx > rz else br * rx
+        sz = rz / rx if rz > rx else 1.0                        # tall kinds: stretched balls
+        m = Matrix.Translation((bx * rx, by * rx, cz + bz * rz * 0.75)) @ Matrix.Diagonal((1.0, 1.0, sz, 1.0))
+        res = bmesh.ops.create_icosphere(bm, subdivisions=2, radius=rr, matrix=m)
+        for f in {f for v in res["verts"] for f in v.link_faces}:
+            f.material_index = 0
+    return pf.mesh_obj(name, bm, mats, smooth=True, coll=coll)
+
+
 def branch_tree(name, sp, mats, coll):
     """One broadleaf tree as geometry: a tapering trunk, limbs spread round it by the golden angle, each branch
     bending a little and ending inside the crown's ellipsoid, twigs carrying leaf-spray cards, and a few leaf
@@ -1499,8 +1530,15 @@ def tree_protos():
     coll = pf.collection("tree_protos")
     leaves, cards, bark = look.mat_leaves(), look.mat_leaf_cards(), pf.simple_mat("bark", (0.10, 0.08, 0.06), 0.9)
     dark = look.mat_leaves("needles", [(0.0, (0.020, 0.055, 0.025)), (0.5, (0.030, 0.075, 0.030)), (1.0, (0.045, 0.095, 0.035))])
+    puff = str(cfg("region.trees_style", "branch")) == "puff"
+    if puff:                                                    # diorama: round toy crowns on a stick
+        leaves = look.mat_leaves_toy()
+        dark = look.mat_leaves_toy("needles_toy", [(0.0, (0.030, 0.140, 0.040)), (1.0, (0.055, 0.190, 0.060))])
     for name, sp in (("p0_broad", BROAD), ("p1_round", ROUND), ("p2_tall", TALL)):
-        branch_tree(name, sp, [leaves, bark, cards], coll)
+        if puff:
+            puff_tree(name, sp, [leaves, bark], coll)
+        else:
+            branch_tree(name, sp, [leaves, bark, cards], coll)
     bm = bmesh.new()                                            # palm
     pts = [Vector((0.6 * math.sin(i / 10 * 1.2) * i / 10, 0, 13.0 * i / 10)) for i in range(11)]
     for a, b in zip(pts, pts[1:]):

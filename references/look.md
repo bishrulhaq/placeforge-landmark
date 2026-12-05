@@ -57,3 +57,24 @@ highlights and neutral shadows by day), `look` = base | mh | high | punchy (the 
 view to the licensed photo (refs/cc_*) of the same subject and time of day; `pf compare P <render> --tone` prints the
 tone and colour of render and photo per band (mean, contrast, percentiles, saturation, warmth) for views that are not
 pixel-aligned. Never map a view to refs/web_*.
+
+## 6. The diorama style (`look.style=diorama`)
+
+A miniature model city instead of a photograph: `pf render P --view diorama look.style=diorama`. One word sets
+clear weather, saturation 1.45, contrast 3, a 9 degree sun (soft shadows), more sky fill, a tenth of the haze,
+no grain or aberration, punchy AgX, clean walls (weathering 0, no facade photos), puffy model-railway trees and the
+water mixed toward teal, and a tilt-shift blur. It reads best from high and oblique (30 to 45 degrees down, 40 to
+50 mm): add a `diorama` view. Put the tilt-shift band on the landmark's base with `look.tilt_shift.focus`. On the
+page: the Look buttons, or `index.html#view&style=diorama`; the tilt-shift fades out below 250 m of camera height.
+
+## 7. The watercolour style (`look.style=watercolour`)
+
+A painted travel sketch: wandering wet edges, Kuwahara brush patches, grey pigment along every edge, uneven washes,
+cold-press paper grain and a ragged paper border (`look.paint.*`). Fair weather, soft sun, puffy trees, a blue-grey
+lake. Same on the page (`#view&style=watercolour`, `?brush=4` for the patch size).
+
+## Moving models follow the style
+
+Cars, buses, trains, boats, people and the helicopter are downloaded photoreal models. In a style they are restyled
+(`look.style_models` in Cycles, the paint and cloth materials on the page): diorama = toy plastic, no metal, clear
+coat, colours up; watercolour = matte, no gloss, colours a little drained. Glass and cut-outs are left alone.

@@ -386,6 +386,16 @@ pf web P && pf shot P hero    # the page now carries it; run pf bake again after
 ```
 
 
+## 8b. Looks: photo, diorama, watercolour
+
+`look.style` picks the finish for stills, films and the page: `photo` (default, matched to the reference),
+`diorama` (a miniature model city: clean walls, strong colour, soft sun, puffy trees, tilt-shift that fades out at
+street level) or `watercolour` (brush patches, pigment at the edges, washes, paper grain, a ragged border).
+`pf render P --view diorama look.style=diorama`; on the page `#view&style=watercolour` or the Look switch; **Save
+image** exports a PNG of the view up to 4K. Moving models (cars, people, trains, boats, the helicopter) are restyled
+to match. A diorama reads best from high and oblique (30 to 45 degrees down): add a `diorama` view. Every key:
+[references/look.md](references/look.md) sections 6 and 7.
+
 ## 9. Where renders run
 
 `P/.env` decides: `PF_COMPUTE=local | vast | ssh`. `pf render` and `pf film render` do the same thing on all three.

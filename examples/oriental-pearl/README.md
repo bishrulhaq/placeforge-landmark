@@ -83,3 +83,12 @@ copy these three files into `<P>`, then `pf photos`, `pf map`, `pf assets`, `pf 
 Map data (c) OpenStreetMap contributors (ODbL). Boat, vehicle, people and helicopter models: see the project's
 `assets/assets.json` (CC0 / CC-BY as listed). Music: "Titan" by Scott Buckley, CC BY 4.0. Comments in `landmark.py` and
 `neighbours.py` name reference photos by their local file names; those photos are not included.
+
+## Looks: diorama and watercolour
+
+The same scene with `look.style=diorama` and `look.style=watercolour` (web page, `#view&style=...`; Cycles renders
+the same styles). On the page: the **Look** switch, and **Save image** for a PNG up to 4K.
+
+| Diorama | Watercolour |
+|---|---|
+| ![Lujiazui as a miniature diorama](media/style_diorama.jpg) | ![Lujiazui as a watercolour painting](media/style_watercolour.jpg) |

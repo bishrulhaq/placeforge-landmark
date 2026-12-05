@@ -101,6 +101,7 @@ def main():
         try:
             import pf_life
             life = pf_life.build(mp, rng, H)
+            look.style_models([bpy.data.collections.get(n) for n in ("life", "life_protos")])
         except Exception as e:
             pf.log("life skipped:", repr(e))
     pf.log("built in %.1f s" % (time.time() - t0))

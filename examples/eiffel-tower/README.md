@@ -68,3 +68,12 @@ To use it: `pf init <P> --name "Eiffel Tower" --lat 48.85826 --lon 2.2945 --radi
 - From directly below, the floors read as dark silhouettes against the sky, as they do in photos taken from there.
 - No live web page is published for this example yet, and `pf inspect` has not been run on it.
 - Only the Dôme des Invalides is modelled by hand; the other neighbours are mapped outlines with looked-up colours.
+
+## Looks: diorama and watercolour
+
+The same scene with `look.style=diorama` and `look.style=watercolour` (web page, `#view&style=...`; Cycles renders
+the same styles). On the page: the **Look** switch, and **Save image** for a PNG up to 4K.
+
+| Diorama | Watercolour |
+|---|---|
+| ![Paris round the tower as a miniature diorama](media/style_diorama.jpg) | ![Paris round the tower as a watercolour painting](media/style_watercolour.jpg) |

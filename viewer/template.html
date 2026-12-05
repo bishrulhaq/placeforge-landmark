@@ -60,6 +60,8 @@
   <h1 id="title"></h1>
   <div class="sub" id="sub"></div>
   <div class="row" id="views"></div>
+  <div class="row" id="styles"><span style="align-self:center;opacity:.75;margin-right:4px">Look</span><button data-style="photo">photo</button><button data-style="diorama">diorama</button><button data-style="watercolour">watercolour</button></div>
+  <div class="row"><button id="snap" title="Download this view as a PNG, up to 4K wide, without the panel">Save image</button></div>
   <label>Weather <select id="wx"><option value="clear">Clear</option><option value="fair">Fair</option><option value="cloudy">Cloudy</option><option value="hazy">Hazy / dust</option></select>
     <input id="wxAmt" type="range" min="0" max="1" step="0.01" title="Cloud amount"></label>
   <label>Time <input id="sun" type="range" min="-12" max="80" value="45"></label>
@@ -76,8 +78,17 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { N8AOPass } from 'n8ao';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { HueSaturationShader } from 'three/addons/shaders/HueSaturationShader.js';
+import { BrightnessContrastShader } from 'three/addons/shaders/BrightnessContrastShader.js';
+import { HorizontalTiltShiftShader } from 'three/addons/shaders/HorizontalTiltShiftShader.js';
+import { VerticalTiltShiftShader } from 'three/addons/shaders/VerticalTiltShiftShader.js';
 
 const META = %%META%%;
+// style: photo (default) or diorama (the miniature toy-city look, as look.style=diorama in Cycles). #...&style=diorama
+// or place.json look.style picks it; the Style button switches and reloads.
+const STYLE = ((/(^|[#&])style=(\w+)/.exec(location.hash)?.[2] ?? (META.look && META.look.style) ?? 'photo') + '').replace('watercolor', 'watercolour');
+const DIO = STYLE === 'diorama', WC = STYLE === 'watercolour', TOY = DIO || WC;      // TOY: round puffy trees
 const DATA_B64 = "%%DATA%%";
 const H = META.height, RG = META.radius, FAR = META.far, FL = META.floor;
 document.getElementById('title').textContent = META.name;
@@ -204,10 +215,12 @@ const WEATHER = {
   cloudy: { cover: 0.92, cirrus: 0.25, haze: 0.18, sun: 0.55, fill: 1.55, fog: 0.80, soft: 4.5 },
   hazy:   { cover: 0.12, cirrus: 0.10, haze: 1.00, sun: 0.62, fill: 1.35, fog: 0.30, soft: 5.0 },
 };
+if (DIO) WEATHER.clear.soft = 7.0;          // diorama: a big soft sun
+if (WC) WEATHER.fair.soft = 5.0;
 const wx = { name: 'fair', amount: 0.5 };
 { let saved = {}; try { saved = JSON.parse(localStorage.getItem('pf_weather') || '{}'); } catch (e) {}
   const hs = Object.fromEntries(location.hash.slice(1).split('&').filter(x => x.includes('=')).map(x => x.split('=')));
-  const nm = hs.weather || saved.name || (META.weather && META.weather.preset) || (META.look && META.look.weather) || 'fair';
+  const nm = hs.weather || (DIO ? 'clear' : WC ? 'fair' : '') || saved.name || (META.weather && META.weather.preset) || (META.look && META.look.weather) || 'fair';
   wx.name = WEATHER[nm] ? nm : 'fair';
   wx.amount = hs.amount !== undefined ? +hs.amount : (saved.name === wx.name && saved.amount !== undefined ? saved.amount : WEATHER[wx.name].cover); }
 const skyU = { uCover: { value: 0.5 }, uCirrus: { value: 0.4 }, uHaze: { value: 0 }, uPass: { value: 1 }, sunDir: { value: new THREE.Vector3(0, 1, 0) }, sunset: { value: 0 }, night: nightU, uTime: timeU };
@@ -546,7 +559,7 @@ function frond(len, wid, rise, droop, ang, z0, colr, tilt = 0) {
   return g;
 }
 function treeGeo(kind, simple) {
-  const G = [0.07, 0.19, 0.04], rnd = (i) => { const s = Math.sin(i * 91.7 + kind * 13.1) * 43758.5; return s - Math.floor(s); };
+  const G = DIO ? [0.10, 0.30, 0.045] : WC ? [0.09, 0.23, 0.05] : [0.07, 0.19, 0.04], rnd = (i) => { const s = Math.sin(i * 91.7 + kind * 13.1) * 43758.5; return s - Math.floor(s); };
   const parts = [], det = simple ? 0 : 1;
   if (kind === 4) {                                           // conifer
     parts.push(trunk(4, 0.3));
@@ -565,6 +578,10 @@ function treeGeo(kind, simple) {
     const [cz, spread, flat, nb, rad] = [[7.0, 4.6, 0.6, 7, 3.3], [5.0, 2.2, 0.9, 5, 2.5], [8.0, 1.5, 1.4, 5, 2.1]][kind] || [6, 3, 0.8, 5, 2.6];
     parts.push(trunk(cz, 0.33));
     if (simple) parts.push(blob(rad * 1.7, 0, 0, cz + 0.5, flat, kind, 0, G));
+    else if (TOY) {                                           // diorama / watercolour: a round centre ball and a ring of smooth balls, like a model-railway tree
+      parts.push(blob(rad * 1.05, 0, 0, cz + 0.6, Math.max(flat, 0.9), 0, 2, G));
+      for (let i = 0; i < nb; i++) { const a = i / nb * 6.283 + rnd(i) * 0.5; parts.push(blob(rad * (0.62 + 0.2 * rnd(i + 5)), Math.cos(a) * spread * 0.55, Math.sin(a) * spread * 0.55, cz + (rnd(i + 60) - 0.5) * 1.6 * flat, Math.max(flat, 0.9), i, 2, G)); }
+    }
     else for (let i = 0; i < nb; i++) parts.push(blob(rad * (0.65 + 0.35 * rnd(i)), (rnd(i + 20) - 0.5) * spread, (rnd(i + 40) - 0.5) * spread, cz + (rnd(i + 60) - 0.5) * 2.4 * flat, flat, i, det, G));
   }
   return mergeGeometries(parts.map(p => { const q = p.index ? p.toNonIndexed() : p; q.deleteAttribute('normal'); q.deleteAttribute('uv'); return q; }));
@@ -573,7 +590,8 @@ function buildTrees(T) {
   const n = T.length / 5, groups = {};
   for (let i = 0; i < n; i++) { const x = T[i * 5], y = T[i * 5 + 1], k = Math.round(T[i * 5 + 3]) * 2 + (Math.hypot(x, y) > RG * 1.05 ? 1 : 0); (groups[k] ||= []).push(i); }
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, flatShading: false, side: THREE.DoubleSide });
-  mat.onBeforeCompile = sh => { worldVaryings(sh);                         // leaf-scale light and dark so a crown reads as foliage, not a smooth blob
+  if (TOY) mat.roughness = DIO ? 0.6 : 0.95;
+  if (!TOY) mat.onBeforeCompile = sh => { worldVaryings(sh);                         // leaf-scale light and dark so a crown reads as foliage, not a smooth blob
     sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       { float lf = 1.0 - smoothstep(60.0, 500.0, distance(vW, cameraPosition)); float lv = vnoise(vW * 2.3) * 0.65 + vnoise(vW * 6.1) * 0.35;
         diffuseColor.rgb *= mix(1.0, 0.62 + 0.75 * lv, lf); }`); };
@@ -641,6 +659,8 @@ function material(info) {
     const ww = META.water || {};     // place.json web.water {deep:[r,g,b], shallow:[r,g,b]} (linear): a brown-green lake or river instead of the default teal
     if (kind < 2 && ww.deep) deep.setRGB(...ww.deep);
     if (kind < 2 && ww.shallow) shal.setRGB(...ww.shallow);
+    if (WC && kind < 2) { deep.lerp(new THREE.Color().setRGB(0.045, 0.110, 0.150), 0.55); shal.lerp(new THREE.Color().setRGB(0.10, 0.30, 0.34), 0.55); }
+    if (DIO && kind < 2) { deep.lerp(new THREE.Color().setRGB(0.020, 0.095, 0.100), 0.7); shal.lerp(new THREE.Color().setRGB(0.06, 0.34, 0.34), 0.7); }
     const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.10, metalness: 0.0, normalMap: waterNormals(), normalScale: new THREE.Vector2(0.22, 0.22) });
     const U = { uDeep: { value: deep }, uShal: { value: shal }, uKind: { value: kind }, uNight: nightU, uT: timeU, ...maskU, uRefl: reflU.tex, uReflM: reflU.mat, uReflOn: reflU.on };
     m.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
@@ -853,6 +873,13 @@ function buildLife(buf) {
   const Lf = META.life, o = [0, 0, 0], m4 = new THREE.Matrix4(), ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
   const paint = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.42, metalness: 0.15 });
   const cloth = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 });
+  // styles: cars, buses, trains, boats, people and the helicopter follow the look (as look.style_models in Cycles).
+  // diorama: toy plastic, no metal, colours pushed up; watercolour: matte, no gloss, colours a little drained.
+  if (TOY) for (const [m, r] of [[paint, DIO ? 0.3 : 1.0], [cloth, DIO ? 0.55 : 1.0]]) {
+    m.roughness = r; m.metalness = 0; const k = DIO ? '1.35' : '0.85';
+    m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      diffuseColor.rgb = max(mix(vec3(dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114))), diffuseColor.rgb, ${k}), 0.0);`); };
+  }
   const inst = (geo, mat, n) => { const im = new THREE.InstancedMesh(geo, mat, n); im.castShadow = im.receiveShadow = true; im.frustumCulled = false; ZUP.add(im); return im; };
   const place = (im, j, x, y, z, a, wet) => { m4.makeRotationZ(a); m4.setPosition(x, y, z + (wet ? WATER_Y - 0.1 : GZ(x, y))); im.setMatrixAt(j, m4); };
   const geos = Lf.protos.map(p => soupGeo(buf, p.soup));
@@ -1141,11 +1168,73 @@ composer.addPass(ao);
 bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.2, 0.55, 1.1);
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
+let tiltH = null, tiltV = null;
+if (DIO) {                                   // diorama finish: more colour, a touch less contrast, tilt-shift blur above and below a sharp band
+  const hsP = new ShaderPass(HueSaturationShader); hsP.uniforms.saturation.value = 0.32; composer.addPass(hsP);
+  const bcP = new ShaderPass(BrightnessContrastShader); bcP.uniforms.brightness.value = 0.02; bcP.uniforms.contrast.value = -0.04; composer.addPass(bcP);
+  const tb = +(new URLSearchParams(location.search).get('tilt') ?? 2.2), focus = 0.5;
+  tiltH = new ShaderPass(HorizontalTiltShiftShader); tiltV = new ShaderPass(VerticalTiltShiftShader);
+  for (const t of [tiltH, tiltV]) t.uniforms.r.value = focus;
+  // a miniature is seen from above: the blur fades out as the camera comes down to street level (none under 40 m, full from 250 m)
+  window.__tilt = () => { const k = THREE.MathUtils.smoothstep(camera.position.y, 40, 250); tiltH.uniforms.h.value = tb * k / innerWidth; tiltV.uniforms.v.value = tb * k / innerHeight; };
+  composer.addPass(tiltH); composer.addPass(tiltV);
+}
+if (WC) {                                    // watercolour finish (as look.paint in Cycles): wobble, brush patches, pigment at the edges, washes, paper grain, a ragged border
+  const WCShader = { uniforms: { tDiffuse: { value: null }, res: { value: new THREE.Vector2(innerWidth, innerHeight) }, brush: { value: +(new URLSearchParams(location.search).get('brush') ?? 4) } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `uniform sampler2D tDiffuse; uniform vec2 res; uniform float brush; varying vec2 vUv;
+      float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+      float fbm(vec2 p){ float a = 0.5, s = 0.0; for (int i = 0; i < 4; i++) { s += a * n(p); p *= 2.03; a *= 0.5; } return s; }
+      vec3 kuwa(vec2 uv){                       // 4-sector Kuwahara: each pixel takes the calmest neighbouring patch
+        vec2 px = brush / res; vec3 best = vec3(0); float bv = 1e9;
+        for (int q = 0; q < 4; q++) { vec2 dir = vec2(q == 0 || q == 2 ? -1.0 : 1.0, q < 2 ? -1.0 : 1.0); vec3 m = vec3(0), m2 = vec3(0);
+          for (int j = 0; j < 3; j++) for (int i = 0; i < 3; i++) { vec3 c = texture2D(tDiffuse, uv + dir * vec2(float(i), float(j)) * px * 0.5).rgb; m += c; m2 += c * c; }
+          m /= 9.0; vec3 v = m2 / 9.0 - m * m; float s = v.r + v.g + v.b; if (s < bv) { bv = s; best = m; } }
+        return best; }
+      void main(){
+        vec2 uv = vUv + (vec2(fbm(vUv * 9.0), fbm(vUv * 9.0 + 7.3)) - 0.5) * 0.006;      // wandering wet edges
+        vec3 c = kuwa(uv);
+        vec2 e = 1.5 / res; float l = dot(c, vec3(0.333));
+        float gx = dot(kuwa(uv + vec2(e.x, 0)) - kuwa(uv - vec2(e.x, 0)), vec3(0.333)), gy = dot(kuwa(uv + vec2(0, e.y)) - kuwa(uv - vec2(0, e.y)), vec3(0.333));
+        c *= 1.0 - clamp(length(vec2(gx, gy)) * 2.2, 0.0, 0.45);                           // pigment pools along edges
+        c *= 0.88 + 0.24 * fbm(vUv * 2.2 + 3.7);                                           // washes
+        vec3 paper = vec3(0.97, 0.94, 0.88);
+        c = mix(c, paper, 0.12);
+        c = mix(dot(c, vec3(0.333)) * vec3(1.0), c, 0.9);
+        c *= 0.95 + 0.05 * n(vUv * res / 2.5);                                             // cold-press grain
+        float ex = min(min(vUv.x, 1.0 - vUv.x), min(vUv.y, 1.0 - vUv.y)) + (fbm(vUv * 6.0 + 5.3) - 0.5) * 0.09;
+        c = mix(paper * (0.96 + 0.04 * n(vUv * res / 2.5)), c, smoothstep(0.035, 0.10, ex));  // the painting stops before the sheet does
+        gl_FragColor = vec4(c, 1.0); }` };
+  const wcP = new ShaderPass(WCShader); composer.addPass(wcP);
+  addEventListener('resize', () => wcP.uniforms.res.value.set(innerWidth, innerHeight));
+  const hsW = new ShaderPass(HueSaturationShader); hsW.uniforms.saturation.value = -0.05; composer.addPass(hsW);
+}
+// Save image: this exact view, look and time of day, rendered again at up to 4096 px wide and downloaded as a PNG.
+// Effects are sized in screen units, so the brush patches, tilt-shift and paper grain look the same as on screen.
+document.getElementById('snap').onclick = async () => {
+  const btn = document.getElementById('snap'), pr0 = renderer.getPixelRatio(), k = Math.min(4096 / innerWidth, 4);
+  btn.disabled = true; btn.textContent = 'Saving...';
+  renderer.setPixelRatio(k); composer.setPixelRatio(k);
+  for (let i = 0; i < 3; i++) { renderReflection(); if (window.__tilt) window.__tilt(); composer.render(); }   // a few frames: AO and shadows settle
+  const blob = await new Promise(r => renderer.domElement.toBlob(r, 'image/png'));
+  renderer.setPixelRatio(pr0); composer.setPixelRatio(pr0);
+  const v = document.querySelector('#views button.on')?.dataset.view || 'view';
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = (META.name || 'place').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + STYLE + '-' + v + '.png';
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  btn.disabled = false; btn.textContent = 'Save image';
+};
+for (const b of document.querySelectorAll('#styles button')) {
+  b.classList.toggle('on', b.dataset.style === STYLE);
+  b.onclick = () => { const h = location.hash.slice(1).split('&').filter(x => x && !x.startsWith('style=')); h.push('style=' + b.dataset.style); location.hash = h.join('&'); location.reload(); };
+}
 const hash = location.hash.slice(1).split('&');
 const hv = Object.fromEntries(hash.filter(s => s.includes('=')).map(s => s.split('=')));
 if (hv.t !== undefined) sunIn.value = hv.t;
 setSun(+sunIn.value);
-setView(VIEWS[hash[0]] ? hash[0] : order[0]);
+setView(VIEWS[hash[0]] ? hash[0] : (TOY && VIEWS.diorama ? 'diorama' : order[0]));
 controls.addEventListener('start', () => setFollow(false));
 if (hv.follow === 'heli') { setFollow(true); camera.fov = 38; camera.updateProjectionMatrix(); }
 if (hv.cam) { const c = hv.cam.split(',').map(Number); camera.position.copy(W(c[0], c[1], c[2])); controls.target.copy(W(c[3], c[4], c[5])); controls.update(); }
@@ -1192,6 +1281,7 @@ renderer.setAnimationLoop(() => {
   sun.position.copy(controls.target).addScaledVector(sunDirW, 4000);
   sky.position.copy(camera.position);
   renderReflection();
+  if (window.__tilt) window.__tilt();
   composer.render();
   if (frames === 21) { qN = 0; qT0 = performance.now(); }
   if (Q.adapt && frames > 20) {      // governor: if the page runs under 30 fps over 2 s, drop MSAA, then reflection cost, then AO quality
@@ -1208,7 +1298,7 @@ renderer.setAnimationLoop(() => {
     if (ld) { ld.style.opacity = '0'; ld.style.pointerEvents = 'none'; setTimeout(() => ld.remove(), 800); }
     window.__ready = true; }
 });
-window.__dbg = { Q, renderer, scene, camera, controls, stats, setSun, setView, composer, ao, bloom, sun, hemi };
+window.__dbg = { STYLE, DIO, tiltH, tiltV, Q, renderer, scene, camera, controls, stats, setSun, setView, composer, ao, bloom, sun, hemi };
 </script>
 </body>
 </html>

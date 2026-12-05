@@ -99,3 +99,12 @@ What each loop changed is in [`references/lessons.md`](../../references/lessons.
   (https://poly.pizza/m/RkN6MEbP6g), "Crow" by Poly by Google (https://poly.pizza/m/1MIvWQ5Q3R9),
   "American White Pelican" by Poly by Google (https://poly.pizza/m/2J2HY1oq8l2).
 - Reference photos are not included: they belong to their photographers.
+
+## Looks: diorama and watercolour
+
+The same scene with `look.style=diorama` and `look.style=watercolour` (web page, `#view&style=...`; Cycles renders
+the same styles). On the page: the **Look** switch, and **Save image** for a PNG up to 4K.
+
+| Diorama | Watercolour |
+|---|---|
+| ![the Lotus Tower as a miniature diorama](media/style_diorama.jpg) | ![the Lotus Tower as a watercolour painting](media/style_watercolour.jpg) |

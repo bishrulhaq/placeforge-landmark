@@ -19,6 +19,153 @@ WEATHER = {
 }
 
 
+# Styles: one word turns the whole finish from a photograph into another look. look.style = photo (default) |
+# diorama, in place.json or per render (pf render P look.style=diorama). A key given on the command line still wins.
+# diorama = the miniature, toy-city look: clean painted walls (no weathering, no facade photos), saturated colour,
+# soft warm sun with soft shadows, round puffy trees, little haze, no lens grain, and a tilt-shift blur that keeps
+# a band across the frame sharp and blurs above and below it, so the city reads as a model on a table.
+STYLES = {
+    "diorama": {
+        "look.weather": "clear",
+        "look.saturation": 1.45,
+        "look.contrast": 3.0,
+        "look.sun_angle": 9.0,
+        "look.sky_light": {"mul": 1.6},
+        "look.haze": {"mul": 0.12},
+        "look.haze_glow": {"mul": 0.5},
+        "look.exposure": {"add": -0.05},
+        "look.photo.look": "punchy",
+        "look.photo.grain": 0.0,
+        "look.photo.ca": 0.0,
+        "look.photo.vignette": 0.08,
+        "look.photo.bloom": 0.05,
+        "look.photo.warm": 0.06,
+        "look.tilt_shift.blur": 0.011,
+        "look.tilt_shift.focus": 0.5,
+        "look.tilt_shift.band": 0.09,
+        "region.weathering": 0.0,
+        "region.water": {"mix": [0.020, 0.095, 0.100], "k": 0.7},     # toward a clean model-lake teal
+        "region.water_rough": 0.12,
+        "region.facades": [],
+        "region.trees_style": "puff",
+    },
+    # watercolour = a painted travel-sketch look: the render is broken into soft brush patches (Kuwahara), its edges
+    # wobble and darken where pigment pools, washes vary across the sheet, cold-press paper grain shows through, and
+    # the picture fades into bare paper at the border. Muted colour, low contrast, light shadows.
+    "watercolour": {
+        "look.weather": "fair",
+        "look.saturation": 1.12,
+        "look.contrast": 3.0,
+        "look.sun_angle": 6.0,
+        "look.sky_light": {"mul": 1.5},
+        "look.haze": {"mul": 0.6},
+        "look.exposure": {"add": -0.1},
+        "look.photo.look": "mh",
+        "look.photo.grain": 0.0,
+        "look.photo.ca": 0.0,
+        "look.photo.vignette": 0.0,
+        "look.photo.bloom": 0.02,
+        "look.photo.warm": 0.04,
+        "look.paint.amount": 1.0,
+        "look.paint.size": 0.0065,
+        "look.paint.edges": 0.55,
+        "look.paint.wobble": 0.0022,
+        "look.paint.paper": 0.06,
+        "look.paint.border": 0.10,
+        "region.weathering": 0.1,
+        "region.facades": [],
+        "region.water": {"mix": [0.045, 0.110, 0.150], "k": 0.55},
+        "region.trees_style": "puff",
+    },
+}
+STYLES["watercolor"] = STYLES["watercolour"]
+
+
+def apply_style():
+    """look.style: a preset of look and region keys (STYLES). It replaces the project's own values for those keys (a
+    photoreal project's contrast and grain would undo the look); only a key given on the command line wins over it.
+    Runs before the weather, so the style's weather preset is the one applied."""
+    name = str(cfg("look.style", "photo")).lower()
+    if name in ("photo", "", "none"):
+        return
+    st = STYLES.get(name)
+    if st is None:
+        pf.log("style: unknown '%s' (photo, %s): using photo" % (name, ", ".join(STYLES)))
+        return
+    given = lambda k: k in pf.ARGS or any(a.startswith(k + ".") for a in pf.ARGS)
+    for key, v in st.items():
+        if given(key):
+            continue
+        parts = key.split(".")
+        d = pf.CFG
+        for p_ in parts[:-1]:
+            if not isinstance(d.get(p_), dict):
+                d[p_] = {}
+            d = d[p_]
+        old = d.get(parts[-1])
+        if isinstance(v, dict) and "mix" in v:
+            if isinstance(old, (list, tuple)) and len(old) == 3:
+                d[parts[-1]] = [a + (b - a) * v["k"] for a, b in zip(old, v["mix"])]
+            else:
+                d[parts[-1]] = list(v["mix"])
+            continue
+        if isinstance(v, dict) and ("mul" in v or "add" in v):
+            def f(x):
+                return x * v["mul"] if "mul" in v else x + v["add"]
+            if old is None:
+                continue
+            d[parts[-1]] = {k_: f(x) for k_, x in old.items()} if isinstance(old, dict) else f(old)
+        else:
+            d[parts[-1]] = v
+    pf.log("style: %s" % name)
+
+
+def style_models(colls):
+    """Bring downloaded models (cars, buses, people, trains, boats, the helicopter) into the style, so a photoreal car
+    does not sit in a painted or toy city. diorama: toy plastic, no metal, a clear coat, colours pushed up.
+    watercolour: matte paint, no metal, no gloss, colours a little drained (the paint finish does the rest)."""
+    name = str(cfg("look.style", "photo")).lower()
+    if name not in ("diorama", "watercolour", "watercolor"):
+        return 0
+    seen = set()
+    for coll in colls:
+        if coll is None:
+            continue
+        for o in coll.all_objects:
+            for slot in getattr(o, "material_slots", []):
+                m = slot.material
+                if not m or m.name in seen or not m.node_tree:
+                    continue
+                seen.add(m.name)
+                for pr in [n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"]:
+                    I = pr.inputs
+                    if float(I["Transmission Weight"].default_value) > 0.5 or float(I["Alpha"].default_value) < 0.6:
+                        continue                                    # glass and cut-outs stay as they are
+                    I["Metallic"].default_value = 0.0
+                    sat = 1.35 if name == "diorama" else 0.85
+                    if name == "diorama":
+                        I["Roughness"].default_value = 0.32
+                        if "Coat Weight" in I:
+                            I["Coat Weight"].default_value = 0.6
+                    else:
+                        I["Roughness"].default_value = 1.0
+                        I["Specular IOR Level"].default_value = 0.15
+                        if "Coat Weight" in I:
+                            I["Coat Weight"].default_value = 0.0
+                    bc = I["Base Color"]
+                    if bc.links:
+                        hs = m.node_tree.nodes.new("ShaderNodeHueSaturation")
+                        hs.inputs["Saturation"].default_value = sat
+                        m.node_tree.links.new(bc.links[0].from_socket, hs.inputs["Color"])
+                        m.node_tree.links.new(hs.outputs[0], bc)
+                    else:
+                        import colorsys
+                        h_, s_, v_ = colorsys.rgb_to_hsv(*[max(0.0, min(1.0, x)) for x in bc.default_value[:3]])
+                        bc.default_value = (*colorsys.hsv_to_rgb(h_, min(1.0, s_ * sat), v_), 1.0)
+    pf.log("style %s: %d model material(s) restyled (vehicles, people, trains, boats, helicopter)" % (name, len(seen)))
+    return len(seen)
+
+
 def apply_weather():
     name = str(cfg("look.weather", "fair")).lower()
     w = WEATHER.get(name)
@@ -61,6 +208,7 @@ def scene():
     """Empty scene, Cycles on the best device this machine has: Metal on a Mac, OptiX / CUDA on NVIDIA, HIP on AMD,
     oneAPI on Intel Arc, otherwise the CPU. device=CPU|CUDA|OPTIX|HIP|ONEAPI|METAL forces one."""
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    apply_style()
     apply_weather()
     sc = bpy.context.scene
     sc.frame_start = sc.frame_end = 1
@@ -256,7 +404,7 @@ def sun_lamp():
     sc_ = pf.by_tod("look.sun_color", None)          # a low sun is warmer than the default day colour: [r, g, b]
     if isinstance(sc_, (list, tuple)) and len(sc_) == 3:
         l.color = tuple(float(c) for c in sc_)
-    l.angle = math.radians(0.6)
+    l.angle = math.radians(float(cfg("look.sun_angle", 0.6)))       # degrees; a bigger sun gives softer shadows (diorama 9)
     o = pf.link_obj(bpy.data.objects.new("sun", l))
     o.rotation_euler = (-pf.sun_dir()).to_track_quat("-Z", "Y").to_euler()
     return o
@@ -418,6 +566,113 @@ def grade(sc):
                     ng.links.new(v, n.inputs[i])
             return n.outputs[0]
 
+        ts = float(arg("tilt", cfg("look.tilt_shift.blur", 0.0)))
+        if ts > 0:                       # tilt-shift: a sharp band across the frame, blur growing above and below it
+            try:
+                px = ts * sc.render.resolution_x * sc.render.resolution_percentage / 100.0
+                ic0 = ng.nodes.new("CompositorNodeImageCoordinates")
+                ng.links.new(img, ic0.inputs["Image"])
+                sy = ng.nodes.new("ShaderNodeSeparateXYZ")
+                ng.links.new(ic0.outputs["Normalized"], sy.inputs[0])
+                focus = float(cfg("look.tilt_shift.focus", 0.5))           # 0 = bottom row, 1 = top row
+                band = float(cfg("look.tilt_shift.band", 0.14))            # half height of the sharp band
+                d = math("ABSOLUTE", math("SUBTRACT", sy.outputs["Y"], focus))
+                m1 = math("MULTIPLY", math("SUBTRACT", d, band), 1.0 / 0.14, True)
+                m2 = math("MULTIPLY", math("SUBTRACT", d, band + 0.12), 1.0 / 0.22, True)
+                blurs = []
+                for k_ in (0.45, 1.0):
+                    bl = ng.nodes.new("CompositorNodeBlur")
+                    bl.inputs["Size"].default_value = (px * k_, px * k_)
+                    try:
+                        bl.inputs["Type"].default_value = "Gaussian"
+                    except Exception:
+                        pass
+                    ng.links.new(img, bl.inputs["Image"])
+                    blurs.append(bl.outputs[0])
+                img = mixrgb(m1, img, blurs[0], "MIX")
+                img = mixrgb(m2, img, blurs[1], "MIX")
+                pf.log("tilt-shift: %.0f px blur, sharp band at %.2f +- %.2f of the height" % (px, focus, band))
+            except Exception as e:
+                pf.log("tilt-shift skipped:", e)
+        pa = float(arg("paint", cfg("look.paint.amount", 0.0)))
+        if pa > 0:                       # watercolour: wobble, brush patches, pigment at the edges, washes, paper, border
+            try:
+                W = sc.render.resolution_x * sc.render.resolution_percentage / 100.0
+                ic1 = ng.nodes.new("CompositorNodeImageCoordinates")
+                ng.links.new(img, ic1.inputs["Image"])
+                uv = ic1.outputs["Normalized"]
+
+                def noise(scale, detail=3.0, rough=0.55, w=0.0):
+                    n = ng.nodes.new("ShaderNodeTexNoise")
+                    n.noise_dimensions = "4D"                                   # W (a seed per layer) exists only in 4D
+                    n.inputs["Scale"].default_value, n.inputs["Detail"].default_value = scale, detail
+                    n.inputs["Roughness"].default_value, n.inputs["W"].default_value = rough, w
+                    ng.links.new(uv, n.inputs["Vector"])
+                    return n
+                wob = float(cfg("look.paint.wobble", 0.0022)) * W * pa       # edges that wander, as a wet brush does
+                nw = noise(9.0, 4.0, 0.6)
+                dv = ng.nodes.new("ShaderNodeVectorMath")
+                dv.operation = "MULTIPLY_ADD"
+                ng.links.new(nw.outputs["Color"], dv.inputs[0])
+                dv.inputs[1].default_value = (2 * wob, 2 * wob, 0.0)
+                dv.inputs[2].default_value = (-wob, -wob, 0.0)
+                ds = ng.nodes.new("CompositorNodeDisplace")
+                ng.links.new(img, ds.inputs["Image"])
+                ng.links.new(dv.outputs[0], ds.inputs["Displacement"])
+                try:
+                    ds.inputs["Extension X"].default_value = ds.inputs["Extension Y"].default_value = "Extend"
+                except Exception:
+                    pass
+                img = ds.outputs[0]
+                kw = ng.nodes.new("CompositorNodeKuwahara")                  # flat brush patches that follow the shapes
+                kw.inputs["Size"].default_value = max(2.0, float(cfg("look.paint.size", 0.0065)) * W)
+                kw.inputs["Sharpness"].default_value = 0.6
+                kw.inputs["Eccentricity"].default_value = 1.4
+                ng.links.new(img, kw.inputs["Image"])
+                img = kw.outputs[0]
+                fl = ng.nodes.new("CompositorNodeFilter")                    # pigment pools along every edge
+                fl.inputs["Type"].default_value = "Sobel"
+                ng.links.new(img, fl.inputs["Image"])
+                eb = ng.nodes.new("CompositorNodeBlur")
+                eb.inputs["Size"].default_value = (max(1.0, W / 1200.0),) * 2
+                ng.links.new(fl.outputs[0], eb.inputs["Image"])
+                bw = ng.nodes.new("ShaderNodeVectorMath")                     # grey pigment, not a coloured emboss
+                bw.operation = "DOT_PRODUCT"
+                ng.links.new(eb.outputs[0], bw.inputs[0])
+                bw.inputs[1].default_value = (0.333, 0.333, 0.333)
+                inkv = math("SUBTRACT", 1.0, math("MULTIPLY", bw.outputs["Value"], 0.5, True))
+                ik = ng.nodes.new("ShaderNodeCombineXYZ")
+                for i_ in range(3):
+                    ng.links.new(inkv, ik.inputs[i_])
+                ink = ik.outputs[0]
+                img = mixrgb(float(cfg("look.paint.edges", 0.55)) * pa, img, mixrgb(1.0, img, ink, "MULTIPLY"), "MIX")
+                nwash = noise(2.2, 3.0, 0.6, 3.7)                           # washes: pigment thicker in some patches
+                wash = math("ADD", 0.86, math("MULTIPLY", nwash.outputs["Factor"], 0.28))
+                wm = ng.nodes.new("ShaderNodeCombineXYZ")
+                for i_ in range(3):
+                    ng.links.new(wash, wm.inputs[i_])
+                img = mixrgb(pa, img, mixrgb(1.0, img, wm.outputs[0], "MULTIPLY"), "MIX")
+                paper_c = (0.93, 0.89, 0.80, 1.0)                             # warm cold-press paper, its grain on top
+                ng_ = noise(W / 6.0, 2.0, 0.7, 9.1)
+                gr = math("ADD", 1.0 - float(cfg("look.paint.paper", 0.06)), math("MULTIPLY", ng_.outputs["Factor"], float(cfg("look.paint.paper", 0.06))))
+                gm = ng.nodes.new("ShaderNodeCombineXYZ")
+                for i_ in range(3):
+                    ng.links.new(gr, gm.inputs[i_])
+                img = mixrgb(0.05 * pa, img, paper_c, "MIX")
+                img = mixrgb(pa, img, mixrgb(1.0, img, gm.outputs[0], "MULTIPLY"), "MIX")
+                bd = float(cfg("look.paint.border", 0.10))
+                if bd > 0:                                                    # the painting stops before the sheet does, raggedly
+                    sx = ng.nodes.new("ShaderNodeSeparateXYZ")
+                    ng.links.new(uv, sx.inputs[0])
+                    ex = math("MINIMUM", math("MINIMUM", sx.outputs["X"], math("SUBTRACT", 1.0, sx.outputs["X"])),
+                              math("MINIMUM", sx.outputs["Y"], math("SUBTRACT", 1.0, sx.outputs["Y"])))
+                    nb_ = noise(6.0, 4.0, 0.65, 5.3)
+                    ex = math("ADD", ex, math("MULTIPLY", math("SUBTRACT", nb_.outputs["Factor"], 0.5), bd * 0.9))
+                    fade = math("SUBTRACT", 1.0, math("MULTIPLY", math("SUBTRACT", ex, bd * 0.35), 1.0 / (bd * 0.65), True))
+                    img = mixrgb(fade, img, paper_c, "MIX")
+                pf.log("watercolour: brush %.0f px, edge pigment %.2f, paper %.2f, border %.2f" % (kw.inputs["Size"].default_value, float(cfg("look.paint.edges", 0.55)), float(cfg("look.paint.paper", 0.06)), bd))
+            except Exception as e:
+                pf.log("watercolour skipped:", e)
         try:
             if float(photo("ca")) > 0:
                 ld = ng.nodes.new("CompositorNodeLensdist")
@@ -819,6 +1074,29 @@ def mat_leaves(name="leaves", greens=None):
     nt.links.new(tr.outputs[0], ms.inputs[2])
     nt.links.new(ms.outputs[0], out.inputs[0])
     m.diffuse_color = (0.1, 0.17, 0.035, 1)
+    return m
+
+
+TOY_GREENS = [(0.0, (0.060, 0.200, 0.035)), (0.35, (0.100, 0.270, 0.040)), (0.7, (0.160, 0.330, 0.050)), (1.0, (0.230, 0.360, 0.060))]
+
+
+def mat_leaves_toy(name="leaves_toy", greens=None):
+    """Diorama canopy: a clean, saturated green per tree with a soft painted variation and a little sheen, like flocked
+    model-railway foliage. No leaf bump: the round crown shape carries it."""
+    m, nt, out = new_mat(name)
+    oi = nd(nt, "ShaderNodeObjectInfo")
+    O = nd(nt, "ShaderNodeTexCoord").outputs["Object"]
+    base = ramp(nt, oi.outputs["Random"], greens or TOY_GREENS)
+    var = maprange(nt, noise_t(nt, O, 0.35, 2, 0.5), 0.3, 0.7, 0.85, 1.12)
+    c = mix(nt, 1.0, base, comb(nt, var, var, var), "MULTIPLY")
+    p = principled(nt, c, 0.62, spec=0.3)
+    try:
+        p.inputs["Subsurface Weight"].default_value = 0.15
+        p.inputs["Subsurface Radius"].default_value = (0.6, 1.0, 0.3)
+    except Exception:
+        pass
+    nt.links.new(p.outputs[0], out.inputs[0])
+    m.diffuse_color = (0.12, 0.30, 0.05, 1)
     return m
 
 
