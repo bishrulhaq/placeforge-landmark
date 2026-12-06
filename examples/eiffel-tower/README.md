@@ -1,11 +1,14 @@
 # Example: Eiffel Tower, Paris
 
 The fourth place built with this skill: the 330 m Eiffel Tower on the Champ de Mars, with the Seine, the Trocadéro
-and the 7th arrondissement round it, from licensed photos, a map pin and a 1,500 m radius (10,094 mapped buildings inside it, plus 109,922 in the far ring out to 6 km). It is the worked example
-for an open lattice landmark (you see through it, so everything under and inside it shows), for real ground heights
-(`pf terrain`), for boats on a narrow river, and for a night sparkle and a turning beacon.
+and the 7th arrondissement round it. It was made from licensed photos, a map pin and a 1,500 m radius, with 10,094
+mapped buildings inside the radius and 109,922 more in the far ring out to 6 km. Use it as the worked example for an
+open lattice landmark (you can see through it, so everything under and inside it shows), for real ground heights
+(`pf terrain`), for boats on a narrow river, and for a night sparkle with a turning beacon.
 
-**Article:** [bishrulhaq.com/posts/rebuild-any-landmark-in-3d](https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d)
+**Live 3D page:** [bishrulhaq.com/demos/eiffel-tower-3d.html](https://bishrulhaq.com/demos/eiffel-tower-3d.html)  ·  **Article:** [bishrulhaq.com/posts/rebuild-any-landmark-in-3d](https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d)
+
+The live page is 45.6 MB, so open it on a laptop or a desktop.
 
 [![Play the Eiffel Tower film](media/intro_card.jpg)](media/eiffel_tower_film.mp4)
 
@@ -66,7 +69,7 @@ To use it: `pf init <P> --name "Eiffel Tower" --lat 48.85826 --lon 2.2945 --radi
 ## Still approximate
 
 - From directly below, the floors read as dark silhouettes against the sky, as they do in photos taken from there.
-- No live web page is published for this example yet, and `pf inspect` has not been run on it.
+- `pf inspect` finds no blocking fault, but it still lists 38 smaller issues on the tower and 6 on the Dôme des Invalides.
 - Only the Dôme des Invalides is modelled by hand; the other neighbours are mapped outlines with looked-up colours.
 
 ## Looks: diorama and watercolour

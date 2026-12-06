@@ -83,7 +83,7 @@ Four places, each built with the same commands. Every folder has the scene files
     <td align="center" width="50%">
       <a href="examples/eiffel-tower"><img src="examples/eiffel-tower/media/film_sunset.jpg" alt="The Eiffel Tower in a low sun seen from the Trocadero"></a><br>
       <b>Eiffel Tower</b>, Paris · 330 m<br>
-      <sub><a href="examples/eiffel-tower/media/eiffel_tower_film.mp4">Film</a> · <a href="examples/eiffel-tower">Folder</a></sub>
+      <sub><a href="https://bishrulhaq.com/demos/eiffel-tower-3d.html">Live page</a> · <a href="examples/eiffel-tower/media/eiffel_tower_film.mp4">Film</a> · <a href="examples/eiffel-tower">Folder</a></sub>
     </td>
   </tr>
 </table>
