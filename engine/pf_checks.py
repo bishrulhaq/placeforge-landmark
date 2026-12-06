@@ -124,7 +124,11 @@ def landmark(H):
         len(objs), bot, top, want, (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2))
     if want > 0:
         pf.check(abs(top - want) <= max(0.04 * want, 2.0), "the landmark tops out at %.1f m but landmark.height_m says %.1f m" % (top, want))
-    pf.check(bot > -1.0 and bot < 3.0, "the landmark's lowest point is at %.1f m: it floats or is sunk" % bot)
+    foot = cfg("landmark.foot_m", None)       # a landmark that steps down a slope (a river terrace) states its lowest foot
+    if foot is not None:
+        pf.check(abs(bot - float(foot)) <= 1.0, "the landmark's lowest point is at %.1f m but landmark.foot_m says %.1f m" % (bot, float(foot)))
+    else:
+        pf.check(bot > -1.0 and bot < 3.0, "the landmark's lowest point is at %.1f m: it floats or is sunk" % bot)
     cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
     pf.check(math.hypot(cx, cy) < max(20.0, 0.15 * (max(xs) - min(xs))), "the landmark's centre is %.0f m from the pin" % math.hypot(cx, cy), hard=False)
 

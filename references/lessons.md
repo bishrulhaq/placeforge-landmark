@@ -114,3 +114,22 @@ improves from one use to the next.
   flat layers are split to 8 m edges before draping (`pf.cut_to_grid`), the ground grid is split on the same diagonal
   `pf.gz` samples, and the ground is lowered 12 cm under every road, plaza, rail and lawn (`pf.sink_ground`). Exact
   per-face cutting along every grid line was tried first and never finished on the whole city: keep it bulk.
+
+## Taj Mahal, Agra (Dec 2026; Three.js page only, no Cycles render)
+
+- A walled complex is more than its landmark. The map's garden layer (beds, channels, cypress rows, 62 fountains) was traced
+  about 10 m east of the mausoleum's 3D parts. `landmark.clear_rects` drops the map's own plot and `landmark.py` redraws the
+  beds, channels and trees from the same map data, shifted onto one axis. The far ring repeats the inner ponds and beds:
+  clear those too, or the page's water mask paints foam and a dark "deep" patch 10 m off the pools.
+- Published part heights that add up to the stated total are the best scale: plinth 6 + body 22.4 + drum 12 + dome 23 +
+  finial 9.6 = 73 m. Sources disagree on the drum (12 m vs 7 m) and the dome (23, 35, 44.4 m). The sum decided.
+- A close, telephoto target photo needs depth correction before any ratio is used: rear minaret / front minaret gave the
+  camera distance, and every part was scaled by D / (D + depth).
+- Decorative bands round a tower or shaft must be open sleeves (`extrude(..., cap=False)`). Walls must stop at the tower's
+  face, and small pavilions must stand on the garden walk, not start below it. That took `pf inspect` from 19 blocking to 0.
+- Terrain tiles came back with faults here (a -3,359 m minimum). `map/clean_terrain.py` replaces the faults, blurs the noise,
+  holds the walled plot at 0 and cuts the river bank 8.7 m under the terrace. `landmark.foot_m` lets the river wall go below -1 m.
+- A diorama of a dry-climate place needs calmer crowns: `web.diorama_trees {accent: 0, greens: [...]}`. Even 4 % accent showed.
+- A long walled complex fits a tall frame only on an oblique azimuth along it (the Taj: az 58, target 30 m east of the axis).
+- Night: a landmark lit after dark gets `web.floodlights` (spot lamps that switch on with the street lights) and small
+  emissive lamp boxes. Spot power about 380 at 80 m; ten times that blows out under bloom. `#moon=0.3` adds a faint moon.

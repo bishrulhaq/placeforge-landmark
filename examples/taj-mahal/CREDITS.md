@@ -1,0 +1,111 @@
+# Reference photo credits
+
+Licensed photos (may be shown with this credit):
+
+- `cc_01_wikidata.jpg`: "Taj Mahal (Edited).jpeg" by Yann; edited by Jim Carter, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_(Edited).jpeg
+- `cc_02_commons.jpg`: "Panoramic view of Taj Palace Hotel and Taj Tower with the iconic Gateway of India in the background.jpg" by iMahesh, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Taj_Palace_Hotel_and_Taj_Tower_with_the_iconic_Gateway_of_India_in_the_background.jpg
+- `cc_03_commons.jpg`: "20191204 Taj Mahal Agra 0657 6563 DxO.jpg" by Jakub Hałun, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:20191204_Taj_Mahal_Agra_0657_6563_DxO.jpg
+- `cc_04_commons.jpg`: "Taj Mahal (226245465).jpeg" by Lalit Rajora, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_(226245465).jpeg
+- `cc_05_openverse.jpg`: "Taj Mahal" by ndj5, CC BY-NC 2.0. https://www.flickr.com/photos/29426246@N02/2756233095
+- `cc_06_commons.jpg`: "20191204 Taj Mahal Agra 0647 6556.jpg" by Jakub Hałun, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:20191204_Taj_Mahal_Agra_0647_6556.jpg
+- `cc_07_commons.jpg`: "20191204 Mosque, Taj Mahal, Agra 0650 6557.jpg" by Jakub Hałun, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:20191204_Mosque,_Taj_Mahal,_Agra_0650_6557.jpg
+- `cc_08_commons.jpg`: "Flowers on a wall (Unsplash).jpg" by Judson Moore judsonlmoore, CC0. https://commons.wikimedia.org/wiki/File:Flowers_on_a_wall_(Unsplash).jpg
+- `cc_09_openverse.jpg`: "Pigeons of the Old Taj Mahal hotel (Say a Prayer)" by Swami Stream, CC BY 2.0. https://www.flickr.com/photos/21063397@N00/564823859
+- `cc_10_commons.jpg`: "20191204 Taj Mahal Agra 0641 6555.jpg" by Jakub Hałun, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:20191204_Taj_Mahal_Agra_0641_6555.jpg
+- `cc_11_commons.jpg`: "20191204 Taj Mahal viewed from Agra Fort 0952 6653.jpg" by Jakub Hałun, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:20191204_Taj_Mahal_viewed_from_Agra_Fort_0952_6653.jpg
+- `cc_12_commons.jpg`: "India 2015-161 (17138997346).jpg" by Weldon Kennedy from London, UK, CC BY 2.0. https://commons.wikimedia.org/wiki/File:India_2015-161_(17138997346).jpg
+- `cc_13_openverse.jpg`: "Taj Mahal from the lawn" by Rameshng, CC BY-SA 2.0. https://www.flickr.com/photos/39107352@N08/3954851233
+- `cc_14_commons.jpg`: "20191204 Taj Mahal Agra 0721 6575 DxO.jpg" by Jakub Hałun, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:20191204_Taj_Mahal_Agra_0721_6575_DxO.jpg
+- `cc_15_commons.jpg`: "20191204 Great Gate, Taj Mahal 0724 6580 DxO.jpg" by Jakub Hałun, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:20191204_Great_Gate,_Taj_Mahal_0724_6580_DxO.jpg
+- `cc_16_commons.jpg`: "Approach to Taj Mahal (23214109725).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Approach_to_Taj_Mahal_(23214109725).jpg
+- `cc_17_openverse.jpg`: "Agra - Taj Mahal" by micbaun, CC BY-NC 2.0. https://www.flickr.com/photos/8113200@N05/1229436439
+- `cc_18_commons.jpg`: "20191204 Taj Mahal, Agra 0702 6568.jpg" by Jakub Hałun, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:20191204_Taj_Mahal,_Agra_0702_6568.jpg
+- `cc_19_commons.jpg`: "20191204 Great Gate, Taj Mahal 0620 6532 DxO.jpg" by Jakub Hałun, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:20191204_Great_Gate,_Taj_Mahal_0620_6532_DxO.jpg
+- `cc_20_commons.jpg`: "Approach to Taj Mahal (23188050926).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Approach_to_Taj_Mahal_(23188050926).jpg
+- `cc_21_openverse.jpg`: "Mountain of Marble - Taj Mahal" by laszlo-photo, CC BY 2.0. https://www.flickr.com/photos/40467171@N00/2603940638
+- `cc_22_commons.jpg`: "20191204 Taj Mahal Agra 0658 6566.jpg" by Jakub Hałun, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:20191204_Taj_Mahal_Agra_0658_6566.jpg
+- `cc_23_commons.jpg`: "Taj Mahal 2018.jpg" by Almbauer, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_2018.jpg
+- `cc_24_commons.jpg`: "Taj Mahal Main Entrance to Tomb (22595429154).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_Main_Entrance_to_Tomb_(22595429154).jpg
+- `cc_25_commons.jpg`: "Main Tomb of Taj Mahal complex, Agra 18.jpg" by Pinakpani, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Main_Tomb_of_Taj_Mahal_complex,_Agra_18.jpg
+- `cc_26_commons.jpg`: "Main Tomb of Taj Mahal complex, Agra 14.jpg" by Pinakpani, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Main_Tomb_of_Taj_Mahal_complex,_Agra_14.jpg
+- `cc_27_commons.jpg`: "Taj Mahal Main Entrance to Tomb (22829500367).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_Main_Entrance_to_Tomb_(22829500367).jpg
+- `cc_28_openverse.jpg`: "Taj Mahal Mosque, Agra, India" by Footprint Books, CC BY 2.0. https://www.flickr.com/photos/36024352@N02/4125303293
+- `cc_29_commons.jpg`: "Main Tomb of Taj Mahal complex, Agra 12.jpg" by Pinakpani, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Main_Tomb_of_Taj_Mahal_complex,_Agra_12.jpg
+- `cc_30_commons.jpg`: "Main Tomb of Taj Mahal complex, Agra 16.jpg" by Pinakpani, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Main_Tomb_of_Taj_Mahal_complex,_Agra_16.jpg
+- `cc_31_commons.jpg`: "Taj Mahal Main Entrance to Tomb (22595073634).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_Main_Entrance_to_Tomb_(22595073634).jpg
+- `cc_32_openverse.jpg`: "Arches inside the Taj Mahal Mosque, Agra" by Mike Bostock, CC BY-SA 2.0. https://commons.wikimedia.org/w/index.php?curid=7451055
+- `cc_33_commons.jpg`: "Main Tomb of Taj Mahal complex, Agra 17.jpg" by Pinakpani, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Main_Tomb_of_Taj_Mahal_complex,_Agra_17.jpg
+- `cc_34_commons.jpg`: "Main Tomb of Taj Mahal complex, Agra 13.jpg" by Pinakpani, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Main_Tomb_of_Taj_Mahal_complex,_Agra_13.jpg
+- `cc_35_commons.jpg`: "Taj Mahal (22820390607).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_(22820390607).jpg
+- `cc_36_openverse.jpg`: "Taj Mahal Mosque Agra" by Harsh7284, CC BY-SA 4.0. https://commons.wikimedia.org/w/index.php?curid=137988269
+- `cc_37_commons.jpg`: "Taj Mahal side view 2.jpg" by Rangan Datta Wiki, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_side_view_2.jpg
+- `cc_38_commons.jpg`: "Taj Mahal Mosque A.jpg" by Rangan Datta Wiki, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_Mosque_A.jpg
+- `cc_39_commons.jpg`: "Taj Mahal Main Entrance to Tomb (23223424515).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_Main_Entrance_to_Tomb_(23223424515).jpg
+- `cc_40_openverse.jpg`: "Taj Mahal mosque agra" by Mahi zahidi, CC BY-SA 4.0. https://commons.wikimedia.org/w/index.php?curid=181821930
+- `cc_41_commons.jpg`: "Taj Mahal mosque agra.jpg" by Mahi zahidi, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_mosque_agra.jpg
+- `cc_42_commons.jpg`: "The Taj Mahal situated in Agra,India.jpg" by Sonakshi Mittal, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:The_Taj_Mahal_situated_in_Agra,India.jpg
+- `cc_43_commons.jpg`: "Taj Mahal Main Entrance to Tomb (22594889924).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_Main_Entrance_to_Tomb_(22594889924).jpg
+- `cc_44_openverse.jpg`: "The Taj Mahal Mosque, Agra, Uttar Pradesh, India" by Rishi ganguly, CC BY-SA 3.0. https://commons.wikimedia.org/w/index.php?curid=28140074
+- `cc_45_commons.jpg`: "Taj mahal Agra India 7 wonder in world.jpg" by Suresh rangi, CC0. https://commons.wikimedia.org/wiki/File:Taj_mahal_Agra_India_7_wonder_in_world.jpg
+- `cc_46_commons.jpg`: "Agra-Taj Mahal-28-Moschee-2018-gje.jpg" by Gerd Eichmann, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Agra-Taj_Mahal-28-Moschee-2018-gje.jpg
+- `cc_47_commons.jpg`: "Taj Mahal (22829930007).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_(22829930007).jpg
+- `cc_48_openverse.jpg`: "Face of the Taj Mahal" by Daniel Peckham, CC BY-NC-SA 2.0. https://www.flickr.com/photos/95701140@N00/4745760941
+- `cc_49_wikidata.jpg`: "The Great gate (Darwaza-i rauza), Agra.jpg" by Clément Bardot, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:The_Great_gate_(Darwaza-i_rauza),_Agra.jpg
+- `cc_50_commons.jpg`: "20260225 Darwaza-i-Rauza,VelkáBrána,TajMahal,Agra.jpg" by Colaagri, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:20260225_Darwaza-i-Rauza,Velk%C3%A1Br%C3%A1na,TajMahal,Agra.jpg
+- `cc_51_commons.jpg`: "Corner view of Entrance Gateway Darwaza I Rauza.jpg" by IM3847, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Corner_view_of_Entrance_Gateway_Darwaza_I_Rauza.jpg
+- `cc_52_commons.jpg`: "Taj Mahal Main Entrance to Tomb (22927321200).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_Main_Entrance_to_Tomb_(22927321200).jpg
+- `cc_53_openverse.jpg`: "Agra - Taj Mahal - Darwaza-i-Rauza (The Great Gate)" by Robert GLOD (Bob), CC BY-NC-ND 2.0. https://www.flickr.com/photos/132881542@N07/40608709401
+- `cc_54_commons.jpg`: "Darwaza-I-Rauza, Taj Mahal, Agra.jpg" by Slyronit, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Darwaza-I-Rauza,_Taj_Mahal,_Agra.jpg
+- `cc_55_commons.jpg`: "Toegangspoort tot de Taj Mahal, Darwaza-i rauza, RP-F-F80407.jpg" by Rijksmuseum, CC0. https://commons.wikimedia.org/wiki/File:Toegangspoort_tot_de_Taj_Mahal,_Darwaza-i_rauza,_RP-F-F80407.jpg
+- `cc_56_commons.jpg`: "Taj Mahal Main Entrance to Tomb (22594397074).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_Main_Entrance_to_Tomb_(22594397074).jpg
+- `cc_57_openverse.jpg`: "The Great Gate (Darwaza-i rauza) - gateway to the Taj Mahal" by Polyrus, CC BY-ND 2.0. https://www.flickr.com/photos/68023315@N00/8521376867
+- `cc_58_commons.jpg`: "Taj Mahal from Darwaza-I-Rauza, Agra.jpg" by Slyronit, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_from_Darwaza-I-Rauza,_Agra.jpg
+- `cc_59_commons.jpg`: "Darwa-I-Rauza Taj Mahal Agra.jpg" by Hashimahmed2690, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Darwa-I-Rauza_Taj_Mahal_Agra.jpg
+- `cc_60_commons.jpg`: "Taj Mahal (23196345086).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_(23196345086).jpg
+- `cc_61_openverse.jpg`: "Darwaza-I-Rauza, Taj Mahal Complex, Agra, Uttar Pradesh" by Sharvarism, CC BY-SA 4.0. https://commons.wikimedia.org/w/index.php?curid=73071764
+- `cc_62_commons.jpg`: "Darwaza-i-rauza in the morning.jpg" by Arunima Bhowmik, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Darwaza-i-rauza_in_the_morning.jpg
+- `cc_63_commons.jpg`: "The Darwaza-i-Rouza 03.jpg" by Akshatha Inamdar, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:The_Darwaza-i-Rouza_03.jpg
+- `cc_64_commons.jpg`: "Taj Mahal (22593917734).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_(22593917734).jpg
+- `cc_65_openverse.jpg`: "Darwaza-i Rauza" by प्रतीक, CC BY-NC 2.0. https://www.flickr.com/photos/58196392@N00/3350955259
+- `cc_66_commons.jpg`: "Darwaza-i rauza.jpg" by https://www.flickr.com/people/mckaysavage/, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Darwaza-i_rauza.jpg
+- `cc_67_commons.jpg`: "The Darwaza-i-Rouza 01.jpg" by Akshatha Inamdar, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:The_Darwaza-i-Rouza_01.jpg
+- `cc_68_commons.jpg`: "Taj Mahal (22593769914).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_(22593769914).jpg
+- `cc_69_openverse.jpg`: "The Great gate (Darwaza-i rauza), Agra" by Clément Bardot, CC BY-SA 4.0. https://commons.wikimedia.org/w/index.php?curid=50404558
+- `cc_70_commons.jpg`: "Great gate (Darwaza-i rauza) is the main entrance to the tomb, Taj Mahal.jpg" by ABHINAY PRAKASH, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Great_gate_(Darwaza-i_rauza)_is_the_main_entrance_to_the_tomb,_Taj_Mahal.jpg
+- `cc_71_commons.jpg`: "The Darwaza-i-Rouza 04.jpg" by Akshatha Inamdar, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:The_Darwaza-i-Rouza_04.jpg
+- `cc_72_commons.jpg`: "Taj Mahal Main Entrance to Tomb (23221942385).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_Main_Entrance_to_Tomb_(23221942385).jpg
+- `cc_73_commons.png`: "Aerial View of Taj Mahal by Helicopter.png" by Architguptaaviatorflight, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Aerial_View_of_Taj_Mahal_by_Helicopter.png
+- `cc_74_commons.jpg`: "Taj Mahal (23195378736).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_(23195378736).jpg
+- `cc_75_commons.jpg`: "Aerial view of the Taj Mahal, India Wellcome V0037711.jpg" by unknown, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Taj_Mahal,_India_Wellcome_V0037711.jpg
+- `cc_76_commons.jpg`: "Taj Mahal (23221445845).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_(23221445845).jpg
+- `cc_77_commons.jpg`: "The Taj Mahal and surrounding gardens, Agra, India Wellcome V0037715.jpg" by unknown, CC BY 4.0. https://commons.wikimedia.org/wiki/File:The_Taj_Mahal_and_surrounding_gardens,_Agra,_India_Wellcome_V0037715.jpg
+- `cc_78_commons.jpg`: "Taj Mahal (22925378220).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_(22925378220).jpg
+- `cc_79_commons.jpg`: "Delhi aerial photo 04-2016 img11.jpg" by Sumita Roy Dutta, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Delhi_aerial_photo_04-2016_img11.jpg
+- `cc_80_commons.jpg`: "Taj Mahal (22853132499).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_(22853132499).jpg
+- `cc_81_commons.jpg`: "Delhi aerial photo 04-2016 img11 (cropped).jpg" by Sumita Roy Dutta, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Delhi_aerial_photo_04-2016_img11_(cropped).jpg
+- `cc_82_commons.jpg`: "Taj Mahal (22826970527).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_(22826970527).jpg
+- `cc_83_commons.png`: "Mumbai Photomontage.png" by Av9, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Mumbai_Photomontage.png
+- `cc_84_commons.jpg`: "Taj Mahal Complex (23194798446).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_Complex_(23194798446).jpg
+- `cc_85_commons.jpg`: "Randolph Field - Taj Mahal building with training aircraft.jpg" by U.S. Army Air Forces, Washington, D.C., Public domain. https://commons.wikimedia.org/wiki/File:Randolph_Field_-_Taj_Mahal_building_with_training_aircraft.jpg
+- `cc_86_commons.jpg`: "Taj Mahal Finial (23220662775).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_Finial_(23220662775).jpg
+- `cc_87_commons.jpg`: "Taj Mahal (22852328609).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_(22852328609).jpg
+- `cc_88_commons.jpg`: "Taj Mahal (22924188730).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_(22924188730).jpg
+- `cc_89_commons.jpg`: "Minaret of Taj Mahal.jpg" by AJ12119, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Minaret_of_Taj_Mahal.jpg
+- `cc_90_commons.jpg`: "Minaret of Taj Mahal with Nature Frame.jpg" by AJ12119, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Minaret_of_Taj_Mahal_with_Nature_Frame.jpg
+- `cc_91_commons.jpg`: "Taj Mahal Grand Gate (Main Entrance) (22591486814).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_Grand_Gate_(Main_Entrance)_(22591486814).jpg
+- `cc_92_commons.jpg`: "Main Tomb of Taj Mahal complex, Agra 11.jpg" by Pinakpani, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Main_Tomb_of_Taj_Mahal_complex,_Agra_11.jpg
+- `cc_93_commons.jpg`: "Taj Mahal (23193548836).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_(23193548836).jpg
+- `cc_94_openverse.jpg`: "Taj Mahal Minarets at Sunrise, Agra India" by AdamCohn, CC BY-NC-ND 2.0. https://www.flickr.com/photos/96142515@N00/44790019725
+- `cc_95_commons.jpg`: "Taj Mahal (26742).jpg" by AJ12119, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_(26742).jpg
+- `cc_96_commons.jpg`: "Taj Mahal False Sarcophagi of Shah Jahan & Mumtaz Mahal (22590804534).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_False_Sarcophagi_of_Shah_Jahan_%26_Mumtaz_Mahal_(22590804534).jpg
+- `cc_97_openverse.jpg`: "Taj Mahal minaret and sky" by NBphotostream, CC BY 2.0. https://www.flickr.com/photos/81241165@N00/8884313968
+- `cc_98_commons.jpg`: "Main Tomb of Taj Mahal complex, Agra 19.jpg" by Pinakpani, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Main_Tomb_of_Taj_Mahal_complex,_Agra_19.jpg
+- `cc_99_commons.jpg`: "Taj Mahal (22824879707).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_(22824879707).jpg
+- `cc_100_openverse.jpg`: "Taj Mahal Minaret & Mosque" by Gary Lee Todd, Ph.D., CC CC0 1.0. https://www.flickr.com/photos/101561334@N08/22821269667
+- `cc_101_commons.jpg`: "Taj Mahal view 8.jpg" by Athulvis, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_view_8.jpg
+- `cc_102_commons.jpg`: "Taj Mahal (23219177195).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_(23219177195).jpg
+- `cc_103_openverse.jpg`: "Taj Mahal Minaret" by Gary Lee Todd, Ph.D., CC CC0 1.0. https://www.flickr.com/photos/101561334@N08/22849934309
+- `cc_104_commons.jpg`: "Taj Mahal view 3.jpg" by Athulvis, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_view_3.jpg
+- `cc_105_commons.jpg`: "Taj Mahal view 6.jpg" by Athulvis, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_view_6.jpg
+- `cc_106_commons.jpg`: "Taj Mahal Complex (22590277894).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Taj_Mahal_Complex_(22590277894).jpg
+- `cc_107_commons.jpg`: "A minaret of Taj Mahal, Agra.jpg" by Slyronit, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:A_minaret_of_Taj_Mahal,_Agra.jpg

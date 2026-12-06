@@ -12,6 +12,10 @@ Positions are metres east, north, up from the pin. Bearings are compass degrees 
 | `landmark.height_m` | Total height; frames the automatic views and film shots |
 | `landmark.clear_radius_m` | Clear mapped footprints and trees within this distance of the pin (or use `KEEP_OUT` in `landmark.py`) |
 | `landmark.remove_names` | Names of mapped buildings to drop (the map's stand-in for the landmark) |
+| `landmark.clear_rects` | `[[x0, y0, x1, y1], ...]`: the landmark's own walled plot (a garden, a court) that `landmark.py` rebuilds. Mapped buildings, parks, ponds, footpaths, waterways, trees and benches whose centre lies inside are dropped (the far ring's copies too) and nothing is generated there. In `landmark.py`, `mp.extra_trees = [(x, y, z, scale, kind, rot), ...]` plants trees there that the engine and the page draw like its own (kind: 0 broad, 1 round, 2 tall, 3 palm, 4 conifer) |
+| `landmark.foot_m` | the landmark's lowest point in metres when it steps down a slope on purpose (the Taj Mahal's river terrace stands on a wall down to its bank). Without it the build fails when the lowest point is under -1 m |
+| `web.diorama_trees` | `{accent: 0.04, greens: [[r, g, b], ...]}`: the page's diorama crown colours for this place (default: bright model-railway greens, 18 % autumn accents). Calm them for a dry-climate garden |
+| `web.credit` | one more credit line under the OpenStreetMap one at the foot of the page panel, for other data the scene uses (for example the elevation tiles) |
 | `refs.target` | The photo the still must match |
 | `camera` | Written by `pf camera`: `focal_px`, `horizon_row`, `height_m`, `distance_m`, `bearing_deg`, `offset_right_m`, `ref_w`, `ref_h` |
 | `views` | Extra cameras: `{"name": {"from": [x, y, z], "to": [x, y, z], "lens": 35}}`. Add `"level": true` for a level camera with the lens shifted (verticals stay vertical) |

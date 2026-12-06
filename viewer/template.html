@@ -125,7 +125,8 @@ const H = META.height, RG = META.radius, FAR = META.far, FL = META.floor;
 document.getElementById('title').textContent = META.name;
 document.getElementById('sub').textContent = `${Math.round(RG)} m radius · built from real map data`;
 { const c = document.getElementById('credit'); c.textContent = '';      // OSM attribution: one small linked line at the foot of the panel
-  const a = document.createElement('a'); a.href = 'https://www.openstreetmap.org/copyright'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = (META.attribution || 'Map data © OpenStreetMap contributors').replace(/\(c\)/i, '©'); c.append(a, ' · placeforge'); }
+  const a = document.createElement('a'); a.href = 'https://www.openstreetmap.org/copyright'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = (META.attribution || 'Map data © OpenStreetMap contributors').replace(/\(c\)/i, '©'); c.append(a, ' · placeforge');
+  if (META.credit) { c.append(document.createElement('br'), META.credit); } }      // web.credit: other data credits (elevation tiles)
 
 // ------------------------------------------------------------------ renderer, scene, camera
 const renderer = new THREE.WebGLRenderer({ antialias: true, logarithmicDepthBuffer: true });
@@ -406,7 +407,10 @@ const hemi = new THREE.HemisphereLight(0xdde6f0, 0x6a6040, 0.2);
 scene.add(hemi);
 scene.environmentIntensity = 0.4;
 scene.fog = new THREE.Fog(0xb7c6cf, Math.max(RG * 1.5, 1200), FAR * 2.2);
-const sunDirW = new THREE.Vector3();
+const sunDirW = new THREE.Vector3(), lightDirW = new THREE.Vector3();
+// #moon=1: a full-moon night (a place whose landmark is seen by moonlight, not floodlit): after dark the key light
+// turns into a cool moon high in the south-east with soft shadows; 0..2 scales it. The sky keeps its own night.
+const MOON = +(OPT.get('moon') ?? 0);
 const nightHooks = [];
 let bloom = null, sunBase = 3;
 function setSun(el) {
@@ -427,7 +431,13 @@ function setSun(el) {
   sun.intensity = sunBase;
   sun.shadow.radius = Wp.soft;
   sun.castShadow = el > 0;
-  hemi.intensity = (0.2 * (0.5 + 0.5 * Math.min(1, Math.max(el, 0) / 25)) * (1 - nf) + 0.10 * nf) * (Wp.fill + 0.5 * cover * cover);
+  lightDirW.copy(sunDirW);
+  if (MOON > 0 && el < 0) {
+    const mb = THREE.MathUtils.degToRad(150), me = THREE.MathUtils.degToRad(48);
+    lightDirW.copy(W(Math.sin(mb) * Math.cos(me), Math.cos(mb) * Math.cos(me), Math.sin(me))).normalize();
+    sun.color.setRGB(0.62, 0.72, 1.0); sun.intensity = sunBase = 1.6 * MOON * nf; sun.castShadow = true; sun.shadow.radius = 4;
+  }
+  hemi.intensity = (0.2 * (0.5 + 0.5 * Math.min(1, Math.max(el, 0) / 25)) * (1 - nf) + (0.10 + 0.08 * Math.min(MOON, 1)) * nf) * (Wp.fill + 0.5 * cover * cover);
   scene.environmentIntensity = (0.42 * (1 - nf) + 0.15 * nf) * (Wp.fill + 0.5 * cover * cover);
   renderer.toneMappingExposure = 1.15 + 0.15 * nf;
   scene.fog.color.setRGB(0.40 + 0.4 * ss, 0.52 - 0.05 * ss, 0.60 - 0.25 * ss).multiplyScalar(0.85)
@@ -717,9 +727,11 @@ function buildTrees(T) {
   if (TOY) mat.roughness = DIO ? 0.6 : 0.95;
   if (DIO) mat.flatShading = true;
   // diorama crowns: mostly greens with a share of autumn colours (?accent=0.18), like a model railway layout
-  const DGREEN = [[0.10, 0.30, 0.045], [0.06, 0.24, 0.035], [0.16, 0.36, 0.05], [0.08, 0.20, 0.03], [0.13, 0.33, 0.07]];
+  // a place can calm them (web.diorama_trees {greens: [[r,g,b]...], accent: 0.04} in place.json): a dry-climate garden is not candy green
+  const DT = META.dio_trees || {};
+  const DGREEN = DT.greens || [[0.10, 0.30, 0.045], [0.06, 0.24, 0.035], [0.16, 0.36, 0.05], [0.08, 0.20, 0.03], [0.13, 0.33, 0.07]];
   const DACC = [[0.62, 0.44, 0.04], [0.66, 0.20, 0.03], [0.48, 0.07, 0.04], [0.22, 0.15, 0.34], [0.62, 0.24, 0.30]];
-  const ACC = +(new URLSearchParams(location.search).get('accent') ?? 0.18);
+  const ACC = +(new URLSearchParams(location.search).get('accent') ?? DT.accent ?? 0.18);
   // Crowns in every style: the shared wind sways them in the vertex shader (height mask, per-instance phase aSeed, gust bands), the gust band
   // also lifts their brightness, and the season recolours them (autumn / blossom palettes by instance, winter: dark bare-ish crowns with
   // snow on every up-facing facet). aSeed = kind + random (0..1); aCr = 0 on trunks. Photo style keeps its leaf-scale light and dark.
@@ -1713,6 +1725,13 @@ function toyClouds() {
 }
 if (META.life) stats.life = buildLife(D.buf);
 stats.jets = buildJets(META.jets);
+// floodlights (web.floodlights in place.json: [{from: [x, y, z], to: [x, y, z], power, angle (deg), color}]): warm spot lamps
+// on a landmark that is lit at night. They switch on with the street lights (du) and stay off by day.
+if (META.flood) for (const f of META.flood) {
+  const L = new THREE.SpotLight(new THREE.Color().setRGB(...(f.color || [1.0, 0.78, 0.52])), 0, f.range || 600, THREE.MathUtils.degToRad(f.angle || 25), 0.6, 1.0);
+  L.position.copy(W(...f.from)); L.target.position.copy(W(...f.to)); scene.add(L, L.target);
+  nightHooks.push((nf, du) => { L.intensity = (f.power || 4000) * du; L.visible = du > 0.02; });
+}
 buildFalling();
 stats.ambient = buildAmbient(D);
 const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth * renderer.getPixelRatio(), innerHeight * renderer.getPixelRatio(), { type: THREE.HalfFloatType, samples: +(new URLSearchParams(location.search).get('msaa') ?? 2) }));
@@ -1836,7 +1855,7 @@ renderer.setAnimationLoop(() => {
   { const dd = camera.position.distanceTo(controls.target), r = Math.min(SR, Math.max(160, dd * 0.8 + 120)), q = Math.round(r / 20) * 20;
     if (q !== SC.right) { SC.left = SC.bottom = -q; SC.right = SC.top = q; SC.updateProjectionMatrix(); } }
   sun.target.position.copy(controls.target);
-  sun.position.copy(controls.target).addScaledVector(sunDirW, 4000);
+  sun.position.copy(controls.target).addScaledVector(lightDirW, 4000);
   sky.position.copy(camera.position);
   renderReflection();
   if (window.__tilt) window.__tilt();

@@ -58,7 +58,7 @@ loop: render, compare with the photo by numbers and by eye, fix the worst gap, r
 <a id="examples"></a>
 ## Examples
 
-Four places, each built with the same commands. Every folder has the scene files, the stills, the film and the run steps.
+Five places, each built with the same commands. Every folder has the scene files and the run steps. Four have stills and a film; the Taj Mahal is a Three.js page only, with no film.
 
 <div align="center">
 <table>
@@ -86,6 +86,13 @@ Four places, each built with the same commands. Every folder has the scene files
       <sub><a href="https://bishrulhaq.com/demos/eiffel-tower-3d.html">Live page</a> · <a href="examples/eiffel-tower/media/eiffel_tower_film.mp4">Film</a> · <a href="examples/eiffel-tower">Folder</a></sub>
     </td>
   </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="examples/taj-mahal"><img src="examples/taj-mahal/media/style_diorama.jpg" alt="The Taj Mahal and its walled garden beside the Yamuna as a miniature"></a><br>
+      <b>Taj Mahal</b>, Agra · 73 m<br>
+      <sub><a href="https://bishrulhaq.com/demos/taj-mahal-3d.html">Live page</a> · <a href="examples/taj-mahal">Folder</a></sub>
+    </td>
+  </tr>
 </table>
 </div>
 
@@ -101,6 +108,7 @@ or on any render command. The web page has a Look switch and a Save image button
 | **Burj Khalifa** | <img src="examples/burj-khalifa/media/style_diorama.jpg" width="420" alt="Downtown Dubai as a miniature diorama"> | <img src="examples/burj-khalifa/media/style_watercolour.jpg" width="420" alt="Downtown Dubai as a watercolour painting"> |
 | **Oriental Pearl** | <img src="examples/oriental-pearl/media/style_diorama.jpg" width="420" alt="Lujiazui as a miniature diorama"> | <img src="examples/oriental-pearl/media/style_watercolour.jpg" width="420" alt="Lujiazui as a watercolour painting"> |
 | **Eiffel Tower** | <img src="examples/eiffel-tower/media/style_diorama.jpg" width="420" alt="Paris as a miniature diorama"> | <img src="examples/eiffel-tower/media/style_watercolour.jpg" width="420" alt="Paris as a watercolour painting"> |
+| **Taj Mahal** | <img src="examples/taj-mahal/media/style_diorama.jpg" width="420" alt="The Taj Mahal complex as a miniature diorama"> | <img src="examples/taj-mahal/media/style_watercolour.jpg" width="420" alt="The Taj Mahal complex as a watercolour painting"> |
 
 Photo, the default, uses physically based light and is matched to your reference photo. Diorama turns the place
 into a model city on a table: clean walls, saturated colour, a soft sun, faceted trees in greens with a few autumn colours,

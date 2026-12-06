@@ -283,6 +283,28 @@ class Map:
 
     def __init__(self, path):
         d = json.load(open(path))
+        # landmark.clear_rects: [[x0, y0, x1, y1], ...] the landmark's own walled plot (a garden, a court) that landmark.py
+        # rebuilds: mapped buildings, parks, ponds, footpaths, trees and benches whose centre lies inside are dropped, and
+        # nothing is generated there (kept_out). Empty by default.
+        self.keep_rects = [tuple(float(v) for v in r) for r in (cfg("landmark.clear_rects", []) or [])]
+        if self.keep_rects:
+            inr = lambda x, y: any(r[0] <= x <= r[2] and r[1] <= y <= r[3] for r in self.keep_rects)
+            mid = lambda p: (sum(q[0] for q in p) / len(p), sum(q[1] for q in p) / len(p))
+            n0 = [len(d[k]) for k in ("buildings", "areas", "water", "trees", "points", "roads")]
+            d["buildings"] = [b for b in d["buildings"] if len(b["p"]) < 3 or not inr(*mid(b["p"]))]
+            d["areas"] = [a for a in d["areas"] if len(a["p"]) < 3 or not inr(*mid(a["p"]))]
+            d["water"] = [w for w in d["water"] if len(w["p"]) < 3 or not inr(*mid(w["p"]))]
+            d["trees"] = [t for t in d["trees"] if not inr(t[0], t[1])]
+            d["points"] = [p for p in d.get("points", []) if not inr(p["x"], p["y"])]
+            d["roads"] = [r for r in d["roads"] if r["k"] not in FOOT or not inr(*mid(r["p"]))]
+            n0.append(len(d.get("waterways", [])))
+            d["waterways"] = [w for w in d.get("waterways", []) if not inr(*mid(w["p"]))]      # garden channels mapped as lines
+            far = d.get("far") or {}
+            for k in ("water", "areas", "waterways"):                    # the far ring repeats what lies inside the radius
+                if far.get(k):
+                    far[k] = [w for w in far[k] if len(w["p"]) < 2 or not inr(*mid(w["p"]))]
+            print("clear_rects: dropped buildings %d, areas %d, water %d, trees %d, points %d, footpaths %d, waterways %d" % tuple(
+                a - len(d[k]) for a, k in zip(n0, ("buildings", "areas", "water", "trees", "points", "roads", "waterways"))))
         self.meta = d.get("meta", {})
         self.R = float(cfg("radius_m"))
         fr = cfg("far_radius_m")
@@ -392,7 +414,8 @@ class Map:
         return bool(self.bmask.get(x, y))
 
     def kept_out(self, x, y, m=0.0):
-        return any((x - a) ** 2 + (y - b) ** 2 < (r + m) ** 2 for a, b, r in self.keep_out)
+        return any((x - a) ** 2 + (y - b) ** 2 < (r + m) ** 2 for a, b, r in self.keep_out) or \
+            any(r[0] - m <= x <= r[2] + m and r[1] - m <= y <= r[3] + m for r in getattr(self, "keep_rects", ()))
 
     def road_near(self, x, y, drive_only=False, skip=None):
         """(gap to the road's edge in metres, the road's direction) for the nearest road within about 45 m."""
@@ -2077,6 +2100,10 @@ def finish(mp, B, trees, rng):
     n0 = len(trees)
     trees = [t for t in trees if not mp.kept_out(t[0], t[1], 2.0) and not mp.in_water(t[0], t[1]) and not mp.in_building(t[0], t[1])]
     pf.log("self-check: %d tree(s) dropped (landmark ground, water or a building)" % (n0 - len(trees)))
+    extra = list(getattr(mp, "extra_trees", None) or [])     # planted by landmark.py on its own ground: (x, y, z, scale, kind, rot)
+    if extra:
+        trees += [tuple(t) for t in extra]
+        pf.log("landmark trees: %d planted by landmark.py" % len(extra))
     nbad, nrid, kinds, ex = B.floating()
     pf.log("self-check: roof riders %d, floating (base not on a roof below) %d %s%s" % (nrid, nbad, kinds, " e.g. " + str(ex) if nbad else ""))
     pf.check(nbad == 0, "%d roof rider(s) float above the roof below them %s" % (nbad, kinds))
