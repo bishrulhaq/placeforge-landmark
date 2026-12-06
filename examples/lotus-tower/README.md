@@ -1,7 +1,7 @@
 # Example: Lotus Tower, Colombo
 
 The place this skill was born from: the 351.5 m Lotus Tower (Nelum Kuluna) on Beira Lake, rebuilt from a handful of
-reference photos, a map pin and a 900 m radius.
+reference photos, a map pin and a 1,500 m radius (4,253 mapped buildings inside it, plus 61,709 mapped buildings in the far ring out to 7 km).
 
 **Live 3D demo:** [bishrulhaq.com/demos/lotus-tower-3d.html](https://bishrulhaq.com/demos/lotus-tower-3d.html)  ·  **Article:** [bishrulhaq.com/posts/rebuild-any-landmark-in-3d](https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d)
 
@@ -61,7 +61,7 @@ and the helicopter).
 ## Run it
 
 ```bash
-pf init lotus --name "Lotus Tower" --lat 6.92703 --lon 79.85828 --radius 900 --height 351.5
+pf init lotus --name "Lotus Tower" --lat 6.92703 --lon 79.85828 --radius 1500 --height 351.5
 cp examples/lotus-tower/place.json examples/lotus-tower/landmark.py lotus/
 pf photos lotus --query "Lotus Tower Colombo"   # or put your own photos in lotus/refs/
 pf map lotus && pf assets lotus

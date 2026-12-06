@@ -25,6 +25,11 @@ Positions are metres east, north, up from the pin. Bearings are compass degrees 
 | `look.tilt_shift.blur`, `.focus`, `.band` | Tilt-shift: blur as a share of the image width (0 = off), the sharp band's centre (0 bottom, 1 top) and half height |
 | `look.sun_angle` | Sun disc size in degrees (0.6). Bigger = softer shadows |
 | `region.trees_style` | `branch` (grown branches, default) or `puff` (round toy crowns, set by the diorama style) |
+| `region.trees_faceted` | true (set by diorama): puff trees as flat-shaded low-poly icospheres with per-tree colour; false: smooth balls (watercolour) |
+| `region.tree_accent` | diorama share of trees in an autumn / pink colour instead of green, default 0.18 (the page's `?accent`) |
+| `look.toy_clouds` | diorama: number of faceted white puff clouds above the city that cast soft shadows and drift in films; default 8 in diorama, 0 otherwise. (`look.clouds` is the sky-painted cover, a different thing) |
+| `look.toy_cloud_height` | base height of the toy clouds in m; 0 = above the tallest building (default) |
+| `look.toy_cloud_shadow` | how see-through the toy clouds are to shadow rays, 0 = full black shadow, 1 = none; default 0.75 (soft toy shadows). In a still, clouds cut by the frame edge (6% margin) or over the landmark / another cloud are removed |
 | `look.agx` | `base`, `mh`, `punchy`, `none` (processed tourist photos: punchy) |
 | `look.saturation`, `look.contrast` | Compositor finish |
 | `look.sky` | `physical`, or `gradient` with `look.sky_stops` `[[height 0..1, [r, g, b]], ...]` matched to the photo |
@@ -55,6 +60,10 @@ Positions are metres east, north, up from the pin. Bearings are compass degrees 
 | `life.helicopter` | 1 or 0. `life.heli_radius`, `life.heli_height` in metres (0 = from the landmark's height), `life.heli_bearing`: where on its circle it is at time 0, `life.heli_speed` (30 m/s), `life.heli_clear_m` (60): the distance it keeps from the landmark and from buildings; the circle is widened or raised to hold it |
 | `life.boat_lanes` | River traffic: a list of centre lines `[[x, y], ...]` drawn along a river; boats (assets with role `boat`) run both ways in two lanes each side. `life.boats` (0.5): how many, 0 to 1. `life.boat_draft` (1.6 m): how deep the hull sits |
 | `web.water` | `{"deep": [r, g, b], "shallow": [r, g, b]}` (linear): the page's lake and river body colours, for brown or green water instead of the default teal |
+| `web.simplify_deg`, `web.simplify_min`, `web.mesh_tris_max`, `web.quant` | Page size, for every mesh but the landmark's. Meshes of `simplify_min` faces (60000) or more get their flat neighbours merged (planar dissolve, angle limit `simplify_deg` degrees, 0.5; 0 = off), then collapse-decimated to at most `mesh_tris_max` triangles per object (100000; 0 = off), each material on its own so borders stay, and `ground_drop` (0.2 m) lowers a decimated ground so it cannot poke through streets. `quant` (64): positions snap to 1/quant m and normals to 1/128 so gzip packs them tighter (0 = off) |
+| `web.far_from_r`, `web.far_low_m` | Page size: beyond `far_from_r` x radius (2; 0 = off) only one in three generated buildings lower than `far_low_m` (12 m) is sent: they sit in the haze and a dense city's far ring is most of the boxes |
+| `web.paved_lift`, `web.lawn_max`, `web.deck_lift` | Page, anti-flicker heights in metres: lawns and medians lie at most 0.075 over the terrain, paved areas (paths, plazas) 0.10 above their usual height; bridge asphalt goes up 0.04 (paver 0.08) over the bridge concrete. Positions keep 4 mm in height (`web.quant` rounds only x and y) |
+| `web.water_lift` | Page: anything lying on a river's or lake's surface (piers, low quays, bridge decks at water level; pools excepted) is raised to this many metres (0.3; 0 = off) above the water so it does not flicker against it |
 | `web.links` | Links shown in the Three.js page's panel: `{"Read the article": "https://...", "GitHub": "https://..."}` |
 | `render.w`, `render.h`, `render.samples`, `render.preview_pct`, `render.preview_samples` | Stills |
 | `film.fps`, `film.w`, `film.h`, `film.samples` | Films |

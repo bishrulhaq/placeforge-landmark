@@ -2,7 +2,7 @@
   "name": "Lotus Tower",
   "lat": 6.92703,
   "lon": 79.85828,
-  "radius_m": 900,
+  "radius_m": 1500.0,
   "far_radius_m": 7000,
   "landmark": {
     "height_m": 351.5,
@@ -61,6 +61,19 @@
         14.0
       ],
       "lens": 28
+    },
+    "diorama": {
+      "from": [
+        -430.0,
+        -560.0,
+        620.0
+      ],
+      "to": [
+        0,
+        0,
+        70.0
+      ],
+      "lens": 42
     }
   },
   "compare": {
@@ -336,6 +349,12 @@
     "urban": 0.75,
     "trees": 0.7
   },
+  "neighbours": [
+    {
+      "match": "Capitol TwinPeaks",
+      "height_m": 182
+    }
+  ],
   "web": {
     "links": {
       "How this was built": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
@@ -352,6 +371,13 @@
         0.115,
         0.045
       ]
+    },
+    "loader": {
+      "place": "Colombo, Sri Lanka",
+      "flag": "web/flag.png",
+      "thumb": "renders/final_hero.png",
+      "thumb_x": 0.5,
+      "status": "Building Colombo... streets, lake, 3D city."
     }
   }
 }

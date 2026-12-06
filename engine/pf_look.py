@@ -48,6 +48,7 @@ STYLES = {
         "region.water_rough": 0.12,
         "region.facades": [],
         "region.trees_style": "puff",
+        "region.trees_faceted": True,
     },
     # watercolour = a painted travel-sketch look: the render is broken into soft brush patches (Kuwahara), its edges
     # wobble and darken where pigment pools, washes vary across the sheet, cold-press paper grain shows through, and
@@ -1078,26 +1079,172 @@ def mat_leaves(name="leaves", greens=None):
 
 
 TOY_GREENS = [(0.0, (0.060, 0.200, 0.035)), (0.35, (0.100, 0.270, 0.040)), (0.7, (0.160, 0.330, 0.050)), (1.0, (0.230, 0.360, 0.060))]
+# the web page's diorama crowns (viewer DGREEN / DACC, ?accent 0.18): mostly greens, a share of autumn / pink colours
+DIO_GREENS = [(0.10, 0.30, 0.045), (0.06, 0.24, 0.035), (0.16, 0.36, 0.05), (0.08, 0.20, 0.03), (0.13, 0.33, 0.07)]
+DIO_ACCENTS = [(0.62, 0.44, 0.04), (0.66, 0.20, 0.03), (0.48, 0.07, 0.04), (0.22, 0.15, 0.34), (0.62, 0.24, 0.30)]
 
 
-def mat_leaves_toy(name="leaves_toy", greens=None):
-    """Diorama canopy: a clean, saturated green per tree with a soft painted variation and a little sheen, like flocked
-    model-railway foliage. No leaf bump: the round crown shape carries it."""
+def mat_leaves_toy(name="leaves_toy", greens=None, accent=None):
+    """Diorama canopy: flat-shaded faceted crowns, one colour per tree picked from the Object Info random of each
+    instance (so the scatter stays one cheap instanced object): a share `accent` (default region.tree_accent 0.18)
+    takes an autumn / pink colour, the rest one of the greens; same palettes as the web page. `greens` = a custom
+    list of (pos, rgb) ramp stops: the old smooth green ramp, no accents (conifers, palms)."""
     m, nt, out = new_mat(name)
     oi = nd(nt, "ShaderNodeObjectInfo")
-    O = nd(nt, "ShaderNodeTexCoord").outputs["Object"]
-    base = ramp(nt, oi.outputs["Random"], greens or TOY_GREENS)
-    var = maprange(nt, noise_t(nt, O, 0.35, 2, 0.5), 0.3, 0.7, 0.85, 1.12)
-    c = mix(nt, 1.0, base, comb(nt, var, var, var), "MULTIPLY")
-    p = principled(nt, c, 0.62, spec=0.3)
-    try:
-        p.inputs["Subsurface Weight"].default_value = 0.15
-        p.inputs["Subsurface Radius"].default_value = (0.6, 1.0, 0.3)
-    except Exception:
-        pass
+    if greens is not None:
+        c = ramp(nt, oi.outputs["Random"], greens)
+    else:
+        acc = float(cfg("region.tree_accent", 0.18)) if accent is None else float(accent)
+        n = nt.nodes.new("ShaderNodeValToRGB")
+        n.color_ramp.interpolation = "CONSTANT"
+        e = n.color_ramp.elements
+        stops = []
+        for i, col in enumerate(DIO_GREENS):
+            stops.append(((1.0 - acc) * i / len(DIO_GREENS), col))
+        if acc > 0:
+            for i, col in enumerate(DIO_ACCENTS):
+                stops.append(((1.0 - acc) + acc * i / len(DIO_ACCENTS), col))
+        e[0].position, e[0].color = 0.0, (*stops[0][1], 1)
+        e[1].position, e[1].color = stops[1][0], (*stops[1][1], 1)
+        for pos, col in stops[2:]:
+            k = e.new(pos)
+            k.color = (*col, 1)
+        put(nt, n.inputs[0], oi.outputs["Random"])
+        c = n.outputs[0]
+    p = principled(nt, c, 0.6, spec=0.25)
     nt.links.new(p.outputs[0], out.inputs[0])
     m.diffuse_color = (0.12, 0.30, 0.05, 1)
     return m
+
+
+def toy_clouds(H, extent, frames=0, blds=()):
+    """Diorama clouds (look.toy_clouds = how many, default 8 in diorama, 0 otherwise; the web page's toyClouds): soft
+    puffy low-poly white clusters floating above the tallest building, matte, casting soft shadows. They drift slowly
+    along one wind line over `frames` film frames (keyframed, deterministic seed, looping there and back)."""
+    import random, bmesh
+    from mathutils import Matrix
+    style = str(cfg("look.style", "photo")).lower()
+    n = int(float(cfg("look.toy_clouds", 8 if style == "diorama" else 0)))
+    if n <= 0:
+        return 0
+    m, nt, out = new_mat("toy_cloud")
+    p = principled(nt, (0.97, 0.98, 1.0), 0.9, spec=0.1)
+    try:
+        p.inputs["Emission Color"].default_value = (1, 1, 1, 1)
+        p.inputs["Emission Strength"].default_value = 0.18
+    except Exception:
+        pass
+    lp = nd(nt, "ShaderNodeLightPath")                  # a shadow ray sees the cloud as part transparent: soft, light toy shadows
+    tp = nd(nt, "ShaderNodeBsdfTransparent")
+    mx = nd(nt, "ShaderNodeMixShader")
+    put(nt, mx.inputs[0], M(nt, "MULTIPLY", lp.outputs["Is Shadow Ray"], float(cfg("look.toy_cloud_shadow", 0.75))))   # 0 = full shadow, 1 = none
+    nt.links.new(p.outputs[0], mx.inputs[1])
+    nt.links.new(tp.outputs[0], mx.inputs[2])
+    nt.links.new(mx.outputs[0], out.inputs[0])
+    m.diffuse_color = (1, 1, 1, 1)
+    rng = random.Random(1234)
+    rg = float(extent)
+    # base height: the page's formula (a bit under the landmark's top, so the clouds show in an oblique view); the clouds
+    # stay 0.28 R or more away from the landmark, and never below the tallest other building plus the cloud's size
+    top = float(cfg("look.toy_cloud_height", 0)) or max(160.0, min(H * 0.8, 420.0))
+    blds = list(blds)                       # (x, y, h) of every building but the landmark: a cloud rises above those under it
+    size = max(1.0, rg / 800.0)
+    v = (cfg("views", {}) or {}).get(str(arg("view", "") or "").split(",")[0]) or {}
+    to = v.get("to") or [0, 0, 0]
+    cx, cy = float(to[0]), float(to[1])
+    fr = v.get("from") or [cx - 1.0, cy - 1.0, 0]
+    dist = max(math.hypot(fr[0] - cx, fr[1] - cy), 1.0)
+    dx, dy = (fr[0] - cx) / dist, (fr[1] - cy) / dist
+    dist = min(dist, 0.6 * rg)              # a cloud near the view, not out of the map
+    objs = []
+    for c in range(n):
+        S = (9 + 13 * rng.random()) * size
+        a = rng.random() * 6.283
+        d = rg * (0.28 + 0.62 * rng.random())
+        x, y, z = math.cos(a) * d, math.sin(a) * d, top * (1.0 + 0.45 * rng.random())
+        if c % 2 == 0:                      # every other cloud in front of the view's camera, off to the sides of its sight line,
+            t = 0.12 + 0.38 * rng.random()  # so a close, high view has some in it (and none across the landmark)
+            side = (1 if c % 4 == 0 else -1) * (0.22 + 0.25 * rng.random()) * dist
+            x, y = cx + dx * t * dist - dy * side, cy + dy * t * dist + dx * side
+            z = top * (0.55 + 0.3 * rng.random())
+        lim = 90.0 + 1.5 * S                # never over the landmark itself
+        if math.hypot(x, y) < lim:
+            f = lim / max(math.hypot(x, y), 1.0)
+            x, y = x * f, y * f
+        reach_ = 2.0 * S + 25.0
+        under = max([h for bx, by, h in blds if abs(bx - x) < reach_ and abs(by - y) < reach_] + [0.0])
+        z = max(z, under + 1.2 * S + 25.0)
+        bm = bmesh.new()
+        k = 4 + int(rng.random() * 4)
+        for i in range(k):
+            t = (i / (k - 1) - 0.5) * 2
+            r = S * (0.55 + 0.45 * (1 - abs(t))) * (0.85 + 0.3 * rng.random())
+            mx = Matrix.Translation((t * S * 1.25, (rng.random() - 0.5) * S * 0.6, r * 0.25)) @ Matrix.Diagonal((1, 1, 0.78, 1))
+            bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r, matrix=mx)
+        o = pf.mesh_obj("toy_cloud_%d" % c, bm, [m], smooth=False, loc=(x, y, z))
+        o.rotation_euler[2] = rng.random() * 6.283
+        o.visible_shadow = True
+        o["pf_r"] = S * 2.0
+        objs.append(o)
+    wx, wy = 0.94, 0.33
+    if frames and frames > 1:    # film: the drift is keyframed, the still framing below does not apply
+        for i, o in enumerate(objs):
+            x0, y0 = o.location.x, o.location.y
+            for f, ph in ((1, 0.0), (max(2, frames // 2), 1.0), (frames, 0.0)):
+                w = math.sin(ph * math.pi / 2 + i * 1.7) * rg * 0.06
+                o.location.x, o.location.y = x0 + wx * w, y0 + wy * w
+                o.keyframe_insert("location", frame=f)
+            o.location.x, o.location.y = x0, y0
+    pf.log("toy clouds: %d above %.0f m" % (n, top), [tuple(round(q) for q in o.location) for o in objs])
+    return n
+
+
+def frame_toy_clouds(sc, cam, landmark=(), margin=0.06):
+    """A still: every toy cloud must sit fully inside the frame (margin of the frame size on each side) or fully outside
+    it; one cut by the edge, one overlapping the landmark's silhouette or one overlapping another cloud is removed."""
+    from bpy_extras.object_utils import world_to_camera_view as w2c
+    from mathutils import Vector
+    cl = [o for o in bpy.data.objects if o.name.startswith("toy_cloud_")]
+    if not cl:
+        return 0
+    bpy.context.view_layer.update()
+    mw = cam.matrix_world
+    right, up = mw.to_3x3() @ Vector((1, 0, 0)), mw.to_3x3() @ Vector((0, 1, 0))
+
+    def rect(pts):
+        q = [w2c(sc, cam, p) for p in pts]
+        if any(v.z <= 0 for v in q):
+            return None                                     # behind the camera: out of the picture
+        return (min(v.x for v in q), min(v.y for v in q), max(v.x for v in q), max(v.y for v in q))
+
+    def over(a, b, pad=0.0):
+        return a[0] - pad < b[2] and a[2] + pad > b[0] and a[1] - pad < b[3] and a[3] + pad > b[1]
+
+    lm = []
+    for o in landmark:
+        if getattr(o, "bound_box", None):
+            r = rect([o.matrix_world @ Vector(c) for c in o.bound_box])
+            if r:
+                lm.append(r)
+    kept, gone = [], 0
+    for o in cl:
+        R = float(o.get("pf_r", 20.0)) * 1.15
+        c = o.matrix_world.translation
+        r = rect([c + right * sx * R + up * sy * R for sx in (-1, 0, 1) for sy in (-1, 0, 1)])
+        ok = True
+        if r is not None:
+            inside = r[0] >= margin and r[1] >= margin and r[2] <= 1 - margin and r[3] <= 1 - margin
+            outside = r[2] < 0 or r[0] > 1 or r[3] < 0 or r[1] > 1
+            ok = inside or outside
+            if ok and inside and (any(over(r, b, 0.03) for b in lm) or any(over(r, k, 0.03) for k in kept)):
+                ok = False
+            if ok and inside:
+                kept.append(r)
+        if not ok:
+            bpy.data.objects.remove(o, do_unlink=True)
+            gone += 1
+    pf.log("toy clouds: %d in frame or outside it, %d removed (cut by the edge or over the landmark / another cloud)" % (len(cl) - gone, gone))
+    return gone
 
 
 def mat_leaf_cards():

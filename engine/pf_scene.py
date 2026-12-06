@@ -94,6 +94,7 @@ def main():
     reach = max(mp.FR * 4.0, 25000.0)
     look.haze(max(reach, 60000.0))              # far enough to be opaque at its edge; a box as big as the ground shows a hard line at the horizon
     look.clouds(reach)
+    look.toy_clouds(H, mp.R, shots[-1]["b"] if shots else 0, [(sum(q[0] for q in b["p"]) / len(b["p"]), sum(q[1] for q in b["p"]) / len(b["p"]), b.get("h", 0) or 0) for b in mp.buildings if not city.inside(b["p"], 0.0, 0.0)])       # diorama: faceted white puffs above the city (look.toy_clouds)
     if arg("grade", "1") == "1":
         look.grade(sc)
     life = None
@@ -120,6 +121,8 @@ def main():
         pf_export.export(mp, B, trees, H, life)
         return
     c = cam.camera(sc, mp, H) if not anim else None
+    if c is not None:
+        look.frame_toy_clouds(sc, c, pf.LANDMARK)        # still: clouds fully in frame (6% margin) or fully out, none over the landmark
     poses = None
     if anim:
         c = bpy.data.cameras.new("cam")

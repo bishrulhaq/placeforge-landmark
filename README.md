@@ -31,7 +31,7 @@
   <a href="examples/lotus-tower/media/lotus_tower_film.mp4"><img src="examples/lotus-tower/media/preview.gif" width="900" alt="The Lotus Tower, Colombo, rebuilt in 3D: day, close-up, aerial, sunset and night"></a>
 </p>
 
-<p align="center"><sub>The Lotus Tower, Colombo, rebuilt from a few photos, a map pin and a 900 m radius. Every frame is a Blender render. Click for the 50-second film with sound.</sub></p>
+<p align="center"><sub>The Lotus Tower, Colombo, rebuilt from a few photos, a map pin and a 900 m radius (the film was made before the default became 1,500 m). Every frame is a Blender render. Click for the 50-second film with sound.</sub></p>
 
 <p align="center">
   <a href="https://x.com/bishrulhaq/status/2126147732389957939">
@@ -93,7 +93,7 @@ Four places, each built with the same commands. Every folder has the scene files
 ## Looks
 
 The same scene in three finishes. One word switches it: `look.style=photo | diorama | watercolour`, in `place.json`
-or on any render command. The web page has a **Look** switch and a **Save image** button (a PNG of the view, up to 4K).
+or on any render command. The web page has a Look switch and a Save image button (a PNG of the view, up to 4K).
 
 | | Diorama | Watercolour |
 |---|---|---|
@@ -103,12 +103,28 @@ or on any render command. The web page has a **Look** switch and a **Save image*
 | **Eiffel Tower** | <img src="examples/eiffel-tower/media/style_diorama.jpg" width="420" alt="Paris as a miniature diorama"> | <img src="examples/eiffel-tower/media/style_watercolour.jpg" width="420" alt="Paris as a watercolour painting"> |
 
 Photo, the default, uses physically based light and is matched to your reference photo. Diorama turns the place
-into a model city on a table: clean walls, saturated colour, a soft sun, round puffy trees, teal water and a
-tilt-shift blur that fades out at street level. Watercolour paints it as a sketch, with brush patches, wet edges
+into a model city on a table: clean walls, saturated colour, a soft sun, faceted trees in greens with a few autumn colours,
+toy clouds, teal water and a tilt-shift blur that fades out at street level. Watercolour paints it as a sketch, with brush patches, wet edges
 that wander, pigment along the edges, uneven washes, paper grain and a ragged paper border.
 
 Cars, buses, trains, boats, people and the helicopter follow the look too: toy plastic in the diorama, matte paint
 in the watercolour. The images above are from the web page (`#view&style=diorama`); Cycles renders the same styles.
+
+### Weather, seasons and life on the page
+
+The web page has a Weather menu (with rain), a Season menu (summer, autumn, winter, blossom), a Sun height slider
+and a Wind slider. Trees and palms sway in passing gusts. As the sun goes down, the windows, street lamps and car lights
+switch on one at a time. Winter brings snow and frozen-looking water, autumn falling leaves, blossom pink crowns and
+petals, rain streaks, puddles and rings on the water. Boats leave wakes, foam laps the shore, birds circle over parks
+and water, a few chimneys smoke and hot-air balloons drift over the city by day. Each of these has a tick box under
+Extras. A sound button, off by default, plays city hum, wind, birds, rain and water, all synthesised in the browser.
+The same settings work in the address: `#season=winter&weather=rain&wind=1.5`.
+
+### Postcard loops
+
+`pf loop P` records the page as a video that repeats without a seam: 8 seconds at 30 fps by default, in 9:16, 16:9
+or 1:1, with a slow orbit and a one second crossfade from the end into the start. `--style`, `--season`, `--t` and
+`--view` pick the shot, `--watermark logo.png` puts your logo on every frame and `--gif` writes a GIF next to the MP4.
 
 ## The render and compare loop
 
@@ -204,7 +220,7 @@ git clone https://github.com/bishrulhaq/placeforge-landmark ~/.claude/skills/pla
 
 Then ask Claude Code:
 
-> Rebuild the Lotus Tower in Colombo from the photos in ~/Pictures/lotus. 900 m radius. I want a still, a 30 second
+> Rebuild the Lotus Tower in Colombo from the photos in ~/Pictures/lotus. 1,500 m radius. I want a still, a 30 second
 > film and a web page.
 
 Claude asks for anything missing (photos, the pin, the radius, the outputs, where to render), then works through
@@ -242,20 +258,20 @@ Your key never leaves `.env`. A rented machine is destroyed once the frames are 
 ## Quick start with an example
 
 ```bash
-pf init lotus --name "Lotus Tower" --lat 6.92703 --lon 79.85828 --radius 900 --height 351.5
+pf init lotus --name "Lotus Tower" --lat 6.92703 --lon 79.85828 --radius 1500 --height 351.5
 cp examples/lotus-tower/place.json examples/lotus-tower/landmark.py lotus/
 pf map lotus && pf assets lotus
 pf web lotus            # open lotus/web/index.html, then try Look: diorama
 ```
 
 The Burj Khalifa works the same way with `place.json`, `landmark.py` and `neighbours.py` from
-`examples/burj-khalifa` (pin 25.1972198, 55.2741563, radius 1000, height 829.8).
+`examples/burj-khalifa` (pin 25.1972198, 55.2741563, radius 1500, height 829.8).
 
 ## Limits
 
 - The ground is flat unless you fetch its heights with `pf terrain` (IGN RGE ALTI in France, coarser open terrain tiles elsewhere).
 - Flyovers and tunnels are drawn at grade. Bridges over water get a deck.
-- Beyond the detailed radius the city is generated, not mapped building by building.
+- Beyond the detailed radius the city is the mapped far ring (every mapped building out to `far_radius_m`, drawn as simple boxes). The engine generates buildings there only when fewer than 400 are mapped.
 - Claude models the landmark from your photos. Its quality depends on the photos (close-ups matter most) and on
   how many loops you let it run.
 - Traffic follows lanes without junction rules; people only walk.

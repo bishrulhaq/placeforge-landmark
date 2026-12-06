@@ -7,7 +7,7 @@ every issue. One contact sheet per building: <project>/renders/inspect/<slug>_sh
 photo beside them when the project has one). --pages writes renders/inspect/index.html over all sheets.
 Exit code 0 = no blocking issue, 2 = floating or piercing parts found (the list is printed), 1 = the tool failed.
 
-Blender and Chrome both run through the RAM lock (PF_HEAVY, default the Astro `heavy` runner) unless PF_IN_HEAVY=1 says the caller holds it.
+Blender and Chrome both run through the RAM lock (PF_HEAVY, a runner script you set; none by default) unless PF_IN_HEAVY=1 says the caller holds it.
 """
 import sys, os
 sys.path = [p for p in sys.path if os.path.abspath(p or ".") != os.path.dirname(os.path.abspath(__file__))]    # this file is named inspect.py: keep it off the import path
@@ -22,7 +22,7 @@ import base64, glob, html, json, math, re, shutil, socket, subprocess, tempfile,
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "engine"))
 import pf_cams
-HEAVY = os.environ.get("PF_HEAVY", "/Volumes/Bish 1/Video Gen/Astro/astro-videos-standalone/near-eros/heavy")
+HEAVY = os.environ.get("PF_HEAVY", "")   # optional: a runner script that queues RAM-heavy jobs one at a time
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 VW, VH = 960, 640
 TW, TH = 480, 320

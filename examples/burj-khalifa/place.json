@@ -2,7 +2,7 @@
  "name": "Burj Khalifa",
  "lat": 25.1972198,
  "lon": 55.2741563,
- "radius_m": 1000.0,
+ "radius_m": 1500.0,
  "far_radius_m": 6000,
  "landmark": {
   "height_m": 829.8,
@@ -590,16 +590,6 @@
    "part": false
   },
   {
-   "match": "Il Primo",
-   "height_m": 356,
-   "walls": [
-    0.112,
-    0.212,
-    0.305
-   ],
-   "glass": 1
-  },
-  {
    "match": "Address Residences Dubai Opera",
    "walls": [
     0.147,
@@ -669,6 +659,10 @@
   {
    "match": "Cinema Parking",
    "drop": true
+  },
+  {
+   "match": "Rose Rayhaan",
+   "height_m": 333
   }
  ],
  "inspect": {

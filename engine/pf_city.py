@@ -1022,7 +1022,7 @@ def infill(mp, B, trees, rng):
                 px, py = x - math.sin(a) * off * side, y + math.cos(a) * off * side
                 if px * px + py * py > mp.R ** 2 or mp.bld_dist(px, py) < 30.0 or not mp.free(px, py, 2.0):
                     continue
-                if mp.in_area(px, py) in ("park", "grass", "forest", "pitch", "parking", "railyard", "sand", "scrub", "plaza", "farm", "pool", "wetland"):
+                if mp.in_area(px, py) in ("park", "grass", "forest", "pitch", "parking", "railyard", "sand", "scrub", "plaza", "farm", "pool", "wetland", "construction"):
                     continue
                 corners = [(px + cx * math.cos(a) - cy * math.sin(a), py + cx * math.sin(a) + cy * math.cos(a))
                            for cx, cy in ((-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2))]
@@ -1391,8 +1391,10 @@ TALL = dict(trunk=1.4, r=0.22, h=13.0, w=4.2, crown=0.88, angle=18, depth=3, kid
 
 
 def puff_tree(name, sp, mats, coll):
-    """A diorama tree: a short trunk and a crown of a few smooth, overlapping balls, like a model-railway tree. Same
-    height and width as the branch tree of the same kind, so the scatter's scales still fit."""
+    """A diorama tree: a short trunk and a crown of a few overlapping balls, like a model-railway tree. Same
+    height and width as the branch tree of the same kind, so the scatter's scales still fit. region.trees_faceted
+    (diorama): low-poly icospheres (subdivision 1), flat shaded, like the web page; else smooth balls."""
+    faceted = bool(cfg("region.trees_faceted", False))
     rng = random.Random(hash(name) & 0xFFFF)
     bm = bmesh.new()
     h, w, tz = sp["h"], sp["w"], sp["trunk"]
@@ -1415,10 +1417,10 @@ def puff_tree(name, sp, mats, coll):
         rr = br * min(rx, rz) if rx > rz else br * rx
         sz = rz / rx if rz > rx else 1.0                        # tall kinds: stretched balls
         m = Matrix.Translation((bx * rx, by * rx, cz + bz * rz * 0.75)) @ Matrix.Diagonal((1.0, 1.0, sz, 1.0))
-        res = bmesh.ops.create_icosphere(bm, subdivisions=2, radius=rr, matrix=m)
+        res = bmesh.ops.create_icosphere(bm, subdivisions=1 if faceted else 2, radius=rr, matrix=m)
         for f in {f for v in res["verts"] for f in v.link_faces}:
             f.material_index = 0
-    return pf.mesh_obj(name, bm, mats, smooth=True, coll=coll)
+    return pf.mesh_obj(name, bm, mats, smooth=not faceted, coll=coll)
 
 
 def branch_tree(name, sp, mats, coll):
@@ -1532,8 +1534,9 @@ def tree_protos():
     dark = look.mat_leaves("needles", [(0.0, (0.020, 0.055, 0.025)), (0.5, (0.030, 0.075, 0.030)), (1.0, (0.045, 0.095, 0.035))])
     puff = str(cfg("region.trees_style", "branch")) == "puff"
     if puff:                                                    # diorama: round toy crowns on a stick
-        leaves = look.mat_leaves_toy()
+        leaves = look.mat_leaves_toy(greens=None if cfg("region.trees_faceted", False) else look.TOY_GREENS)   # diorama: faceted, mixed colours; watercolour: smooth greens
         dark = look.mat_leaves_toy("needles_toy", [(0.0, (0.030, 0.140, 0.040)), (1.0, (0.055, 0.190, 0.060))])
+        palm_leaves = look.mat_leaves_toy("palm_toy", look.TOY_GREENS)      # palms and conifers stay green (as on the page)
     for name, sp in (("p0_broad", BROAD), ("p1_round", ROUND), ("p2_tall", TALL)):
         if puff:
             puff_tree(name, sp, [leaves, bark], coll)
@@ -1558,7 +1561,7 @@ def tree_protos():
             if prev:
                 bm.faces.new((prev[0], prev[1], b_, a_))
             prev = (a_, b_)
-    pf.mesh_obj("p3_palm", bm, [leaves, bark], coll=coll)
+    pf.mesh_obj("p3_palm", bm, [palm_leaves if puff else leaves, bark], coll=coll)
     bm = bmesh.new()                                            # conifer: stacked, drooping skirts
     r = bmesh.ops.create_cone(bm, cap_ends=False, segments=6, radius1=0.3, radius2=0.08, depth=14.0, matrix=Matrix.Translation((0, 0, 7.0)))
     for f in {f for v in r["verts"] for f in v.link_faces}:
@@ -1788,6 +1791,62 @@ def sub(p, a, b, step=4.0):
     return out
 
 
+def hull2(pts):
+    pts = sorted(set((round(x, 2), round(y, 2)) for x, y in pts))
+    if len(pts) < 3:
+        return pts
+    cr = lambda o, a, b: (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lo, up = [], []
+    for p in pts:
+        while len(lo) >= 2 and cr(lo[-2], lo[-1], p) <= 0:
+            lo.pop()
+        lo.append(p)
+    for p in reversed(pts):
+        while len(up) >= 2 and cr(up[-2], up[-1], p) <= 0:
+            up.pop()
+        up.append(p)
+    return lo[:-1] + up[:-1]
+
+
+def slab_decks(bm, bridges):
+    """One solid slab under every bridge: parallel carriageways and footways of one bridge (Pont d'Iena has two roads and three footways)
+    leave water between their strips. Runs that lie close together share a slab: the hull of their edges, a little wider."""
+    n = len(bridges)
+    par = list(range(n))
+
+    def find(i):
+        while par[i] != i:
+            par[i] = par[par[i]]
+            i = par[i]
+        return i
+    for i in range(n):
+        for j in range(i + 1, n):
+            if bridges[i][0] == 2 or bridges[j][0] == 2:
+                continue
+            lim = (bridges[i][1] + bridges[j][1]) / 2 + 4.0
+            if any(math.hypot(a[0] - b[0], a[1] - b[1]) < lim for a in bridges[i][2] for b in bridges[j][2]):
+                par[find(i)] = find(j)
+    groups = {}
+    for i in range(n):
+        if bridges[i][0] != 2:
+            groups.setdefault(find(i), []).append(i)
+    for ids in groups.values():
+        if len(ids) < 2:
+            continue
+        pts = []
+        for i in ids:
+            hw = bridges[i][1] / 2 + 0.5
+            for x, y in bridges[i][2]:
+                pts += [(x + hw * math.cos(a), y + hw * math.sin(a)) for a in (0, 1.0472, 2.0944, 3.1416, 4.1888, 5.236)]
+        h = hull2(pts)
+        if len(h) < 3:
+            continue
+        area = abs(sum(h[k][0] * h[(k + 1) % len(h)][1] - h[(k + 1) % len(h)][0] * h[k][1] for k in range(len(h)))) / 2
+        strips = sum(sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(bridges[i][2], bridges[i][2][1:])) * (bridges[i][1] + 1.0) for i in ids)
+        if area <= 2.2 * strips:                    # a hull much larger than its strips joined two different bridges: leave those as they are
+            pf.fill(bm, h, 0.02, 0)         # well under the ribbons (0.15 and up): asphalt and paving stay on top
+
+
 def surfaces(mp):
     """Streets, footpaths, pavements, lane lines, bridges over water, railways, parks, pitches, car parks, plazas."""
     asphalt = pf.tex_mat("asphalt", "asphalt_02", 5.0, (0.62, 0.62, 0.64), (0.05, 0.05, 0.055))
@@ -1796,10 +1855,18 @@ def surfaces(mp):
     concrete = pf.simple_mat("bridge_concrete", (0.48, 0.47, 0.44), 0.85, bump=0.15)
     bm, bridges = bmesh.new(), []
     for r in mp.roads:
-        pf.ribbon(bm, r["p"], r["w"] / 2, 0.045 if r["foot"] else 0.06 + 0.002 * (r["id"] % 5), 2 if r["foot"] else 0)
-        if r["w"] >= 3.0 or r["foot"]:
-            for a, b in wet_runs(mp, r["p"]):
-                bridges.append((1 if r["foot"] else 0, r["w"], sub(r["p"], a, b)))
+        zr, kr = 0.045 if r["foot"] else 0.06 + 0.002 * (r["id"] % 5), 2 if r["foot"] else 0
+        runs = wet_runs(mp, r["p"]) if (r["w"] >= 3.0 or r["foot"]) else []
+        if not runs:
+            pf.ribbon(bm, r["p"], r["w"] / 2, zr, kr)
+            continue
+        pos = 0.0                                               # the street itself stops at the water: the bridge deck carries it (a ribbon over the river would lie under the deck, coplanar with it)
+        for a, b in runs + [(length(r["p"]), length(r["p"]))]:
+            if a - pos > 1.0:
+                pf.ribbon(bm, sub(r["p"], pos, a), r["w"] / 2, zr, kr)
+            pos = b
+        for a, b in runs:
+            bridges.append((1 if r["foot"] else 0, r["w"], sub(r["p"], a, b)))
     for r in mp.drive:
         L = length(r["p"])
         if r["w"] >= 6.5:                                       # dashed centre line
@@ -1852,6 +1919,7 @@ def surfaces(mp):
                                   pf.simple_mat("rail_head", (0.45, 0.44, 0.42), 0.25, 0.9)])
     if bridges:
         bm = bmesh.new()
+        slab_decks(bm, bridges)
         for kind, w, run in bridges:
             hw = w / 2
             if kind == 2:
@@ -1870,8 +1938,9 @@ def surfaces(mp):
     grass = look.mat_lawn()
     mats = [grass, paver, pf.simple_mat("court", (0.04, 0.17, 0.26), 0.6), look.mat_water("pool", (0.04, 0.22, 0.30), 0.05, 0.3),
             pf.tex_mat("sand", "sand_01", 3.0, (1.0, 0.95, 0.85), (0.55, 0.47, 0.33), bump=0.3), asphalt,
-            pf.simple_mat("woodland_floor", (0.05, 0.075, 0.025), 0.9, bump=0.3), pf.simple_mat("farmland", (0.20, 0.19, 0.09), 0.9, bump=0.2)]
-    idx = {"park": 0, "grass": 0, "pitch": 0, "plaza": 1, "pier": 1, "pool": 3, "sand": 4, "parking": 5, "forest": 6, "scrub": 6, "wetland": 6, "farm": 7}
+            pf.simple_mat("woodland_floor", (0.05, 0.075, 0.025), 0.9, bump=0.3), pf.simple_mat("farmland", (0.20, 0.19, 0.09), 0.9, bump=0.2),
+            pf.simple_mat("gravel", (0.30, 0.285, 0.26), 0.95, bump=0.3)]          # a building site: graded gravel and compacted fill, not the bare land round it
+    idx = {"park": 0, "grass": 0, "pitch": 0, "plaza": 1, "pier": 1, "pool": 3, "sand": 4, "parking": 5, "forest": 6, "scrub": 6, "wetland": 6, "farm": 7, "construction": 8}
     bm = bmesh.new()
     for a in mp.areas:
         if a["k"] not in idx:
@@ -1911,6 +1980,98 @@ def build(seed=1, keep_out=()):
     return mp, B, trees
 
 
+def deck_drape(mp, obj):
+    """A bridge deck runs straight from its bank to the other bank: the 'dry' field has the river bed in it, so draping a deck on it
+    put the deck on the water (and its layers coplanar). Each vertex rises by the line between the ground at both ends of the nearest run."""
+    if obj is None or not pf.TERRAIN or not getattr(mp, "bridges", None):
+        return
+    import numpy as np
+    me = obj.data
+    n = len(me.vertices)
+    co = np.empty(n * 3)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    best = np.full(n, 1e18)
+    add = np.zeros(n)
+    for kind, w, run in mp.bridges:
+        P = np.array(run, float)
+        if len(P) < 2:
+            continue
+        seg = P[1:] - P[:-1]
+        sl = np.hypot(seg[:, 0], seg[:, 1])
+        cum = np.concatenate([[0.0], np.cumsum(sl)])
+        tot = max(cum[-1], 1e-6)
+        def bank(e, d):                 # the bank's height: the dry field sags towards the river bed at the water's edge, so look up to 24 m inland and keep the highest
+            u = e - d
+            u = u / max(float(np.hypot(*u)), 1e-6)
+            return max(pf.gz(*(e + u * k)) for k in (0.0, 6.0, 12.0, 24.0))
+        mid = P[len(P) // 2]
+        zw = pf.gz(mid[0], mid[1], "z") + 1.5      # a deck clears the water by 1.5 m at least: a quay lower than the river's surface must not drag it into the water
+        z0, z1 = max(bank(P[0], P[1]), zw), max(bank(P[-1], P[-2]), zw)
+        xy = co[:, :2]
+        box = (xy[:, 0] > P[:, 0].min() - w - 3) & (xy[:, 0] < P[:, 0].max() + w + 3) & (xy[:, 1] > P[:, 1].min() - w - 3) & (xy[:, 1] < P[:, 1].max() + w + 3)
+        ids = np.where(box)[0]
+        if not len(ids):
+            continue
+        V = xy[ids]
+        d2 = np.full(len(ids), 1e18)
+        fr = np.zeros(len(ids))
+        for k in range(len(seg)):
+            t = np.clip(((V - P[k]) @ seg[k]) / max(sl[k] ** 2, 1e-9), 0.0, 1.0)
+            q = P[k] + t[:, None] * seg[k]
+            dd = ((V - q) ** 2).sum(1)
+            m = dd < d2
+            d2[m] = dd[m]
+            fr[m] = (cum[k] + t[m] * sl[k]) / tot
+        ok = (d2 < best[ids]) & (d2 < (w + 3) ** 2)
+        best[ids[ok]] = d2[ok]
+        add[ids[ok]] = z0 + (z1 - z0) * fr[ok]
+    miss = best > 1e17
+    if miss.any():
+        add[miss] = [pf.gz(x, y) for x, y in co[miss][:, :2]]
+    co[:, 2] += add
+    me.vertices.foreach_set("co", co.ravel())
+    me.update()
+
+
+def plaza_lawn(mp, obj):
+    """A plaza mapped inside a park (the Parvis in the Trocadero gardens) has the park's lawn under it: drop the lawn faces whose centre lies in a plaza."""
+    if obj is None:
+        return 0
+    import numpy as np
+    polys = [np.array(a["p"], float) for a in mp.areas if a["k"] in ("plaza", "pier") and len(a["p"]) >= 3]
+    if not polys:
+        return 0
+    bm = bmesh.new()
+    bm.from_mesh(obj.data)
+    gi = [i for i, m in enumerate(obj.data.materials) if m and m.name == "grass"]
+    fs = [f for f in bm.faces if f.material_index in gi]
+    if not fs:
+        bm.free()
+        return 0
+    C = np.array([(f.calc_center_median().x, f.calc_center_median().y) for f in fs])
+    inside = np.zeros(len(fs), bool)
+    for P in polys:
+        m = (C[:, 0] > P[:, 0].min()) & (C[:, 0] < P[:, 0].max()) & (C[:, 1] > P[:, 1].min()) & (C[:, 1] < P[:, 1].max())
+        if not m.any():
+            continue
+        x, y = C[m, 0], C[m, 1]
+        ins = np.zeros(m.sum(), bool)
+        x0, y0 = P[-1]
+        for x1, y1 in P:
+            cross = ((y0 > y) != (y1 > y)) & (x < (x1 - x0) * (y - y0) / ((y1 - y0) or 1e-12) + x0)
+            ins ^= cross
+            x0, y0 = x1, y1
+        inside[np.where(m)[0][ins]] = True
+    dead = [f for f, k in zip(fs, inside) if k]
+    if dead:
+        bmesh.ops.delete(bm, geom=dead, context="FACES")
+        bm.to_mesh(obj.data)
+    bm.free()
+    obj.data.update()
+    return len(dead)
+
+
 def finish(mp, B, trees, rng):
     """After the landmark has claimed its ground: drop trees it displaced, then make the big meshes."""
     n0 = len(trees)
@@ -1928,12 +2089,16 @@ def finish(mp, B, trees, rng):
         scatter("trees", trees, tree_protos())
     mp.lamps = street_lamps(mp, rng)
     if pf.TERRAIN:                      # everything laid flat on the ground follows it: streets on the dry field
-        for name, field in (("roads", "dry"), ("areas", "dry"), ("bridges", "dry"), ("rails", "dry"), ("grass_hedges", "dry"),
+        for name, field in (("roads", "dry"), ("areas", "dry"), ("rails", "dry"), ("grass_hedges", "dry"),
                             ("street_lamps", "dry"), ("islands", "dry"), ("water", "z"), ("sea", "z")) + ((("shore", "z"),) if cfg("region.shore", "soft") != "wall" else ()):
             pf.drape(bpy.data.objects.get(name), field, cut=name in ("roads", "areas", "rails", "grass_hedges", "islands"))
         for o in bpy.data.objects:
             if o.name.startswith("ll") and o.type == "LIGHT":
                 pf.drape(o, keep_shape=True)
+        deck_drape(mp, bpy.data.objects.get("bridges"))
+        nlawn = plaza_lawn(mp, bpy.data.objects.get("areas"))
+        if nlawn:
+            pf.log("terrain: %d lawn faces under plazas removed" % nlawn)
         nm = pf.sink_ground(bpy.data.objects.get("ground"), [bpy.data.objects.get(n) for n in ("roads", "areas", "rails", "islands")])
         pf.log("terrain: streets, water, trees and lamps laid on the ground; %d ground points lowered under them" % nm)
     return trees

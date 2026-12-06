@@ -67,6 +67,14 @@ water mixed toward teal, and a tilt-shift blur. It reads best from high and obli
 50 mm): add a `diorama` view. Put the tilt-shift band on the landmark's base with `look.tilt_shift.focus`. On the
 page: the Look buttons, or `index.html#view&style=diorama`; the tilt-shift fades out below 250 m of camera height.
 
+Trees and clouds match the page's "Focus Walk" toy city. Trees: faceted crowns (icospheres at subdivision 1, flat
+shaded, `region.trees_faceted`), one colour per tree from the page's five greens, and `region.tree_accent` (0.18) of
+them autumn orange / red / purple / pink (palms and conifers stay green); the colour comes from each instance's Object
+Info random, so the scatter stays one instanced object. Clouds: `look.toy_clouds` (default 8 in diorama, 0 otherwise)
+faceted white puffs (4 to 7 icospheres each, 9 to 22 m, grown with the radius above 800 m) floating above the tallest
+building (`look.toy_cloud_height` = base height in m, 0 = automatic), matte, casting soft shadows, fixed seed. In a film
+they drift slowly there and back along one wind line. NOT `look.clouds`: that key is the sky-painted cloud cover.
+
 ## 7. The watercolour style (`look.style=watercolour`)
 
 A painted travel sketch: wandering wet edges, Kuwahara brush patches, grey pigment along every edge, uneven washes,
@@ -78,3 +86,23 @@ lake. Same on the page (`#view&style=watercolour`, `?brush=4` for the patch size
 Cars, buses, trains, boats, people and the helicopter are downloaded photoreal models. In a style they are restyled
 (`look.style_models` in Cycles, the paint and cloth materials on the page): diorama = toy plastic, no metal, clear
 coat, colours up; watercolour = matte, no gloss, colours a little drained. Glass and cut-outs are left alone.
+
+## Page extras (web viewer only)
+
+Small living details on the Three.js page. Each has an off switch in the address (`?birds=0` or `#...&birds=0`) and a tick box
+under Extras in the panel (a change reloads the page). All sit above roofs: a height grid of the tallest thing per 16 m cell is built
+from the boxes and footprints, and flocks, balloons and chimneys are placed against it.
+
+| switch | what |
+|---|---|
+| `foam=0` | white lapping foam along shores (from the water mask edge, ragged and animated) and V-shaped fading wakes behind moving boats |
+| `birds=0` | up to 4 loose V flocks (7 to 11 birds, flapping in the vertex shader) circling over parks and water; day and dry weather only |
+| `smoke=0` | faceted grey puffs from a few low flat roofs (chimney stack on top), drifting along the shared wind, more in winter |
+| `balloon=0` | 1 hot-air balloon (2 in diorama), striped faceted, drifting with the wind at 300 to 500 m and always above the tallest roof or tower; day and dry only |
+| `umbrella=0` | bright umbrellas over walkers when the weather is rain; rain also adds puddle ripples on wet ground and dark slate clouds |
+| `sound=0` | removes the speaker button. Sound is OFF until the button is pressed; synthesised (no files): city hum louder near the ground, wind following the wind strength and gusts, birdsong by day, rain hiss, water lap near the lake |
+
+Also on the page: Wind slider (`#wind=1.5` starts it), a `"hidden": true` flag on a place.json view keeps it out of the panel, and
+`"label"` on a view sets its button text. The first six views (photo, hero, wide, close, street, top) are chips, the rest sit under More views.
+Diorama clouds take their colour from the sky (warm at sunset, blue-grey at night, slate in rain) and never glow. Dark ground blotches in the baked
+light (a shadow of something the web export lacks) are lifted where the real-time sun says the ground is lit.

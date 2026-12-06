@@ -9,7 +9,7 @@ What travels is the generator's output, not heavy meshes:
             material; each material's Principled constants (colour, roughness, metallic, emission) go in the JSON.
 A landmark's procedural shader detail does not travel: give its materials honest constant colours, or accept flat ones.
 """
-import bpy, gzip, json, os, struct
+import bpy, bmesh, gzip, json, math, os, struct
 from array import array
 from mathutils import Vector
 import pf_core as pf
@@ -57,6 +57,127 @@ def mat_info(m, obj_name):
     return d
 
 
+def simplify(me, o, uv=False):
+    """Make a big mesh lighter for the page. Returns (mesh, temporary?). The landmark's own objects are never touched.
+    1. planar dissolve: flat neighbours merge into larger faces, nothing visibly changes (web.simplify_deg, default 0.5, 0 = off;
+       from web.simplify_min faces, default 60000). Streets, ground and grass are cut into tiny flat pieces by the terrain grid.
+    2. collapse decimation down to web.mesh_tris_max triangles per object (default 100000, 0 = off); skipped for UV-mapped panels.
+    """
+    if o in pf.LANDMARK:
+        return me, False
+    deg, nmin, tmax = float(cfg("web.simplify_deg", 0.5)), int(cfg("web.simplify_min", 60000)), int(cfg("web.mesh_tris_max", 100000))
+    if len(me.polygons) < min(nmin, tmax or nmin):
+        return me, False
+    cur, tmp = me, False
+    if deg > 0 and len(me.polygons) >= nmin:
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(deg), verts=bm.verts, edges=bm.edges,
+                                 delimit={"MATERIAL", "UV"} if uv else {"MATERIAL"})
+        bmesh.ops.triangulate(bm, faces=bm.faces[:], quad_method="FIXED", ngon_method="EAR_CLIP")
+        cur = bpy.data.meshes.new("pf_tmp_web")
+        bm.to_mesh(cur)
+        bm.free()
+        for m in me.materials:
+            cur.materials.append(m)
+        tmp = True
+    n0 = len(cur.polygons)
+    if tmax > 0 and n0 > tmax and not uv:
+        # each material alone, so a path on grass or a kerb on asphalt keeps its border; the ground drops a little (web.ground_drop,
+        # 0.2 m) because collapsing loses the dips it has under streets and the coarser ground would poke through them
+        ratio, out = tmax / n0, bmesh.new()
+        for mi in range(max(1, len(me.materials))):
+            bm = bmesh.new()
+            bm.from_mesh(cur)
+            bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index != mi], context="FACES")
+            part = bpy.data.meshes.new("pf_tmp_web")
+            bm.to_mesh(part)
+            bm.free()
+            lay = o.name in ("roads", "areas", "rails", "grass_hedges") and bool(pf.TERRAIN)
+            if lay and len(part.vertices):          # a layer lying on the ground (paver, grass, asphalt...): its usual height over the terrain
+                hs = sorted(v.co.z - pf.gz(v.co.x, v.co.y) for v in part.vertices)
+                med = hs[len(hs) // 2]
+                soft = bool(me.materials[mi]) and any(k in me.materials[mi].name for k in ("grass", "woodland", "sand"))
+                if soft and "shrub" not in me.materials[mi].name:   # lawns, medians: never above the paving (a median lay 0.18 m up, over a plaza at 0.175)
+                    med = min(med, float(cfg("web.lawn_max", 0.075)))
+                if o.name == "areas":                              # paths and plazas sit at the grass's height in the map: paved up, grass down, so grass never shows through paving
+                    med += 0.0 if soft else float(cfg("web.paved_lift", 0.10))
+            if len(part.polygons) > 4000:
+                ob = bpy.data.objects.new("pf_tmp_web", part)
+                bpy.context.scene.collection.objects.link(ob)
+                md = ob.modifiers.new("d", "DECIMATE")
+                md.decimate_type, md.ratio, md.use_collapse_triangulate = "COLLAPSE", ratio, True
+                dec = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+                bpy.context.scene.collection.objects.unlink(ob)
+                bpy.data.objects.remove(ob)
+                bpy.data.meshes.remove(part)
+                part = dec
+                if lay:                              # collapse bends layers by centimetres to decimetres, so paths show through grass: lay every
+                    nfix = 0                         # vertex that sat on the ground back on its height over the terrain, the same for all layers
+                    for v in part.vertices:
+                        g0 = pf.gz(v.co.x, v.co.y)
+                        if abs(v.co.z - g0 - med) < 0.3 or (o.name == "areas" or (o.name == "grass_hedges" and soft)) and "shrub" not in me.materials[mi].name:      # lawns always lie on the terrain
+                            sl = 0.0
+                            if o.name == "areas":     # on a slope two layers' triangles differ by decimetres: widen the gap
+                                sl = min(1.5, max(abs(pf.gz(v.co.x + 2.5, v.co.y) - pf.gz(v.co.x - 2.5, v.co.y)), abs(pf.gz(v.co.x, v.co.y + 2.5) - pf.gz(v.co.x, v.co.y - 2.5))) / 5.0)
+                            v.co.z = g0 + med + (-0.2 * sl if soft else 0.35 * sl)
+                            nfix += 1
+                    pf.log("web: %s %s: height over terrain %.3f m, %d of %d vertices laid back" % (o.name, me.materials[mi].name if mi < len(me.materials) and me.materials[mi] else mi, med, nfix, len(part.vertices)))
+            out.from_mesh(part)
+            bpy.data.meshes.remove(part)
+        if o.name == "ground":
+            for v in out.verts:
+                v.co.z -= float(cfg("web.ground_drop", 0.2))
+        new = bpy.data.meshes.new("pf_tmp_web")
+        out.to_mesh(new)
+        out.free()
+        for m in me.materials:
+            new.materials.append(m)
+        if tmp:
+            bpy.data.meshes.remove(cur)
+        cur, tmp = new, True
+    cur.calc_loop_triangles()
+    pf.log("web: %s: %d faces -> %d triangles" % (o.name, len(me.polygons), len(cur.loop_triangles)))
+    return cur, tmp
+
+
+def water_grid(extent, cell=4.0):
+    """Water surface heights on a grid (NaN where no water; pools left out): layers lying on the water surface flicker against it."""
+    import numpy as np
+    o = bpy.data.objects.get("water")
+    if not o or o.type != "MESH":
+        return None
+    n = int(2 * extent / cell) + 2
+    G = np.full((n, n), np.nan)
+    me = o.data
+    me.calc_loop_triangles()
+    mw = o.matrix_world
+    for t in me.loop_triangles:
+        if me.materials and t.material_index < len(me.materials) and me.materials[t.material_index] and me.materials[t.material_index].name == "pool":
+            continue
+        p = [mw @ me.vertices[i].co for i in t.vertices]
+        x0, x1 = max(min(q.x for q in p), -extent), min(max(q.x for q in p), extent - 1)
+        y0, y1 = max(min(q.y for q in p), -extent), min(max(q.y for q in p), extent - 1)
+        if x1 < x0 or y1 < y0:
+            continue
+        i0, i1, j0, j1 = int((x0 + extent) / cell), int((x1 + extent) / cell), int((y0 + extent) / cell), int((y1 + extent) / cell)
+        xs = (np.arange(i0, i1 + 1) + 0.5) * cell - extent
+        ys = (np.arange(j0, j1 + 1) + 0.5) * cell - extent
+        X, Y = np.meshgrid(xs, ys)
+        (ax, ay, az), (bx, by, bz), (cx, cy, cz) = [(q.x, q.y, q.z) for q in p]
+        d = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy)
+        if abs(d) < 1e-9:
+            continue
+        l1 = ((by - cy) * (X - cx) + (cx - bx) * (Y - cy)) / d
+        l2 = ((cy - ay) * (X - cx) + (ax - cx) * (Y - cy)) / d
+        l3 = 1 - l1 - l2
+        inside = (l1 >= 0) & (l2 >= 0) & (l3 >= 0)
+        Z = l1 * az + l2 * bz + l3 * cz
+        sub = G[j0:j1 + 1, i0:i1 + 1]
+        sub[inside] = Z[inside]
+    return G, extent, cell
+
+
 def export(mp, B, trees, H, life=None):
     out = os.path.join(pf.PROJECT, "web", "data")
     os.makedirs(out, exist_ok=True)
@@ -74,7 +195,9 @@ def export(mp, B, trees, H, life=None):
         bk = pf_bake.load(B)
     except Exception as e:
         pf.log("bake not used:", repr(e))
-    put("boxes", [x for i, p in enumerate(B.params) if not (bk and i in bk.skip_box) for x in p], 17)
+    far0, far_h = float(cfg("web.far_from_r", 2.0)) * mp.R, float(cfg("web.far_low_m", 12.0))
+    thin = lambda i, p: far0 > 0 and p[3] < far_h and math.hypot(p[0], p[1]) > far0 and i % 3     # far low houses: keep one in three
+    put("boxes", [x for i, p in enumerate(B.params) if not (bk and i in bk.skip_box) and not thin(i, p) for x in p], 17)
     pv = []
     from mathutils.geometry import tessellate_polygon
     for pi, (h, z0, wr, wg, wb, rr, rg, rb, glass, rnd, flat) in enumerate(B.polys):
@@ -106,9 +229,10 @@ def export(mp, B, trees, H, life=None):
         gg = pf.TERRAIN.get("coarse") or pf.TERRAIN.get("fine")
         import numpy as np
         terr["edge"] = float(np.median(np.concatenate([gg["z"][0], gg["z"][-1], gg["z"][:, 0], gg["z"][:, -1]]))) * pf.TERRAIN["scale"]
+    wgrid = water_grid(1.2 * mp.R) if float(cfg("web.water_lift", 0.3)) > 0 else None
     dg = bpy.context.evaluated_depsgraph_get()
     meshes = []
-    for o in bpy.context.scene.objects:
+    for o in list(bpy.context.scene.objects):
         if o.type != "MESH" or (o.name in SKIP and not (o.name == "ground" and pf.TERRAIN)) or o.name.startswith(("ll", "life_", "pf_tmp")) or not o.visible_get():
             continue
         panelled = lambda m: bool(m) and "pf_panels" in m
@@ -118,12 +242,19 @@ def export(mp, B, trees, H, life=None):
         if any(md.type == "NODES" for md in o.modifiers):
             continue
         me = o.evaluated_get(dg).to_mesh()
+        me, tmp = simplify(me, o, uv=bool(me.uv_layers.active and any(panelled(m) for m in me.materials)))
         me.calc_loop_triangles()
         if not me.loop_triangles:
+            if tmp:
+                bpy.data.meshes.remove(me)
             continue
         mw = o.matrix_world
         nm = mw.to_3x3().inverted_safe().transposed()
         by_mat, by_uv = {}, {}
+        q = 0 if o in pf.LANDMARK else int(cfg("web.quant", 64))
+        wlift = float(cfg("web.water_lift", 0.3)) if wgrid and o.name not in ("water", "shore", "ground", "sea", "bridges") and o not in pf.LANDMARK else 0.0
+        wext = wgrid[1] if wgrid else 0.0
+        lift = {"asphalt": float(cfg("web.deck_lift", 0.04)), "road_paint": 0.06, "paver": 2 * float(cfg("web.deck_lift", 0.04))} if o.name == "bridges" else None     # deck surfaces over the concrete: no flicker
         vs = me.vertices
         uvd = me.uv_layers.active.data if me.uv_layers.active else None
         want = {i for i, m in enumerate(me.materials) if panelled(m)} if uvd else set()
@@ -134,7 +265,17 @@ def export(mp, B, trees, H, life=None):
             for k in range(3):
                 co = mw @ vs[t.vertices[k]].co
                 n = (nm @ Vector(t.split_normals[k] if t.use_smooth else t.normal)).normalized()
-                L += [co.x, co.y, co.z, n[0], n[1], n[2]]
+                if wlift and (co.x < wext and co.x > -wext and co.y < wext and co.y > -wext):
+                    wz = wgrid[0][int((co.y + wext) / wgrid[2]), int((co.x + wext) / wgrid[2])]
+                    if wz == wz and wz - 0.15 < co.z < wz + wlift:        # NaN-safe: lying on the water surface
+                        co.z = wz + wlift
+                if lift:
+                    co.z += lift.get(me.materials[t.material_index].name if t.material_index < len(me.materials) and me.materials[t.material_index] else "", 0.0)
+                if q:                       # fewer distinct bits: the same page compresses much better (1.5 cm, 1/128)
+                    L += [round(co.x * q) / q, round(co.y * q) / q, round(co.z * 256) / 256,
+                          round(n[0] * 128) / 128, round(n[1] * 128) / 128, round(n[2] * 128) / 128]
+                else:
+                    L += [co.x, co.y, co.z, n[0], n[1], n[2]]
             if t.material_index in want:
                 by_uv.setdefault(t.material_index, []).extend(c for k in range(3) for c in uvd[t.loops[k]].uv)
         groups = []
@@ -142,11 +283,15 @@ def export(mp, B, trees, H, life=None):
             m = me.materials[mi] if mi < len(me.materials) else None
             a = array("f", by_mat[mi])
             groups.append({"mat": mat_info(m, o.name), "off": len(buf), "n": len(a) // 6})
+            if groups[-1]["mat"]["kind"] == "water":
+                groups[-1]["zs"] = a[2::6].tolist()[::9]        # sampled heights, only to place the ground disc; dropped before the JSON
             buf.extend(a.tobytes())
             if mi in by_uv:
                 groups[-1]["uv"] = len(buf)
                 buf.extend(array("f", by_uv[mi]).tobytes())
         meshes.append({"name": o.name, "groups": groups})
+        if tmp:
+            bpy.data.meshes.remove(me)
         o.evaluated_get(dg).to_mesh_clear()
     lf = None
     if life:
@@ -164,6 +309,13 @@ def export(mp, B, trees, H, life=None):
             lf["heli"]["soups"] = [blob(a) for a in lf["heli"]["soups"]]
         for k in ("cars", "parked", "walkers", "trains"):
             lf[k] = [round(float(v), 3) for v in lf[k]]
+    if terr:        # the page's far ground disc lies at edge - 0.6 m under the terrain mesh: it must not hide a river or canal that lies lower
+        wz = sorted(z for m in meshes for g in m["groups"] if g["mat"].get("kind") == "water" and g["mat"]["name"] != "pool" for z in g.get("zs", []))
+        if wz:
+            lo = wz[int(len(wz) * 0.02)]
+            if terr["edge"] - 0.6 > lo - 0.3:
+                pf.log("web: ground disc lowered from %.1f to %.1f m so the water at %.1f m shows" % (terr["edge"] - 0.6, lo - 0.3, lo))
+                terr["edge"] = lo + 0.3
     pose = cam.photo_pose()
     meta = {"name": cfg("name"), "radius": mp.R, "far": mp.FR, "height": H, "floor": cfg("region.floor_m", 3.2),
             "attribution": "Map data (c) OpenStreetMap contributors", "links": cfg("web.links") or None, "water": cfg("web.water") or None, "views": cam.views(mp, H),
@@ -175,6 +327,9 @@ def export(mp, B, trees, H, life=None):
             "jets": [[round(float(v), 2) for v in (x, y, z, h, ph, 1.0 if burst else 0.0)] for _, x, y, z, h, ph, burst in pf.JETS]}
     if bk:
         pf_bake.attach(bk, buf, meta, mat_info)
+    for m in meshes:
+        for g in m["groups"]:
+            g.pop("zs", None)
     json.dump(meta, open(os.path.join(out, "scene.json"), "w"), separators=(",", ":"))
     with gzip.open(os.path.join(out, "scene.bin.gz"), "wb", 6) as f:
         f.write(bytes(buf))

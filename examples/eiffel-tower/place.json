@@ -2,7 +2,7 @@
   "name": "Eiffel Tower",
   "lat": 48.85826,
   "lon": 2.2945,
-  "radius_m": 900.0,
+  "radius_m": 1500.0,
   "far_radius_m": "auto",
   "landmark": {
     "height_m": 330.0,
@@ -329,6 +329,10 @@
         0.54,
         0.42
       ]
+    },
+    {
+      "match": "Tour Panorama",
+      "height_m": 98
     }
   ],
   "life": {

@@ -23,6 +23,9 @@
   pf film encode <project> [--music FILE --music-start S] [--out NAME]
   pf web <project>                          Blender -> Three.js: web/index.html (one file)
   pf shot <project> [view] [out.png] [--t SUN]     screenshot of the viewer (headless Chrome)
+  pf loop <project> [--view V | --cam x,y,z,tx,ty,tz] [--style diorama] [--aspect 9:16|16:9|1:1] [--seconds 8] [--fps 30] [--out f.mp4]
+                    [--season S] [--t SUN] [--motion orbit|dolly|still] [--watermark [logo.png]] [--gif]
+                                            "living postcard": seamless looping H.264 MP4 of the viewer (deterministic frames, orbit + crossfade)
   pf bake <project> [--remote] [res=0.5] [r=M] [samples=128] [gsamples=64] [meshes=landmark|all|none] [cell=4]
                                             bake Cycles lighting (sun, shadows, sky light, contact shadows, bounce) once for the page:
                                             web/bake/. Then pf web puts it in the page. --remote: on the rented GPU (pf gpu P up first)
@@ -183,7 +186,7 @@ def cmd_init(args):
             if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp", ".avif", ".heic")) and not f.startswith("."):
                 shutil.copy2(os.path.join(photos, f), os.path.join(d, "refs", f))
                 n += 1
-    P = {"name": name, "lat": float(lat), "lon": float(lon), "radius_m": float(opt(args, "--radius", 800)),
+    P = {"name": name, "lat": float(lat), "lon": float(lon), "radius_m": float(opt(args, "--radius", 1500)),
          "far_radius_m": float(opt(args, "--far", 0)) or "auto",
          "landmark": {"height_m": float(opt(args, "--height", 0)), "clear_radius_m": 0},
          "refs": {"target": ("refs/" + os.path.basename(target)) if target else ""}, "camera": {}, "views": {},
@@ -712,7 +715,7 @@ def cmd_film(args):
         secs = float(opt(args, "--seconds", 30))
         tods = (opt(args, "--tod") or "day").split(",")
         Hh = float(P.get("landmark", {}).get("height_m") or 60)
-        R = float(P.get("radius_m", 800))
+        R = float(P.get("radius_m", 1500))
         top, mid = [0, 0, round(0.85 * Hh, 1)], [0, 0, round(0.5 * Hh, 1)]
         r0 = round(1.5 * Hh + 80)
         day = [("establish", 0.22, {"move": "photo", "push": 0.18, "target": mid} if P.get("camera", {}).get("distance_m") else
@@ -893,6 +896,11 @@ def cmd_shot(args):
     print("screenshot:", out)
 
 
+def cmd_loop(args):
+    proj = project(args)
+    sys.exit(subprocess.run([sys.executable, os.path.join(TOOLS, "loop.py"), proj] + args).returncode)
+
+
 def cmd_inspect(args):
     r = subprocess.run([sys.executable, os.path.join(TOOLS, "inspect.py")] + args)
     sys.exit(r.returncode)
@@ -1013,7 +1021,7 @@ def cmd_terrain(args):
 
 CMDS = {"terrain": cmd_terrain, "neighbours": cmd_neighbours, "photos": cmd_photos, "doctor": cmd_doctor, "locate": cmd_locate, "init": cmd_init, "map": cmd_map, "refs": cmd_refs, "sun": cmd_sun,
         "camera": cmd_camera, "assets": cmd_assets, "build": cmd_build, "render": cmd_render, "compare": cmd_compare,
-        "log": cmd_log, "film": cmd_film, "web": cmd_web, "shot": cmd_shot, "bake": cmd_bake, "inspect": cmd_inspect, "gpu": cmd_gpu}
+        "log": cmd_log, "film": cmd_film, "web": cmd_web, "shot": cmd_shot, "bake": cmd_bake, "inspect": cmd_inspect, "loop": cmd_loop, "gpu": cmd_gpu}
 
 if __name__ == "__main__":
     a = sys.argv[1:]

@@ -2,7 +2,7 @@
  "name": "Oriental Pearl Tower",
  "lat": 31.2418955,
  "lon": 121.4952604,
- "radius_m": 1200.0,
+ "radius_m": 1500.0,
  "far_radius_m": 6000,
  "landmark": {
   "height_m": 468.0,
@@ -417,6 +417,34 @@
   {
    "match": "Pudong Development Bank",
    "drop": true
+  },
+  {
+   "at": [
+    -181,
+    -1547
+   ],
+   "height_m": 180
+  },
+  {
+   "at": [
+    -85,
+    -1571
+   ],
+   "height_m": 180
+  },
+  {
+   "at": [
+    662,
+    1394
+   ],
+   "height_m": 263
+  },
+  {
+   "at": [
+    804,
+    1417
+   ],
+   "height_m": 263
   }
  ]
 }

@@ -21,6 +21,7 @@ GREEN = {"park": "park", "garden": "park", "playground": "park", "pitch": "pitch
          "forest": "forest", "wood": "forest", "scrub": "scrub", "orchard": "forest", "farmland": "farm",
          "sand": "sand", "beach": "sand", "parking": "parking", "residential": "residential", "commercial": "commercial",
          "retail": "commercial", "industrial": "industrial", "railway": "railyard", "construction": "construction",
+         "brownfield": "construction", "greenfield": "construction",
          "swimming_pool": "pool", "wetland": "wetland", "bare_rock": "rock", "heath": "scrub"}
 
 

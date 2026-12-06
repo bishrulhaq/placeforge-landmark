@@ -1,7 +1,7 @@
 # Example: Burj Khalifa, Dubai
 
 The second place built with this skill: the 829.8 m Burj Khalifa in Downtown Dubai with its district, from licensed
-photos, a map pin and a 1,000 m radius (far ring of 38,000+ mapped buildings out to 6 km). It is the worked example
+photos, a map pin and a 1,500 m radius (2,523 mapped buildings inside it, plus 37,482 mapped buildings in the far ring out to 6 km). It is the worked example
 for everything added after the Lotus Tower: named neighbours modelled by hand, generic roof detail and greenery,
 weather presets, the photographic finish, `pf inspect` and `pf bake`.
 
@@ -43,7 +43,7 @@ weather presets, the photographic finish, `pf inspect` and `pf bake`.
 | `landmark.py` | The tower: 35 mapped tier outlines merged into one height field (one closed mesh, no buried or crossing walls), wind screens with fins, mechanical louvre bands, the pinnacle and collars, aviation lights, podium gardens |
 | `neighbours.py` | Hand-modelled neighbours: Souk Al Bahar (stone, arcades, portal, mashrabiya, bridge), Dubai Mall (roof levels, skylight vaults, atria, plant yards, lake front, car parks), Address Downtown (drum, blade, balconies), Dubai Opera, Address Sky View, tower crowns, promenade, abras |
 
-To use it: `pf init <P> --name "Burj Khalifa" --lat 25.1972198 --lon 55.2741563 --radius 1000 --height 829.8`, copy these
+To use it: `pf init <P> --name "Burj Khalifa" --lat 25.1972198 --lon 55.2741563 --radius 1500 --height 829.8`, copy these
 three files into `<P>`, then `pf photos`, `pf map`, `pf assets`, `pf build`, `pf inspect`, `pf render`.
 
 ## How it was made (the order that worked)

@@ -1,7 +1,7 @@
 # Example: Eiffel Tower, Paris
 
 The fourth place built with this skill: the 330 m Eiffel Tower on the Champ de Mars, with the Seine, the Trocadéro
-and the 7th arrondissement round it, from licensed photos, a map pin and a 900 m radius. It is the worked example
+and the 7th arrondissement round it, from licensed photos, a map pin and a 1,500 m radius (10,094 mapped buildings inside it, plus 109,922 in the far ring out to 6 km). It is the worked example
 for an open lattice landmark (you see through it, so everything under and inside it shows), for real ground heights
 (`pf terrain`), for boats on a narrow river, and for a night sparkle and a turning beacon.
 
@@ -36,12 +36,12 @@ contributors.
 
 | File | What it is |
 |---|---|
-| `place.json` | The scene: pin, 900 m radius, views, the sun for day and for sunset on 21 June, `look` (haze, a warmer low sun, night glow), `region` (Paris: stone walls, grey roofs), neighbour colours (Palais de Chaillot, Palais de l'Alma, Palais d'Iéna, the Modern Art Museum, Musée Guimet), boat lanes down the Seine, film and web settings |
+| `place.json` | The scene: pin, 1,500 m radius, views, the sun for day and for sunset on 21 June, `look` (haze, a warmer low sun, night glow), `region` (Paris: stone walls, grey roofs), neighbour colours (Palais de Chaillot, Palais de l'Alma, Palais d'Iéna, the Modern Art Museum, Musée Guimet), boat lanes down the Seine, film and web settings |
 | `landmark.py` | The tower: 32,263 lattice bars on the four curved legs, from published figures and the outline measured on the target photo, the arches, the three floors with girders under them, the top and the antenna, and the night lighting (golden wash, 7,993 sparkle bulbs, the turning beacon) |
 | `neighbours.py` | Hand-modelled neighbour: the Dôme des Invalides (107 m, the lead dome with its gilded ribs and lantern) |
 | `RESEARCH.md` | The published figures behind the model, each tagged measured, from the map, derived or estimated, with its source |
 
-To use it: `pf init <P> --name "Eiffel Tower" --lat 48.85826 --lon 2.2945 --radius 900 --height 330`, copy `place.json`,
+To use it: `pf init <P> --name "Eiffel Tower" --lat 48.85826 --lon 2.2945 --radius 1500 --height 330`, copy `place.json`,
 `landmark.py` and `neighbours.py` into `<P>`, then `pf photos`, `pf map`, `pf terrain`, `pf assets`, `pf build`, `pf render`.
 
 ## How it was made (the order that worked)

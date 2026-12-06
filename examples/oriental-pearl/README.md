@@ -1,7 +1,7 @@
 # Example: Oriental Pearl Tower, Shanghai
 
 The third place built with this skill: the 468 m Oriental Pearl Tower in Lujiazui, Shanghai, with the Huangpu River,
-the Bund and the Pudong skyline, from licensed photos, a map pin and a 1,200 m radius. It is the worked example for
+the Bund and the Pudong skyline, from licensed photos, a map pin and a 1,500 m radius (2,003 mapped buildings inside it, plus 23,597 mapped buildings in the far ring out to 6 km). It is the worked example for
 a landmark made of spheres, columns and lattices instead of mapped tiers, for a night light show that runs the same
 in Cycles and on the web page, for river traffic, and for a film split across two rented GPUs.
 
@@ -51,7 +51,7 @@ in Cycles and on the web page, for river traffic, and for a film split across tw
 | `landmark.py` | The tower: three 9 m columns and three inclined legs from the mapped parts, the lower and upper spheres with their lattice bands, portholes and observation decks, six red links and five small spheres, leg spheres, the glass lift core, the latticed shaft, the space module, the mast and antenna, aviation lights, the base halls and tensile canopies, and the night show (spheres cycling through pink, red, magenta, purple and violet every 4 s, columns washed) |
 | `neighbours.py` | Hand-modelled neighbours: Shanghai Tower (632 m, twisting, with its setback rings), Shanghai World Financial Center (the aperture), Jin Mao Tower (13 tiers and crown), Two IFC, and on the Bund the Peace Hotel, the Customs House and the HSBC building |
 
-To use it: `pf init <P> --name "Oriental Pearl Tower" --lat 31.2418955 --lon 121.4952604 --radius 1200 --height 468`,
+To use it: `pf init <P> --name "Oriental Pearl Tower" --lat 31.2418955 --lon 121.4952604 --radius 1500 --height 468`,
 copy these three files into `<P>`, then `pf photos`, `pf map`, `pf assets`, `pf build`, `pf inspect`, `pf render`.
 
 ## How it was made (the order that worked)

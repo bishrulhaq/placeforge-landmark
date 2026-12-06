@@ -62,8 +62,9 @@ Ask only for what is missing. Use one round of questions.
   If they have none, or too few, the skill can look for them (see "No photos" below): say so and ask if they
   also allow a web image search.
 - **Where it is**: a name, a Google Maps or OpenStreetMap link, or `lat,lon`. Check with `pf locate`.
-- **Radius** in metres of full detail round the pin. Guide: 300 to 500 for a building and its streets, 800 to
-  1,000 for a landmark in its district (default 800), 1,500+ only if the photo's foreground needs it.
+- **Radius** in metres of full detail round the pin. Guide: 300 to 500 for a building and its streets, 1,500 for
+  a landmark in its district (the default: wide aerial and diorama views stay on mapped streets out to the edge of
+  the frame), 2,000+ for a long coastline or river view. A bigger radius means a longer map fetch and a bigger page.
 - **Outputs**: still, interactive page, film. For a film: how many seconds, 16:9 or 9:16, which times of day,
   music or not.
 - **The neighbours**: how real must the buildings round the landmark be? After the map is in, show the user the list from
@@ -81,7 +82,7 @@ Ask only for what is missing. Use one round of questions.
 ```bash
 pf doctor                                   # Blender, GPU, ffmpeg, Chrome
 pf locate "Lotus Tower Colombo"             # lat, lon (and the height, if the map knows it)
-pf init P --name "Lotus Tower" --lat 6.92703 --lon 79.85828 --radius 900 --height 351.5 \
+pf init P --name "Lotus Tower" --lat 6.92703 --lon 79.85828 --radius 1500 --height 351.5 \
         --photos <their folder> --target <the wide photo>
 ```
 

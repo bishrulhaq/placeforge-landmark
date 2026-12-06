@@ -34,6 +34,8 @@ def named(mp):
         xs, ys = [q[0] for q in b["p"]], [q[1] for q in b["p"]]
         boxes.append((min(xs) - 6, min(ys) - 6, max(xs) + 6, max(ys) + 6, b["p"]))
 
+    cents = [(sum(q[0] for q in p) / len(p), sum(q[1] for q in p) / len(p)) for *_, p in boxes]
+
     def near_any(x, y):
         for x0, y0, x1, y1, p in boxes:
             if x0 <= x <= x1 and y0 <= y <= y1 and (city.inside(p, x, y) or min(math.hypot(x - a, y - b_) for a, b_ in p) < 6.0):
@@ -45,7 +47,11 @@ def named(mp):
         wings has its centre in the open."""
         step = max(1, len(pts) // 24)
         sample = pts[::step]
-        return sum(near_any(x, y) for x, y in sample) >= 0.5 * len(sample)
+        if sum(near_any(x, y) for x, y in sample) >= 0.5 * len(sample):
+            return True
+        # the fetcher drops an outline for the 3D parts drawn inside it (osm_fetch.py), and parts need not tile it:
+        # a scene footprint whose centre sits inside the outline is the building, modelled by its parts
+        return any(city.inside(pts, qx, qy) for qx, qy in cents)
 
     skip_kinds = {"boat", "no", "ruins", "construction", "roof", "carport"}
     missing = []
@@ -61,8 +67,10 @@ def named(mp):
         else:
             pts = [xy(nodes[i]) for m in e.get("members", []) if m["type"] == "way" and m.get("role") != "inner"
                    for i in ways.get(m["ref"], {}).get("nodes", []) if i in nodes]
-        if len(pts) < 3:
+        if len(pts) < 3 or abs(city.area(pts)) < 4.0:      # the map loader skips footprints under 4 m2 (a ticket kiosk)
             continue
+        if t.get("memorial") in ("statue", "bust", "stele", "obelisk") and abs(city.area(pts)) < 60.0:
+            continue                                         # a statue a land registry drew as a building: not a building box
         cx, cy = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
         if cx * cx + cy * cy > (mp.R * 0.97) ** 2 or mp.kept_out(cx, cy):
             continue
