@@ -1,0 +1,75 @@
+# Reference photo credits
+
+Licensed photos (may be shown with this credit):
+
+- `cc_01_wikidata.jpg`: "GoldenGateBridge-001.jpg" by Rich Niewiroski Jr., CC BY 2.5. https://commons.wikimedia.org/wiki/File:GoldenGateBridge-001.jpg
+- `cc_02_openverse.jpg`: "Golden Gate Bridge 75th Anniversary Celebrations" by davidyuweb, CC BY-NC 2.0. https://www.flickr.com/photos/55514420@N00/7302624836
+- `cc_03_openverse.jpg`: "Golden Gate Bridge" by vgm8383, CC BY-NC 2.0. https://www.flickr.com/photos/9147703@N03/2371865686
+- `cc_04_openverse.jpg`: "The Space Shuttle Endeavour Over Golden Gate Bridge" by davidyuweb, CC BY-NC 2.0. https://www.flickr.com/photos/55514420@N00/8010141566
+- `cc_05_openverse.jpg`: "Golden Gate Bridge's 75th anniversary celebrations" by davidyuweb, CC BY-NC 2.0. https://www.flickr.com/photos/55514420@N00/7291125680
+- `cc_06_openverse.jpg`: "Golden Gate Bridge San Francisco" by davidyuweb, CC BY-NC 2.0. https://www.flickr.com/photos/55514420@N00/7139066463
+- `cc_07_commons.jpg`: "San Francisco (CA, USA), Golden Gate Bridge -- 2022 -- 3024 (bw).jpg" by Dietmar Rabich, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_Golden_Gate_Bridge_--_2022_--_3024_(bw).jpg
+- `cc_08_commons.jpg`: "Golden Gate Bridge tower in fog (July 2022).JPG" by Benoît Prieur, CC0. https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_tower_in_fog_(July_2022).JPG
+- `cc_09_openverse.jpg`: "Blue Angels busting the Golden Gate Bridge tower" by morrisonbrett, CC BY 2.0. https://www.flickr.com/photos/22183514@N00/31374042428
+- `cc_10_commons.jpg`: "Sausalito (CA, USA), Golden Gate Bridge Vista Point -- 2022 -- 3070.jpg" by Dietmar Rabich, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Sausalito_(CA,_USA),_Golden_Gate_Bridge_Vista_Point_--_2022_--_3070.jpg
+- `cc_11_commons.jpg`: "Golden Gate Bridge - Eric Statzer.jpg" by Eric Statzer, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_-_Eric_Statzer.jpg
+- `cc_12_openverse.jpg`: "Model of the top of a Golden Gate Bridge tower" by cerebus19, CC BY-NC-SA 2.0. https://www.flickr.com/photos/41689840@N00/6790886149
+- `cc_13_commons.jpg`: "Sausalito (CA, USA), Golden Gate Bridge Vista Point -- 2022 -- 3066.jpg" by Dietmar Rabich, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Sausalito_(CA,_USA),_Golden_Gate_Bridge_Vista_Point_--_2022_--_3066.jpg
+- `cc_14_commons.jpg`: "Towers of Golden Gate Bridge at night.jpg" by Jay Huang from Pleasanton, USA, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Towers_of_Golden_Gate_Bridge_at_night.jpg
+- `cc_15_commons.jpg`: "A Majestic Golden Gate Bridge.JPG" by Meburian, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:A_Majestic_Golden_Gate_Bridge.JPG
+- `cc_16_openverse.jpg`: "Golden Gate Bridge Tower (4)" by Ron of the Desert, CC BY-ND 2.0. https://www.flickr.com/photos/23161425@N08/51497299243
+- `cc_17_commons.jpg`: "Golden Gate Bridge, north tower detail.jpg" by Radomianin, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge,_north_tower_detail.jpg
+- `cc_18_commons.jpg`: "Golden Gate Bridge, detail South tower.jpg" by Louis H. G., CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge,_detail_South_tower.jpg
+- `cc_19_commons.jpg`: "A Foggy Golden Gate Bridge.JPG" by Meburian, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:A_Foggy_Golden_Gate_Bridge.JPG
+- `cc_20_commons.jpg`: "Golden Gate Bridge, North view.jpg" by Radomianin, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge,_North_view.jpg
+- `cc_21_commons.jpg`: "Golden Gate Bridge tower views 04.jpg" by Ɱ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_tower_views_04.jpg
+- `cc_22_commons.jpg`: "Golden Gate Bridge from behind.JPG" by Romain FLIEDEL, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_from_behind.JPG
+- `cc_23_openverse.jpg`: "Golden Gate Bridge Tower (5)" by Ron of the Desert, CC BY-ND 2.0. https://www.flickr.com/photos/23161425@N08/51920828543
+- `cc_24_commons.jpg`: "Brückenpfeiler Golden Gate Bridge.jpg" by Cuxfoto, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Br%C3%BCckenpfeiler_Golden_Gate_Bridge.jpg
+- `cc_25_commons.jpg`: "Golden Gate Bridge tower views 13.jpg" by Ɱ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_tower_views_13.jpg
+- `cc_26_commons.jpg`: "Fireworks on the 75th. Golden Gate anniversary.jpg" by Mireia Garcia Bermejo, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Fireworks_on_the_75th._Golden_Gate_anniversary.jpg
+- `cc_27_openverse.jpg`: "Golden Gate Bridge Towers" by alasam, CC BY-NC-ND 2.0. https://www.flickr.com/photos/24176761@N00/2536812329
+- `cc_28_commons.jpg`: "Golden Gate Bridge tower views 09.jpg" by Ɱ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_tower_views_09.jpg
+- `cc_29_commons.jpg`: "Golden Gate Bridge Above the Fog from Battery Spencer.jpg" by Dongmin03, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_Above_the_Fog_from_Battery_Spencer.jpg
+- `cc_30_commons.jpg`: "Hendrik Point - Battery Spencer - panoramio (7).jpg" by Patrick Nouhailler's…, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Hendrik_Point_-_Battery_Spencer_-_panoramio_(7).jpg
+- `cc_31_openverse.jpg`: "San Francisco: Golden Gate Bridge from Battery Spencer" by wallyg, CC BY-NC-ND 2.0. https://www.flickr.com/photos/70323761@N00/3949755011
+- `cc_32_commons.jpg`: "Golden Gate Bridge Emerging from Fog, San Francisco.jpg" by Dongmin03, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_Emerging_from_Fog,_San_Francisco.jpg
+- `cc_33_commons.jpg`: "Hendrik Point - Battery Spencer - panoramio (1).jpg" by Patrick Nouhailler's…, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Hendrik_Point_-_Battery_Spencer_-_panoramio_(1).jpg
+- `cc_34_openverse.jpg`: "Golden Gate Bridge from Battery Spencer Overlook (HDR)" by www78, CC BY-NC-SA 2.0. https://www.flickr.com/photos/40243520@N02/8414653215
+- `cc_35_commons.jpg`: "Golden Gate Bridge seen from Battery Spencer.jpg" by Christoph Strässler, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_seen_from_Battery_Spencer.jpg
+- `cc_36_commons.jpg`: "Hendrik Point - Battery Spencer - panoramio (16).jpg" by Patrick Nouhailler's…, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Hendrik_Point_-_Battery_Spencer_-_panoramio_(16).jpg
+- `cc_37_commons.jpg`: "Golden GateI at sunset.jpg" by Mireia Garcia Bermejo, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Golden_GateI_at_sunset.jpg
+- `cc_38_openverse.jpg`: "View of the Golden Gate Bridge from Battery Spencer" by ohyeaphoto, CC BY-NC-ND 2.0. https://www.flickr.com/photos/99519033@N04/13859991164
+- `cc_39_commons.jpg`: "Battery Spencer view of Golden Gate at night.jpg" by Vijayshankar.munoli, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Battery_Spencer_view_of_Golden_Gate_at_night.jpg
+- `cc_40_commons.jpg`: "Hendrik Point - Battery Spencer - panoramio (24).jpg" by Patrick Nouhailler's…, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Hendrik_Point_-_Battery_Spencer_-_panoramio_(24).jpg
+- `cc_41_openverse.jpg`: "The Golden Gate Bridge from Battery Spencer." by Ernest W Adams, CC BY-NC-ND 2.0. https://www.flickr.com/photos/23061408@N04/4484043882
+- `cc_42_commons.jpg`: "Hendrik Point - Battery Spencer - panoramio (15).jpg" by Patrick Nouhailler's…, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Hendrik_Point_-_Battery_Spencer_-_panoramio_(15).jpg
+- `cc_43_commons.jpg`: "Golden Gate Bridge - View from Golden Gate Park.jpeg" by Vjoshi, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_-_View_from_Golden_Gate_Park.jpeg
+- `cc_44_openverse.jpg`: "Golden Gate Bridge from Battery Spencer, with other people" by albedo20, CC BY-NC-ND 2.0. https://www.flickr.com/photos/70806177@N00/14291159134
+- `cc_45_commons.jpg`: "NorCal2018 Golden Gate Bridge at nightfall DSCF3015 FRD.jpg" by Fred Hsu on en.wikipedia, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:NorCal2018_Golden_Gate_Bridge_at_nightfall_DSCF3015_FRD.jpg
+- `cc_46_commons.jpg`: "Hendrik Point - Battery Spencer - panoramio (3).jpg" by Patrick Nouhailler's…, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Hendrik_Point_-_Battery_Spencer_-_panoramio_(3).jpg
+- `cc_47_commons.jpg`: "Golden Gate And Cloud.jpg" by Hichi, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Golden_Gate_And_Cloud.jpg
+- `cc_48_openverse.jpg`: "Golden Gate Bridge from Battery Spencer" by albedo20, CC BY-NC-ND 2.0. https://www.flickr.com/photos/70806177@N00/14268557246
+- `cc_49_commons.jpg`: "NorCal2018 -141 Golden Gate Bridge at nightfall -DSCF3007.jpg" by Fred Hsu on en.wikipedia, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:NorCal2018_-141_Golden_Gate_Bridge_at_nightfall_-DSCF3007.jpg
+- `cc_50_commons.jpg`: "Golden Gate Bridge from Fort Point viewpoint (2).jpg" by Radosław Botev, CC BY 3.0 pl. https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_from_Fort_Point_viewpoint_(2).jpg
+- `cc_51_commons.jpg`: "Golden Gate Bridge from Fort Point in grey weather, San Francisco, USA (DSC09186).jpg" by Tetiana Stepanets, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_from_Fort_Point_in_grey_weather,_San_Francisco,_USA_(DSC09186).jpg
+- `cc_52_openverse.jpg`: "Golden Gate Bridge - Fort Point" by davidyuweb, CC BY-NC 2.0. https://www.flickr.com/photos/55514420@N00/8770813474
+- `cc_53_commons.jpg`: "Golden Gate Bridge from Fort Point viewpoint (1).jpg" by Radosław Botev, CC BY 3.0 pl. https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_from_Fort_Point_viewpoint_(1).jpg
+- `cc_54_commons.jpg`: "Golden Gate Bridge at Fort Point.jpg" by Goldrock95, CC0. https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_at_Fort_Point.jpg
+- `cc_55_openverse.jpg`: "Golden Gate Bridge / Fort Point" by jdnx, CC BY 2.0. https://www.flickr.com/photos/21442511@N08/2875308124
+- `cc_56_commons.jpg`: "Golden Gate Bridge at the front.jpg" by Grandmaster Huon, CC0. https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_at_the_front.jpg
+- `cc_57_commons.jpg`: "Fort Point View of Golden Gate Bridge.jpg" by CaryXz5, CC0. https://commons.wikimedia.org/wiki/File:Fort_Point_View_of_Golden_Gate_Bridge.jpg
+- `cc_58_openverse.jpg`: "Golden Gate Bridge@Fort Point" by CokeeOrg, CC BY-NC-ND 2.0. https://www.flickr.com/photos/69009517@N00/1378417868
+- `cc_59_commons.jpg`: "San Francisco (CA, USA), Golden Gate Bridge -- 2022 -- 3023 (bw).jpg" by Dietmar Rabich, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_Golden_Gate_Bridge_--_2022_--_3023_(bw).jpg
+- `cc_60_commons.jpg`: "Golden Gate Bridge and Fort Point seen from Alcatraz Island.jpg" by Christoph Strässler, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_and_Fort_Point_seen_from_Alcatraz_Island.jpg
+- `cc_61_commons.jpg`: "Golden Gate Column.jpg" by Hichi, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Golden_Gate_Column.jpg
+- `cc_62_openverse.jpg`: "Golden Gate Bridge, Fort Point, San Francisco, CA, KW color" by www.traveljunction.com, CC BY-SA 2.0. https://www.flickr.com/photos/128012202@N05/15423520590
+- `cc_63_commons.jpg`: "San Francisco (CA, USA), Golden Gate Bridge -- 2022 -- 3024.jpg" by Dietmar Rabich, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_Golden_Gate_Bridge_--_2022_--_3024.jpg
+- `cc_64_commons.jpg`: "Golden Gate Bridge seen from Fort Point.jpg" by Christoph Strässler, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_seen_from_Fort_Point.jpg
+- `cc_65_commons.jpg`: "Golden Gate Bridge after dark.JPG" by Susana M. Tejada, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_after_dark.JPG
+- `cc_66_openverse.jpg`: "Golden Gate Bridge - Fort Point (the movie Vertigo)" by Kwong Yee Cheng, CC BY-NC-SA 2.0. https://www.flickr.com/photos/98153629@N00/3667296548
+- `cc_67_commons.jpg`: "San Francisco (CA, USA), Golden Gate Bridge -- 2022 -- 3031.jpg" by Dietmar Rabich, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_Golden_Gate_Bridge_--_2022_--_3031.jpg
+- `cc_68_commons.jpg`: "Golden Gate Bridge and Fort Point1.jpg" by Christoph Strässler, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_and_Fort_Point1.jpg
+- `cc_69_commons.jpg`: "First time at the Golden Gate Bridge.jpg" by Moviefreaks, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:First_time_at_the_Golden_Gate_Bridge.jpg
+- `cc_70_openverse.jpg`: "Golden Gate Bridge, Fort Point" by Tearstone, CC BY-SA 2.0. https://www.flickr.com/photos/36283124@N05/13917818171
+- `cc_71_commons.jpg`: "San Francisco (CA, USA), Golden Gate Bridge -- 2022 -- 3033.jpg" by Dietmar Rabich, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_Golden_Gate_Bridge_--_2022_--_3033.jpg

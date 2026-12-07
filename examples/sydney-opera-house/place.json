@@ -1,0 +1,311 @@
+{
+ "name": "Sydney Opera House",
+ "lat": -33.857198,
+ "lon": 151.2151234,
+ "radius_m": 1500.0,
+ "far_radius_m": "auto",
+ "landmark": {
+  "height_m": 64.0,
+  "clear_radius_m": 0,
+  "remove_names": [
+   "Sydney Opera House"
+  ],
+  "clear_rects": [
+   [
+    -82,
+    -104,
+    78,
+    109
+   ]
+  ]
+ },
+ "refs": {
+  "target": "refs/cc_38_commons.jpg",
+  "since": 1973
+ },
+ "camera": {},
+ "views": {
+  "west": {
+   "from": [
+    -418.8,
+    200.5,
+    2.5
+   ],
+   "to": [
+    -24.4,
+    15.9,
+    26.0
+   ],
+   "lens": 58,
+   "label": "From the west (ferry)"
+  },
+  "northeast": {
+   "from": [
+    118.7,
+    177.3,
+    2.5
+   ],
+   "to": [
+    -10.0,
+    20.0,
+    24.0
+   ],
+   "lens": 24,
+   "label": "From the north-east"
+  },
+  "northwest": {
+   "from": [
+    -254.7,
+    323.4,
+    2.5
+   ],
+   "to": [
+    0.0,
+    20.0,
+    22.0
+   ],
+   "lens": 50,
+   "label": "From the north-west"
+  },
+  "chair": {
+   "from": [
+    470.0,
+    -392.0,
+    5.0
+   ],
+   "to": [
+    -250.0,
+    380.0,
+    35.0
+   ],
+   "lens": 60,
+   "label": "From Mrs Macquarie's Chair"
+  },
+  "bridge": {
+   "from": [
+    -330.0,
+    650.0,
+    58.0
+   ],
+   "to": [
+    10.0,
+    30.0,
+    15.0
+   ],
+   "lens": 67,
+   "label": "From the bridge"
+  },
+  "steps": {
+   "from": [
+    -62.0,
+    -118.0,
+    1.7
+   ],
+   "to": [
+    -5.0,
+    -25.0,
+    22.0
+   ],
+   "lens": 24,
+   "label": "The Monumental Steps (forecourt)"
+  },
+  "diorama": {
+   "from": [
+    -520.0,
+    -260.0,
+    330.0
+   ],
+   "to": [
+    -140.0,
+    250.0,
+    20.0
+   ],
+   "lens": 32
+  }
+ },
+ "time": {
+  "tod": "day",
+  "day": {
+   "sun_elevation": 39.1,
+   "sun_bearing": 284.0
+  }
+ },
+ "look": {
+  "night_glow": 2.5,
+  "window_light": 0.7,
+  "weather": "clear"
+ },
+ "region": {
+  "drive": "left",
+  "floor_m": 3.2,
+  "default_floors": [
+   3,
+   8
+  ],
+  "pitched_share": 0.15,
+  "glass_share": 0.35,
+  "roof_tanks": 0.0,
+  "weathering": 0.15,
+  "trees": {
+   "broad": 6,
+   "round": 3,
+   "palm": 1.2,
+   "tall": 0.6,
+   "conifer": 0.2
+  },
+  "street_tree": "broad",
+  "walls": [
+   [
+    [
+     0.72,
+     0.62,
+     0.46
+    ],
+    30
+   ],
+   [
+    [
+     0.62,
+     0.42,
+     0.32
+    ],
+    18
+   ],
+   [
+    [
+     0.8,
+     0.78,
+     0.74
+    ],
+    20
+   ],
+   [
+    [
+     0.55,
+     0.56,
+     0.58
+    ],
+    16
+   ],
+   [
+    [
+     0.45,
+     0.3,
+     0.24
+    ],
+    10
+   ]
+  ],
+  "water": [
+   0.02,
+   0.075,
+   0.1
+  ],
+  "sea": [
+   0.02,
+   0.075,
+   0.1
+  ],
+  "shore": "wall"
+ },
+ "neighbours": [
+  {
+   "match": "Sydney Harbour Bridge",
+   "drop": true
+  },
+  {
+   "at": [
+    -547.1,
+    289.9
+   ],
+   "r": 8,
+   "drop": true
+  },
+  {
+   "at": [
+    -281.4,
+    796.7
+   ],
+   "r": 8,
+   "drop": true
+  }
+ ],
+ "web": {
+  "simplify_deg": 0,
+  "water": {
+   "deep": [
+    0.02,
+    0.075,
+    0.1
+   ],
+   "shallow": [
+    0.06,
+    0.15,
+    0.17
+   ]
+  },
+  "credit": "Elevation: AWS Terrain Tiles (Mapzen / Tilezen; SRTM, GMTED, NED, ETOPO1 and others)",
+  "links": {
+   "How this was built": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+   "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+  },
+  "floodlights": [
+   {
+    "from": [
+     -72.9,
+     17.5,
+     4.0
+    ],
+    "to": [
+     -26.7,
+     6.4,
+     40.0
+    ],
+    "power": 284,
+    "angle": 44
+   },
+   {
+    "from": [
+     72.9,
+     -17.5,
+     4.0
+    ],
+    "to": [
+     28.7,
+     -6.9,
+     36.0
+    ],
+    "power": 256,
+    "angle": 44
+   },
+   {
+    "from": [
+     -28.0,
+     -116.7,
+     4.0
+    ],
+    "to": [
+     0.0,
+     0.0,
+     35.0
+    ],
+    "power": 351,
+    "angle": 44
+   },
+   {
+    "from": [
+     24.0,
+     110.0,
+     4.0
+    ],
+    "to": [
+     0.0,
+     0.0,
+     35.0
+    ],
+    "power": 284,
+    "angle": 44
+   }
+  ]
+ }
+}

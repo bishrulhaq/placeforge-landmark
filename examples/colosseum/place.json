@@ -1,0 +1,551 @@
+{
+  "name": "Colosseum",
+  "lat": 41.8902572,
+  "lon": 12.4923841,
+  "radius_m": 1000.0,
+  "far_radius_m": "auto",
+  "landmark": {
+    "height_m": 48.5,
+    "clear_radius_m": 0,
+    "foot_m": -6.1,
+    "clear_rects": [
+      [
+        -62.8,
+        -66.3,
+        72.1,
+        -43.8
+      ],
+      [
+        -86.2,
+        -43.8,
+        90.4,
+        -21.4
+      ],
+      [
+        -99.2,
+        -21.4,
+        98.3,
+        1.0
+      ],
+      [
+        -104.4,
+        1.0,
+        93.1,
+        23.5
+      ],
+      [
+        -96.5,
+        23.5,
+        80.1,
+        45.9
+      ],
+      [
+        -78.3,
+        45.9,
+        56.6,
+        68.4
+      ],
+      [
+        -126.0,
+        -7.0,
+        -120.0,
+        -1.0
+      ]
+    ]
+  },
+  "refs": {
+    "target": "refs/cc_12_wikidata.jpg",
+    "since": 2000
+  },
+  "camera": {},
+  "views": {
+    "photo": {
+      "from": [
+        -145,
+        40,
+        1.7
+      ],
+      "to": [
+        -20,
+        5,
+        21
+      ],
+      "lens": 20,
+      "level": true,
+      "label": "From the Via Sacra by the Temple of Venus and Roma (cc_12)"
+    },
+    "aerial": {
+      "from": [
+        175,
+        -235,
+        165
+      ],
+      "to": [
+        -25,
+        5,
+        0
+      ],
+      "lens": 30,
+      "label": "Aerial from the south-east (cc_23)"
+    },
+    "inside": {
+      "from": [
+        66,
+        -22,
+        14
+      ],
+      "to": [
+        -41,
+        14,
+        -2
+      ],
+      "lens": 18,
+      "label": "Inside, from the east end (cc_33)"
+    },
+    "north": {
+      "from": [
+        -40,
+        120,
+        1.7
+      ],
+      "to": [
+        0,
+        0,
+        24
+      ],
+      "lens": 24,
+      "level": true,
+      "label": "The standing north wall"
+    },
+    "arch": {
+      "from": [
+        -110,
+        40,
+        2
+      ],
+      "to": [
+        -142,
+        -55,
+        10
+      ],
+      "lens": 35,
+      "level": true,
+      "label": "Arch of Constantine"
+    },
+    "top": {
+      "from": [
+        -3,
+        1,
+        420
+      ],
+      "to": [
+        -3,
+        1.5,
+        0
+      ],
+      "lens": 35,
+      "label": "From above"
+    },
+    "night": {
+      "from": [
+        -170,
+        50,
+        1.7
+      ],
+      "to": [
+        -10,
+        0,
+        20
+      ],
+      "lens": 20,
+      "level": true,
+      "label": "Floodlit at night (cc_34; open with t=-12)"
+    }
+  },
+  "time": {
+    "tod": "day"
+  },
+  "look": {},
+  "region": {
+    "drive": "right",
+    "floor_m": 3.4,
+    "default_floors": [
+      4,
+      6
+    ],
+    "pitched_share": 0.85,
+    "glass_share": 0.0,
+    "roof_tanks": 0.0,
+    "weathering": 0.4,
+    "walls": [
+      [
+        [
+          0.62,
+          0.37,
+          0.16
+        ],
+        28
+      ],
+      [
+        [
+          0.54,
+          0.22,
+          0.1
+        ],
+        18
+      ],
+      [
+        [
+          0.72,
+          0.53,
+          0.25
+        ],
+        20
+      ],
+      [
+        [
+          0.7,
+          0.6,
+          0.42
+        ],
+        18
+      ],
+      [
+        [
+          0.66,
+          0.37,
+          0.22
+        ],
+        16
+      ]
+    ],
+    "roofs_pitched": [
+      [
+        [
+          0.42,
+          0.17,
+          0.09
+        ],
+        60
+      ],
+      [
+        [
+          0.5,
+          0.22,
+          0.12
+        ],
+        40
+      ]
+    ],
+    "trees": {
+      "broad": 5,
+      "round": 2,
+      "tall": 1,
+      "palm": 0.2,
+      "conifer": 2.5
+    },
+    "street_tree": "broad"
+  },
+  "neighbours": [
+    {
+      "match": "Arco di Costantino",
+      "drop": true
+    },
+    {
+      "match": "Colosso",
+      "height_m": 0.5
+    },
+    {
+      "match": "Vittorio Emanuele II",
+      "height_m": 70,
+      "walls": [
+        0.72,
+        0.7,
+        0.64
+      ],
+      "roof": [
+        0.6,
+        0.58,
+        0.52
+      ]
+    },
+    {
+      "at": [
+        -132,
+        6
+      ],
+      "r": 3,
+      "height_m": 0.9,
+      "walls": [
+        0.3,
+        0.22,
+        0.16
+      ],
+      "roof": [
+        0.3,
+        0.24,
+        0.18
+      ],
+      "plain": true,
+      "note": "Meta Sudans: foundations only, under 1 m (cc_12 foreground left)"
+    },
+    {
+      "at": [
+        -124,
+        -20
+      ],
+      "r": 22,
+      "height_m": 0.5,
+      "walls": [
+        0.36,
+        0.3,
+        0.24
+      ],
+      "roof": [
+        0.36,
+        0.3,
+        0.24
+      ],
+      "plain": true,
+      "note": "low excavated remains along the Via Sacra"
+    },
+    {
+      "at": [
+        -330,
+        -190
+      ],
+      "r": 190,
+      "height_m": 4.0,
+      "walls": [
+        0.42,
+        0.27,
+        0.17
+      ],
+      "roof": [
+        0.36,
+        0.24,
+        0.15
+      ],
+      "plain": true,
+      "note": "Palatine archaeological area: ancient remains mapped without heights, kept low"
+    },
+    {
+      "at": [
+        -215,
+        60
+      ],
+      "r": 60,
+      "height_m": 3.0,
+      "walls": [
+        0.5,
+        0.4,
+        0.29
+      ],
+      "roof": [
+        0.42,
+        0.34,
+        0.25
+      ],
+      "plain": true,
+      "note": "Temple of Venus and Roma platform and remains"
+    }
+  ],
+  "web": {
+    "credit": "Elevation: AWS Terrain Tiles (Mapzen / Tilezen; SRTM, GMTED, NED, ETOPO1 and others)",
+    "floodlights": [
+      {
+        "from": [
+          117.4,
+          -4.9,
+          1.5
+        ],
+        "to": [
+          85.4,
+          -4.5,
+          22.0
+        ],
+        "power": 260,
+        "angle": 28,
+        "color": [
+          1.0,
+          0.9,
+          0.76
+        ]
+      },
+      {
+        "from": [
+          92.2,
+          59.5,
+          1.5
+        ],
+        "to": [
+          66.2,
+          40.9,
+          22.0
+        ],
+        "power": 260,
+        "angle": 28,
+        "color": [
+          1.0,
+          0.9,
+          0.76
+        ]
+      },
+      {
+        "from": [
+          30.7,
+          101.5,
+          1.5
+        ],
+        "to": [
+          20.5,
+          71.2,
+          22.0
+        ],
+        "power": 260,
+        "angle": 28,
+        "color": [
+          1.0,
+          0.9,
+          0.76
+        ]
+      },
+      {
+        "from": [
+          -43.7,
+          105.2,
+          1.5
+        ],
+        "to": [
+          -34.1,
+          74.7,
+          22.0
+        ],
+        "power": 260,
+        "angle": 28,
+        "color": [
+          1.0,
+          0.9,
+          0.76
+        ]
+      },
+      {
+        "from": [
+          -102.6,
+          69.1,
+          1.5
+        ],
+        "to": [
+          -76.9,
+          50.0,
+          22.0
+        ],
+        "power": 260,
+        "angle": 28,
+        "color": [
+          1.0,
+          0.9,
+          0.76
+        ]
+      },
+      {
+        "from": [
+          -123.5,
+          7.0,
+          1.5
+        ],
+        "to": [
+          -91.5,
+          6.6,
+          22.0
+        ],
+        "power": 260,
+        "angle": 28,
+        "color": [
+          1.0,
+          0.9,
+          0.76
+        ]
+      },
+      {
+        "from": [
+          -98.4,
+          -57.4,
+          1.5
+        ],
+        "to": [
+          -72.3,
+          -38.8,
+          22.0
+        ],
+        "power": 260,
+        "angle": 28,
+        "color": [
+          1.0,
+          0.9,
+          0.76
+        ]
+      },
+      {
+        "from": [
+          -36.8,
+          -99.4,
+          1.5
+        ],
+        "to": [
+          -26.6,
+          -69.1,
+          22.0
+        ],
+        "power": 260,
+        "angle": 28,
+        "color": [
+          1.0,
+          0.9,
+          0.76
+        ]
+      },
+      {
+        "from": [
+          37.6,
+          -103.1,
+          1.5
+        ],
+        "to": [
+          28.0,
+          -72.6,
+          22.0
+        ],
+        "power": 260,
+        "angle": 28,
+        "color": [
+          1.0,
+          0.9,
+          0.76
+        ]
+      },
+      {
+        "from": [
+          96.5,
+          -67.0,
+          1.5
+        ],
+        "to": [
+          70.8,
+          -47.9,
+          22.0
+        ],
+        "power": 260,
+        "angle": 28,
+        "color": [
+          1.0,
+          0.9,
+          0.76
+        ]
+      }
+    ]
+  },
+  "life": {
+    "helicopter": 0
+  }
+}

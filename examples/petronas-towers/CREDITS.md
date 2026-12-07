@@ -1,0 +1,65 @@
+# Reference photo credits
+
+Licensed photos (may be shown with this credit):
+
+- `cc_01_openverse.jpg`: "Petronas Towers, Kuala Lumpur, Malaysia" by David McKelvey, CC BY-NC-ND 2.0. https://www.flickr.com/photos/94735786@N00/8743443271
+- `cc_02_openverse.jpg`: "Petronas Towers, Kuala Lumpur City Centre, Malaysia" by David McKelvey, CC BY-NC-ND 2.0. https://www.flickr.com/photos/94735786@N00/8744562316
+- `cc_03_openverse.jpg`: "Skybridge, Petronas Towers, Kuala Lumpur, Malaysia" by David McKelvey, CC BY-NC-ND 2.0. https://www.flickr.com/photos/94735786@N00/8754079126
+- `cc_04_openverse.jpg`: "Morning view of the Petronas Towers, Kuala Lumpur, Malaysia" by UweBKK (α 77 on ), CC BY-NC-SA 2.0. https://www.flickr.com/photos/8136604@N05/6975309386
+- `cc_05_openverse.jpg`: "Petronas Towers" by MNmagic, CC PDM 1.0. https://www.flickr.com/photos/21416599@N08/29857938266
+- `cc_06_openverse.jpg`: "Petronas Towers, Kuala Lumpur" by David McKelvey, CC BY-NC-ND 2.0. https://www.flickr.com/photos/94735786@N00/8744559470
+- `cc_07_openverse.jpg`: "Kuala Lumpur, Petronas Towers" by wattallan594, CC BY-NC 2.0. https://www.flickr.com/photos/130467353@N06/16524177121
+- `cc_08_openverse.jpg`: "Petronas Towers Skyline Kuala Lumpur #IPhone6s #dailyshoot" by Leshaines123, CC BY 2.0. https://www.flickr.com/photos/46018453@N06/23937462761
+- `cc_09_wikidata.jpg`: "Kuala Lumpur - panoramio (18).jpg" by AwOiSoAk KaOsIoWa, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_-_panoramio_(18).jpg
+- `cc_10_commons.jpg`: "Kuala Lumpur Tower and Petronas Towers during Merdeka midnight, 2026.jpg" by PeaceSeekers, CC0. https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Tower_and_Petronas_Towers_during_Merdeka_midnight,_2026.jpg
+- `cc_11_commons.jpg`: "Kuala Lumpur skyline and Petronas Twin Towers night view from Kampung Baru.jpg 05.jpg" by ELIZABETH XIONG, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_skyline_and_Petronas_Twin_Towers_night_view_from_Kampung_Baru.jpg_05.jpg
+- `cc_12_openverse.jpg`: "Petronas Towers, Kuala Lumpur, Malaysia" by David McKelvey, CC BY-NC-ND 2.0. https://www.flickr.com/photos/94735786@N00/9506807291
+- `cc_13_commons.jpg`: "Kuala Lumpur skyline and Petronas Twin Towers night view from Kampung Baru.jpg 02.jpg" by ELIZABETH XIONG, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_skyline_and_Petronas_Twin_Towers_night_view_from_Kampung_Baru.jpg_02.jpg
+- `cc_14_commons.jpg`: "Petronas Twin Towers (11.5.25).jpg" by Asdaiang14453, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers_(11.5.25).jpg
+- `cc_15_commons.jpg`: "KLCC Petronas Tower.jpg" by Mohd Oqba, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:KLCC_Petronas_Tower.jpg
+- `cc_16_commons.jpg`: "Petronas Towers bei Nacht.jpg" by Tiroooooler, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Petronas_Towers_bei_Nacht.jpg
+- `cc_17_commons.jpg`: "Petronas Towers at night, Kuala Lumpur, 20250818 1956 1610.jpg" by Jakub Hałun, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Petronas_Towers_at_night,_Kuala_Lumpur,_20250818_1956_1610.jpg
+- `cc_18_commons.jpg`: "Petronas Twin Towers. Details. 2019-11-30 19-24-59.jpg" by Shesmax, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers._Details._2019-11-30_19-24-59.jpg
+- `cc_19_commons.jpg`: "Petronas Towers at night, Kuala Lumpur, 20250818 1954 1607.jpg" by Jakub Hałun, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Petronas_Towers_at_night,_Kuala_Lumpur,_20250818_1954_1607.jpg
+- `cc_20_commons.jpg`: "The Petronas Twin Towers At Sunrise (2025).jpg" by WikiSantaClaus, CC BY 4.0. https://commons.wikimedia.org/wiki/File:The_Petronas_Twin_Towers_At_Sunrise_(2025).jpg
+- `cc_21_commons.jpg`: "Petronas Twin Towers. Aerial view. 2019-11-30 15-05-18.jpg" by Shesmax, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers._Aerial_view._2019-11-30_15-05-18.jpg
+- `cc_22_commons.jpg`: "Petronas Towers at night, Kuala Lumpur, 20250818 1930 1552.jpg" by Jakub Hałun, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Petronas_Towers_at_night,_Kuala_Lumpur,_20250818_1930_1552.jpg
+- `cc_23_commons.jpg`: "Jalan Ampang with the Petronas Towers in the morning sunlight, Kuala Lumpur, 20250819 0819 1616.jpg" by Jakub Hałun, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Jalan_Ampang_with_the_Petronas_Towers_in_the_morning_sunlight,_Kuala_Lumpur,_20250819_0819_1616.jpg
+- `cc_24_commons.jpg`: "Petronas Twin Towers. Details. 2019-12-01 22-29-29.jpg" by Shesmax, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers._Details._2019-12-01_22-29-29.jpg
+- `cc_25_commons.jpg`: "The Petronas Towers in 2024.jpg" by Admiralhirohito, CC0. https://commons.wikimedia.org/wiki/File:The_Petronas_Towers_in_2024.jpg
+- `cc_26_commons.jpg`: "Petronas Twin Towers. Details. 2019-11-30 19-30-05.jpg" by Shesmax, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers._Details._2019-11-30_19-30-05.jpg
+- `cc_27_commons.jpg`: "Petronas Twin Towers (230715-1406).jpg" by Wee Hong, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers_(230715-1406).jpg
+- `cc_28_commons.jpg`: "Petronas Twin Towers. Details. 2019-12-01 22-28-57.jpg" by Shesmax, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers._Details._2019-12-01_22-28-57.jpg
+- `cc_29_commons.jpg`: "Petronas Twin-Towers, Kuala Lumpur.jpg" by Slyronit, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Petronas_Twin-Towers,_Kuala_Lumpur.jpg
+- `cc_30_commons.jpg`: "Petronas Twin Towera from KLCC Park.jpg" by Azreey, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towera_from_KLCC_Park.jpg
+- `cc_31_commons.jpg`: "Petronas Twin Towers. Details. 2019-12-01 22-32-32.jpg" by Shesmax, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers._Details._2019-12-01_22-32-32.jpg
+- `cc_32_commons.jpg`: "Petronas Twin Towers. Details. 2019-12-01 22-32-49.jpg" by Shesmax, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers._Details._2019-12-01_22-32-49.jpg
+- `cc_33_commons.jpg`: "Petronas twin towers at night.jpg" by Bruce Poon, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Petronas_twin_towers_at_night.jpg
+- `cc_34_commons.jpg`: "Petronas Towers Silver Sunset.jpg" by Michael, Public domain. https://commons.wikimedia.org/wiki/File:Petronas_Towers_Silver_Sunset.jpg
+- `cc_35_commons.jpg`: "Petronas Twin Towers. Details. 2019-12-01 22-32-52.jpg" by Shesmax, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers._Details._2019-12-01_22-32-52.jpg
+- `cc_36_commons.jpg`: "Petronas Towers (18354584094).jpg" by Jorge Láscar from Melbourne, Australia, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Petronas_Towers_(18354584094).jpg
+- `cc_37_commons.jpg`: "Petronas Twin Towers. Details. 2019-12-01 22-38-56.jpg" by Shesmax, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers._Details._2019-12-01_22-38-56.jpg
+- `cc_38_commons.jpg`: "Petronas Towers, Kuala Lumpur. Malaysia (14660179507).jpg" by Luke Price from Rotterdam, Netherlands, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Petronas_Towers,_Kuala_Lumpur._Malaysia_(14660179507).jpg
+- `cc_39_commons.jpg`: "Petronas Twin Towers. Details. 2019-12-01 22-38-41.jpg" by Shesmax, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers._Details._2019-12-01_22-38-41.jpg
+- `cc_40_commons.jpg`: "2016 Kuala Lumpur, Petronas Towers (26).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Kuala_Lumpur,_Petronas_Towers_(26).jpg
+- `cc_41_commons.jpg`: "Petronas Twin Towers in Kuala Lumpur (1) (10498571923).jpg" by V. Epiney, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers_in_Kuala_Lumpur_(1)_(10498571923).jpg
+- `cc_42_commons.jpg`: "Petronas Twin Towers. Details. 2019-12-01 22-39-02.jpg" by Shesmax, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers._Details._2019-12-01_22-39-02.jpg
+- `cc_43_commons.jpg`: "2016 Kuala Lumpur, Petronas Towers (18).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Kuala_Lumpur,_Petronas_Towers_(18).jpg
+- `cc_44_commons.jpg`: "Petronas Twin Towers 2010 April.jpg" by Morio, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers_2010_April.jpg
+- `cc_45_commons.jpg`: "Petronas Twin Towers. Details. 2019-12-01 22-39-19.jpg" by Shesmax, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers._Details._2019-12-01_22-39-19.jpg
+- `cc_46_commons.jpg`: "2016 Kuala Lumpur, Petronas Towers (27).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Kuala_Lumpur,_Petronas_Towers_(27).jpg
+- `cc_47_commons.jpg`: "Kuala Lumpur, Malaysia, Petronas Towers at night 2.jpg" by Vyacheslav Argenberg, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Kuala_Lumpur,_Malaysia,_Petronas_Towers_at_night_2.jpg
+- `cc_48_commons.jpg`: "Petronas Twin Towers. Details. 2019-12-14 10-24-51.jpg" by Shesmax, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers._Details._2019-12-14_10-24-51.jpg
+- `cc_49_commons.jpg`: "2016 Kuala Lumpur, Petronas Towers (29).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Kuala_Lumpur,_Petronas_Towers_(29).jpg
+- `cc_50_commons.jpg`: "Kuala Lumpur, Malaysia, Petronas Towers, glittering.jpg" by Vyacheslav Argenberg, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Kuala_Lumpur,_Malaysia,_Petronas_Towers,_glittering.jpg
+- `cc_51_commons.jpg`: "Petronas Twin Towers. Details. 2019-12-14 11-21-03.jpg" by Shesmax, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers._Details._2019-12-14_11-21-03.jpg
+- `cc_52_commons.jpg`: "2016 Kuala Lumpur, Petronas Towers (10).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Kuala_Lumpur,_Petronas_Towers_(10).jpg
+- `cc_53_commons.jpg`: "Kuala Lumpur, Malaysia, Petronas Towers at night.jpg" by Vyacheslav Argenberg, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Kuala_Lumpur,_Malaysia,_Petronas_Towers_at_night.jpg
+- `cc_54_commons.jpg`: "Petronas Twin Towers. Details. 2019-12-14 11-20-58.jpg" by Shesmax, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers._Details._2019-12-14_11-20-58.jpg
+- `cc_55_commons.jpg`: "2016 Kuala Lumpur, Petronas Towers (30).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Kuala_Lumpur,_Petronas_Towers_(30).jpg
+- `cc_56_commons.jpg`: "Kuala Lumpur, Malaysia, Petronas Towers at night, glitter.jpg" by Vyacheslav Argenberg, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Kuala_Lumpur,_Malaysia,_Petronas_Towers_at_night,_glitter.jpg
+- `cc_57_commons.jpg`: "Petronas Twin Towers. Details. 2019-12-14 11-21-08.jpg" by Shesmax, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers._Details._2019-12-14_11-21-08.jpg
+- `cc_58_commons.jpg`: "2016 Kuala Lumpur, Petronas Towers (20).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Kuala_Lumpur,_Petronas_Towers_(20).jpg
+- `cc_59_commons.jpg`: "Petronas Towers Kuala Lumpur Malaysia.jpg" by Philip Nalangan, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Petronas_Towers_Kuala_Lumpur_Malaysia.jpg
+- `cc_60_commons.jpg`: "Petronas Twin Towers. Details. 2019-12-14 11-21-15.jpg" by Shesmax, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Petronas_Twin_Towers._Details._2019-12-14_11-21-15.jpg
+- `cc_61_commons.jpg`: "2016 Kuala Lumpur, Petronas Towers (23).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Kuala_Lumpur,_Petronas_Towers_(23).jpg

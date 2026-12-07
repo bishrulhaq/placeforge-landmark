@@ -1,0 +1,54 @@
+# Reference photo credits
+
+Licensed photos (may be shown with this credit):
+
+- `cc_01_openverse.jpg`: "Colosseum, Rome" by kBandara, CC BY 2.0. https://www.flickr.com/photos/28792061@N05/15126580060
+- `cc_02_openverse.jpg`: "The Colosseum, Rome" by kevinpoh, CC BY 2.0. https://www.flickr.com/photos/7679455@N03/6911860179
+- `cc_03_openverse.jpg`: "Colosseum, Rome, Italy" by A.day.in.the.life.of.C, CC BY-NC-ND 2.0. https://www.flickr.com/photos/127906733@N05/15673128423
+- `cc_04_openverse.jpg`: "Colosseum - Rome - Italy" by Arch_Sam, CC BY 2.0. https://www.flickr.com/photos/132084522@N05/16800139540
+- `cc_05_openverse.jpg`: "Resting in The Colosseum, Rome" by susanjanegolding, CC BY 2.0. https://www.flickr.com/photos/67936502@N00/36513250911
+- `cc_06_openverse.jpg`: "The Colosseum, Rome, Italy, ca. 1896" by trialsanderrors, CC BY 2.0. https://www.flickr.com/photos/76204898@N00/4827330638
+- `cc_07_openverse.jpg`: "Aerial view of the Colosseum - Rome, Italy - Aerial photography" by Giuseppe Milo (www.pixael.com), CC BY 2.0. https://www.flickr.com/photos/87690240@N03/26401919560
+- `cc_08_openverse.jpg`: "Night Lights - Colosseum, Rome, Italy 2015" by Ank.Kumar, CC BY-NC-ND 2.0. https://www.flickr.com/photos/182092789@N02/51928632354
+- `cc_09_openverse.jpg`: "The Colosseum - Rome, Italy 2015" by Ank.Kumar, CC BY-NC-ND 2.0. https://www.flickr.com/photos/182092789@N02/51836161561
+- `cc_10_openverse.jpg`: "How you REALLY experience the Colosseum, Rome, Sept. 2011" by In Memoriam: PhillipC, CC BY 2.0. https://www.flickr.com/photos/42033648@N00/6223811567
+- `cc_11_openverse.jpg`: "The Colosseum. Rome, Italy. July 2009." by Rob Sheridan, CC BY-NC-SA 2.0. https://www.flickr.com/photos/8182915@N06/3788533201
+- `cc_12_wikidata.jpg`: "Colosseo 2020.jpg" by FeaturedPics, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg
+- `cc_13_commons.jpg`: "Rome - Colosseum hypogeum.jpg" by SRP1998, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Rome_-_Colosseum_hypogeum.jpg
+- `cc_14_commons.jpg`: "Tunnels 3 (15005545332).jpg" by daryl_mitchell from Saskatoon, Saskatchewan, Canada, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Tunnels_3_(15005545332).jpg
+- `cc_15_commons.jpg`: "Archaeologists working at the Colosseum (52345169816).jpg" by Jorge Franganillo, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Archaeologists_working_at_the_Colosseum_(52345169816).jpg
+- `cc_16_openverse.jpg`: "Interior of the Colosseum in Rome (2025-12-18, DLTL6182)" by Ludovic Delot, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/Special:Redirect/page/203440333
+- `cc_17_commons.jpg`: "Rome - Colosseum, interior overview.jpg" by SRP1998, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Rome_-_Colosseum,_interior_overview.jpg
+- `cc_18_commons.jpg`: "Tunnels 2 (15005543892).jpg" by daryl_mitchell from Saskatoon, Saskatchewan, Canada, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Tunnels_2_(15005543892).jpg
+- `cc_19_commons.jpg`: "Paolo Monti - Serie fotografica - BEIC 6363475.jpg" by Paolo Monti, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Paolo_Monti_-_Serie_fotografica_-_BEIC_6363475.jpg
+- `cc_20_openverse.jpg`: "Interior & Hypogeum" by tjsalo, CC BY 2.0. https://www.flickr.com/photos/39612647@N03/5768567820
+- `cc_21_commons.jpg`: "Interior of the Colosseum in Rome (2025-12-18, DLTL6182).jpg" by Ludovic Delot, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Interior_of_the_Colosseum_in_Rome_(2025-12-18,_DLTL6182).jpg
+- `cc_22_commons.jpg`: "Brick Arches (14819202189).jpg" by daryl_mitchell from Saskatoon, Saskatchewan, Canada, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Brick_Arches_(14819202189).jpg
+- `cc_23_commons.jpg`: "Foto aerea del Colosseo.jpg" by Aeroshot.it, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Foto_aerea_del_Colosseo.jpg
+- `cc_24_openverse.jpg`: "Colosseum - Rome" by MA1216, CC BY-NC-ND 2.0. https://www.flickr.com/photos/30183358@N08/11040165524
+- `cc_25_commons.jpg`: "Interior of the Colosseum in Rome (2025-12-18, DLTL6168).jpg" by Ludovic Delot, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Interior_of_the_Colosseum_in_Rome_(2025-12-18,_DLTL6168).jpg
+- `cc_26_commons.jpg`: "Kolosseum - 15.jpg" by Rudolfo Kithera, CC0. https://commons.wikimedia.org/wiki/File:Kolosseum_-_15.jpg
+- `cc_27_openverse.jpg`: "In the Colosseum" by █ Slices of Light ✴ █▀ ▀ ▀, CC BY-SA 2.0. https://www.flickr.com/photos/95282411@N00/51573289738
+- `cc_28_commons.jpg`: "Arena floor and hypogeum of the Colosseum, wide view.jpg" by Wilfredo Rodríguez (Wilfredor), CC0. https://commons.wikimedia.org/wiki/File:Arena_floor_and_hypogeum_of_the_Colosseum,_wide_view.jpg
+- `cc_29_commons.jpg`: "Coloseu (21237634366).jpg" by Lunna Campos, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Coloseu_(21237634366).jpg
+- `cc_30_openverse.jpg`: "Inside the Colosseum" by █ Slices of Light ✴ █▀ ▀ ▀, CC BY-NC-ND 2.0. https://www.flickr.com/photos/95282411@N00/51568475157
+- `cc_31_commons.jpg`: "Hypogeum of the Colosseum seen from above, Rome.jpg" by Wilfredo Rodríguez (Wilfredor), CC0. https://commons.wikimedia.org/wiki/File:Hypogeum_of_the_Colosseum_seen_from_above,_Rome.jpg
+- `cc_32_commons.jpg`: "Roman Colosseum at Sunrise.jpg" by Reubs.lym, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Roman_Colosseum_at_Sunrise.jpg
+- `cc_33_commons.jpg`: "Roman Colosseum Inside.jpg" by Formermanas, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Roman_Colosseum_Inside.jpg
+- `cc_34_commons.jpg`: "Iluminado (21229177236).jpg" by Lunna Campos, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Iluminado_(21229177236).jpg
+- `cc_35_openverse.jpg`: "Colosseo 2020" by FeaturedPics, CC BY-SA 4.0. https://commons.wikimedia.org/w/index.php?curid=95579199
+- `cc_36_commons.jpg`: "View of Colosseo from Ponte degli Annibaldi.jpg" by Wilfredo Rodríguez (Wilfredor), CC0. https://commons.wikimedia.org/wiki/File:View_of_Colosseo_from_Ponte_degli_Annibaldi.jpg
+- `cc_37_commons.jpg`: "Panoramic photograph of interior of Colosseum.jpg" by ThePhotografer, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Panoramic_photograph_of_interior_of_Colosseum.jpg
+- `cc_38_commons.jpg`: "Monumento romano.JPG" by Genovesa2013, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Monumento_romano.JPG
+- `cc_39_openverse.jpg`: "Colosseo, Portal" by Christoph Schrief, CC BY-NC-SA 2.0. https://www.flickr.com/photos/52682187@N03/30749739530
+- `cc_40_commons.jpg`: "Rom (IT), Kolosseum -- 2024 -- 0610.jpg" by Anil Öztas, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Rom_(IT),_Kolosseum_--_2024_--_0610.jpg
+- `cc_41_commons.jpg`: "The Roman Colosseum 2020.jpg" by Smere005, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:The_Roman_Colosseum_2020.jpg
+- `cc_42_commons.jpg`: "Konstantinsbogen - Arch of Constantine - Arco di Constantino - panoramio.jpg" by qwesy qwesy, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Konstantinsbogen_-_Arch_of_Constantine_-_Arco_di_Constantino_-_panoramio.jpg
+- `cc_43_openverse.jpg`: "Early morning Colosseo" by radkuch.13, CC BY 2.0. https://www.flickr.com/photos/137294100@N08/51608480742
+- `cc_44_commons.jpg`: "Entrée Station Métro Colosseo Piazza Colosseo - Rome (IT62) - 2021-08-29 - 1.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Entr%C3%A9e_Station_M%C3%A9tro_Colosseo_Piazza_Colosseo_-_Rome_(IT62)_-_2021-08-29_-_1.jpg
+- `cc_45_commons.jpg`: "Roman Colosseum 5.jpg" by Kurt Kaiser, CC0. https://commons.wikimedia.org/wiki/File:Roman_Colosseum_5.jpg
+- `cc_46_commons.jpg`: "Kolosseum - Amphitheatrum Novum - Amphitheatrum Flavium - Colosseo - panoramio.jpg" by qwesy qwesy, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Kolosseum_-_Amphitheatrum_Novum_-_Amphitheatrum_Flavium_-_Colosseo_-_panoramio.jpg
+- `cc_47_openverse.jpg`: "Colosseo, Roma" by icomei, CC BY-NC-SA 2.0. https://www.flickr.com/photos/10307530@N07/1678178207
+- `cc_48_commons.jpg`: "Roman Colosseum 9.jpg" by Kurt Kaiser, CC0. https://commons.wikimedia.org/wiki/File:Roman_Colosseum_9.jpg
+- `cc_49_commons.jpg`: "Roman Colosseum LCCN2006680141.jpg" by Piranesi, Giovanni Battista, 1720-1778., Public domain. https://commons.wikimedia.org/wiki/File:Roman_Colosseum_LCCN2006680141.jpg
+- `cc_50_openverse.jpg`: "Colosseo, Portal #2" by Christoph Schrief, CC BY-NC-SA 2.0. https://www.flickr.com/photos/52682187@N03/31040904942

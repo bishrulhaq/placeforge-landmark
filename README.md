@@ -58,7 +58,7 @@ loop: render, compare with the photo by numbers and by eye, fix the worst gap, r
 <a id="examples"></a>
 ## Examples
 
-Five places, each built with the same commands. Every folder has the scene files and the run steps. Four have stills and a film; the Taj Mahal is a Three.js page only, with no film.
+Nine places, each built with the same commands. Every folder has the scene files and the run steps. Four have stills and a film; the Taj Mahal, the Golden Gate Bridge, the Sydney Opera House, the Petronas Twin Towers and the Colosseum are Three.js pages only, with no film.
 
 <div align="center">
 <table>
@@ -92,6 +92,30 @@ Five places, each built with the same commands. Every folder has the scene files
       <b>Taj Mahal</b>, Agra · 73 m<br>
       <sub><a href="https://bishrulhaq.com/demos/taj-mahal-3d.html">Live page</a> · <a href="examples/taj-mahal">Folder</a></sub>
     </td>
+    <td align="center" width="50%">
+      <a href="examples/golden-gate-bridge"><img src="examples/golden-gate-bridge/media/style_diorama.jpg" alt="The Golden Gate Bridge across the strait as a miniature, with the Marin Headlands behind"></a><br>
+      <b>Golden Gate Bridge</b>, San Francisco · 227.4 m towers<br>
+      <sub><a href="https://bishrulhaq.com/demos/golden-gate-bridge-3d.html">Live page</a> · <a href="examples/golden-gate-bridge">Folder</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="examples/sydney-opera-house"><img src="examples/sydney-opera-house/media/style_diorama.jpg" alt="The Sydney Opera House on Bennelong Point as a miniature, with the Harbour Bridge behind"></a><br>
+      <b>Sydney Opera House</b>, Sydney · 67 m<br>
+      <sub><a href="https://bishrulhaq.com/demos/sydney-opera-house-3d.html">Live page</a> · <a href="examples/sydney-opera-house">Folder</a></sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="examples/petronas-towers"><img src="examples/petronas-towers/media/style_diorama.jpg" alt="The Petronas Twin Towers and their skybridge over KLCC Park as a miniature"></a><br>
+      <b>Petronas Twin Towers</b>, Kuala Lumpur · 451.9 m<br>
+      <sub><a href="https://bishrulhaq.com/demos/petronas-towers-3d.html">Live page</a> · <a href="examples/petronas-towers">Folder</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <a href="examples/colosseum"><img src="examples/colosseum/media/style_diorama.jpg" alt="The Colosseum in Rome as a miniature, with its tall north wall and the lower broken south ring"></a><br>
+      <b>Colosseum</b>, Rome · 48.5 m<br>
+      <sub><a href="https://bishrulhaq.com/demos/colosseum-3d.html">Live page</a> · <a href="examples/colosseum">Folder</a></sub>
+    </td>
   </tr>
 </table>
 </div>
@@ -109,6 +133,10 @@ or on any render command. The web page has a Look switch and a Save image button
 | **Oriental Pearl** | <img src="examples/oriental-pearl/media/style_diorama.jpg" width="420" alt="Lujiazui as a miniature diorama"> | <img src="examples/oriental-pearl/media/style_watercolour.jpg" width="420" alt="Lujiazui as a watercolour painting"> |
 | **Eiffel Tower** | <img src="examples/eiffel-tower/media/style_diorama.jpg" width="420" alt="Paris as a miniature diorama"> | <img src="examples/eiffel-tower/media/style_watercolour.jpg" width="420" alt="Paris as a watercolour painting"> |
 | **Taj Mahal** | <img src="examples/taj-mahal/media/style_diorama.jpg" width="420" alt="The Taj Mahal complex as a miniature diorama"> | <img src="examples/taj-mahal/media/style_watercolour.jpg" width="420" alt="The Taj Mahal complex as a watercolour painting"> |
+| **Golden Gate** | <img src="examples/golden-gate-bridge/media/style_diorama.jpg" width="420" alt="The Golden Gate Bridge as a miniature diorama"> | <img src="examples/golden-gate-bridge/media/style_watercolour.jpg" width="420" alt="The Golden Gate Bridge as a watercolour painting"> |
+| **Sydney Opera House** | <img src="examples/sydney-opera-house/media/style_diorama.jpg" width="420" alt="The Sydney Opera House and the Harbour Bridge as a miniature diorama"> | <img src="examples/sydney-opera-house/media/style_watercolour.jpg" width="420" alt="The Sydney Opera House and the Harbour Bridge as a watercolour painting"> |
+| **Petronas Towers** | <img src="examples/petronas-towers/media/style_diorama.jpg" width="420" alt="The Petronas Twin Towers as a miniature diorama"> | <img src="examples/petronas-towers/media/style_watercolour.jpg" width="420" alt="The Petronas Twin Towers as a watercolour painting"> |
+| **Colosseum** | <img src="examples/colosseum/media/style_diorama.jpg" width="420" alt="The Colosseum as a miniature diorama"> | <img src="examples/colosseum/media/style_watercolour.jpg" width="420" alt="The Colosseum as a watercolour painting"> |
 
 Photo, the default, uses physically based light and is matched to your reference photo. Diorama turns the place
 into a model city on a table: clean walls, saturated colour, a soft sun, faceted trees in greens with a few autumn colours,
