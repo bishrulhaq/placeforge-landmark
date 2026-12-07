@@ -76,8 +76,7 @@ def mat_concrete():
         fl = M(nt, "ADD", 0.25, M(nt, "MULTIPLY", M(nt, "EXPONENT", M(nt, "DIVIDE", z, -90.0)), 1.2))
         add_emission(m, rgb.outputs[0], M(nt, "MULTIPLY", M(nt, "MULTIPLY", fl, float(pf.arg("colk", 1.1))), facing_k(nt, 0.7)))
     pf.viewer_color(m, base, 0.62, 0.0)
-    if NIGHT:
-        pf.viewer_show(m, SHOW, step=4.0, fade=1.5, strength=0.12)
+    pf.viewer_show(m, SHOW, step=4.0, fade=1.5, strength=0.12)
     return m
 
 
@@ -99,8 +98,7 @@ def mat_silver(name="opt_silver"):
         pf.TIMED.append((rgb.outputs[0], show_colour))
         add_emission(m, rgb.outputs[0], M(nt, "MULTIPLY", float(pf.arg("silk", 0.05)), facing_k(nt, 0.6)))
     pf.viewer_color(m, (0.62, 0.62, 0.62), 0.28, 0.75)
-    if NIGHT:
-        pf.viewer_show(m, SHOW, step=4.0, fade=1.5, strength=0.03)
+    pf.viewer_show(m, SHOW, step=4.0, fade=1.5, strength=0.03)
     return m
 
 
@@ -119,8 +117,7 @@ def mat_pink(name="opt_pink"):
         e = M(nt, "ADD", 0.35, M(nt, "MULTIPLY", wn.outputs["Distance"], 0.6))
         add_emission(m, rgb.outputs[0], M(nt, "MULTIPLY", M(nt, "MULTIPLY", e, float(pf.arg("pinkk", 1.4))), facing_k(nt, 0.5)))
     pf.viewer_color(m, (0.55, 0.05, 0.12), 0.06, 0.55)
-    if NIGHT:
-        pf.viewer_show(m, SHOW, step=4.0, fade=1.5, strength=0.45)
+    pf.viewer_show(m, SHOW, step=4.0, fade=1.5, strength=0.45)
     return m
 
 

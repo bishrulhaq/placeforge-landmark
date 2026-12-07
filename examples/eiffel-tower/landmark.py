@@ -382,6 +382,8 @@ def paint():
     p = pf.principled(nt, col, 0.52, 0.0, spec=0.45)
     nt.links.new(p.outputs[0], out.inputs[0])
     pf.viewer_color(m, lin("7F6842"), 0.55, 0.0)
+    # the web page is built in day mode and fades this in after dusk: export the floodlight colour always
+    pf.viewer_emission(m, (1.0, 0.52, 0.16), float(pf.cfg("landmark_glow_web", 0.45)))
     if pf.tod() == "night":           # 336 sodium projectors inside the structure: warm amber, about 2000 K [M]
         pf.add_emission(m, (1.0, 0.52, 0.16), float(pf.cfg("landmark_glow", 1.3)))
     return m
