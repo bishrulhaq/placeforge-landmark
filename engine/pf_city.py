@@ -272,6 +272,9 @@ def sea_polygons(coast, R):
             polys.append(poly)
     # the pin stands on land. A stretch of coast that stops short inside the circle (a canal bank mapped as coast, a
     # gap in the data) closes round the wrong side, and that "sea" swallows the whole place: drop it.
+    # A pin on the water (a bridge's mid span: place.json landmark.on_water true, as pf_checks reads it) is the exception: keep them all.
+    if cfg("landmark.on_water", False):
+        return polys, islands
     dry = [p for p in polys if not inside(p, 0.0, 0.0)]
     if len(dry) < len(polys):
         pf.log("sea: dropped %d coast polygon(s) that covered the pin (open coast stretch inside the far radius)" % (len(polys) - len(dry)))
@@ -914,6 +917,8 @@ def height_of(b, rng, ar):
     lo, hi = cfg("region.default_floors", [1, 4])
     if k in SHED:
         return rng.uniform(4.5, 9.0) if ar > 150 else rng.uniform(2.6, 4.0)
+    if k == "ruins":                       # ancient remains: broken walls a few metres high, not a block of flats
+        return rng.uniform(1.5, 6.0)
     if k in LOW:
         return FL * rng.choice((1, 1, 2)) + 0.3
     if k in ("church", "cathedral", "chapel", "mosque", "temple", "synagogue", "shrine"):
@@ -976,6 +981,9 @@ def osm_buildings(mp, B, rng):
         if b["k"] in SHED:
             rnd = 0.02
             wall = jitter(r, r.choice(((0.45, 0.47, 0.48), (0.36, 0.40, 0.44), (0.50, 0.46, 0.38), (0.30, 0.36, 0.40))))
+        elif b["k"] == "ruins":                # no windows; old brick, tufa and travertine
+            rnd = 0.02
+            wall = jitter(r, r.choice(((0.40, 0.20, 0.12), (0.46, 0.33, 0.22), (0.55, 0.46, 0.34))))
         glass = 1.0 if (h > 38 and r.random() < gshare) or b.get("mat") == "glass" else 0.0
         if nb:
             if nb.get("walls"):
@@ -988,20 +996,22 @@ def osm_buildings(mp, B, rng):
         boxy = ar / max(w * d, 1e-6) > 0.84 and len(p) <= 8
         shape = b.get("roof")
         want_pitch = shape in ("gabled", "hipped", "pyramidal", "half-hipped", "gambrel", "mansard", "saltbox") or \
-            (shape is None and b["k"] not in SHED and h < 11 and ar < 380 and r.random() < share)
+            (shape is None and b["k"] not in SHED and b["k"] != "ruins" and h < 11 and ar < 380 and r.random() < share)
         if want_pitch and boxy and z0 == 0:
             B.box(ox, oy, w, d, h, rot, wall, colour(b.get("roofcol")) or jitter(r, pick(r, pitched)), 0.0, rnd, pitch=0.3 if min(w, d) < 14 else 0.18)
         else:
             roofc = b.get("_roof") or colour(b.get("roofcol")) or jitter(r, pick(r, flat))
             if b["k"] in SHED:
                 roofc = jitter(r, r.choice(((0.42, 0.44, 0.45), (0.30, 0.32, 0.34), (0.36, 0.22, 0.16))))
+            if b["k"] == "ruins":
+                roofc = tuple(c * 0.85 for c in wall)
             mapped_h = bool(b.get("h") or (nb and nb.get("height_m")))
             towered = False
-            if not (b.get("part") or (nb and nb.get("plain"))):
+            if not (b.get("part") or (nb and nb.get("plain")) or b["k"] == "ruins"):
                 towered = tower(B, r, p, h, wall, roofc, glass, rnd, z0=z0, mast=not mapped_h)
             if not towered:
                 B.poly(p, h - z0, wall, roofc, glass, rnd, z0=z0)
-                if not (b.get("part") or (nb and nb.get("plain"))):
+                if not (b.get("part") or (nb and nb.get("plain")) or b["k"] == "ruins"):
                     if not (b["k"] in SHED and ar < 120):
                         parapet(B, p, h, wall, hgt=1.2 if h > 12 else 0.9)
                     if ar > 2500:

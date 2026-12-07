@@ -193,7 +193,10 @@ def rings(ways_pts):
 def convert(d, lat0, lon0, radius, far=False):
     ky, kx = 110574.0, 111320.0 * math.cos(math.radians(lat0))
     nodes = {e["id"]: e for e in d["elements"] if e["type"] == "node"}
-    ways = {e["id"]: e for e in d["elements"] if e["type"] == "way"}
+    ways = {}
+    for e in d["elements"]:        # a way can come twice (tagged, then as an untagged relation member): keep the tagged copy
+        if e["type"] == "way" and (e["id"] not in ways or e.get("tags")):
+            ways[e["id"]] = e
 
     def xy(n):
         return (round((n["lon"] - lon0) * kx, 2), round((n["lat"] - lat0) * ky, 2))
