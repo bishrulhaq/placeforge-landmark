@@ -1,0 +1,217 @@
+{
+  "name": "Machu Picchu",
+  "lat": -13.1631,
+  "lon": -72.545,
+  "radius_m": 1100.0,
+  "far_radius_m": 9000.0,
+  "landmark": {
+    "height_m": 60.0,
+    "clear_radius_m": 0,
+    "clear_rects": [
+      [
+        -135,
+        -300,
+        200,
+        195
+      ]
+    ],
+    "foot_m": -55.7
+  },
+  "refs": {
+    "target": "refs/cc_06_commons.jpg",
+    "since": 2000
+  },
+  "camera": {},
+  "views": {
+    "photo": {
+      "from": [
+        30,
+        -235,
+        48
+      ],
+      "to": [
+        0.2,
+        63.5,
+        23.9
+      ],
+      "lens": 34,
+      "label": "Guardhouse view"
+    },
+    "diorama": {
+      "from": [
+        48,
+        -370,
+        320
+      ],
+      "to": [
+        -25,
+        150,
+        45
+      ],
+      "lens": 30,
+      "label": "Diorama"
+    },
+    "huayna": {
+      "from": [
+        -105,
+        690,
+        262
+      ],
+      "to": [
+        -5,
+        -90,
+        0
+      ],
+      "lens": 105,
+      "label": "From Huayna Picchu"
+    },
+    "plaza": {
+      "from": [
+        -10,
+        -40,
+        8
+      ],
+      "to": [
+        -60,
+        80,
+        5
+      ],
+      "lens": 30,
+      "label": "Main Plaza"
+    },
+    "gorge": {
+      "from": [
+        700,
+        -200,
+        120
+      ],
+      "to": [
+        -60,
+        150,
+        60
+      ],
+      "lens": 32,
+      "label": "The gorge"
+    }
+  },
+  "time": {
+    "tod": "day"
+  },
+  "look": {},
+  "region": {
+    "drive": "right",
+    "pitched_share": 0.0,
+    "glass_share": 0.0,
+    "roof_tanks": 0.0,
+    "weathering": 0.6,
+    "trees": {
+      "broad": 6,
+      "round": 3,
+      "tall": 1,
+      "palm": 0,
+      "conifer": 0
+    },
+    "street_tree": "broad",
+    "tree_accent": 0.0,
+    "ground": [
+      [
+        0.022,
+        0.05,
+        0.016
+      ],
+      [
+        0.06,
+        0.105,
+        0.035
+      ]
+    ],
+    "water": [
+      0.09,
+      0.085,
+      0.06
+    ],
+    "water_rough": 0.2,
+    "shore": "soft"
+  },
+  "infill": {
+    "density": 0
+  },
+  "life": {
+    "vehicles": 0,
+    "people": 0,
+    "helicopter": 0,
+    "street_lamps": false
+  },
+  "web": {
+    "credit": "Elevation: AWS Terrain Tiles (Mapzen / Tilezen; SRTM, GMTED, NED, ETOPO1 and others)",
+    "water": {
+      "deep": [
+        0.1,
+        0.09,
+        0.06
+      ],
+      "shallow": [
+        0.2,
+        0.18,
+        0.12
+      ]
+    },
+    "diorama_trees": {
+      "accent": 0.0,
+      "greens": [
+        [
+          0.03,
+          0.1,
+          0.025
+        ],
+        [
+          0.04,
+          0.12,
+          0.03
+        ],
+        [
+          0.05,
+          0.14,
+          0.035
+        ],
+        [
+          0.035,
+          0.09,
+          0.03
+        ],
+        [
+          0.06,
+          0.13,
+          0.04
+        ]
+      ]
+    },
+    "links": {
+      "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+      "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+    },
+    "rock": {
+      "color": [
+        0.04,
+        0.045,
+        0.035
+      ],
+      "from": 0.55,
+      "to": 0.38
+    },
+    "far_mosaic": false,
+    "tree_full_r": 450,
+    "masonry": [
+      "mp_granite",
+      "mp_granite_dark"
+    ],
+    "forest_ground": true
+  },
+  "areas": {
+    "skip": [
+      "forest",
+      "scrub",
+      "wetland"
+    ]
+  }
+}

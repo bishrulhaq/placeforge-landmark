@@ -105,7 +105,6 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { N8AOPass } from 'n8ao';
@@ -136,7 +135,7 @@ renderer.toneMapping = THREE.AgXToneMapping;
 renderer.toneMappingExposure = 1.15;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;      // radius-controlled: weather sets the softness
-renderer.shadowMap.autoUpdate = true;
+renderer.shadowMap.autoUpdate = false;      // drawn once a frame (needsUpdate in the loop), not again for every pass that renders the scene
 document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 const ZUP = new THREE.Group();            // everything is authored in the engine's axes: x east, y north, z up
@@ -452,7 +451,8 @@ function setSun(el) {
 
 // ------------------------------------------------------------------ data
 async function load() {
-  const bytes = Uint8Array.from(atob(DATA_B64), c => c.charCodeAt(0));
+  // base64 -> bytes in native code (the old per-character Uint8Array.from callback took a second or two on a 40 MB page)
+  const bytes = Uint8Array.fromBase64 ? Uint8Array.fromBase64(DATA_B64) : new Uint8Array(await (await fetch('data:application/octet-stream;base64,' + DATA_B64)).arrayBuffer());
   const buf = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   const chunk = (c) => new Float32Array(buf, c.off, c.n * c.stride);
   return { buf, boxes: chunk(META.chunks.boxes), polys: chunk(META.chunks.polys), trees: chunk(META.chunks.trees), lamps: chunk(META.chunks.lamps) };
@@ -513,13 +513,33 @@ function buildMasks(buf, T) {
   const N = MASK_N, k = N / (2 * MASK_R), cv = document.createElement('canvas'); cv.width = cv.height = N;
   const cx = cv.getContext('2d', { willReadFrequently: true });
   const px = x => (x + MASK_R) * k, py = y => (MASK_R - y) * k;
-  const fillMeshes = (pick) => { cx.fillStyle = '#000'; cx.fillRect(0, 0, N, N); cx.fillStyle = '#fff'; cx.beginPath();
+  // The triangles of the picked meshes, filled white on black with the nonzero rule (as one canvas path: triangles of opposite turn cancel),
+  // anti-aliased with 4 x 4 samples a pixel. Done here rather than by the canvas: a canvas path of ~170 000 triangles took 45 s to fill.
+  const fillMeshes = (pick) => {
+    const tris = [];
     for (const o of META.meshes) for (const gr of o.groups) { if (!pick(o, gr)) continue;
       const a = new Float32Array(buf, gr.off, gr.n * 6);
       for (let i = 0; i < gr.n; i += 3) { const x0 = a[i * 6], y0 = a[i * 6 + 1], x1 = a[i * 6 + 6], y1 = a[i * 6 + 7], x2 = a[i * 6 + 12], y2 = a[i * 6 + 13];
         if (Math.max(x0, x1, x2) < -MASK_R || Math.min(x0, x1, x2) > MASK_R || Math.max(y0, y1, y2) < -MASK_R || Math.min(y0, y1, y2) > MASK_R) continue;
-        cx.moveTo(px(x0), py(y0)); cx.lineTo(px(x1), py(y1)); cx.lineTo(px(x2), py(y2)); cx.closePath(); } }
-    cx.fill('nonzero'); const d = cx.getImageData(0, 0, N, N).data, r = new Uint8Array(N * N); for (let i = 0; i < r.length; i++) r[i] = d[i * 4]; return r; };
+        tris.push(px(x0), py(y0), px(x1), py(y1), px(x2), py(y2)); } }
+    const SS = 4, NS = N * SS, BAND = 32, nb = Math.ceil(N / BAND), bins = Array.from({ length: nb }, () => []);
+    for (let t = 0; t < tris.length; t += 6) { const ya = Math.min(tris[t + 1], tris[t + 3], tris[t + 5]), yb = Math.max(tris[t + 1], tris[t + 3], tris[t + 5]);
+      if (yb < 0 || ya >= N) continue; for (let b = Math.max(0, Math.floor(ya / BAND)); b <= Math.min(nb - 1, Math.floor(yb / BAND)); b++) bins[b].push(t); }
+    const wind = new Int16Array(BAND * SS * NS), r = new Uint8Array(N * N), xs = [0, 0];
+    for (let b = 0; b < nb; b++) { if (!bins[b].length) continue; wind.fill(0); const s0 = b * BAND * SS;      // first sample row of this band
+      for (const t of bins[b]) { const X = [tris[t], tris[t + 2], tris[t + 4]], Y = [tris[t + 1], tris[t + 3], tris[t + 5]];
+        const ar = (X[1] - X[0]) * (Y[2] - Y[0]) - (X[2] - X[0]) * (Y[1] - Y[0]); if (ar === 0) continue; const w = ar > 0 ? 1 : -1;
+        const ra = Math.max(s0, Math.ceil(Math.min(Y[0], Y[1], Y[2]) * SS - 0.5)), rb = Math.min(s0 + BAND * SS - 1, Math.ceil(Math.max(Y[0], Y[1], Y[2]) * SS - 0.5) - 1);
+        for (let sy = ra; sy <= rb; sy++) { const yc = (sy + 0.5) / SS; let k = 0;
+          for (let e = 0; e < 3; e++) { const xa = X[e], ya = Y[e], xb = X[(e + 1) % 3], yb = Y[(e + 1) % 3];
+            if ((ya <= yc && yc < yb) || (yb <= yc && yc < ya)) xs[k++ & 1] = xa + (yc - ya) / (yb - ya) * (xb - xa); }
+          if (k < 2) continue; const xl = Math.min(xs[0], xs[1]), xr = Math.max(xs[0], xs[1]);
+          const sa = Math.max(0, Math.ceil(xl * SS - 0.5)), sb = Math.min(NS - 1, Math.ceil(xr * SS - 0.5) - 1), row = (sy - s0) * NS;
+          for (let sx = sa; sx <= sb; sx++) wind[row + sx] += w; } }
+      for (let y = b * BAND; y < Math.min(N, (b + 1) * BAND); y++) for (let x = 0; x < N; x++) { let c = 0;
+        for (let j = 0; j < SS; j++) { const row = ((y - b * BAND) * SS + j) * NS + x * SS; for (let i = 0; i < SS; i++) if (wind[row + i] !== 0) c++; }
+        r[y * N + x] = Math.round(c * 255 / (SS * SS)); } }
+    return r; };
   // water level from the lake mesh
   for (const o of META.meshes) if (o.name === 'water') for (const gr of o.groups) { const a = new Float32Array(buf, gr.off, Math.min(gr.n, 3000) * 6); WATER_Y = a[2]; }
   const wm = fillMeshes((o, gr) => o.name === 'water' && gr.mat.kind === 'water');
@@ -554,7 +574,15 @@ function buildGround() {
       float far = smoothstep(${(FAR * 0.9).toFixed(1)}, ${(FAR * 1.3).toFixed(1)}, length(p));
       float cell = hash3(vec3(floor(p / 22.0), 2.0));
       vec3 mos = cell < 0.4 ? ${G3(GND[2])} : cell < 0.75 ? vec3(0.5, 0.48, 0.44) : ${G3(GND[3])};
-      diffuseColor.rgb = mix(c, mos, far * 0.85);
+      diffuseColor.rgb = mix(c, mos, far * ${META.far_mosaic === false ? '0.0' : '0.85'});      // web.far_mosaic false: wild land (mountains), no far roof mosaic
+      ${META.forest_ground ? `{ // web.forest_ground: far wooded slopes past the last tree read as canopy (crowns and their shadows), not a smooth sheet
+        float cn = vnoise(vec3(p * 0.09, 3.0)) * 0.6 + vnoise(vec3(p * 0.33, 8.0)) * 0.4, gl = fbm(vec3(p * 0.004, 12.0));
+        diffuseColor.rgb *= (0.55 + 0.75 * smoothstep(0.25, 0.8, cn)) * (0.8 + 0.4 * gl); }` : ''}
+      ${META.rock ? `{ // web.rock {color, from, to}: bare rock on steep ground (cliff faces), streaked down the fall line
+        float up = clamp(normalize(vNw).y, 0.0, 1.0), sn = fbm(vec3(p * 0.06, 5.0));
+        float rk = smoothstep(${Number(META.rock.from ?? 0.8).toFixed(3)}, ${Number(META.rock.to ?? 0.6).toFixed(3)}, up + (sn - 0.5) * 0.25);
+        vec3 rc = ${G3(META.rock.color || [0.09, 0.085, 0.075])} * (0.7 + 0.6 * fbm(vec3(p.x * 0.3, p.y * 0.3, vW.y * 0.25)));
+        diffuseColor.rgb = mix(diffuseColor.rgb, rc, rk * (1.0 - far)); }` : ''}
       { float fwp = length(fwidth(p)); float rip = vnoise(vec3(p * vec2(0.9, 0.35), 2.0)) * 0.5 + vnoise(vec3(p * vec2(3.0, 1.2), 6.0)) * 0.5;
         diffuseColor.rgb *= 0.93 + 0.14 * mix(0.5, rip, 1.0 - smoothstep(0.3, 2.0, fwp));              // faint wind-blown sand ripples
         vec4 mk = pfMask(p); diffuseColor.rgb *= 1.0 - 0.35 * smoothstep(0.1, 0.8, mk.b); }`); };
@@ -647,9 +675,21 @@ function buildCity(D) {
       .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor = mix(mix(metalnessFactor, 0.45, pfWin), pfMetal, pfCw);')
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += pfLit;'); };
   seasonWrap(m, 0);
-  const mesh = new THREE.Mesh(g, m);
-  mesh.castShadow = mesh.receiveShadow = true;
-  ZUP.add(mesh);
+  // one mesh per square tile of the district (by triangle centre), all with this material: three then leaves out the tiles outside the
+  // view, the lake reflection or the sun's shadow box, where one city-wide mesh was drawn whole in every pass. Same triangles, same normals.
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (let i = 0; i < pos.length; i += 3) { const x = pos[i], y = pos[i + 1]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  const TS = Math.max(300, Math.max(x1 - x0, y1 - y0) / 8), A = g.attributes, nt = pos.length / 9, tile = new Map();      // at most about 8 x 8 tiles
+  for (let t = 0; t < nt; t++) { const o = t * 9, k = Math.floor((pos[o] + pos[o + 3] + pos[o + 6]) / 3 / TS) + ',' + Math.floor((pos[o + 1] + pos[o + 4] + pos[o + 7]) / 3 / TS);
+    let L = tile.get(k); if (!L) tile.set(k, L = []); L.push(t); }
+  for (const L of tile.values()) {
+    const sub = new THREE.BufferGeometry();
+    for (const nm of ['position', 'normal', 'color', 'aAtt']) { const src = A[nm].array, dst = new Float32Array(L.length * 9);
+      L.forEach((t, j) => dst.set(src.subarray(t * 9, t * 9 + 9), j * 9)); sub.setAttribute(nm, new THREE.BufferAttribute(dst, 3)); }
+    const mesh = new THREE.Mesh(sub, m);
+    mesh.castShadow = mesh.receiveShadow = true;
+    ZUP.add(mesh);
+  }
   bkCity(m, D.buf);
   return pos.length / 9;
 }
@@ -708,8 +748,12 @@ function treeGeo(kind, simple) {
     if (!simple) for (let i = 0; i < 3; i++) { const d = blob(0.28, 0.9 + Math.cos(i * 2.1) * 0.4, Math.sin(i * 2.1) * 0.4, top - 0.35, 1, i, 0, [0.30, 0.17, 0.05]); d.userData.wood = 1; parts.push(d); }
   } else {
     const [cz, spread, flat, nb, rad] = [[7.0, 4.6, 0.6, 7, 3.3], [5.0, 2.2, 0.9, 5, 2.5], [8.0, 1.5, 1.4, 5, 2.1]][kind] || [6, 3, 0.8, 5, 2.6];
-    parts.push(trunk(cz, 0.33));
-    if (simple) parts.push(blob(rad * 1.7, 0, 0, cz + 0.5, flat, kind, 0, G));
+    if (!(simple && TOY)) parts.push(trunk(cz, 0.33));
+    if (simple && TOY) {                                      // far toy tree: a low canopy of a centre ball and three around it, no trunk to show
+      const zc = cz * 0.6;
+      parts.push(blob(rad * 1.5, 0, 0, zc, Math.max(flat, 0.9), 0, 0, G));
+      for (let i = 0; i < 3; i++) { const a = i / 3 * 6.283 + rnd(i) * 0.5; parts.push(blob(rad * 1.05, Math.cos(a) * spread * 0.7, Math.sin(a) * spread * 0.7, zc - 0.6 + (rnd(i + 60) - 0.5) * flat, Math.max(flat, 0.9), i, 0, G)); } }
+    else if (simple) parts.push(blob(rad * 1.7, 0, 0, cz + 0.5, flat, kind, 0, G));
     else if (TOY) {                                           // diorama / watercolour: a round centre ball and a ring of smooth balls, like a model-railway tree
       const dd = DIO ? 1 : 2;                                 // diorama: faceted low-poly balls; watercolour: smooth
       parts.push(blob(rad * 1.05, 0, 0, cz + 0.6, Math.max(flat, 0.9), 0, dd, G));
@@ -721,8 +765,11 @@ function treeGeo(kind, simple) {
     q.setAttribute('aCr', new THREE.Float32BufferAttribute(new Float32Array(q.attributes.position.count).fill(p.userData.wood ? 0 : 1), 1)); return q; }));      // aCr: 1 crown / leaf, 0 wood
 }
 function buildTrees(T) {
+  // web.tree_full_r: full trees inside this radius (default the city radius), lighter ones beyond; a forest site with 100k+
+  // trees needs it (Machu Picchu: 8.8 fps with full crowns everywhere)
+  const TREE_FULL_R = META.tree_full_r || RG * 1.05;
   const n = T.length / 5, groups = {};
-  for (let i = 0; i < n; i++) { const x = T[i * 5], y = T[i * 5 + 1], k = Math.round(T[i * 5 + 3]) * 2 + (Math.hypot(x, y) > RG * 1.05 ? 1 : 0); (groups[k] ||= []).push(i); }
+  for (let i = 0; i < n; i++) { const x = T[i * 5], y = T[i * 5 + 1], k = Math.round(T[i * 5 + 3]) * 2 + (Math.hypot(x, y) > TREE_FULL_R ? 1 : 0); (groups[k] ||= []).push(i); }
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, flatShading: false, side: THREE.DoubleSide });
   if (TOY) mat.roughness = DIO ? 0.6 : 0.95;
   if (DIO) mat.flatShading = true;
@@ -773,7 +820,7 @@ function buildTrees(T) {
         const c = acc ? DACC[Math.floor(r * DACC.length)] : DGREEN[Math.floor(r * DGREEN.length)]; im.setColorAt(j, col.setRGB(c[0], c[1], c[2])); }
       else im.setColorAt(j, col.setRGB(0.75 + 0.6 * r, 0.8 + 0.45 * r, 0.7 + 0.5 * r)); });
     im.castShadow = !simple; im.receiveShadow = true; im.frustumCulled = false;
-    ZUP.add(im);
+    ZUP.add(im); cullable(im, 'static', 8);
   }
   return n;
 }
@@ -792,12 +839,13 @@ function waterNormals() {
 const Q = { reflScale: 0.75, reflEvery: 1, level: 0, adapt: !location.hash.includes('q=high') };      // quality knobs the frame-rate governor turns down
 const reflRT = new THREE.WebGLRenderTarget(512, 512, { type: THREE.HalfFloatType, samples: 0 });
 const reflU = { tex: { value: reflRT.texture }, mat: { value: new THREE.Matrix4() }, on: { value: 0 } };
-const reflCam = new THREE.PerspectiveCamera(), waterMeshes = [];
+const reflCam = new THREE.PerspectiveCamera(), waterMeshes = [], waterAll = [];      // waterAll: every mesh with a water material (pools too), the surfaces that show the reflection
 const _tm = new THREE.Matrix4(), _p = new THREE.Vector3(), _t = new THREE.Vector3(), _u = new THREE.Vector3(), _q = new THREE.Quaternion();
 let reflFrame = 0;
 function renderReflection() {
   const wy = WATER_Y, camY = camera.position.y;
   if (camY < wy + 0.5 || camY > 2200 || location.hash.includes('refl=0')) { reflU.on.value = 0; return; }
+  if (!reflSeen) return;                                         // no water in the view (see cullFrame): nothing shows the reflection
   if (reflFrame++ % Q.reflEvery) return;                         // skipped frames reuse the last reflection: ripples hide the lag
   const w = Math.max(256, Math.round(innerWidth * renderer.getPixelRatio() * Q.reflScale)), h = Math.max(256, Math.round(innerHeight * renderer.getPixelRatio() * Q.reflScale));
   if (reflRT.width !== w || reflRT.height !== h) reflRT.setSize(w, h);
@@ -811,13 +859,41 @@ function renderReflection() {
   reflU.mat.value.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(reflCam.projectionMatrix).multiply(reflCam.matrixWorldInverse);
   for (const o of waterMeshes) o.visible = false;
   const rv = REFL_HIDE.map(o => o.visible); for (const o of REFL_HIDE) o.visible = false;      // clouds and balloons only smudge the lake in its blurred reflection
-  const sa = renderer.shadowMap.autoUpdate, tgt = renderer.getRenderTarget(), bl = bloom;
-  renderer.shadowMap.autoUpdate = false;
+  // the reflection draws no sun shadows (as before: it used to read a shadow map left holding only the transparent casters)
+  const su = renderer.shadowMap.needsUpdate, si = sun.shadow.intensity, tgt = renderer.getRenderTarget();
+  renderer.shadowMap.needsUpdate = false; sun.shadow.intensity = 0;
+  // only the water's box of the reflection (see waterRect), unless frames are skipped (then the box must hold for the next frames too)
+  const part = Q.reflEvery === 1 && (reflRect[0] > 0 || reflRect[1] > 0 || reflRect[2] < 1 || reflRect[3] < 1);
+  if (part) { const rx = Math.floor(reflRect[0] * w), ry = Math.floor(reflRect[1] * h), rw = Math.max(1, Math.ceil(reflRect[2] * w) - rx), rh = Math.max(1, Math.ceil(reflRect[3] * h) - ry);
+    reflCam.setViewOffset(w, h, rx, h - ry - rh, rw, rh); reflRT.viewport.set(rx, ry, rw, rh); reflRT.scissor.set(rx, ry, rw, rh); reflRT.scissorTest = true; }
   skyU.uStars.value = 0; renderer.setRenderTarget(reflRT); renderer.clear(); renderer.render(scene, reflCam); skyU.uStars.value = 1;
-  renderer.setRenderTarget(tgt); renderer.shadowMap.autoUpdate = sa;
+  if (part) { reflCam.clearViewOffset(); reflRT.viewport.set(0, 0, w, h); reflRT.scissor.set(0, 0, w, h); reflRT.scissorTest = false; }
+  renderer.setRenderTarget(tgt); renderer.shadowMap.needsUpdate = su; sun.shadow.intensity = si;
   for (const o of waterMeshes) o.visible = true; REFL_HIDE.forEach((o, i) => { o.visible = rv[i]; });
   reflU.on.value = 1;
 }
+// masonry (the materials place.json web.masonry names): irregular stones laid in rough courses, each its own tone, with
+// dark sunken joints and a fine grain; projected on the wall's own plane; the joints fade out where a stone is under a pixel
+const PF_MASONRY = `
+float pfH2(vec2 p, float k) { return hash3(vec3(p, k * 17.0)); }      // hash3: no sin() (see above)
+vec3 pfMasonry(vec3 P, vec3 N, vec3 base) {
+  vec3 a = abs(N);
+  vec2 uv = (a.y > a.x && a.y > a.z) ? P.xz : (a.x > a.z ? P.zy : P.xy);
+  uv *= vec2(1.0 / 0.58, 1.0 / 0.40);
+  uv.x += floor(uv.y) * 0.5;
+  vec2 g = floor(uv), f = fract(uv);
+  float d1 = 9.0, d2 = 9.0, id = 0.0;
+  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+    vec2 o = vec2(float(i), float(j)), h = vec2(pfH2(g + o, 1.0), pfH2(g + o, 2.0));
+    vec2 r = o + 0.2 + 0.6 * h - f; r.y *= 1.35; float d = dot(r, r);
+    if (d < d1) { d2 = d1; d1 = d; id = pfH2(g + o, 3.0); } else if (d < d2) d2 = d; }
+  float edge = sqrt(d2) - sqrt(d1), fwp = length(fwidth(uv));
+  float joint = (1.0 - smoothstep(0.05, 0.05 + max(0.08, fwp * 1.2), edge)) * (1.0 - smoothstep(0.35, 1.0, fwp));
+  vec3 c = base * (0.72 + 0.5 * id) * mix(vec3(1.06, 1.0, 0.92), vec3(0.94, 0.98, 1.05), pfH2(g, 5.0));
+  c *= 0.88 + 0.24 * hash3(vec3(floor(uv * 7.0), 9.0));
+  return mix(c, base * 0.28, joint * 0.9);
+}
+`;
 function material(info) {
   if (info.kind === 'water') {
     // lake: deep green-teal body, turquoise only over the shallows, planar reflection of the sky and towers with Fresnel,
@@ -911,7 +987,10 @@ function material(info) {
   if (!info.facade && info.kind === 'solid' && /(^|_)(roof|slab|terrace|garden)(_|$)/.test(info.name)) m.onBeforeCompile = sh => { worldVaryings(sh);
     sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       if (vNw.y > 0.85) { vec2 p = vec2(vW.x, -vW.z); diffuseColor.rgb = pfRoof(p, diffuseColor.rgb, ${(0.1 + (info.color[0] * 3.1 + info.color[1] * 5.7) % 0.8).toFixed(3)}, 1.0); }`); };
-  if (!info.facade && info.kind === 'solid' && /(stone|sandstone|plaster|render|arabesque|trim|quay)/.test(info.name)) { m.roughness = Math.max(m.roughness, 0.9);
+  if (!info.facade && info.kind === 'solid' && (META.masonry || []).includes(info.name)) { m.roughness = Math.max(m.roughness, 0.92);      // dry-laid stone walls
+    m.onBeforeCompile = sh => { worldVaryings(sh, '', PF_MASONRY);
+      sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = pfMasonry(vW, normalize(vNw), diffuseColor.rgb);'); }; }
+  else if (!info.facade && info.kind === 'solid' && /(stone|sandstone|plaster|render|arabesque|trim|quay)/.test(info.name)) { m.roughness = Math.max(m.roughness, 0.9);
     m.onBeforeCompile = sh => { worldVaryings(sh);
       sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = pfStone(vW, normalize(vNw), diffuseColor.rgb);'); }; }
   if (!info.facade && info.kind === 'solid' && /(timber|lattice|wood|pergola|mashrabiya|bench)/.test(info.name)) m.onBeforeCompile = sh => { worldVaryings(sh);
@@ -1017,6 +1096,7 @@ function buildMeshes(buf) {
     mesh.castShadow = !flatGround || o.name === 'bridges'; mesh.receiveShadow = true;
     mesh.name = o.name;
     if (gr.mat.kind === 'water' && gr.mat.name !== 'pool') waterMeshes.push(mesh);
+    if (gr.mat.kind === 'water') waterAll.push(mesh);
     ZUP.add(mesh);
     tris += gr.n / 3;
   }
@@ -1039,7 +1119,7 @@ function buildLamps(L) {
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), z = new THREE.Vector3(0, 0, 1), heads = [];
   for (let i = 0; i < n; i++) { q.setFromAxisAngle(z, L[i * 3 + 2]); m4.compose(new THREE.Vector3(L[i * 3], L[i * 3 + 1], GZ(L[i * 3], L[i * 3 + 1])), q, new THREE.Vector3(1, 1, 1)); im.setMatrixAt(i, m4);
     heads.push(L[i * 3] + Math.cos(L[i * 3 + 2]) * 1.7, L[i * 3 + 1] + Math.sin(L[i * 3 + 2]) * 1.7, 8.0 + GZ(L[i * 3], L[i * 3 + 1])); }
-  im.frustumCulled = false; ZUP.add(im);
+  im.frustumCulled = false; ZUP.add(im); cullable(im, 'static');
   const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(heads, 3));
   const cv = document.createElement('canvas'); cv.width = cv.height = 64; const cx = cv.getContext('2d'), gr = cx.createRadialGradient(32, 32, 0, 32, 32, 32);
   gr.addColorStop(0, 'rgba(255,225,170,1)'); gr.addColorStop(0.25, 'rgba(255,190,110,.55)'); gr.addColorStop(1, 'rgba(255,170,90,0)'); cx.fillStyle = gr; cx.fillRect(0, 0, 64, 64);
@@ -1049,6 +1129,95 @@ function buildLamps(L) {
   const pts = new THREE.Points(pg, pm); pts.frustumCulled = false; ZUP.add(pts);
   nightHooks.push((nf, du) => { pts.visible = du > 0.02; });
 }
+
+// ------------------------------------------------------------------ instance culling
+// Trees, cars, people, trains and lamps are instanced sets spread over the whole district (frustumCulled = false), so every pass (the view,
+// the lake reflection, the sun shadow) drew all of them. Once a frame, after the camera has moved, each registered set keeps only the
+// instances that can show: in the view (bounding sphere), in the lake reflection (the mirror image in the view), or casting a shadow into
+// the view (the sphere grown by the shadow length). Conservative, so the picture is the same. 'static' sets keep a copy of their full
+// arrays and are compacted again only when the camera, the sun or the reflection changes; 'mover' sets are rewritten every frame by their
+// tick and compacted in place (count: their full count, or the count their tick set).
+let reflSeen = true;
+// Where the water is on screen (uv, y up): the bounds of its triangles in front of the camera. The water samples the reflection at its own
+// screen place (mirrored left to right) plus a small ripple shift and blur, so only that box (and a margin) of the reflection has to be drawn. Full screen when a
+// water triangle crosses the camera plane (a sea round the camera).
+const reflRect = [0, 0, 1, 1], _wv = new THREE.Vector4();
+function waterRect() {
+  let x0 = 1, y0 = 1, x1 = 0, y1 = 0, full = false; const e = _pm.elements;
+  for (const o of waterAll) { if (!o.visible || !_frus.intersectsObject(o)) continue;
+    o.updateWorldMatrix(true, false); const P = o.geometry.attributes.position, I = o.geometry.index, n = I ? I.count : P.count, mw = o.matrixWorld.elements;
+    for (let t = 0; t + 2 < n && !full; t += 3) { let behind = 0, tx0 = 1e9, ty0 = 1e9, tx1 = -1e9, ty1 = -1e9;
+      for (let k = 0; k < 3; k++) { const v = I ? I.getX(t + k) : t + k, a = P.getX(v), b = P.getY(v), c = P.getZ(v);
+        const x = mw[0] * a + mw[4] * b + mw[8] * c + mw[12], y = mw[1] * a + mw[5] * b + mw[9] * c + mw[13], z = mw[2] * a + mw[6] * b + mw[10] * c + mw[14];
+        const cw = e[3] * x + e[7] * y + e[11] * z + e[15];
+        if (cw <= 1e-3) { behind++; continue; }
+        const u = (e[0] * x + e[4] * y + e[8] * z + e[12]) / cw * 0.5 + 0.5, vv = (e[1] * x + e[5] * y + e[9] * z + e[13]) / cw * 0.5 + 0.5;
+        tx0 = Math.min(tx0, u); tx1 = Math.max(tx1, u); ty0 = Math.min(ty0, vv); ty1 = Math.max(ty1, vv); }
+      if (behind === 3) continue;
+      if (behind) { full = true; break; }
+      if (tx1 < 0 || ty1 < 0 || tx0 > 1 || ty0 > 1) continue;
+      x0 = Math.min(x0, tx0); y0 = Math.min(y0, ty0); x1 = Math.max(x1, tx1); y1 = Math.max(y1, ty1); }
+    if (full) break; }
+  const M = 0.06;      // ripple shift (up to 0.025) and blur taps (up to 0.011), with room to spare
+  if (full) { reflRect[0] = reflRect[1] = 0; reflRect[2] = reflRect[3] = 1; return; }
+  // the mirrored camera's picture is flipped left to right: a water pixel at screen (u, v) reads the reflection at (1 - u, v)
+  reflRect[0] = Math.max(0, 1 - x1 - M); reflRect[1] = Math.max(0, y0 - M); reflRect[2] = Math.min(1, 1 - x0 + M); reflRect[3] = Math.min(1, y1 + M);
+}
+const CULL = [], _frus = new THREE.Frustum(), _pm = new THREE.Matrix4(), _ck = new Float64Array(36);
+let cullStatic = true;
+function cullable(im, kind, sway = 0) {
+  const g = im.geometry; if (!g.boundingSphere) g.computeBoundingSphere();
+  CULL.push({ im, kind, sway, n: im.count, src: null, attrs: null });
+  return im;
+}
+function cullFrame() {
+  camera.updateMatrixWorld();
+  _pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); _frus.setFromProjectionMatrix(_pm);
+  const P = _frus.planes, wy = WATER_Y, camY = camera.position.y;
+  // the lake reflection is only seen on water: with no water surface in the view it is not drawn this frame
+  reflSeen = waterAll.some(o => o.visible && _frus.intersectsObject(o));
+  waterRect();
+  const refl = reflSeen && !(camY < wy + 0.5 || camY > 2200 || location.hash.includes('refl=0'));
+  const ly = lightDirW.y, tanEl = ly / Math.sqrt(Math.max(1 - ly * ly, 1e-6)), shad = sun.castShadow && sun.intensity > 0 && ly > 0.001;
+  const Lcap = 3 * SC.right;
+  // static sets: only when something that decides visibility changed
+  const k = _ck; let ch = false; const vals = [..._pm.elements, ly, lightDirW.x, lightDirW.z, refl ? 1 : 0, shad ? 1 : 0, SC.right, wy];
+  for (let i = 0; i < vals.length; i++) if (k[i] !== vals[i]) { k[i] = vals[i]; ch = true; }
+  if (ch) cullStatic = true;
+  const p0 = P[0], p1 = P[1], p2 = P[2], p3 = P[3], p4 = P[4], p5 = P[5];
+  const n0x = p0.normal.x, n0y = p0.normal.y, n0z = p0.normal.z, c0 = p0.constant, n1x = p1.normal.x, n1y = p1.normal.y, n1z = p1.normal.z, c1 = p1.constant;
+  const n2x = p2.normal.x, n2y = p2.normal.y, n2z = p2.normal.z, c2 = p2.constant, n3x = p3.normal.x, n3y = p3.normal.y, n3z = p3.normal.z, c3 = p3.constant;
+  const n4x = p4.normal.x, n4y = p4.normal.y, n4z = p4.normal.z, c4 = p4.constant, n5x = p5.normal.x, n5y = p5.normal.y, n5z = p5.normal.z, c5 = p5.constant;
+  const inside = (x, y, z, r) => n0x * x + n0y * y + n0z * z + c0 >= -r && n1x * x + n1y * y + n1z * z + c1 >= -r && n2x * x + n2y * y + n2z * z + c2 >= -r
+    && n3x * x + n3y * y + n3z * z + c3 >= -r && n4x * x + n4y * y + n4z * z + c4 >= -r && n5x * x + n5y * y + n5z * z + c5 >= -r;
+  for (const C of CULL) {
+    const im = C.im, st = C.kind === 'static';
+    if (st && !cullStatic) continue;
+    if (!im.visible) continue;
+    const im_ = im.instanceMatrix, M = im_.array;
+    if (st && !C.src) { C.src = M.slice(0, C.n * 16); C.attrs = [];
+      for (const a of [im.instanceColor, ...Object.values(im.geometry.attributes).filter(a => a.isInstancedBufferAttribute)]) if (a) C.attrs.push([a, a.array.slice(0, C.n * a.itemSize)]); }
+    const S = st ? C.src : M, n = st ? C.n : (C.kind === 'mover' ? C.n : im.count);
+    const bs = im.geometry.boundingSphere, bx = bs.center.x, by = bs.center.y, bz = bs.center.z, br = bs.radius + C.sway;
+    im.updateWorldMatrix(true, false); const w = im.matrixWorld.elements;      // parents too: before the first render ZUP has no world matrix yet
+    const L = shad && im.castShadow ? Math.min((2 * br + 30) / Math.max(tanEl, 1e-3), Lcap) : 0;
+    let m = 0;
+    for (let i = 0; i < n; i++) { const o = i * 16;
+      const lx = S[o] * bx + S[o + 4] * by + S[o + 8] * bz + S[o + 12], ly_ = S[o + 1] * bx + S[o + 5] * by + S[o + 9] * bz + S[o + 13], lz = S[o + 2] * bx + S[o + 6] * by + S[o + 10] * bz + S[o + 14];
+      const x = w[0] * lx + w[4] * ly_ + w[8] * lz + w[12], y = w[1] * lx + w[5] * ly_ + w[9] * lz + w[13], z = w[2] * lx + w[6] * ly_ + w[10] * lz + w[14];
+      const sc = Math.sqrt(Math.max(S[o] * S[o] + S[o + 1] * S[o + 1] + S[o + 2] * S[o + 2], S[o + 4] * S[o + 4] + S[o + 5] * S[o + 5] + S[o + 6] * S[o + 6], S[o + 8] * S[o + 8] + S[o + 9] * S[o + 9] + S[o + 10] * S[o + 10]));
+      const r = br * sc;
+      if (!(inside(x, y, z, r * 1.5 + L) || (refl && inside(x, 2 * wy - y, z, r)))) continue;
+      if (st || m !== i) { for (let q = 0; q < 16; q++) M[m * 16 + q] = S[o + q];
+        if (st) for (const [a, src] of C.attrs) { const is = a.itemSize; for (let q = 0; q < is; q++) a.array[m * is + q] = src[i * is + q]; } }
+      m++; }
+    im.count = m;
+    if (st) { im_.clearUpdateRanges(); im_.addUpdateRange(0, Math.max(m, 1) * 16); im_.needsUpdate = true;
+      for (const [a] of C.attrs) { a.clearUpdateRanges(); a.addUpdateRange(0, Math.max(m, 1) * a.itemSize); a.needsUpdate = true; } }
+  }
+  cullStatic = false;
+}
+window.__cull = CULL;
 
 // ------------------------------------------------------------------ life: the same traffic, walkers, trains and helicopter as the film
 const tick = [];
@@ -1105,14 +1274,14 @@ function buildLife(buf) {
     m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       diffuseColor.rgb = max(mix(vec3(dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114))), diffuseColor.rgb, ${k}), 0.0);`); };
   }
-  const inst = (geo, mat, n) => { const im = new THREE.InstancedMesh(geo, mat, n); im.castShadow = im.receiveShadow = true; im.frustumCulled = false; ZUP.add(im); return im; };
+  const inst = (geo, mat, n, kind) => { const im = new THREE.InstancedMesh(geo, mat, n); im.castShadow = im.receiveShadow = true; im.frustumCulled = false; ZUP.add(im); return cullable(im, kind); };
   const place = (im, j, x, y, z, a, wet) => { m4.makeRotationZ(a); m4.setPosition(x, y, z + (wet ? WATER_Y - 0.1 : GZ(x, y))); im.setMatrixAt(j, m4); };
   const geos = Lf.protos.map(p => soupGeo(buf, p.soup));
   const lanes = Lf.lanes.map(mkPath), paths = Lf.paths.map(mkPath), tracks = Lf.tracks.map(mkPath);
   // moving vehicles, grouped by model
   const C = Lf.cars, nc = C.length / 6, byP = {};
   for (let i = 0; i < nc; i++) (byP[C[i * 6]] ||= []).push(i);
-  const fleets = Object.entries(byP).map(([pi, ids]) => ({ ids, im: inst(geos[pi], paint, ids.length), wet: Lf.protos[pi] && Lf.protos[pi].role === 'boat' }));
+  const fleets = Object.entries(byP).map(([pi, ids]) => ({ ids, im: inst(geos[pi], paint, ids.length, 'mover'), wet: Lf.protos[pi] && Lf.protos[pi].role === 'boat' }));
   // car lights: two headlights (warm white) and two taillights (red) per car, additive sprites (no real lights), each car on at its own dusk level
   const heads = new Float32Array(nc * 12), hg = new THREE.BufferGeometry(), hcol = new Float32Array(nc * 12), hthr = new Float32Array(nc * 4), hsz = new Float32Array(nc * 4);
   for (let i = 0; i < nc; i++) { const th = 0.05 + 0.8 * (((Math.sin(i * 78.233) * 43758.5453) % 1 + 1) % 1);
@@ -1138,11 +1307,11 @@ function buildLife(buf) {
   // parked cars
   const K = Lf.parked, byK = {};
   for (let i = 0; i < K.length / 4; i++) (byK[K[i * 4]] ||= []).push(i);
-  for (const [pi, ids] of Object.entries(byK)) { const im = inst(geos[pi], paint, ids.length); ids.forEach((i, j) => place(im, j, K[i * 4 + 1], K[i * 4 + 2], 0.04, K[i * 4 + 3])); }
+  for (const [pi, ids] of Object.entries(byK)) { const im = inst(geos[pi], paint, ids.length, 'static'); ids.forEach((i, j) => place(im, j, K[i * 4 + 1], K[i * 4 + 2], 0.04, K[i * 4 + 3])); }
   // walkers: one instanced mesh per person model and pose; a walker shows in the pose its step is at
   const Wk = Lf.walkers, nw = Wk.length / 6, NP = Lf.poses, byM = {};
   for (let i = 0; i < nw; i++) (byM[Wk[i * 6]] ||= []).push(i);
-  const crowds = Object.entries(byM).map(([mi, ids]) => ({ ids, ims: Lf.people[mi].map(c => inst(soupGeo(buf, c), cloth, ids.length)) }));
+  const crowds = Object.entries(byM).map(([mi, ids]) => ({ ids, ims: Lf.people[mi].map(c => inst(soupGeo(buf, c), cloth, ids.length, 'posed')) }));      // posed: the tick sets each pose mesh's count
   // umbrellas (rain weather): a bright faceted canopy over every walker, a colour each (?umbrella=0 switches them off)
   if (SW('umbrella')) { const ug = mergeGeometries([new THREE.ConeGeometry(1.1, 0.4, 8).rotateX(Math.PI / 2).translate(0, 0, 2.15), new THREE.CylinderGeometry(0.025, 0.025, 1.1, 4).rotateX(Math.PI / 2).translate(0, 0, 1.6)]);
     const um = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6, flatShading: true, side: THREE.DoubleSide }), uc = new THREE.Color(), UP = [0.02, 0.1, 0.16, 0.3, 0.55, 0.6, 0.75, 0.88];
@@ -1162,7 +1331,7 @@ function buildLife(buf) {
   // trains
   const Tn = Lf.trains, byT = {};
   for (let i = 0; i < Tn.length / 4; i++) (byT[Tn[i * 4]] ||= []).push(i);
-  const rakes = Object.entries(byT).map(([pi, ids]) => ({ ids, im: inst(geos[pi], paint, ids.length) }));
+  const rakes = Object.entries(byT).map(([pi, ids]) => ({ ids, im: inst(geos[pi], paint, ids.length, 'mover') }));
   tick.push(t => { for (const rk of rakes) { rk.ids.forEach((i, j) => { const P = tracks[Tn[i * 4 + 1]];
       pathAt(P, mod(Tn[i * 4 + 2] + Tn[i * 4 + 3] * t, P.len), o); place(rk.im, j, o[0], o[1], 0.30, o[2]); }); rk.im.instanceMatrix.needsUpdate = true; } });
   // helicopter: a banked circle round the landmark, each rotor turning about its own hub
@@ -1670,6 +1839,7 @@ function bkMeshes(buf) {
     const mm = material(gr.mat), mesh = new THREE.Mesh(bkGeo(buf, gr, 'mesh'), gr.mat.kind === 'water' ? mm : bkWrap(mm, true));
     mesh.castShadow = mesh.receiveShadow = true; mesh.name = o.name; mesh.frustumCulled = false;
     if (gr.mat.kind === 'water' && gr.mat.name !== 'pool') waterMeshes.push(mesh);
+    if (gr.mat.kind === 'water') waterAll.push(mesh);
     ZUP.add(mesh); tris += gr.nt;
   }
   return tris;
@@ -1734,8 +1904,9 @@ if (META.flood) for (const f of META.flood) {
 }
 buildFalling();
 stats.ambient = buildAmbient(D);
-const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth * renderer.getPixelRatio(), innerHeight * renderer.getPixelRatio(), { type: THREE.HalfFloatType, samples: +(new URLSearchParams(location.search).get('msaa') ?? 2) }));
-composer.addPass(new RenderPass(scene, camera));
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(innerWidth * renderer.getPixelRatio(), innerHeight * renderer.getPixelRatio(), { type: THREE.HalfFloatType, samples: +(new URLSearchParams(location.search).get('msaa') ?? 0) }));
+// no RenderPass: N8AOPass draws the scene itself (its own beauty target, autoRenderBeauty), so a RenderPass before it was a whole extra
+// scene render (and shadow map) per frame whose picture was thrown away. The composer targets only take full-screen passes: no MSAA.
 const ao = new N8AOPass(scene, camera, innerWidth, innerHeight);
 ao.configuration.aoRadius = 6; ao.configuration.distanceFalloff = 1.2; ao.configuration.intensity = 2.2; ao.configuration.halfRes = true; ao.configuration.gammaCorrection = false;
 composer.addPass(ao);
@@ -1791,7 +1962,7 @@ document.getElementById('snap').onclick = async () => {
   const btn = document.getElementById('snap'), pr0 = renderer.getPixelRatio(), k = Math.min(4096 / innerWidth, 4);
   btn.disabled = true; btn.textContent = 'Saving...';
   renderer.setPixelRatio(k); composer.setPixelRatio(k);
-  for (let i = 0; i < 3; i++) { renderReflection(); if (window.__tilt) window.__tilt(); composer.render(); }   // a few frames: AO and shadows settle
+  for (let i = 0; i < 3; i++) { renderer.shadowMap.needsUpdate = true; renderReflection(); if (window.__tilt) window.__tilt(); composer.render(); }   // a few frames: AO and shadows settle
   const blob = await new Promise(r => renderer.domElement.toBlob(r, 'image/png'));
   renderer.setPixelRatio(pr0); composer.setPixelRatio(pr0);
   const v = document.querySelector('#views button.on')?.dataset.view || 'view';
@@ -1838,11 +2009,12 @@ function flyKeys(dt) {
   camera.position.add(_mv); controls.target.add(_mv);
 }
 const T0 = +(hv.time || 0);            // #view&time=12 starts the life 12 s in (testing)
+const FREEZE = hv.freeze !== undefined ? +hv.freeze : null;      // #view&freeze=12 holds the clock at 12 s: the same picture every run (testing)
 const clock = new THREE.Clock();
 let lastT = performance.now();
 let frames = 0, qN = 0, qT0 = performance.now();
 renderer.setAnimationLoop(() => {
-  timeU.value = clock.getElapsedTime();
+  timeU.value = FREEZE ?? clock.getElapsedTime();
   { const w = wx.amount, tt = timeU.value;                   // a cloud drifts across the sun now and then
     sun.intensity = sunBase * (1 - 0.55 * w * w * Math.max(0, Math.sin(tt * 0.11) * Math.sin(tt * 0.037 + 1.3))); }
   { const now = performance.now(); flyKeys(Math.min((now - lastT) / 1000, 0.1)); lastT = now; }
@@ -1857,6 +2029,8 @@ renderer.setAnimationLoop(() => {
   sun.target.position.copy(controls.target);
   sun.position.copy(controls.target).addScaledVector(lightDirW, 4000);
   sky.position.copy(camera.position);
+  cullFrame();
+  renderer.shadowMap.needsUpdate = true;
   renderReflection();
   if (window.__tilt) window.__tilt();
   composer.render();

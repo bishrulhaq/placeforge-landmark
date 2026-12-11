@@ -326,6 +326,11 @@ def export(mp, B, trees, H, life=None):
             "tree_kinds": ["broad", "round", "tall", "palm", "conifer"], "life": lf, "terrain": terr,
             "dio_trees": cfg("web.diorama_trees") or None,
             "flood": cfg("web.floodlights") or None,
+            "rock": cfg("web.rock") or None,
+            "far_mosaic": cfg("web.far_mosaic", True),
+            "tree_full_r": cfg("web.tree_full_r", None),
+            "masonry": cfg("web.masonry") or None,
+            "forest_ground": cfg("web.forest_ground", False),
             "jets": [[round(float(v), 2) for v in (x, y, z, h, ph, 1.0 if burst else 0.0)] for _, x, y, z, h, ph, burst in pf.JETS]}
     if bk:
         pf_bake.attach(bk, buf, meta, mat_info)

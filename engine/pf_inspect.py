@@ -336,6 +336,10 @@ def run(mp=None, audited=None, outdir=None):
     only = [s.strip().lower() for s in (arg("only") or "").split(",") if s.strip()]
     blocks = float(arg("blocks", 0) or 0)
     audited = audited or {o.name for o in list(getattr(pf, "LANDMARK", [])) + list(getattr(pf, "NEIGHBOURS", [])) if not SKIP.match(o.name)}
+    # pf_ground: a modelled ground (terraces cut into a hillside) that parts stand on and are set into, like the city's
+    # blocks: it holds them up, but it is not a building part, so walls set into it are not "piercing" it
+    grounds = {o.name for o in bpy.data.objects if o.get("pf_ground")}
+    audited = audited - grounds
     LANDMARK_NAMES.update(o.name for o in getattr(pf, "LANDMARK", []))
     if blocks:
         audited.add("city")
@@ -393,7 +397,7 @@ def run(mp=None, audited=None, outdir=None):
     # ---- trees
     T, tidx = S.tree()
     TA, aidx = S.tree(pp >= 0)
-    xmask = np.array([bool(XTREE.match(S.obj[i].name)) and S.obj[i].name not in audited for i in S.poly_obj])
+    xmask = np.array([(bool(XTREE.match(S.obj[i].name)) or S.obj[i].name in grounds) and S.obj[i].name not in audited for i in S.poly_obj])
     TX, xidx = S.tree(xmask) if xmask.any() else (None, None)
     pf.log("inspect: trees built, %.1f s" % (time.time() - t0))
 

@@ -133,3 +133,16 @@ improves from one use to the next.
 - A long walled complex fits a tall frame only on an oblique azimuth along it (the Taj: az 58, target 30 m east of the axis).
 - Night: a landmark lit after dark gets `web.floodlights` (spot lamps that switch on with the street lights) and small
   emissive lamp boxes. Spot power about 380 at 80 m; ten times that blows out under bloom. `#moon=0.3` adds a faint moon.
+
+## Machu Picchu, Peru (Dec 2026; Three.js page only)
+
+- A mountain site is judged on its mountains. SRTM tiles flatten a sugarloaf peak into a smooth cone: rebuild the peak to its
+  published height with a profile that steepens toward vertical and gullies down the fall line, set `web.rock` (bare rock
+  on steep ground) and fetch terrain to 9 km (`pf terrain --far 9000`) so the real ranges stand behind it. With
+  `web.far_mosaic: false` the far ground stays forest, not the city roof mosaic (which read as a checker pattern on hills).
+- Ruins need walls, not houses: a city flattened onto lawns read as loose huts. Platforms stepped 3 m apart, kancha walls
+  round rooms the map draws close together, and `web.masonry` (the stone materials drawn as procedural block masonry on the
+  page) made it read as the photos. Shoot from where the postcard is taken (the Guardhouse), low, ruins below and peak above.
+- Cloud forest from the ruins is a dense carpet: many small crowns, not big single trees. Hide trails you cannot see from
+  the delivered views (a pale road on a peak reads as a white zigzag). 230k diorama trees ran at 4 fps: `web.tree_full_r`
+  keeps full crowns near the site and draws a lighter trunkless canopy beyond (16 fps).

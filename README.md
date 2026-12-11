@@ -58,7 +58,7 @@ loop: render, compare with the photo by numbers and by eye, fix the worst gap, r
 <a id="examples"></a>
 ## Examples
 
-Nine places, each built with the same commands. Every folder has the scene files and the run steps. Four have stills and a film; the Taj Mahal, the Golden Gate Bridge, the Sydney Opera House, the Petronas Twin Towers and the Colosseum are Three.js pages only, with no film.
+Ten places, each built with the same commands. Every folder has the scene files and the run steps. Four have stills and a film; the Taj Mahal, the Golden Gate Bridge, the Sydney Opera House, the Petronas Twin Towers, the Colosseum and Machu Picchu are Three.js pages only, with no film.
 
 <div align="center">
 <table>
@@ -116,6 +116,11 @@ Nine places, each built with the same commands. Every folder has the scene files
       <b>Colosseum</b>, Rome · 48.5 m<br>
       <sub><a href="https://bishrulhaq.com/demos/colosseum-3d.html">Live page</a> · <a href="examples/colosseum">Folder</a></sub>
     </td>
+    <td align="center" width="50%">
+      <a href="examples/machu-picchu"><img src="examples/machu-picchu/media/style_diorama.jpg" alt="Machu Picchu as a miniature, with Huayna Picchu behind and the Urubamba gorge on both sides"></a><br>
+      <b>Machu Picchu</b>, Peru · 2,430 m<br>
+      <sub><a href="https://bishrulhaq.com/demos/machu-picchu-3d.html">Live page</a> · <a href="examples/machu-picchu">Folder</a></sub>
+    </td>
   </tr>
 </table>
 </div>
@@ -137,6 +142,7 @@ or on any render command. The web page has a Look switch and a Save image button
 | **Sydney Opera House** | <img src="examples/sydney-opera-house/media/style_diorama.jpg" width="420" alt="The Sydney Opera House and the Harbour Bridge as a miniature diorama"> | <img src="examples/sydney-opera-house/media/style_watercolour.jpg" width="420" alt="The Sydney Opera House and the Harbour Bridge as a watercolour painting"> |
 | **Petronas Towers** | <img src="examples/petronas-towers/media/style_diorama.jpg" width="420" alt="The Petronas Twin Towers as a miniature diorama"> | <img src="examples/petronas-towers/media/style_watercolour.jpg" width="420" alt="The Petronas Twin Towers as a watercolour painting"> |
 | **Colosseum** | <img src="examples/colosseum/media/style_diorama.jpg" width="420" alt="The Colosseum as a miniature diorama"> | <img src="examples/colosseum/media/style_watercolour.jpg" width="420" alt="The Colosseum as a watercolour painting"> |
+| **Machu Picchu** | <img src="examples/machu-picchu/media/style_diorama.jpg" width="420" alt="Machu Picchu as a miniature diorama"> | <img src="examples/machu-picchu/media/style_watercolour.jpg" width="420" alt="Machu Picchu as a watercolour painting"> |
 
 Photo, the default, uses physically based light and is matched to your reference photo. Diorama turns the place
 into a model city on a table: clean walls, saturated colour, a soft sun, faceted trees in greens with a few autumn colours,

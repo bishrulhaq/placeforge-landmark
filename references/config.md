@@ -69,5 +69,11 @@ Positions are metres east, north, up from the pin. Bearings are compass degrees 
 | `web.paved_lift`, `web.lawn_max`, `web.deck_lift` | Page, anti-flicker heights in metres: lawns and medians lie at most 0.075 over the terrain, paved areas (paths, plazas) 0.10 above their usual height; bridge asphalt goes up 0.04 (paver 0.08) over the bridge concrete. Positions keep 4 mm in height (`web.quant` rounds only x and y) |
 | `web.water_lift` | Page: anything lying on a river's or lake's surface (piers, low quays, bridge decks at water level; pools excepted) is raised to this many metres (0.3; 0 = off) above the water so it does not flicker against it |
 | `web.links` | Links shown in the Three.js page's panel: `{"Read the article": "https://...", "GitHub": "https://..."}` |
+| `web.rock` | `{"color": [r, g, b], "from": 0.55, "to": 0.38}` (linear): the page paints ground this steep as bare rock, fading in between the two values of the ground normal's up component (`to` is fully rock). For a mountain site whose cliffs the photos show bare |
+| `web.far_mosaic` | `false` turns off the roof mosaic the page paints on far ground (default on, for a city). On mountains it reads as a checker pattern |
+| `web.forest_ground` | `true`: the page speckles the ground with canopy colour, so a slope between trees reads as forest, not lawn |
+| `web.tree_full_r` | Metres from the centre (default 1.05 x radius) within which the page draws full trees; beyond it, a lighter canopy (in diorama style, a low trunkless crown). Lower it for a large forest: 450 took Machu Picchu's 130k trees from 4 to 16 fps |
+| `web.masonry` | List of material names the page draws as stone block masonry (random blocks with dark joints), for example `["mp_granite"]`. Off unless listed |
+| `areas.skip` | List of land-use kinds (`forest`, `scrub`, `wetland`, ...) not draped as fills; the ground colour (`region.ground`) shows instead and their trees are still planted. On a wooded mountainside the draped forest made millions of faces |
 | `render.w`, `render.h`, `render.samples`, `render.preview_pct`, `render.preview_samples` | Stills |
 | `film.fps`, `film.w`, `film.h`, `film.samples` | Films |

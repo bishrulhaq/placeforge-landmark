@@ -1974,9 +1974,13 @@ def surfaces(mp):
             pf.simple_mat("woodland_floor", (0.05, 0.075, 0.025), 0.9, bump=0.3), pf.simple_mat("farmland", (0.20, 0.19, 0.09), 0.9, bump=0.2),
             pf.simple_mat("gravel", (0.30, 0.285, 0.26), 0.95, bump=0.3)]          # a building site: graded gravel and compacted fill, not the bare land round it
     idx = {"park": 0, "grass": 0, "pitch": 0, "plaza": 1, "pier": 1, "pool": 3, "sand": 4, "parking": 5, "forest": 6, "scrub": 6, "wetland": 6, "farm": 7, "construction": 8}
+    # areas.skip: land-use kinds left to the bare ground colour (region.ground) instead of a draped fill. On a wooded
+    # mountainside (Machu Picchu) the forest and scrub polygons cover whole slopes, and cutting them to the terrain grid
+    # made 16 million faces; their trees are planted either way.
+    skip = set(cfg("areas.skip", []) or [])
     bm = bmesh.new()
     for a in mp.areas:
-        if a["k"] not in idx:
+        if a["k"] not in idx or a["k"] in skip:
             continue
         mat = idx[a["k"]]
         if a["k"] == "pitch" and a.get("sport") in ("tennis", "basketball", "multi", "netball", "volleyball"):
