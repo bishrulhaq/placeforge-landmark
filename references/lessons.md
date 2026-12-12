@@ -146,3 +146,8 @@ improves from one use to the next.
 - Cloud forest from the ruins is a dense carpet: many small crowns, not big single trees. Hide trails you cannot see from
   the delivered views (a pale road on a peak reads as a white zigzag). 230k diorama trees ran at 4 fps: `web.tree_full_r`
   keeps full crowns near the site and draws a lighter trunkless canopy beyond (16 fps).
+
+## Kiyomizu-dera, Kyoto (December 2026)
+
+- The temple pin was about 78 m from the main hall. Check the mapped hall and stage footprints before centring the project. Elevation tiles smooth the cliff, so preserve the original grid and document local corrections.
+- End crossbeams at their posts and split the pagoda finial shaft at each ring. Test a portrait from the actual camera position, since the uphill view can put the camera inside the forest.

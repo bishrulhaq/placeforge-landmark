@@ -2,11 +2,13 @@
 
 <p align="center">
   <b>Rebuild a real place in 3D from photos, a map pin and a radius.</b><br>
-  A skill for <a href="https://claude.com/claude-code">Claude Code</a>: Blender stills, a film and an interactive Three.js page from one scene description.
+  Build Blender stills, films and interactive Three.js pages with Claude Code, Codex or Gemini CLI.
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/licence-MIT-2ea44f" alt="MIT licence">
+  <img src="https://img.shields.io/badge/Codex-skill-167d72" alt="Codex skill">
+  <img src="https://img.shields.io/badge/Gemini%20CLI-skill-4285f4" alt="Gemini CLI skill">
   <img src="https://img.shields.io/badge/Claude%20Code-skill-d97757" alt="Claude Code skill">
   <img src="https://img.shields.io/badge/Blender-Cycles-ea7600" alt="Blender Cycles">
   <img src="https://img.shields.io/badge/Three.js-viewer-000000" alt="Three.js viewer">
@@ -248,24 +250,49 @@ skill reads before the next place.
 
 What you need:
 
-- [Claude Code](https://claude.com/claude-code)
+- [Claude Code](https://claude.com/claude-code), [Codex](https://developers.openai.com/codex/skills/) or [Gemini CLI](https://geminicli.com/docs/cli/skills/)
 - [Blender](https://www.blender.org/download/) 4.2 or newer (tested with 5.2), Python 3.9+, `pip install pillow`
 - For films: `ffmpeg`. For page screenshots: Chrome and `pip install websocket-client`
 - Somewhere to render: your own GPU or CPU, a rented GPU on [Vast.ai](https://vast.ai) (about $0.30 to $0.50 an
   hour for an RTX 4090), or any Linux machine you can reach over SSH
 
-Install it as a Claude Code skill:
+### Codex and Gemini CLI
+
+Both tools discover the same skill. For a personal installation, clone once.
+
+```bash
+git clone https://github.com/bishrulhaq/placeforge-landmark ~/.agents/skills/placeforge-landmark
+python3 ~/.agents/skills/placeforge-landmark/bin/pf doctor
+```
+
+In Codex, open `/skills` or type `$placeforge-landmark` followed by your request.
+In Gemini CLI, run `/skills reload` and `/skills list`, then ask to use PlaceForge Landmark.
+Approve activation when prompted. Restart the client if discovery has not refreshed.
+
+### Claude Code
 
 ```bash
 git clone https://github.com/bishrulhaq/placeforge-landmark ~/.claude/skills/placeforge-landmark
 ```
 
-Then ask Claude Code:
+Invoke `/placeforge-landmark` with your request.
+
+### Already have a checkout?
+
+From the checkout, link it to an existing project directory. Use your home directory in place of the
+project path for personal installation. Links require symlink support and keep using this checkout as it changes.
+
+```bash
+python3 tools/link_skill.py "/path/to/project"           # Codex and Gemini CLI
+python3 tools/link_skill.py "/path/to/project" --claude  # Claude Code
+```
+
+### Example prompt
 
 > Rebuild the Lotus Tower in Colombo from the photos in ~/Pictures/lotus. 1,500 m radius. I want a still, a 30 second
 > film and a web page.
 
-Claude asks for anything missing (photos, the pin, the radius, the outputs, where to render), then works through
+Your agent asks for anything missing (photos, the pin, the radius, the outputs, where to render), then works through
 the steps below.
 
 ## How it works
@@ -314,7 +341,7 @@ The Burj Khalifa works the same way with `place.json`, `landmark.py` and `neighb
 - The ground is flat unless you fetch its heights with `pf terrain` (IGN RGE ALTI in France, coarser open terrain tiles elsewhere).
 - Flyovers and tunnels are drawn at grade. Bridges over water get a deck.
 - Beyond the detailed radius the city is the mapped far ring (every mapped building out to `far_radius_m`, drawn as simple boxes). The engine generates buildings there only when fewer than 400 are mapped.
-- Claude models the landmark from your photos. Its quality depends on the photos (close-ups matter most) and on
+- The agent models the landmark from your photos. Its quality depends on the photos (close-ups matter most) and on
   how many loops you let it run.
 - Traffic follows lanes without junction rules; people only walk.
 - The diorama and watercolour looks are filters and material changes on the same 3D models. The watercolour

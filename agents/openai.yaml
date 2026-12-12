@@ -1,0 +1,4 @@
+interface:
+  display_name: "PlaceForge Landmark"
+  short_description: "Build 3D landmarks from maps and reference photos"
+  default_prompt: "Use $placeforge-landmark to rebuild Kiyomizu-dera in Kyoto as an interactive Three.js diorama."

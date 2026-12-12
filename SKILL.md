@@ -5,14 +5,23 @@ description: Rebuild any real place or landmark in 3D from reference photos, a m
 
 # placeforge-landmark
 
-Photos + a map pin + a radius in; a 3D place out. Three things are produced from one scene description:
+Photos + a map pin + a radius in; a 3D place out. Three outputs are available from one scene description:
 
 1. **Stills** in Blender Cycles, matched to a reference photo.
 2. **A film**, any length, with day, sunset and night, traffic, people and trains moving.
 3. **An interactive Three.js page** (one HTML file) made from the same scene.
 
-Everything runs through one command, `bin/pf` (this folder). Run `python3 <skill>/bin/pf` with no arguments for the
-list. In this document `pf` means that command and `P` means the project folder.
+## Running from Claude Code, Codex or Gemini CLI
+
+Resolve the directory containing this SKILL.md as the skill root. Keep the working directory in the user's
+workspace. In every command below, replace `pf` with `python3 "<skill-root>/bin/pf"` and `P` with the quoted
+project directory in that workspace. Resolve references and examples relative to the skill root. Run
+`pf doctor` to diagnose local dependencies. Use only the requested outputs. For a viewer-only diorama,
+check the exported page with `pf shot` and `pf inspect` before delivery.
+
+Use the host's file and image tools to inspect previews and its shell for commands. If an image cannot be
+opened, report the missing visual check. When the host requires permission for network, local rendering
+or external files, use its approval mechanism. Keep project-specific notes in P, outside the installed skill.
 
 What is generated and what is not:
 
