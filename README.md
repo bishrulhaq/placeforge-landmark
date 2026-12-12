@@ -60,7 +60,7 @@ loop: render, compare with the photo by numbers and by eye, fix the worst gap, r
 <a id="examples"></a>
 ## Examples
 
-Eleven places, each built with the same commands. Every folder has the scene files and the run steps. Four have stills and a film; the Taj Mahal, the Golden Gate Bridge, the Sydney Opera House, the Petronas Twin Towers, the Colosseum, Machu Picchu and Kiyomizu-dera are Three.js pages only, with no film.
+Twelve places, each built with the same commands. Every folder has the scene files and the run steps. Four have stills and a film; the Taj Mahal, the Golden Gate Bridge, the Sydney Opera House, the Petronas Twin Towers, the Colosseum, Machu Picchu, Kiyomizu-dera and Tokyo Tower are Three.js pages only, with no film.
 
 <div align="center">
 <table>
@@ -130,7 +130,11 @@ Eleven places, each built with the same commands. Every folder has the scene fil
       <b>Kiyomizu-dera</b>, Kyoto · stage 13 m above the slope<br>
       <sub><a href="https://bishrulhaq.com/demos/kiyomizu-dera-3d.html">Live page</a> · <a href="examples/kiyomizu-dera">Folder</a></sub>
     </td>
-    <td width="50%"></td>
+    <td align="center" width="50%">
+      <a href="examples/tokyo-tower"><img src="examples/tokyo-tower/media/hero.jpg" alt="Tokyo Tower in its district: orange and white lattice tower, the towers of Minato behind"></a><br>
+      <b>Tokyo Tower</b>, Tokyo · 333 m, four published figures checked<br>
+      <sub><a href="examples/tokyo-tower">Folder</a></sub>
+    </td>
   </tr>
 </table>
 </div>

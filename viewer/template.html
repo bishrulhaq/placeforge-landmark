@@ -842,6 +842,7 @@ const reflU = { tex: { value: reflRT.texture }, mat: { value: new THREE.Matrix4(
 const reflCam = new THREE.PerspectiveCamera(), waterMeshes = [], waterAll = [];      // waterAll: every mesh with a water material (pools too), the surfaces that show the reflection
 const _tm = new THREE.Matrix4(), _p = new THREE.Vector3(), _t = new THREE.Vector3(), _u = new THREE.Vector3(), _q = new THREE.Quaternion();
 let reflFrame = 0;
+const _reflClip = [new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)], _noClip = [];
 function renderReflection() {
   const wy = WATER_Y, camY = camera.position.y;
   if (camY < wy + 0.5 || camY > 2200 || location.hash.includes('refl=0')) { reflU.on.value = 0; return; }
@@ -866,7 +867,10 @@ function renderReflection() {
   const part = Q.reflEvery === 1 && (reflRect[0] > 0 || reflRect[1] > 0 || reflRect[2] < 1 || reflRect[3] < 1);
   if (part) { const rx = Math.floor(reflRect[0] * w), ry = Math.floor(reflRect[1] * h), rw = Math.max(1, Math.ceil(reflRect[2] * w) - rx), rh = Math.max(1, Math.ceil(reflRect[3] * h) - ry);
     reflCam.setViewOffset(w, h, rx, h - ry - rh, rw, rh); reflRT.viewport.set(rx, ry, rw, rh); reflRT.scissor.set(rx, ry, rw, rh); reflRT.scissorTest = true; }
+  // only what stands above the water is mirrored: without the cut, a seabed far below the surface (a strait, a harbour) shows in the reflection as walls
+  _reflClip[0].constant = -wy; renderer.clippingPlanes = _reflClip;
   skyU.uStars.value = 0; renderer.setRenderTarget(reflRT); renderer.clear(); renderer.render(scene, reflCam); skyU.uStars.value = 1;
+  renderer.clippingPlanes = _noClip;
   if (part) { reflCam.clearViewOffset(); reflRT.viewport.set(0, 0, w, h); reflRT.scissor.set(0, 0, w, h); reflRT.scissorTest = false; }
   renderer.setRenderTarget(tgt); renderer.shadowMap.needsUpdate = su; sun.shadow.intensity = si;
   for (const o of waterMeshes) o.visible = true; REFL_HIDE.forEach((o, i) => { o.visible = rv[i]; });
@@ -948,9 +952,16 @@ function material(info) {
           { vec3 V = normalize(cameraPosition - vW); float cv = clamp(dot(pfWn, V), 0.0, 1.0);
             float F = 0.02 + 0.98 * pow(1.0 - cv, 5.0);
             vec4 rc = uReflM * vec4(vW, 1.0); float dd = distance(vW, cameraPosition); vec2 ruv = rc.xy / rc.w + pfWn.xz * 0.025 / (1.0 + dd / 50.0);
-            vec2 bl = vec2(0.0035, 0.0035 * 1.5) * (0.5 + 1.5 * (1.0 - cv)); vec3 rf = texture2D(uRefl, clamp(ruv, 0.001, 0.999)).rgb * 0.36;     // soft: five taps, wider at grazing angles
+            vec2 bl = vec2(0.0035, 0.0035 * 1.5) * (0.5 + 1.5 * (1.0 - cv));
+            // open water is never a mirror: far from the eye the chop draws every reflection out into a long vertical smear, so a bridge or a skyline shows as a soft band, not as a copy of itself
+            if (uKind < 1.5) { float sm = smoothstep(40.0, 350.0, dd); bl.y *= 1.0 + 7.0 * sm; bl.x *= 1.0 + 3.0 * sm; }
+            vec3 rf = texture2D(uRefl, clamp(ruv, 0.001, 0.999)).rgb * 0.36;     // soft: five taps, wider at grazing angles
             rf += texture2D(uRefl, clamp(ruv + vec2(bl.x, 0.0), 0.001, 0.999)).rgb * 0.16 + texture2D(uRefl, clamp(ruv - vec2(bl.x, 0.0), 0.001, 0.999)).rgb * 0.16
-                + texture2D(uRefl, clamp(ruv + vec2(0.0, bl.y), 0.001, 0.999)).rgb * 0.16 + texture2D(uRefl, clamp(ruv - vec2(0.0, bl.y), 0.001, 0.999)).rgb * 0.16;
+                + texture2D(uRefl, clamp(ruv + vec2(0.0, bl.y), 0.001, 0.999)).rgb * 0.09 + texture2D(uRefl, clamp(ruv - vec2(0.0, bl.y), 0.001, 0.999)).rgb * 0.09
+                + texture2D(uRefl, clamp(ruv + vec2(0.0, bl.y * 0.5), 0.001, 0.999)).rgb * 0.07 + texture2D(uRefl, clamp(ruv - vec2(0.0, bl.y * 0.5), 0.001, 0.999)).rgb * 0.07;
+            if (uKind < 1.5) { float fr = smoothstep(60.0, 500.0, dd); if (fr > 0.01) { vec3 wide = rf;       // far out, each point of the sea mirrors a tall slice of the scene above it
+                for (int k = 1; k <= 4; k++) { float o = 0.05 * float(k), sx = 0.012 * float(k); wide += texture2D(uRefl, clamp(ruv + vec2(sx, o), 0.001, 0.999)).rgb + texture2D(uRefl, clamp(ruv - vec2(sx, o), 0.001, 0.999)).rgb; }
+                rf = mix(rf, wide / 9.0, fr * 0.97); } }
             vec3 sky = mix(vec3(0.20, 0.30, 0.42) * (1.0 - uNight) + 0.01, rf, uReflOn);
             outgoingLight += sky * F * 0.8; }
           #include <opaque_fragment>`);
@@ -2022,7 +2033,8 @@ renderer.setAnimationLoop(() => {
   if (follow) chase();
   controls.update();
   if (avoidTick) avoidTick();      // last, after the camera has moved this frame: moves clouds, balloons and flocks clear of the landmark and tall towers in the picture
-  if (camera.position.y < 1.5) camera.position.y = 1.5;
+  { const fl = Math.max(GZ(camera.position.x, -camera.position.z), WATER_Y) + 1.5;      // never under the ground, and never under the water: a seabed lies far below its surface
+    if (camera.position.y < fl) camera.position.y = fl; }
   // fit the shadow map to what is on screen: a close camera gets crisp shadows, a far one covers the district
   { const dd = camera.position.distanceTo(controls.target), r = Math.min(SR, Math.max(160, dd * 0.8 + 120)), q = Math.round(r / 20) * 20;
     if (q !== SC.right) { SC.left = SC.bottom = -q; SC.right = SC.top = q; SC.updateProjectionMatrix(); } }

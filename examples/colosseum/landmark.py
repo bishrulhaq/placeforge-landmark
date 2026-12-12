@@ -965,4 +965,8 @@ def build(mp):
     em = bmesh.new()
     west_plaza(em)
     pf.mesh_obj("colosseum_west_plaza", em, [M[DIRT]], smooth=False)
-    return {"height": H}
+    # the plan of the outer wall alone (published 188 x 156 m is the wall, not the plaza, gates or steps round it)
+    import pf_checks
+    ring = [(v.co.x, v.co.y) for v in o2.data.vertices if 2.0 <= v.co.z <= 40.0]
+    long_, short = pf_checks._sides(ring) if len(ring) > 3 else (0.0, 0.0)
+    return {"height": H, "measures": {"wall_long": long_, "wall_short": short}}

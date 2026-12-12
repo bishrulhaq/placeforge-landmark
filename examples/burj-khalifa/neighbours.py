@@ -636,7 +636,7 @@ def souk():
     L = FL.L
     A = lambda v: v * L / 87.6                          # metres along the lake front as measured on cc_175
     # ---- the lake front: arcades, flank bays, portal
-    podium(bm, FL, 0.0, A(34.0), DL, rnd, nb=9, pergola=(0.0, A(34.0)), ends=(True, True))
+    podium(bm, FL, 0.0, A(34.0), DL, rnd, nb=9, pergola=(A(12.0) + 0.5, A(34.0)), ends=(True, True))   # the pergola starts beside the loggia tower, not through it
     podium(bm, FL, A(51.6), L, DL, rnd, nb=9, pergola=(0.0, L - A(51.6)), ends=(True, False))
     for f0, f1, left in ((A(34.0), A(36.9), True), (A(48.0), A(51.6), False)):
         Ff, w = FL.sub(f0, f1, -2.5), f1 - f0
@@ -685,7 +685,8 @@ def souk():
     raised_bay(bm, FLm, A(62.1), A(66.8), ZB, "mash", rnd, zsplit=ZB)
     stretch(bm, FLm, A(66.8), A(77.6), ZD, ZP, big, rnd, pitch=3.6)
     raised_bay(bm, FLm, A(77.6), aR, ZD, "logs", rnd, ztop=ZP + 0.5)
-    string(bm, FLm, aL, aR, ZP, 0.16, 0.10)
+    string(bm, FLm, aL, A(36.9) - 0.02, ZP, 0.16, 0.10)                        # the parapet band stops at the portal's side wall: it ran through the portal block
+    string(bm, FLm, A(48.0) + 0.02, aR, ZP, 0.16, 0.10)
     for b0, b1, left in ((A(18.1), A(34.0), True), (A(51.6), A(66.8), False)):     # the first floor standing forward, under its carved band
         Fb, bw = FL.sub(b0, b1, -5.5), b1 - b0
         stretch(bm, Fb, 0.0, bw, ZD, ZB, [("win", 6.9, 1.5, 2.3, 0.0)], rnd, pitch=3.9)
@@ -709,7 +710,8 @@ def souk():
     tower(bm, Fe2, 7.6, 15.4, -0.06, 0.8, 0.0, ZR - 0.03, rnd, capped=False)    # the tiled tower of cc_187 (position estimated): a shallow front below the roof, so it only touches the wall
     tower(bm, Fe2, 7.6, 15.4, -6.0, 0.8, ZR + 0.03, 24.3, rnd, hip=True)         # and its full depth above the roof, where nothing else stands
     generic_face(bm, Fe2, 15.4, Fe2.L, 0.0, rnd, phase=4)
-    generic_face(bm, Fn, 0.0, Fn.a_of(Mn[0]), 0.0, rnd, phase=2)
+    fq(bm, Fn, 0.0, 9.6, 0.0, ZP)                                              # plain wall behind the round bay: no raised bay or string course may run through it
+    generic_face(bm, Fn, 9.6, Fn.a_of(Mn[0]), 0.0, rnd, phase=2)
     # the round two-storey bay by the bridge, a terrace on it (cc_173, cc_187; position estimated)
     rc, rr = 5.0, 4.2
     ring = [Fn.at(rc + rr * math.cos(math.pi * (1 - i / 6.0)), rr * math.sin(math.pi * (1 - i / 6.0))) for i in range(7)]
@@ -1526,6 +1528,9 @@ def mall_front(mp):
                 fq(bm, F, 0.0, F.L, 0.0, ZM)
             else:
                 stretch(bm, F, 0.0, F.L, 0.0, ZM, [("shop", 0.0, 4.2, 4.5, 0.0), ("win", 6.9, 3.6, 3.3, 0.0), ("win", 12.4, 3.6, 3.4, 0.0)], rnd, pitch=6.0)
+            if any(inpoly(q[0], q[1], raw) or line_dist(q[0], q[1], raw, closed=True) < 1.2
+                   for q in (e1[j], e1[j + 1], ((e1[j][0] + e1[j + 1][0]) / 2, (e1[j][1] + e1[j + 1][1]) / 2))):
+                continue                                            # a reentrant corner: the 8.6 m deck would run into the mall's own wall (or the rotunda)
             for z, edge, deck in ((Z1, e1, True), (Z2, e2, True), (ZM, cr, False)):
                 Fe = Fr(edge[j], edge[j + 1])
                 din0, din1 = Fe.d_of(wall[j]), Fe.d_of(wall[j + 1])
@@ -1555,18 +1560,31 @@ def mall_front(mp):
     ks = int(round((RA1 - RA0) / st))
     ZRT = 31.6
     blk = next((q_ for q_ in ([(float(x), float(y)) for x, y in b_["p"]] for b_ in osm()["buildings"] if b_.get("h") == 50.0 and b_.get("lv") == 13.0 and not b_.get("name")) if 90 < min(v[0] for v in q_) < 100), None)   # the mapped 50 m glass wing beside the rotunda
+    def wall_r(t0, t1):
+        """How far out the mapped wall reaches (from the circle's centre) over this angle: it runs up to 0.6 m beyond the fitted circle, and the glass and the balconies must stand outside it."""
+        best = rr
+        for tt in (t0, (2 * t0 + t1) / 3, (t0 + t1) / 2, (t0 + 2 * t1) / 3, t1):
+            r_ = rr - 3.0
+            while r_ < rr + 3.0:
+                if inpoly(*P(rcx, rcy, r_, tt), raw):
+                    best = max(best, r_)
+                r_ += 0.05
+        return min(best, rr + 1.0)
+
+    RG0 = max(wall_r(RA0 + q * st, RA0 + (q + 1) * st) for q in range(ks)) + 0.15      # one radius for the glass and the balconies on the lake side: no steps where the wall's reach changes
     for k in range(90):                                              # the glazed drum: the lake side from the ground, the rest above the mall's roof
         t0, t1 = RA0 + k * st, RA0 + (k + 1) * st
         mx_, my_ = P(rcx, rcy, rr, (t0 + t1) / 2)
         if blk and (inpoly(mx_, my_, blk) or line_dist(mx_, my_, blk, True) < 2.5):          # the drum stops where that wing stands
             continue
-        F = Fr(P(rcx, rcy, rr + 0.15, t0), P(rcx, rcy, rr + 0.15, t1))
+        rg = RG0 if k < ks else wall_r(t0, t1) + 0.15
+        F = Fr(P(rcx, rcy, rg, t0), P(rcx, rcy, rg, t1))
         fq(bm, F, 0.0, F.L, 0.0 if k < ks else ZM - 0.2, ZRT, 0.0, FG)
         Fc = Fr(P(rcx, rcy, rr - 6.0, t0), P(rcx, rcy, rr - 6.0, t1))                       # the copper drum on the roof
         fq(bm, Fc, 0.0, Fc.L, ZRT, ZRT + 6.2, 0.0, CU)
         if k % 3 == 0:
             fq(bm, Fc, Fc.L * 0.3, Fc.L * 0.7, ZRT + 1.0, ZRT + 5.2, 0.05, G)
-        bm.faces.new([bm.verts.new((*P(rcx, rcy, rr + 0.15, t0), ZRT)), bm.verts.new((*P(rcx, rcy, rr + 0.15, t1), ZRT)), bm.verts.new((*P(rcx, rcy, rr - 6.0, t1), ZRT)), bm.verts.new((*P(rcx, rcy, rr - 6.0, t0), ZRT))]).material_index = R   # the roof of the glass drum is a ring: the copper drum stands on its inner edge
+        bm.faces.new([bm.verts.new((*P(rcx, rcy, rg, t0), ZRT)), bm.verts.new((*P(rcx, rcy, rg, t1), ZRT)), bm.verts.new((*P(rcx, rcy, rr - 6.0, t1), ZRT)), bm.verts.new((*P(rcx, rcy, rr - 6.0, t0), ZRT))]).material_index = R   # the roof of the glass drum is a ring: the copper drum stands on its inner edge
         bm.faces.new([bm.verts.new((rcx, rcy, ZRT + 6.2)), bm.verts.new((*P(rcx, rcy, rr - 6.0, t0), ZRT + 6.2)), bm.verts.new((*P(rcx, rcy, rr - 6.0, t1), ZRT + 6.2))]).material_index = R
     for k in range(ks):
         t0, t1 = RA0 + k * st, RA0 + (k + 1) * st
@@ -1578,7 +1596,7 @@ def mall_front(mp):
         for lv, z in enumerate((5.6, 10.8, 16.0, 21.2, 26.4, ZRT)):
             out = 3.4 if z < ZRT else 4.6
             Fo = Fr(P(rcx, rcy, rr + out, t0), P(rcx, rcy, rr + out, t1))
-            fbox(bm, Fo, 0.0, Fo.L, z - 0.5, z, -out + 0.17, 0.0, WH)
+            fbox(bm, Fo, 0.0, Fo.L, z - 0.5, z, -out + (RG0 + 0.03 - rr), 0.0, WH)
             if z < ZRT:
                 fq(bm, Fo, 0.0, Fo.L, z, z + 1.12, -0.10, RG)
                 fbox(bm, Fo, 0.0, Fo.L, z + 1.12, z + 1.17, -0.14, -0.06, MT, back=True)
@@ -2004,7 +2022,7 @@ def mall_roof(mp):
             return False
         if any(math.hypot(x - bx, y - by) < max(w_, d_) / 2 + rad * 0.5 + 3 for bx, by, w_, d_, h_ in blocks):
             return False
-        return not any(math.hypot(x - yx, y - yy) < rad + yr for yx, yy, yr in yards)
+        return not any(math.hypot(x - yx, y - yy) < rad + yr_ + 1.0 for yx, yy, yr_ in yards)      # each yard's own radius (this used the last yard's, so loose units could land in a yard)
 
     cu, su = math.cos(TH), math.sin(TH)
     for _ in range(3000):
@@ -2053,6 +2071,7 @@ def mall_roof(mp):
         x, y = rnd.uniform(45, 845), rnd.uniform(-320, 275)
         if not clear_of(x, y, 4.0):
             continue
+        yards.append((x, y, 2.6))                                                    # loose units keep apart from each other too
         pf.cube(bm, (x, y, ZR + 0.75), (rnd.choice((2.2, 3.0)), rnd.choice((1.6, 2.2)), 1.4), rotz=TH, mat=RP)     # lift-motor rooms and exhaust units, few
         cnt += 1
     # --- the car park deck (multi-storey, top deck open, bays marked)

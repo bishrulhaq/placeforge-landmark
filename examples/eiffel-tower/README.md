@@ -70,17 +70,16 @@ To use it: `pf init <P> --name "Eiffel Tower" --lat 48.85826 --lon 2.2945 --radi
 
 `pf verify` builds the scene, measures the tower and sets it beside the figures in `place.json` `facts`:
 
-| What | Published | Model | Off by | Result |
-|---|---|---|---|---|
-| [Height to the antenna tip](https://www.toureiffel.paris/en/news/history-and-culture/300-330-meters-story-towers-height) | 330.0 m | 330.0 m | 0.0 m | ok |
-| [Base, outer spacing of the pillars](https://fr.wikipedia.org/wiki/Tour_Eiffel) | 124.9 m | 131.9 m | +7.0 m (+5.6%) | off |
-| [First floor, outer side](https://fr.wikipedia.org/wiki/Tour_Eiffel) | 70.7 m | 70.7 m | 0.0 m | ok |
-| [Second floor, outer side](https://fr.wikipedia.org/wiki/Tour_Eiffel) | 41.0 m | 41.0 m | 0.0 m | ok |
-| [Third floor, outer side](https://fr.wikipedia.org/wiki/Tour_Eiffel) | 18.6 m | 19.6 m | +0.9 m (+5.0%) | off |
+| What | Published | Model | Result |
+|---|---|---|---|
+| [Height to the antenna tip](https://www.toureiffel.paris/en/news/history-and-culture/300-330-meters-story-towers-height) | 330.0 m | 330.0 m | ok |
+| [Base, outer spacing of the pillars](https://fr.wikipedia.org/wiki/Tour_Eiffel) | 124.9 m | 124.9 m | ok |
+| [First floor, outer side](https://fr.wikipedia.org/wiki/Tour_Eiffel) | 70.7 m | 70.7 m | ok |
+| [Second floor, outer side](https://fr.wikipedia.org/wiki/Tour_Eiffel) | 41.0 m | 41.0 m | ok |
+| [Third floor, outer side](https://fr.wikipedia.org/wiki/Tour_Eiffel) | 18.65 m | 18.7 m | ok |
 
-The two misses are open. The base is measured on everything the model has in the lowest 4 m, masonry feet
-included, and the third floor on its balcony rail; both rows are warnings (`"hard": false`) until the model or the
-measured slice is corrected.
+The first run of this check found the base 7 m too wide (131.9 m): the masonry piers were centred on the outer
+chord line and stood 3.5 m outside it on each side. The chords now step in by that much at the ground.
 
 ## Still approximate
 

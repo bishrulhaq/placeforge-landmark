@@ -480,6 +480,9 @@ class Blocks:
             xs, ys = [q[0] for q in P], [q[1] for q in P]
             if not self.rider:              # a building, or a part of one in the air: its riders follow it
                 self.dz_box = (min(xs), min(ys), max(xs), max(ys))
+        elif not self.rider:                # a part in the air that stays on the building under it: its own riders (a parapet
+            xs, ys = [q[0] for q in P], [q[1] for q in P]      # round an overhanging storey) stay with it too
+            self.dz_box = (min(bb[0], min(xs)), min(bb[1], min(ys)), max(bb[2], max(xs)), max(bb[3], max(ys)))
         return self.dz
 
     def _note(self, P, z0, h, flat):
@@ -995,7 +998,7 @@ def osm_buildings(mp, B, rng):
                 b = dict(b, roofcol=None, _roof=tuple(nb["roof"]))
         ox, oy, w, d, rot = obb(p)
         shape = b.get("roof")
-        mapped_pitch = shape in ("gabled", "hipped", "pyramidal", "half-hipped", "gambrel", "mansard", "saltbox")
+        mapped_pitch = shape in ("gabled", "hipped", "pyramidal", "half-hipped", "gambrel", "mansard", "saltbox", "hipped-and-gabled")
         # a roof the map states is pitched is drawn pitched on a rougher outline too; a guessed one only on a clean rectangle
         boxy = ar / max(w * d, 1e-6) > (0.72 if mapped_pitch else 0.84) and len(p) <= (12 if mapped_pitch else 8)
         want_pitch = mapped_pitch or \

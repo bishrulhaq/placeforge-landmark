@@ -8,6 +8,24 @@
   "height_m": 829.8,
   "clear_radius_m": 0
  },
+ "facts": [
+  {
+   "what": "Height to the tip",
+   "value": 829.8,
+   "measure": "height",
+   "tol": 0.005,
+   "note": "Burj Khalifa fact sheet and CTBUH, as quoted in landmark.py"
+  },
+  {
+   "what": "Pinnacle pipe width at 828 m",
+   "value": 1.2,
+   "measure": "width_at",
+   "z": 828,
+   "band": 0.4,
+   "tol_m": 0.3,
+   "note": "Baker et al., as quoted in landmark.py"
+  }
+ ],
  "refs": {
   "target": "refs/cc_67_openverse.jpg",
   "since": 2018

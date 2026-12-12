@@ -151,3 +151,16 @@ improves from one use to the next.
 
 - The temple pin was about 78 m from the main hall. Check the mapped hall and stage footprints before centring the project. Elevation tiles smooth the cliff, so preserve the original grid and document local corrections.
 - End crossbeams at their posts and split the pagoda finial shaft at each ring. Test a portrait from the actual camera position, since the uphill view can put the camera inside the forest.
+
+## Golden Gate, second look (2026-12-13)
+
+- Ships "in the air" were a camera under the sea: the page let the camera go below the water wherever the seabed
+  lay below it. The camera's floor is now the higher of the ground and the water. When a mover looks wrong, check
+  where the camera is before touching the mover.
+- The mirror pass drew the seabed too. It is now cut at the water line, and far reflections on open water are
+  smeared, as chop does.
+- A band of stripes on the sea beside the bridge was the bridge's own shadow (deck truss and suspenders). Switch
+  reflection and foam off (`#refl=0`, `#foam=0`) to tell a shadow from a reflection before fixing either.
+- Reading widths off a photo needs the view angle to the faces. Tokyo Tower came out 15 % slim from assuming a
+  corner-on view; the test that caught it: the widths must fall on one smooth curve down to the published base.
+

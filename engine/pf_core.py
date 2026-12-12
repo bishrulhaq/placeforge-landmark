@@ -191,6 +191,7 @@ def terrain_load():
             T[k] = dict(x0=g["x0"], y0=g["y0"], step=g["step"], nx=g["nx"], ny=g["ny"], z=z, dry=z.copy())
     T["scale"] = float(cfg("terrain.scale", 1.0))
     T["source"], T["attribution"] = d.get("source"), d.get("attribution")
+    T["pin_m"] = d.get("pin_m")                  # the pin's ground above mean sea level, when the source knows it
     TERRAIN = T
     log("terrain: %s, %s" % (d.get("source"), ", ".join("%s %dx%d at %.0f m" % (k, T[k]["nx"], T[k]["ny"], T[k]["step"]) for k in ("fine", "coarse") if k in T)))
 
@@ -211,6 +212,17 @@ def terrain_dry(in_water):
             y = g["y0"] + j * st
             for i in range(nx):
                 wet[j, i] = in_water(g["x0"] + i * st, y)
+        # A sea has one level. Terrain sources that carry the seabed (depths below zero) would drape the water down
+        # it: steps and walls in the surface, a ship's hull under a "wave". Water below mean sea level is the sea.
+        if TERRAIN.get("pin_m") is not None and cfg("terrain.sea_level", True):
+            sea = -float(TERRAIN["pin_m"]) * (1.0 / (TERRAIN.get("scale") or 1.0))
+            near = wet.copy()               # and the seabed cells along its edge, or the surface dips where the grids meet
+            for _ in range(2):
+                near = near | np.roll(near, 1, 0) | np.roll(near, -1, 0) | np.roll(near, 1, 1) | np.roll(near, -1, 1)
+            low = near & (g["z"] < sea)
+            if low.any():
+                g["z"][low] = sea
+                log("terrain: %s grid, %d water cells below sea level lifted to it (%.1f m)" % (k, int(low.sum()), sea))
         dry = g["z"].copy()
         known = ~wet
         if wet.any() and known.any():

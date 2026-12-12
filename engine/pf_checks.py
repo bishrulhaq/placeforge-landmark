@@ -238,7 +238,7 @@ def facts(H):
         fh.write("| What | Published | Model | Off by | Allowed | Result |\n|---|---|---|---|---|---|\n")
         for r in out:
             off = "-" if r.get("error") is None else ("%+.1f %s" % (r["error"], r["unit"]) + (" (%+.1f%%)" % r["error_pct"] if r.get("error_pct") is not None else "")).replace(" )", ")")
-            what = "[%s](%s)" % (r["what"], r["source"]) if r.get("source") else r["what"]
+            what = "[%s](%s)" % (r["what"], r["source"]) if str(r.get("source") or "").startswith("http") else r["what"]      # a source in words is no link
             fh.write("| %s | %s | %s | %s | %s | %s |\n" % (what, fmt(r["published"], r["unit"]), fmt(r["model"], r["unit"]), off,
                                                           fmt(r["tolerance"], r["unit"]), r["status"]))
     pf.log("check facts: %d row(s), %d off, %d not measured -> renders/ACCURACY.md" % (
@@ -262,6 +262,51 @@ def life(mp, L):
         pf.check(len(L.walkers) > 0, "people models are there but nobody was placed: is the ground covered by water or the keep-out?")
 
 
+def movers(mp, L):
+    """Everything that moves stays where such a thing can be, at several moments of its run: boats on water and at
+    its surface, vehicles and people on the ground and out of the water (a bridge carries them over it), trains on
+    their track, the helicopter above the ground. A boat on a quay or a car in a river is a fail."""
+    if L is None:
+        return
+    import pf_city as city
+    gz = pf.gz if pf.TERRAIN else (lambda x, y, field="dry": 0.0)
+    span = [q for r in mp.roads if r.get("bridge") for q in r["p"]] + [q for t in getattr(mp, "rails", []) or [] for q in (t.get("p") if isinstance(t, dict) else t) or []]
+    bridged = lambda x, y: any(abs(q[0] - x) < 60 and abs(q[1] - y) < 60 for q in span)
+    boat = {i for i, r in enumerate(getattr(L, "roles", [])) if r == "boat"}
+    n = {"boat": 0, "car": 0, "person": 0}
+    bad = {"boat ashore": [], "boat off the water's surface": [], "vehicle in the water": [], "vehicle off the ground": [], "person in the water": []}
+    for t in (0.0, 7.3, 19.1, 43.7):
+        L.update(0, t)
+        for c in L.cars:
+            x, y, _ = L.car_xy(c, t)
+            z = c[0].location.z
+            if c[1] in boat:
+                n["boat"] += 1
+                if not mp.in_water(x, y):
+                    bad["boat ashore"].append((x, y))
+                elif abs(z - c[6] - gz(x, y, "z")) > 0.05 or gz(x, y, "z") < gz(x, y, "bed") - 0.01:
+                    bad["boat off the water's surface"].append((x, y))
+            else:
+                n["car"] += 1
+                if mp.in_water(x, y) and not bridged(x, y):
+                    bad["vehicle in the water"].append((x, y))
+                elif abs(z - c[6] - gz(x, y)) > 0.05:
+                    bad["vehicle off the ground"].append((x, y))
+        for o, mi, pi, s0, v, off, ph in L.walkers:
+            n["person"] += 1
+            x, y = o.location.x, o.location.y
+            if mp.in_water(x, y) and not bridged(x, y):
+                bad["person in the water"].append((x, y))
+    L.update(0, 0.0)
+    pf.log("check movers: %d boat, %d vehicle and %d person positions over 4 moments; %s" % (
+        n["boat"], n["car"], n["person"], ", ".join("%d %s" % (len(v), k) for k, v in bad.items() if v) or "all where they belong"))
+    for k, v in bad.items():
+        tot = n["boat"] if k.startswith("boat") else n["person"] if k.startswith("person") else n["car"]
+        if v:
+            pf.check(len(v) <= 0.01 * tot, "movers: %d of %d positions: %s, e.g. at (%.0f, %.0f). Move the lane (life.boat_lanes) or fix the map's water" % (
+                len(v), tot, k, v[0][0], v[0][1]), hard=len(v) > 0.01 * tot)
+
+
 def far(mp):
     if mp.has_far and mp.far_buildings == [] and mp.FR > mp.R * 1.5:
         pf.check(False, "the far ring has no mapped buildings: run pf map --reuse when Overpass answers", hard=False)
@@ -270,7 +315,7 @@ def far(mp):
 def run(mp, L, H):
     skip = set(cfg("checks.skip", []) or [])
     for name, fn in (("named", lambda: named(mp)), ("water", lambda: water(mp)), ("landmark", lambda: landmark(H)), ("facts", lambda: facts(H)),
-                     ("life", lambda: life(mp, L)), ("far", lambda: far(mp))):
+                     ("life", lambda: life(mp, L)), ("movers", lambda: movers(mp, L)), ("far", lambda: far(mp))):
         if name in skip:
             continue
         try:

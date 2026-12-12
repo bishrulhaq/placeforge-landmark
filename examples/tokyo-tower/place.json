@@ -1,0 +1,133 @@
+{
+ "name": "Tokyo Tower",
+ "lat": 35.65858,
+ "lon": 139.74543,
+ "radius_m": 1000.0,
+ "far_radius_m": "auto",
+ "landmark": {
+  "height_m": 333.0,
+  "clear_radius_m": 0
+ },
+ "refs": {
+  "target": "refs/cc_01_wikidata.jpg",
+  "since": 2023
+ },
+ "camera": {
+  "ref_w": 1920,
+  "ref_h": 2560,
+  "focal_px": 9333.0,
+  "horizon_row": 742.0,
+  "height_m": 231.8,
+  "distance_m": 1479.9,
+  "bearing_deg": 98.0,
+  "offset_right_m": 12.4,
+  "hfov_deg": 11.7
+ },
+ "views": {},
+ "time": {
+  "tod": "day"
+ },
+ "look": {},
+ "region": {},
+ "facts": [
+  {
+   "what": "Height to the tip",
+   "value": 333.0,
+   "measure": "height",
+   "source": "https://ja.wikipedia.org/wiki/東京タワー"
+  },
+  {
+   "what": "Top of the steel tower body",
+   "value": 252.65,
+   "measure": "top_of",
+   "match": "tt_steel",
+   "source": "https://ja.wikipedia.org/wiki/東京タワー",
+   "tol_m": 0.5
+  },
+  {
+   "what": "Leg spacing, centre to centre",
+   "value": 88.0,
+   "measure": "leg_spacing",
+   "source": "https://ja.wikipedia.org/wiki/東京タワー"
+  },
+  {
+   "what": "Digital antenna drum, across",
+   "value": 13.0,
+   "measure": "width_at",
+   "z": 246.6,
+   "band": 0.3,
+   "source": "https://ja.wikipedia.org/wiki/東京タワー",
+   "tol_m": 0.6
+  }
+ ],
+ "web": {
+  "credit": "Elevation: GSI Japan (elevation tiles)"
+ },
+ "neighbours": [
+  {
+   "match": "Daiden",
+   "height_m": 23,
+   "walls": [
+    0.72,
+    0.66,
+    0.55
+   ],
+   "roof": [
+    0.16,
+    0.16,
+    0.17
+   ]
+  },
+  {
+   "match": "Sangedatsumon",
+   "walls": [
+    0.42,
+    0.07,
+    0.04
+   ],
+   "roof": [
+    0.16,
+    0.16,
+    0.17
+   ]
+  },
+  {
+   "match": "Ankokuden",
+   "walls": [
+    0.72,
+    0.66,
+    0.55
+   ],
+   "roof": [
+    0.16,
+    0.16,
+    0.17
+   ]
+  },
+  {
+   "match": "Mori JP Tower",
+   "glass": 1,
+   "walls": [
+    0.5,
+    0.58,
+    0.64
+   ]
+  },
+  {
+   "match": "Prince Park Tower",
+   "walls": [
+    0.6,
+    0.53,
+    0.44
+   ]
+  },
+  {
+   "match": "Tokyo Prince Hotel",
+   "walls": [
+    0.8,
+    0.8,
+    0.77
+   ]
+  }
+ ]
+}

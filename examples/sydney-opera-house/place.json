@@ -19,6 +19,15 @@
    ]
   ]
  },
+ "facts": [
+  {
+   "what": "Highest roof point above sea level",
+   "value": 67,
+   "measure": "height_above_sea",
+   "tol": 0.01,
+   "source": "https://en.wikipedia.org/wiki/Sydney_Opera_House"
+  }
+ ],
  "refs": {
   "target": "refs/cc_38_commons.jpg",
   "since": 1973

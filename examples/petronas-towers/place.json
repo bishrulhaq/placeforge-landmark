@@ -13,6 +13,22 @@
       "Tower 2"
     ]
   },
+  "facts": [
+    {
+      "what": "Height to the pinnacle tip",
+      "value": 451.9,
+      "measure": "height",
+      "tol": 0.005,
+      "source": "https://en.wikipedia.org/wiki/Petronas_Towers"
+    },
+    {
+      "what": "Top occupied floor roof (Tower shafts)",
+      "value": 378.6,
+      "measure": "top_of",
+      "match": "pt_tower",
+      "source": "https://de.wikipedia.org/wiki/Petronas_Towers"
+    }
+  ],
   "refs": {
     "target": "refs/cc_52_commons.jpg",
     "since": 1999

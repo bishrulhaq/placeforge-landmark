@@ -53,6 +53,29 @@
       ]
     ]
   },
+  "facts": [
+    {
+      "what": "Height of the outer wall",
+      "value": 48.5,
+      "measure": "height",
+      "tol": 0.01,
+      "source": "https://the-colosseum.net/docs/Colosseo(Platner%20&%20Ashby,%201929).pdf"
+    },
+    {
+      "what": "Plan, main axis (intact ellipse; the model is today's ruin, whose south and west side is the second ring, 8.5 m in)",
+      "value": 188,
+      "measure": "wall_long",
+      "hard": false,
+      "source": "https://the-colosseum.net/docs/Colosseo(Platner%20&%20Ashby,%201929).pdf"
+    },
+    {
+      "what": "Plan, minor axis (same)",
+      "value": 156,
+      "measure": "wall_short",
+      "hard": false,
+      "source": "https://the-colosseum.net/docs/Colosseo(Platner%20&%20Ashby,%201929).pdf"
+    }
+  ],
   "refs": {
     "target": "refs/cc_12_wikidata.jpg",
     "since": 2000

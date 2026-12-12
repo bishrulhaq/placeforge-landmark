@@ -1,0 +1,68 @@
+# Reference photo credits
+
+Licensed photos (may be shown with this credit):
+
+- `cc_01_wikidata.jpg`: "Tokyo Tower 2023.jpg" by Akonnchiroll, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Tokyo_Tower_2023.jpg
+- `cc_02_commons.jpg`: "Tokyo Tower, Minato City.jpg" by David Kernan, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Tokyo_Tower,_Minato_City.jpg
+- `cc_03_commons.jpg`: "Tokyo Tower on Valentine day seen from Shibuya Stream.jpg" by Syced, CC0. https://commons.wikimedia.org/wiki/File:Tokyo_Tower_on_Valentine_day_seen_from_Shibuya_Stream.jpg
+- `cc_04_commons.jpg`: "東京タワー - panoramio (13).jpg" by kanesue, CC BY 3.0. https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC_-_panoramio_(13).jpg
+- `cc_05_openverse.jpg`: "Tokyo Tower" by kevin dooley, CC BY 2.0. https://www.flickr.com/photos/12836528@N00/6856294547
+- `cc_06_commons.jpg`: "Red Tokyo Tower.jpg" by Syced, CC0. https://commons.wikimedia.org/wiki/File:Red_Tokyo_Tower.jpg
+- `cc_07_commons.jpg`: "View from foot of Tokyo Tower 2025-09-10.jpg" by DimensionalFusion, CC BY 4.0. https://commons.wikimedia.org/wiki/File:View_from_foot_of_Tokyo_Tower_2025-09-10.jpg
+- `cc_08_commons.jpg`: "東京タワー - panoramio (14).jpg" by kanesue, CC BY 3.0. https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC_-_panoramio_(14).jpg
+- `cc_09_openverse.jpg`: "Mt. Fuji sunset from Tokyo Tower" by kevin dooley, CC BY 2.0. https://www.flickr.com/photos/12836528@N00/6902627577
+- `cc_10_commons.jpg`: "Tokyo Tower, Tokyo, 20240821 1724 5273.jpg" by Jakub Hałun, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Tokyo_Tower,_Tokyo,_20240821_1724_5273.jpg
+- `cc_11_commons.jpg`: "Tokyo Tower Christmas illumination.jpg" by Syced, CC0. https://commons.wikimedia.org/wiki/File:Tokyo_Tower_Christmas_illumination.jpg
+- `cc_12_commons.jpg`: "東京タワー - panoramio (15).jpg" by kanesue, CC BY 3.0. https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC_-_panoramio_(15).jpg
+- `cc_13_openverse.jpg`: "tokyo tower" by oisa, CC BY 2.0. https://www.flickr.com/photos/9004977@N04/3201369678
+- `cc_14_commons.jpg`: "Tokyo tower 3.jpg" by Philoculist, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Tokyo_tower_3.jpg
+- `cc_15_commons.jpg`: "Tokyo Tower lightup for Halloween 2024.jpg" by Syced, CC0. https://commons.wikimedia.org/wiki/File:Tokyo_Tower_lightup_for_Halloween_2024.jpg
+- `cc_16_commons.jpg`: "東京タワー - panoramio (16).jpg" by kanesue, CC BY 3.0. https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC_-_panoramio_(16).jpg
+- `cc_17_openverse.jpg`: "Tokyo Tower and Tokyo Sky Tree View at Satomi Park" by ykanazawa1999, CC BY-NC-SA 2.0. https://www.flickr.com/photos/27889738@N07/6857126572
+- `cc_18_commons.jpg`: "Tokyo Tower and Roppongi Hills Mori Tower seen from Hamamatsucho.jpg" by Syced, CC0. https://commons.wikimedia.org/wiki/File:Tokyo_Tower_and_Roppongi_Hills_Mori_Tower_seen_from_Hamamatsucho.jpg
+- `cc_19_commons.jpg`: "Tokyo Tower and moon seen from Shibuya Stream.jpg" by Syced, CC0. https://commons.wikimedia.org/wiki/File:Tokyo_Tower_and_moon_seen_from_Shibuya_Stream.jpg
+- `cc_20_commons.jpg`: "東京タワー特別展望台 - panoramio (1).jpg" by kanesue, CC BY 3.0. https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC%E7%89%B9%E5%88%A5%E5%B1%95%E6%9C%9B%E5%8F%B0_-_panoramio_(1).jpg
+- `cc_21_openverse.jpg`: "Tokyo tower" by apple 94, CC BY 2.0. https://www.flickr.com/photos/30339858@N03/4092898500
+- `cc_22_commons.jpg`: "Tokyo Tower, View from Yebisu Garden Place 20241020.jpg" by This Photo was taken by Supanut Arunoprayote. Feel free to use any of my images, but please mention me as the author and may send me a message. (สามารถใช้ภาพได้, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Tokyo_Tower,_View_from_Yebisu_Garden_Place_20241020.jpg
+- `cc_23_commons.jpg`: "Tokyo Tower Infinity Diamond Veil.jpg" by Syced, CC0. https://commons.wikimedia.org/wiki/File:Tokyo_Tower_Infinity_Diamond_Veil.jpg
+- `cc_24_commons.jpg`: "東京タワー特別展望台 - panoramio (2).jpg" by kanesue, CC BY 3.0. https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC%E7%89%B9%E5%88%A5%E5%B1%95%E6%9C%9B%E5%8F%B0_-_panoramio_(2).jpg
+- `cc_25_openverse.jpg`: "Tokyo Tower POV" by kevin dooley, CC BY 2.0. https://www.flickr.com/photos/12836528@N00/6844006654
+- `cc_26_commons.jpg`: "Tokyo Tower lightup for White Day.jpg" by Syced, CC0. https://commons.wikimedia.org/wiki/File:Tokyo_Tower_lightup_for_White_Day.jpg
+- `cc_27_commons.jpg`: "Tokyo Tower light-up celebrating Cherry Blossom Flowering.jpg" by Syced, CC0. https://commons.wikimedia.org/wiki/File:Tokyo_Tower_light-up_celebrating_Cherry_Blossom_Flowering.jpg
+- `cc_28_commons.jpg`: "東京タワー特別展望台 - panoramio (11).jpg" by kanesue, CC BY 3.0. https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC%E7%89%B9%E5%88%A5%E5%B1%95%E6%9C%9B%E5%8F%B0_-_panoramio_(11).jpg
+- `cc_29_openverse.jpg`: "A view from Tokyo Tower" by Takashi(aes256), CC BY-SA 2.0. https://www.flickr.com/photos/46151146@N04/7308898926
+- `cc_30_commons.jpg`: "Views of Tokyo Tower from Shibuya Stream (86593).jpg" by Syced, CC0. https://commons.wikimedia.org/wiki/File:Views_of_Tokyo_Tower_from_Shibuya_Stream_(86593).jpg
+- `cc_31_commons.jpg`: "Views of Tokyo Tower from Shibuya Stream.jpg" by Syced, CC0. https://commons.wikimedia.org/wiki/File:Views_of_Tokyo_Tower_from_Shibuya_Stream.jpg
+- `cc_32_commons.jpg`: "東京タワー特別展望台 - panoramio (12).jpg" by kanesue, CC BY 3.0. https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC%E7%89%B9%E5%88%A5%E5%B1%95%E6%9C%9B%E5%8F%B0_-_panoramio_(12).jpg
+- `cc_33_commons.jpg`: "Views of Tokyo Tower from Shibuya Stream (23037).jpg" by Syced, CC0. https://commons.wikimedia.org/wiki/File:Views_of_Tokyo_Tower_from_Shibuya_Stream_(23037).jpg
+- `cc_34_commons.jpg`: "Tokyo Tower, Minato.jpg" by David Kernan, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Tokyo_Tower,_Minato.jpg
+- `cc_35_commons.jpg`: "東京タワー特別展望台 - panoramio (13).jpg" by kanesue, CC BY 3.0. https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC%E7%89%B9%E5%88%A5%E5%B1%95%E6%9C%9B%E5%8F%B0_-_panoramio_(13).jpg
+- `cc_36_commons.jpg`: "Minato City, Tokyo, Japan (Night).jpg" by David Kernan, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Minato_City,_Tokyo,_Japan_(Night).jpg
+- `cc_37_commons.jpg`: "View of Tokyo Tower from Azabudai Hills.jpg" by NMaia, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:View_of_Tokyo_Tower_from_Azabudai_Hills.jpg
+- `cc_38_commons.jpg`: "東京タワー特別展望台 - panoramio (14).jpg" by kanesue, CC BY 3.0. https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC%E7%89%B9%E5%88%A5%E5%B1%95%E6%9C%9B%E5%8F%B0_-_panoramio_(14).jpg
+- `cc_39_commons.jpg`: "Minato City, Tokyo, Japan.jpg" by David Kernan, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Minato_City,_Tokyo,_Japan.jpg
+- `cc_40_commons.jpg`: "Azabudai Hills and Tokyo Tower seen from Tokyo Midtown.jpg" by Syced, CC0. https://commons.wikimedia.org/wiki/File:Azabudai_Hills_and_Tokyo_Tower_seen_from_Tokyo_Midtown.jpg
+- `cc_41_commons.jpg`: "Tokyo Tower in August 2023.jpg" by Jakub CA, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Tokyo_Tower_in_August_2023.jpg
+- `cc_42_commons.jpg`: "Tokyo Tower in September 2018.jpg" by R stasey, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Tokyo_Tower_in_September_2018.jpg
+- `cc_43_commons.jpg`: "東京タワー特別展望台 - panoramio (15).jpg" by kanesue, CC BY 3.0. https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC%E7%89%B9%E5%88%A5%E5%B1%95%E6%9C%9B%E5%8F%B0_-_panoramio_(15).jpg
+- `cc_44_openverse.jpg`: "Tokyo Tower" by Mustang Joe, CC CC0 1.0. https://www.flickr.com/photos/63234672@N04/14654091135
+- `cc_45_commons.jpg`: "Tokyo Tower close up 1.jpg" by Simiprof, CC0. https://commons.wikimedia.org/wiki/File:Tokyo_Tower_close_up_1.jpg
+- `cc_46_commons.jpg`: "Tokyo Tower at night in a storm.jpg" by R stasey, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Tokyo_Tower_at_night_in_a_storm.jpg
+- `cc_47_commons.jpg`: "東京タワー特別展望台 - panoramio (16).jpg" by kanesue, CC BY 3.0. https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC%E7%89%B9%E5%88%A5%E5%B1%95%E6%9C%9B%E5%8F%B0_-_panoramio_(16).jpg
+- `cc_48_commons.jpg`: "Mode Gakuen Cocoon Tower in the evening with blue sky Tokyo Japan.jpg" by Basile Morin, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Mode_Gakuen_Cocoon_Tower_in_the_evening_with_blue_sky_Tokyo_Japan.jpg
+- `cc_49_commons.jpg`: "Tokyo Tower seen from Shiba Park.jpg" by Ymblanter, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Tokyo_Tower_seen_from_Shiba_Park.jpg
+- `cc_50_commons.jpg`: "東京タワー特別展望台 - panoramio (17).jpg" by kanesue, CC BY 3.0. https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC%E7%89%B9%E5%88%A5%E5%B1%95%E6%9C%9B%E5%8F%B0_-_panoramio_(17).jpg
+- `cc_51_commons.jpg`: "Worm's-eye view of Tokyo Skytree with vertical symmetry impression, a sunny day, in Japan.jpg" by Basile Morin, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Worm%27s-eye_view_of_Tokyo_Skytree_with_vertical_symmetry_impression,_a_sunny_day,_in_Japan.jpg
+- `cc_52_commons.jpg`: "Cityscape near Tokyo Tower, ARK Hills Sengokuyama Mori Tower, and Shiroyama Trust Tower, view from Toranomon Hills Mori Tower, Minato-ku, Tokyo - 1 (2015-09-11 by yellowmagics9 @Pixabay 1121870).jpg" by yellowmagics9, CC0. https://commons.wikimedia.org/wiki/File:Cityscape_near_Tokyo_Tower,_ARK_Hills_Sengokuyama_Mori_Tower,_and_Shiroyama_Trust_Tower,_view_from_Toranomon_Hills_Mori_Tower,_Minato-ku,_Tokyo_-_1_(2015-09-11_by_yellowmagics9_@Pixabay_1121870).jpg
+- `cc_53_commons.jpg`: "東京タワー特別展望台 - panoramio (18).jpg" by kanesue, CC BY 3.0. https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC%E7%89%B9%E5%88%A5%E5%B1%95%E6%9C%9B%E5%8F%B0_-_panoramio_(18).jpg
+- `cc_54_commons.jpg`: "Tokyo Tower Shinkoin.jpg" by Matsujima, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Tokyo_Tower_Shinkoin.jpg
+- `cc_55_commons.jpg`: "Tokyo Tower Afterglow.JPG" by Kakidai, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Tokyo_Tower_Afterglow.JPG
+- `cc_56_commons.jpg`: "東京タワー特別展望台 - panoramio (19).jpg" by kanesue, CC BY 3.0. https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC%E7%89%B9%E5%88%A5%E5%B1%95%E6%9C%9B%E5%8F%B0_-_panoramio_(19).jpg
+- `cc_57_commons.jpg`: "Tokyo Tower seen from Tokyo Tower-dori street.jpg" by Ymblanter, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Tokyo_Tower_seen_from_Tokyo_Tower-dori_street.jpg
+- `cc_58_commons.jpg`: "Tokyo Tower seen from Azabudai Hills JP Tower 33F.jpg" by Syced, CC0. https://commons.wikimedia.org/wiki/File:Tokyo_Tower_seen_from_Azabudai_Hills_JP_Tower_33F.jpg
+- `cc_59_commons.jpg`: "東京タワー特別展望台 - panoramio (20).jpg" by kanesue, CC BY 3.0. https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC%E7%89%B9%E5%88%A5%E5%B1%95%E6%9C%9B%E5%8F%B0_-_panoramio_(20).jpg
+- `cc_60_commons.jpg`: "Tokyo Tower lower part seen from Tokyo Tower-dori street.jpg" by Ymblanter, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Tokyo_Tower_lower_part_seen_from_Tokyo_Tower-dori_street.jpg
+- `cc_61_commons.jpg`: "東京タワー特別展望台 - panoramio (21).jpg" by kanesue, CC BY 3.0. https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC%E7%89%B9%E5%88%A5%E5%B1%95%E6%9C%9B%E5%8F%B0_-_panoramio_(21).jpg
+- `cc_62_commons.jpg`: "Tokyo Tower spire seen from Tokyo Tower-dori street.jpg" by Ymblanter, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Tokyo_Tower_spire_seen_from_Tokyo_Tower-dori_street.jpg
+- `cc_63_commons.jpg`: "東京タワー特別展望台 - panoramio (22).jpg" by kanesue, CC BY 3.0. https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E4%BA%AC%E3%82%BF%E3%83%AF%E3%83%BC%E7%89%B9%E5%88%A5%E5%B1%95%E6%9C%9B%E5%8F%B0_-_panoramio_(22).jpg
+- `cc_64_commons.jpg`: "Tokyo Tower 2019.jpg" by R stasey, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Tokyo_Tower_2019.jpg

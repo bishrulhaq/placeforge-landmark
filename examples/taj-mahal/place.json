@@ -23,6 +23,15 @@
     ],
     "foot_m": -8.5
   },
+  "facts": [
+    {
+      "what": "Total height from the plinth foot to the finial tip",
+      "value": 73,
+      "measure": "height_above_plinth",
+      "tol": 0.01,
+      "source": "https://en.wikipedia.org/wiki/Taj_Mahal"
+    }
+  ],
   "refs": {
     "target": "refs/cc_01_wikidata.jpg",
     "since": 2000

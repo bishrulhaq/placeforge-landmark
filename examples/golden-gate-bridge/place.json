@@ -20,6 +20,22 @@
     ],
     "on_water": true
   },
+  "facts": [
+    {
+      "what": "Tower height above the water",
+      "value": 227,
+      "measure": "height",
+      "tol": 0.005,
+      "source": "https://www.goldengate.org/bridge/history-research/statistics-data/design-construction-stats/"
+    },
+    {
+      "what": "Main span, tower to tower",
+      "value": 1280,
+      "measure": "main_span",
+      "tol": 0.005,
+      "source": "https://www.goldengate.org/bridge/history-research/statistics-data/design-construction-stats/"
+    }
+  ],
   "refs": {
     "target": "refs/cc_35_commons.jpg",
     "since": 1986

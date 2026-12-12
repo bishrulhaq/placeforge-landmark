@@ -729,7 +729,7 @@ def build(mp):
         for u in (-480.0, -320.0, -160.0, -40.0, 40.0, 160.0, 320.0, 480.0):
             box(lt, u - 0.3, u + 0.3, s * CAB_V - 0.3, s * CAB_V + 0.3, cable_z(u) + CABLE_R + 0.02, cable_z(u) + CABLE_R + 0.6, REDLIGHT)
 
-    finish("ggb_towers", tw, M)
+    tower_obj = finish("ggb_towers", tw, M)
     finish("ggb_deck", dk, M, cantilever=True)
     finish("ggb_walks", wk, M, cantilever=True)
     finish("ggb_cables", cb, M, cantilever=True, smooth=True)
@@ -739,4 +739,10 @@ def build(mp):
     finish("ggb_bents", bt, M)
     finish("ggb_lights", lt, M, cantilever=True)
     finish("ggb_net", nt, M, cantilever=True)
-    return {"height": H_TOWER}
+    # the span between the tower centres, measured on the built towers (bounding-box middle of each, along the axis)
+    ax = Matrix.Rotation(ROT, 3, "Z") @ Vector((0.0, 1.0, 0.0))
+    ts = [float((tower_obj.matrix_world @ v.co).dot(ax)) for v in tower_obj.data.vertices]
+    mid = (min(ts) + max(ts)) / 2
+    lo, hi = [t for t in ts if t < mid], [t for t in ts if t >= mid]
+    mid_lo, mid_hi = (min(lo) + max(lo)) / 2, (min(hi) + max(hi)) / 2
+    return {"height": H_TOWER, "measures": {"main_span": mid_hi - mid_lo}}

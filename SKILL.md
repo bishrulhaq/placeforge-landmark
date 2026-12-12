@@ -180,8 +180,11 @@ says only a few buildings are mapped, the generator fills the streets; raise `in
   or quays; credit the source printed at the end. The source is picked by country: IGN RGE ALTI in France (1 m survey),
   GSI in Japan (5 m laser survey, bare ground: it keeps a cliff or a terrace the open tiles smooth away), USGS 3DEP in the
   contiguous United States, open terrain tiles elsewhere. `--source ign|gsi|3dep|terrarium` forces one.
+  A sea has one level: water cells the source puts below mean sea level (a seabed) are lifted to it, so the surface
+  has no steps (`terrain.sea_level: false` turns this off for a place below sea level).
 - Every build ends with checks (`check ...` in the log): named buildings of the map missing from the scene, the water share,
-  the landmark's height and footing against `landmark.height_m`, life placed, the far ring filled. A failed check stops the
+  the landmark's height and footing against `landmark.height_m`, life placed and where it belongs (`check movers`: boats on water at its
+  surface, vehicles and people on the ground and out of the water, sampled at four moments of their run), the far ring filled. A failed check stops the
   build; `checks.skip` names checks to skip, `checks.strict=0` only reports.
 - Buildings carry real facade textures (`region.facades`: CC0 Poly Haven sets, fetched by `pf assets`) and grime in their corners.
 - Films have motion blur (`film.motion_blur`, `film.shutter` in frames). A shot can add `"exposure"` (stops), for a look up into

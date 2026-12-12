@@ -17,6 +17,22 @@
     ],
     "foot_m": -55.7
   },
+  "facts": [
+    {
+      "what": "Built area, length (published \"unos 530 m\")",
+      "value": 530,
+      "measure": "long_side",
+      "tol": 0.05,
+      "source": "https://es.wikipedia.org/wiki/Machu_Picchu"
+    },
+    {
+      "what": "Built area, width (model also holds the farming terraces beyond the urban sector)",
+      "value": 200,
+      "measure": "short_side",
+      "hard": false,
+      "source": "https://es.wikipedia.org/wiki/Machu_Picchu"
+    }
+  ],
   "refs": {
     "target": "refs/cc_06_commons.jpg",
     "since": 2000

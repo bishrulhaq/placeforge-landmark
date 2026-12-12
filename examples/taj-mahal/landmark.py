@@ -272,7 +272,8 @@ def finial(bm, cx, cy, z, L):
             (0.10 * s, 7.6 * s), (0.30 * s, 7.9 * s), (0.04 * s, 8.6 * s)]
     lathe_at(bm, cx, cy, [(r * t, z + h) for r, h in prof], 12, GOLD)
     # the crescent at the tip: a flat ring, open at the top, facing the axis (north-south)
-    rc, w, zc = 0.62 * s * t, 0.16 * s * t, z + 8.6 * s - 0.2 * s
+    rc, w = 0.62 * s * t, 0.16 * s * t
+    zc = z + 8.6 * s - 2 * rc                  # the ring's top is the finial's tip: the published 9.6 m includes the crescent
     n = 14
     for i in range(n):
         a0, a1 = math.radians(40 + 280 * i / n), math.radians(40 + 280 * (i + 1) / n)
@@ -787,6 +788,8 @@ def build(mp):
         pavilion(bm, sm, cx + sx * (150.8 - WT / 2 - 6.5), cy - 204.5, -sx)   # its back against the wall
     M = mats()
     pf.mesh_obj("taj_mahal", bm, M, smooth=False)
-    pf.mesh_obj("taj_domes", sm, M, smooth=True)
+    domes = pf.mesh_obj("taj_domes", sm, M, smooth=True)
     mp.extra_trees = extra
-    return {"height": H}
+    # "Height 73 m" is from the foot of the plinth, which stands at z = TZ on the terrace
+    top = max((domes.matrix_world @ v.co).z for v in domes.data.vertices)
+    return {"height": H, "measures": {"height_above_plinth": top - TZ}}

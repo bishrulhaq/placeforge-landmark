@@ -412,7 +412,8 @@ def build(mp):
     co = pf.mesh_obj("soh_canopies", cb, M, smooth=False)
     if co is not None:
         co["pf_cantilever"] = 1
-    return {"height": max(tops)}
+    # the model's ground (z = 0) is 3 m above sea level (RESEARCH.md), so the published 67 m above sea is z = 64.0
+    return {"height": max(tops), "measures": {"height_above_sea": max(tops) + 3.0}}
 
 
 def podium_bands(bm, poly, bands=((3.9, 4.2), (6.6, 7.0))):

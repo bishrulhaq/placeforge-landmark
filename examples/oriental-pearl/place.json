@@ -8,6 +8,35 @@
   "height_m": 468.0,
   "clear_radius_m": 0
  },
+ "facts": [
+  {
+   "what": "Height to the antenna tip",
+   "value": 468,
+   "measure": "height",
+   "note": "Wikipedia and structurae, as quoted in landmark.py"
+  },
+  {
+   "what": "Lower sphere top",
+   "value": 121,
+   "measure": "top_of",
+   "match": "opt_lower_sphere",
+   "note": "OpenStreetMap building:part, as quoted in landmark.py"
+  },
+  {
+   "what": "Upper sphere top",
+   "value": 297.1,
+   "measure": "top_of",
+   "match": "opt_upper_sphere",
+   "note": "OpenStreetMap building:part, as quoted in landmark.py"
+  },
+  {
+   "what": "Space module top",
+   "value": 355,
+   "measure": "top_of",
+   "match": "opt_module",
+   "note": "OpenStreetMap building:part, as quoted in landmark.py"
+  }
+ ],
  "refs": {
   "target": "refs/cc_07_commons.jpg",
   "since": 2016

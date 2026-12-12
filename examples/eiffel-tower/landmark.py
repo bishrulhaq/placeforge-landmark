@@ -27,6 +27,7 @@ KEEP_OUT = [(0.0, 0.0, 92.0)]      # the tower's own ground: mapped pillar outli
 
 # Platform half-sides (official plan sides / 2) [M]; the structure itself is narrower than its platforms.
 PL1, PL2, PL3 = 35.35, 20.48, 9.33
+PIER = 3.5                         # half the 7 m footing block under each corner chord
 
 
 def w(z):
@@ -135,6 +136,8 @@ def levels(z0, z1, n):
 def leg_section(z):
     """Corners (u, v) of the (+, +) leg's section at height z, outer corner first."""
     W, G = w(z), g(z)
+    e = PIER * max(0.0, 1.0 - z / F1)    # the chords stand on 7 m masonry piers: inset them so the piers, not the chords, fill the 25 m foot
+    W, G = W - e, G + e
     return [(W, W), (G, W), (G, G), (W, G)]
 
 
