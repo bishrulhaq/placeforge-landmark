@@ -1,0 +1,381 @@
+{
+  "name": "Kiyomizu-dera",
+  "lat": 34.994842,
+  "lon": 135.784987,
+  "radius_m": 360,
+  "far_radius_m": 1800,
+  "landmark": {
+    "height_m": 19,
+    "foot_m": -11,
+    "clear_radius_m": 0,
+    "clear_rects": [
+      [
+        -23,
+        -27,
+        23,
+        19
+      ],
+      [
+        -114,
+        14,
+        -95,
+        34
+      ]
+    ]
+  },
+  "refs": {
+    "target": "refs/cc_04_commons.jpg",
+    "since": 2021
+  },
+  "camera": {},
+  "views": {
+    "hero": {
+      "label": "Main hall",
+      "from": [
+        39,
+        -70,
+        25
+      ],
+      "to": [
+        -7,
+        -7,
+        3
+      ],
+      "lens": 34
+    },
+    "stage": {
+      "label": "The stage",
+      "from": [
+        7,
+        -52,
+        0
+      ],
+      "to": [
+        0,
+        -15,
+        3
+      ],
+      "lens": 30
+    },
+    "diorama": {
+      "label": "Higashiyama",
+      "from": [
+        76,
+        -155,
+        94
+      ],
+      "to": [
+        -27,
+        0,
+        4
+      ],
+      "lens": 31
+    },
+    "photo": {
+      "label": "Front elevation",
+      "from": [
+        15,
+        -83,
+        16
+      ],
+      "to": [
+        -6,
+        -6,
+        3
+      ],
+      "lens": 36
+    },
+    "pagoda": {
+      "label": "Pagoda",
+      "from": [
+        -119,
+        -13,
+        29
+      ],
+      "to": [
+        -109,
+        24,
+        14
+      ],
+      "lens": 20
+    },
+    "wide": {
+      "label": "Precinct",
+      "from": [
+        20,
+        -168,
+        122
+      ],
+      "to": [
+        -46,
+        0,
+        4
+      ],
+      "lens": 30
+    },
+    "street": {
+      "label": "Approach",
+      "from": [
+        6,
+        -39,
+        -4
+      ],
+      "to": [
+        1,
+        -18,
+        4
+      ],
+      "lens": 28,
+      "hidden": true
+    },
+    "close": {
+      "label": "Eaves",
+      "from": [
+        18,
+        -37,
+        10
+      ],
+      "to": [
+        9,
+        -14,
+        8
+      ],
+      "lens": 32,
+      "hidden": true
+    },
+    "top": {
+      "label": "Overhead",
+      "from": [
+        0,
+        -1,
+        114
+      ],
+      "to": [
+        0,
+        0,
+        0
+      ],
+      "lens": 33,
+      "hidden": true
+    }
+  },
+  "time": {
+    "tod": "day"
+  },
+  "look": {},
+  "region": {
+    "drive": "left",
+    "pitched_share": 1,
+    "glass_share": 0.0,
+    "roof_tanks": 0.0,
+    "weathering": 0.6,
+    "trees": {
+      "broad": 6,
+      "round": 3,
+      "tall": 1,
+      "palm": 0,
+      "conifer": 0
+    },
+    "street_tree": "broad",
+    "tree_accent": 0.14,
+    "ground": [
+      [
+        0.022,
+        0.05,
+        0.016
+      ],
+      [
+        0.06,
+        0.105,
+        0.035
+      ]
+    ],
+    "water": [
+      0.09,
+      0.085,
+      0.06
+    ],
+    "water_rough": 0.2,
+    "shore": "soft"
+  },
+  "infill": {
+    "density": 0
+  },
+  "life": {
+    "vehicles": 0,
+    "people": 0,
+    "helicopter": 0,
+    "street_lamps": false
+  },
+  "areas": {
+    "skip": [
+      "forest",
+      "scrub",
+      "wetland"
+    ]
+  },
+  "web": {
+    "credit": "Elevation: AWS Terrain Tiles (Mapzen / Tilezen; SRTM, GMTED, NED, ETOPO1 and others)",
+    "links": {
+      "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+      "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+    },
+    "forest_ground": true,
+    "far_mosaic": false,
+    "tree_full_r": 150,
+    "simplify_deg": 0,
+    "floodlights": [
+      {
+        "from": [
+          19,
+          -36,
+          22
+        ],
+        "to": [
+          0,
+          -5,
+          10
+        ],
+        "power": 115,
+        "angle": 39,
+        "color": [
+          1,
+          0.59,
+          0.29
+        ]
+      },
+      {
+        "from": [
+          -19,
+          -31,
+          10
+        ],
+        "to": [
+          -5,
+          -12,
+          7
+        ],
+        "power": 78,
+        "angle": 39,
+        "color": [
+          1,
+          0.59,
+          0.29
+        ]
+      },
+      {
+        "from": [
+          8,
+          -38,
+          -5
+        ],
+        "to": [
+          0,
+          -18,
+          -4
+        ],
+        "power": 49,
+        "angle": 39,
+        "color": [
+          1,
+          0.59,
+          0.29
+        ]
+      },
+      {
+        "from": [
+          -90,
+          4,
+          11
+        ],
+        "to": [
+          -105,
+          24,
+          12
+        ],
+        "power": 160,
+        "angle": 39,
+        "color": [
+          1,
+          0.59,
+          0.29
+        ]
+      }
+    ],
+    "loader": {
+      "place": "Kyoto, Japan"
+    }
+  },
+  "neighbours": [
+    {
+      "at": [
+        -37,
+        7
+      ],
+      "drop": true
+    },
+    {
+      "at": [
+        -61,
+        10
+      ],
+      "drop": true
+    },
+    {
+      "at": [
+        -84,
+        21
+      ],
+      "drop": true
+    },
+    {
+      "at": [
+        57,
+        9
+      ],
+      "drop": true
+    },
+    {
+      "at": [
+        56,
+        -10
+      ],
+      "drop": true
+    },
+    {
+      "at": [
+        52,
+        -30
+      ],
+      "drop": true
+    },
+    {
+      "at": [
+        -81,
+        41
+      ],
+      "drop": true
+    },
+    {
+      "at": [
+        -34,
+        -7
+      ],
+      "drop": true
+    },
+    {
+      "at": [
+        1,
+        25
+      ],
+      "drop": true
+    },
+    {
+      "at": [
+        1,
+        40
+      ],
+      "drop": true
+    }
+  ]
+}
