@@ -312,10 +312,14 @@ the steps below.
 | Start a project | `pf init P --lat .. --lon .. --radius 900 --photos DIR` | `place.json`, `.env`, `landmark.py` |
 | No photos? | `pf photos P` | Licensed photos by name and near the pin (Wikimedia Commons, Wikidata, Openverse), with credits. Opt-in `--browser` adds a web image search for references |
 | Real map | `pf map P` | Streets, footprints, heights, water, coast, railways, parks, trees inside the radius |
-| Ground heights | `pf terrain P` | A 5 m grid of real ground heights (IGN in France, open terrain tiles elsewhere) |
+| Ground heights | `pf terrain P` | A 5 m grid of real ground heights (IGN in France, GSI in Japan, USGS 3DEP in the US, open terrain tiles elsewhere) |
+| Building heights | `pf heights P` | Surveyed heights for footprints the map has none for (Project PLATEAU in Japan, any city GeoJSON elsewhere) |
 | Read the photos | `pf refs P` | Contact sheet and a pixel grid on the target photo |
 | Match the camera | `pf camera P --horizon .. --base-row .. --top-row ..` | Camera distance, height, lens and compass from one photo |
 | Model the landmark | edit `P/landmark.py` | The one hand-made part, measured from the photos |
+| Check the figures | `pf verify P` | Published dimensions in `place.json` `facts` against what the model measures: `renders/ACCURACY.md` |
+| Check the shape | `pf outline P <render>` | The skyline of photo and render, scored without light or season. `pf camera --photo` adds more photos to check against |
+| Count a facade | `pf facade P <photo> --quad ..` | Floors and bays of one facade, counted from a photo |
 | Loop | `pf render`, `pf compare`, `pf log` | Render, compare, fix the worst gap, again |
 | Pick a look | `pf render P look.style=diorama` | Photo, diorama or watercolour, for stills, films and the page |
 | Film | `pf film plan / render / encode` | Shots in a JSON file, frames, an MP4 with fades and music |
@@ -347,7 +351,8 @@ The Burj Khalifa works the same way with `place.json`, `landmark.py` and `neighb
 
 ## Limits
 
-- The ground is flat unless you fetch its heights with `pf terrain` (IGN RGE ALTI in France, coarser open terrain tiles elsewhere).
+- The ground is flat unless you fetch its heights with `pf terrain` (IGN RGE ALTI in France, GSI in Japan, USGS 3DEP in the contiguous US, coarser open terrain tiles elsewhere).
+- Building heights the map lacks are guessed unless `pf heights` finds a survey: automatic in Japan, from a GeoJSON file you supply elsewhere.
 - Flyovers and tunnels are drawn at grade. Bridges over water get a deck.
 - Beyond the detailed radius the city is the mapped far ring (every mapped building out to `far_radius_m`, drawn as simple boxes). The engine generates buildings there only when fewer than 400 are mapped.
 - The agent models the landmark from your photos. Its quality depends on the photos (close-ups matter most) and on

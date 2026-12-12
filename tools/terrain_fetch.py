@@ -1,4 +1,4 @@
-"""pf terrain <project> [--source auto|ign|terrarium] [--step 5] [--far-step 40] [--far 4000]
+"""pf terrain <project> [--source auto|ign|gsi|3dep|terrarium] [--step 5] [--far-step 40] [--far 4000]
 
 Ground heights for the place: a fine grid over the full-detail radius and a coarse one out to the far radius, in
 metres relative to the ground at the pin (the pin's ground is 0). Writes <project>/map/terrain.json; the engine
@@ -7,10 +7,16 @@ lays the ground, streets, water, buildings, trees, lamps and everything that mov
 Sources:
   ign        France: IGN RGE ALTI, a bare-earth model at 1 to 5 m (the ground, not roofs or tree tops), through the
              public Geoplateforme altimetry service. Licence Ouverte / Etalab 2.0: credit "IGN".
+  gsi        Japan: the Geospatial Information Authority's 5 m elevation tiles (DEM5A, B, C: airborne laser and
+             photogrammetry, bare earth), with the 10 m model where there is no 5 m survey. Credit "GSI Japan"
+             (https://maps.gsi.go.jp/development/ichiran.html).
+  3dep       United States: USGS 3D Elevation Program, bare earth at 1 to 10 m, through the National Map image
+             service (slow and sometimes busy: it retries). Public domain; credit "USGS 3DEP".
   terrarium  Anywhere: AWS Terrain Tiles (Terrarium PNG, zoom 15), built from SRTM, GMTED, NED, ETOPO1 and national
              models. Coarser and, in cities, partly a surface model (it can carry roof heights); smoothed here.
              Credit: see https://github.com/tilezen/joerd/blob/master/docs/attribution.md
-  auto       ign inside metropolitan France, terrarium elsewhere.
+  auto       ign inside metropolitan France, gsi in Japan, 3dep in the contiguous United States, terrarium elsewhere.
+             Points a national source does not cover are filled from terrarium.
 """
 import io, json, math, os, sys, time, urllib.request
 
@@ -75,6 +81,84 @@ class Terrarium:
         return (px(x0, y0) * (1 - ax) + px(x0 + 1, y0) * ax) * (1 - ay) + (px(x0, y0 + 1) * (1 - ax) + px(x0 + 1, y0 + 1) * ax) * ay
 
 
+GSI_T = "https://cyberjapandata.gsi.go.jp/xyz/%s/%d/%d/%d.png"
+DEP = ("https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=%.7f,%.7f,%.7f,%.7f"
+       "&bboxSR=4326&imageSR=4326&size=%d,%d&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image")
+
+
+class GSI:
+    """Japan's elevation tiles. Pixel = (R * 65536 + G * 256 + B) * 0.01 m; 2^23 is "no data", above it negative."""
+    LAYERS = (("dem5a_png", 15), ("dem5b_png", 15), ("dem5c_png", 15), ("dem_png", 14))
+
+    def __init__(self):
+        self.tiles, self.used = {}, {}
+
+    def tile(self, layer, z, tx, ty):
+        k = (layer, tx, ty)
+        if k not in self.tiles:
+            from PIL import Image
+            try:
+                raw = urllib.request.urlopen(urllib.request.Request(GSI_T % (layer, z, tx, ty), headers=UA), timeout=60).read()
+                self.tiles[k] = Image.open(io.BytesIO(raw)).convert("RGB").load()
+            except Exception:
+                self.tiles[k] = None                  # no survey here in this layer
+        return self.tiles[k]
+
+    def at(self, lat, lon):
+        for layer, z in self.LAYERS:
+            n = 2 ** z
+            fx = (lon + 180.0) / 360.0 * n * 256 - 0.5
+            fy = (1 - math.log(math.tan(math.radians(lat)) + 1 / math.cos(math.radians(lat))) / math.pi) / 2 * n * 256 - 0.5
+            x0, y0 = int(math.floor(fx)), int(math.floor(fy))
+            ax, ay = fx - x0, fy - y0
+            v = []
+            for x, y in ((x0, y0), (x0 + 1, y0), (x0, y0 + 1), (x0 + 1, y0 + 1)):
+                t = self.tile(layer, z, x // 256, y // 256)
+                if t is None:
+                    break
+                r, g, b = t[x % 256, y % 256]
+                c = r * 65536 + g * 256 + b
+                if c == 2 ** 23:
+                    break
+                v.append((c if c < 2 ** 23 else c - 2 ** 24) * 0.01)
+            if len(v) == 4:
+                self.used[layer] = self.used.get(layer, 0) + 1
+                return (v[0] * (1 - ax) + v[1] * ax) * (1 - ay) + (v[2] * (1 - ax) + v[3] * ax) * ay
+        return None
+
+
+def dep_heights(to_ll, x0, y0, st, nx, ny):
+    """USGS 3DEP: one float raster whose pixel centres are the grid points (in blocks of at most 1000 x 1000)."""
+    from PIL import Image
+    z = [None] * (nx * ny)
+    B = 1000
+    for j0 in range(0, ny, B):
+        for i0 in range(0, nx, B):
+            w, h = min(B, nx - i0), min(B, ny - j0)
+            s, wst = to_ll(x0 + (i0 - 0.5) * st, y0 + (j0 - 0.5) * st)
+            n, est = to_ll(x0 + (i0 + w - 0.5) * st, y0 + (j0 + h - 0.5) * st)
+            raw = None
+            for k in range(6):
+                try:
+                    raw = urllib.request.urlopen(urllib.request.Request(DEP % (wst, s, est, n, w, h), headers=UA), timeout=180).read()
+                    if raw[:2] in (b"II", b"MM"):
+                        break
+                    raw = None
+                except Exception as e:
+                    print("  3DEP busy (%s), retry %d" % (str(e)[:40], k + 1), flush=True)
+                time.sleep(3 + 4 * k)
+            if raw is None:
+                print("  3DEP gave no raster for a block: filled from Terrarium")
+                continue
+            px = Image.open(io.BytesIO(raw)).load()
+            for j in range(h):
+                for i in range(w):
+                    v = px[i, h - 1 - j]              # the image's top row is north
+                    if v == v and -500.0 < v < 9000.0:
+                        z[(j0 + j) * nx + i0 + i] = float(v)
+    return z
+
+
 def grid(E, step):
     n = int(round(2 * E / step)) + 1
     return -E, -E, step, n, n
@@ -123,29 +207,41 @@ def main():
     FR = max(R, min(8000.0, max(3000.0, 4 * R)) if fr in ("auto", None) else float(fr))
     src = opt(a, "--source", "auto")
     if src == "auto":
-        src = "ign" if 41.2 <= lat0 <= 51.2 and -5.3 <= lon0 <= 9.7 else "terrarium"
+        src = "ign" if 41.2 <= lat0 <= 51.2 and -5.3 <= lon0 <= 9.7 else \
+              "gsi" if 24.0 <= lat0 <= 46.0 and 122.5 <= lon0 <= 146.0 else \
+              "3dep" if 24.5 <= lat0 <= 49.4 and -124.8 <= lon0 <= -66.9 else "terrarium"
     step, fstep = float(opt(a, "--step", 5)), float(opt(a, "--far-step", 40))
     F = min(float(opt(a, "--far", 4000)), FR * 1.05)
     to_ll = ll(lat0, lon0)
     tt = Terrarium()
+    gsi = GSI()
+    TILES = "Elevation: AWS Terrain Tiles (Mapzen / Tilezen; SRTM, GMTED, NED, ETOPO1 and others)"
+    if src not in ("ign", "gsi", "3dep", "terrarium"):
+        raise SystemExit("terrain: unknown source %r (auto, ign, gsi, 3dep, terrarium)" % src)
     out = {"source": src, "lat": lat0, "lon": lon0,
-           "attribution": "Elevation: IGN RGE ALTI (Licence Ouverte / Etalab 2.0)" if src == "ign" else
-           "Elevation: AWS Terrain Tiles (Mapzen / Tilezen; SRTM, GMTED, NED, ETOPO1 and others)"}
+           "attribution": {"ign": "Elevation: IGN RGE ALTI (Licence Ouverte / Etalab 2.0)", "gsi": "Elevation: GSI Japan (elevation tiles)",
+                           "3dep": "Elevation: USGS 3D Elevation Program"}.get(src, TILES)}
+    filled = 0
     zs = {}
     for key, E, st in (("fine", R * 1.15, step), ("coarse", F, fstep)):
         x0, y0, st, nx, ny = grid(E, st)
         pts = [to_ll(x0 + i * st, y0 + j * st) for j in range(ny) for i in range(nx)]
         print("%s grid: %d x %d at %.0f m (%d points) from %s" % (key, nx, ny, st, len(pts), src), flush=True)
-        if src == "ign":
-            z = ign_heights(pts)
+        if src in ("ign", "gsi", "3dep"):
+            z = ign_heights(pts) if src == "ign" else [gsi.at(*p) for p in pts] if src == "gsi" else dep_heights(to_ll, x0, y0, st, nx, ny)
             nmiss = sum(v is None for v in z)
-            if nmiss:                                    # outside IGN's coverage (sea, border): the tiles fill in
-                print("  %d point(s) without IGN data: filled from Terrarium" % nmiss)
+            if nmiss:                                    # outside the national model (sea, border, no survey): the tiles fill in
+                print("  %d point(s) without %s data: filled from Terrarium" % (nmiss, src))
+                filled += nmiss
                 z = [v if v is not None else tt.at(*p) for v, p in zip(z, pts)]
         else:
             z = [tt.at(*p) for p in pts]
             z = smooth(z, nx, 2 if key == "fine" else 1)
         zs[key] = (fill_gaps(z, nx), x0, y0, st, nx, ny)
+    if filled and src != "terrarium":
+        out["attribution"] += " and " + TILES.split(": ", 1)[1]
+    if src == "gsi" and gsi.used:
+        print("  GSI layers used:", ", ".join("%s %d" % kv for kv in sorted(gsi.used.items())))
     # the pin's ground: the fine grid at (0, 0)
     z, x0, y0, st, nx, ny = zs["fine"]
     i, j = (0 - x0) / st, (0 - y0) / st

@@ -17,6 +17,8 @@ Positions are metres east, north, up from the pin. Bearings are compass degrees 
 | `web.diorama_trees` | `{accent: 0.04, greens: [[r, g, b], ...]}`: the page's diorama crown colours for this place (default: bright model-railway greens, 18 % autumn accents). Calm them for a dry-climate garden |
 | `web.credit` | one more credit line under the OpenStreetMap one at the foot of the page panel, for other data the scene uses (for example the elevation tiles) |
 | `refs.target` | The photo the still must match |
+| `cameras` | Written by `pf camera --photo refs/FILE`: one solved camera per extra reference photo, keyed by the file's name, with its `photo`. Renders as the view `photo:<name>`; `pf outline --photo <name>` scores it |
+| `facts` | Published figures the model must meet: `[{"what", "value", "measure", "tol", "tol_m", "z", "match", "source", "hard"}]`. Checked on every build, shown by `pf verify`, written to `renders/ACCURACY.md` (SKILL.md section 5) |
 | `camera` | Written by `pf camera`: `focal_px`, `horizon_row`, `height_m`, `distance_m`, `bearing_deg`, `offset_right_m`, `ref_w`, `ref_h` |
 | `views` | Extra cameras: `{"name": {"from": [x, y, z], "to": [x, y, z], "lens": 35}}`. Add `"level": true` for a level camera with the lens shifted (verticals stay vertical) |
 | `refs.since` | Year of the place's last big change: older reference photos are marked OLD, newer ones are fetched first |

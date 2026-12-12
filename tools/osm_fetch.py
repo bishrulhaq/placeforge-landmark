@@ -462,6 +462,17 @@ def main():
     osm["meta"] = {"lat": lat, "lon": lon, "radius_m": radius, "far_radius_m": far_r if far else 0, "source": src,
                    "fetched": time.strftime("%Y-%m-%d"), "attribution": "(c) OpenStreetMap contributors, ODbL 1.0",
                    "counts": {k: len(v) for k, v in osm.items() if isinstance(v, list)}}
+    hp = os.path.join(proj, "map", "heights.json")
+    if os.path.exists(hp):                    # pf heights ran before: its measured heights go back on the fresh footprints
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import heights as H
+        saved = json.load(open(hp))
+        kx = 111320.0 * math.cos(math.radians(lat))
+        dx, dy = (saved.get("lon", lon) - lon) * kx, (saved.get("lat", lat) - lat) * 110574.0
+        rows = [[r[0] + dx, r[1] + dy] + r[2:] for r in saved["rows"]]
+        n, tot, fn, ftot = H.apply(osm, rows, saved.get("source", "file"))
+        osm["meta"]["heights"] = {"source": saved.get("source"), "attribution": saved.get("attribution"), "near": n, "far": fn}
+        print("heights: %d of %d footprints measured from map/heights.json (%s)" % (n, tot, saved.get("source")))
     dst = os.path.join(proj, "map", "osm.json")
     json.dump(osm, open(dst, "w"), separators=(",", ":"))
     print("map:", dst, "%.0f kB" % (os.path.getsize(dst) / 1e3), osm["meta"]["counts"])

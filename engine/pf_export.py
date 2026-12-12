@@ -318,7 +318,7 @@ def export(mp, B, trees, H, life=None):
                 terr["edge"] = lo + 0.3
     pose = cam.photo_pose()
     meta = {"name": cfg("name"), "radius": mp.R, "far": mp.FR, "height": H, "floor": cfg("region.floor_m", 3.2),
-            "attribution": "Map data (c) OpenStreetMap contributors", "credit": cfg("web.credit") or None, "links": cfg("web.links") or None, "water": cfg("web.water") or None, "views": cam.views(mp, H),
+            "attribution": "Map data (c) OpenStreetMap contributors", "credit": " · ".join(c for c in (cfg("web.credit"), getattr(mp, "heights_credit", None)) if c) or None, "links": cfg("web.links") or None, "water": cfg("web.water") or None, "views": cam.views(mp, H),
             "weather": str(cfg("look.weather", "fair")).lower(), "photo": {"from": list(pose[0]), "bearing": pose[1], "lens": pose[2]} if pose else None,
             "sun": {"elevation": cfg("time.day.sun_elevation"), "bearing": cfg("time.day.sun_bearing"),
                     "sunset_bearing": cfg("time.sunset.sun_bearing")},

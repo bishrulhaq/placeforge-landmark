@@ -76,6 +76,7 @@ def main():
         before = set(bpy.data.objects)
         info = lm.build(mp) or {}
         H = float(info.get("height", H) or H)
+        pf.MEASURES = dict(getattr(lm, "MEASURES", None) or {}, **(info.get("measures") or {}))
         # light effects (beams, flash cards: object property pf_fx) are not structure: no height check, no flight clearance
         pf.LANDMARK = [o for o in bpy.data.objects if o not in before and o.type == "MESH" and not o.get("pf_fx")]
     nbp = os.path.join(pf.PROJECT, "neighbours.py")

@@ -49,7 +49,8 @@ What is generated and what is not:
    people's photos; they are references only. Photos the skill found under a stated licence (`refs/cc_*`) may be
    shown with the credit in `refs/CREDITS.md`; photos from a web image search (`refs/web_*`) never.
 7. **Never claim a match you did not check.** Every "it matches" comes with a `pf compare` number and the
-   side-by-side you looked at.
+   side-by-side you looked at. Every "it is accurate" comes with the `pf verify` table: the published figures
+   beside what the model measures.
 
 8. **Small things decide whether it reads as real.** Once the big shapes match, do a detail pass at every scale:
    list what the photos show that the model does not, and add it. Do this without being asked, and do not call
@@ -163,10 +164,22 @@ says only a few buildings are mapped, the generator fills the streets; raise `in
 
 ### Ground heights, checks and the finish the engine adds
 
+- `pf heights P` fills the buildings the map has no height for with measured ones, and writes them into `map/osm.json`
+  (each filled building carries `hsrc`; a height the map already had is kept unless `--force`). In Japan it reads the
+  national survey's city models (Project PLATEAU) by itself: at Kiyomizu-dera 284 of 328 footprints inside the radius got a
+  surveyed height where the map had 2. Elsewhere give it the city's open data: `pf heights P --file buildings.geojson`
+  (any GeoJSON of building polygons with a height or storey count: a city portal, 3D BAG in the Netherlands,
+  GlobalBuildingAtlas). `--source overture` asks Overture Maps: slow, and thin outside North America and Europe.
+  `pf map` reapplies `map/heights.json` each time it runs. Run it before `pf neighbours`; credit the source it prints.
+- Roofs follow the map: `roof:shape` (gabled, hipped, pyramidal ...) is built on any footprint up to 12 corners, with
+  the rise from `roof:height` or `roof:levels` when mapped. A tagged height is the ridge, so the eaves sit below it; a
+  surveyed height (`hsrc`) is taken as halfway up the roof.
 - `pf terrain P` fetches ground heights (a 5 m grid over the radius, 40 m out to the far ring) to `P/map/terrain.json`. Streets,
   buildings (each on the lowest ground under its footprint), trees, lamps, cars and people stand on it, and water keeps its
   own level. Views with `"ground": true` add the ground height to their camera. Run it for any site with a slope, a terrace
-  or quays; credit the source printed at the end.
+  or quays; credit the source printed at the end. The source is picked by country: IGN RGE ALTI in France (1 m survey),
+  GSI in Japan (5 m laser survey, bare ground: it keeps a cliff or a terrace the open tiles smooth away), USGS 3DEP in the
+  contiguous United States, open terrain tiles elsewhere. `--source ign|gsi|3dep|terrarium` forces one.
 - Every build ends with checks (`check ...` in the log): named buildings of the map missing from the scene, the water share,
   the landmark's height and footing against `landmark.height_m`, life placed, the far ring filled. A failed check stops the
   build; `checks.skip` names checks to skip, `checks.strict=0` only reports.
@@ -195,12 +208,43 @@ pf camera P --horizon 482 --base-row 647 --top-row 92 --col 790 --height 351.5 -
 
 No target photo, or only close-ups: skip this; the views `hero`, `wide`, `close`, `top`, `street` exist anyway.
 
+**More than one photo.** One photo fixes the landmark from one side. Solve two or three more from other sides and
+distances with the same four numbers and `--photo`:
+
+```bash
+pf camera P --photo refs/cc_12_commons.jpg --horizon 610 --base-row 700 --top-row 140 --col 512 --height 351.5 --bearing 120
+pf render P --name loop04 --view photo,photo:cc_12_commons
+pf outline P loop04_photo:cc_12_commons --photo cc_12_commons
+```
+
+Each is kept in `place.json` `cameras` under the file's name and renders as the view `photo:<name>`. A model that
+matches the target and misses the second photo is wrong in depth: a wing too short, a setback on the wrong face.
+
 ## 5. Model the landmark
 
 Write `P/landmark.py`: `build(mp)` makes the landmark at the origin and returns `{"height": metres}`; `KEEP_OUT`
 lists the discs the generator must leave empty. How to measure, the helpers, materials, night lighting and what
 travels to the web viewer: [references/landmark.md](references/landmark.md). A complete example:
 [examples/lotus-tower/landmark.py](examples/lotus-tower/landmark.py).
+
+**Published figures.** While you research, write every measured figure you find into `place.json` `facts`, with its
+source: heights of each stage, plan size, the width at a setback, counts.
+
+```json
+"facts": [
+  {"what": "Height to the tip", "value": 330, "measure": "height", "source": "https://..."},
+  {"what": "Base, side to side", "value": 124.9, "measure": "long_side", "tol": 0.03, "source": "https://..."},
+  {"what": "Second platform", "value": 115.7, "measure": "top_of", "match": "platform2", "source": "https://..."},
+  {"what": "Width at 57 m", "value": 65, "measure": "width_at", "z": 57, "source": "https://..."}
+]
+```
+
+`pf verify P` builds the scene, measures the landmark and prints published against modelled, with the error
+(`renders/ACCURACY.md`). A figure outside its tolerance fails the build until the model is fixed or the row says
+`"hard": false`. `measure` kinds: `height`, `foot`, `height_above_foot`, `long_side`, `short_side`, `width_x`,
+`depth_y`; `width_at` / `short_at` with `"z"`; `top_of` / `count` with `"match"` (part of an object's name); or
+any name `landmark.py` reports itself (`MEASURES = {"deck_span": 1280.0}`). `tol` is a share of the value (default
+0.02), `tol_m` metres. Run it after every change to the model, and put the table in what you deliver.
 
 Check the scripts before every render, on any machine, for free:
 
@@ -225,6 +269,10 @@ pf neighbours P                 # the notable buildings round the pin, most prom
 3. **Research each one** the user wants real: height and floors, plan shape, facade material and colour, the crown,
    the one feature that makes it recognisable from 500 m, how it is lit at night. Published facts first; photos for
    the look (`pf photos P --query "<its name>"`, then the contact sheet). Note the source beside each number.
+   No published floor count: count it. `pf facade P refs/<photo> --quad x1,y1,x2,y2,x3,y3,x4,y4` flattens one facade
+   (its corners in photo pixels: top-left, top-right, bottom-right, bottom-left) and counts the floors and bays that
+   repeat on it; `--height M` adds the storey height. Look at `refs/<photo>_facade.jpg`: the red lines must sit on
+   the floors. A confidence under 0.25 means count by hand on that picture.
 4. **Override** what the map has right in outline but wrong in look, in `place.json`:
    `"neighbours": [{"match": "Address Downtown", "height_m": 306, "walls": [0.55, 0.52, 0.46], "glass": 1, "roof": [0.4, 0.4, 0.4]}]`.
    `match` is part of the building's name or English name; `"at": [x, y]` points at an unnamed one (x, y from the
@@ -251,6 +299,10 @@ pf log P loop01 "what changed" "the worst gap now"
 ```
 
 1. Read the table and **look** at `_sbs.jpg` (side by side) and `_blend.jpg` (50% overlay).
+   For the shape alone, `pf outline P loop01_photo` finds the skyline in the photo and in the render and gives
+   the gap between them as a share of the picture height, by thirds, with `_outline.jpg` (photo red, render cyan).
+   Season, hour and sky do not move this number, so use it for geometry and `pf compare` for the look.
+   `--cols A,B` keeps it to the landmark's columns; under 1.5 % is a match.
 2. Rank the gaps in this order and fix only the top one to three:
    geometry and placement (doubled edges in the blend; `edge match` low) > exposure and sky > materials and
    colours > detail density > small props.
@@ -422,7 +474,10 @@ Traps and their fixes (slow hosts, OptiX failures, killed jobs, transfers): [ref
 
 ## Limits to state plainly
 
-- Ground heights come from `pf terrain` (IGN RGE ALTI in France, AWS Terrain Tiles elsewhere; credit the source). Without it the ground is flat. Terrain tiles are coarser than IGN and in cities can carry roof heights; they are smoothed.
+- Ground heights come from `pf terrain` (IGN in France, GSI in Japan, USGS 3DEP in the contiguous United States, AWS Terrain Tiles elsewhere; credit the source). Without it the ground is flat. Terrain tiles are coarser than the surveys and in cities can carry roof heights; they are smoothed.
+- Measured building heights (`pf heights`) are automatic in Japan only. Elsewhere they need a file from the city's open data; without one, unmapped heights are still guessed. Say which buildings are measured and which guessed (`map/neighbours.md`).
+- `pf verify` measures the model against figures you entered. It cannot tell a wrong published figure from a wrong model, and it says nothing about parts with no row.
+- `pf outline` needs sky behind the outline. A landmark in front of a hill or taller buildings, or a pale tower in haze, gives a skyline that is not the landmark's: check `_outline.jpg`. `pf facade` needs a facade with a visible rhythm and its four corners in view.
 - Flyovers and tunnels are drawn at grade; only bridges over water get a deck.
 - The far ring uses every building the map has out to `far_radius_m`, as its smallest enclosing box (towers: their
   footprint) at the mapped height; where the map gives no height, low ones are guessed from the footprint. Where

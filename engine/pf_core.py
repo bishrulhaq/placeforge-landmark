@@ -55,6 +55,7 @@ TIMED = []          # (socket, f(t seconds)): shader values the film sets every 
 HELI = None         # the helicopter's orbit once the life is built (heli_orbit); the film camera follows it
 LANDMARK = []       # the landmark's mesh objects (pf_scene fills it): flight paths keep clear of them
 NEIGHBOURS = []     # hand-modelled neighbours (neighbours.py): obstacles too
+MEASURES = {}       # named sizes landmark.py states about what it built (build() -> {"measures": {...}} or MEASURES): pf verify
 CHECKS = []         # (hard, message): problems the build found; pf_checks stops a hard one before anything renders
 JETS = []           # fountain jets (object or None, x, y, z, height m, phase, burst): one show for the film and the viewer
 

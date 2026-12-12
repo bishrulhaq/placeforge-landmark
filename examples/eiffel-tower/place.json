@@ -398,5 +398,44 @@
     ],
     "boat_draft": 1.2,
     "note_boats": "Seine centre line traced from the OSM water polygon 'La Seine'; tour boats (ferry model) 20 m each side of it; no container ships in central Paris"
-  }
+  },
+  "facts": [
+    {
+      "what": "Height to the antenna tip",
+      "value": 330,
+      "measure": "height",
+      "source": "https://www.toureiffel.paris/en/news/history-and-culture/300-330-meters-story-towers-height"
+    },
+    {
+      "what": "Base, outer spacing of the pillars",
+      "value": 124.9,
+      "measure": "width_at",
+      "z": 2.0,
+      "band": 2.0,
+      "source": "https://fr.wikipedia.org/wiki/Tour_Eiffel",
+      "hard": false
+    },
+    {
+      "what": "First floor, outer side",
+      "value": 70.69,
+      "measure": "width_at",
+      "z": 57.63,
+      "source": "https://fr.wikipedia.org/wiki/Tour_Eiffel"
+    },
+    {
+      "what": "Second floor, outer side",
+      "value": 40.96,
+      "measure": "width_at",
+      "z": 115.73,
+      "source": "https://fr.wikipedia.org/wiki/Tour_Eiffel"
+    },
+    {
+      "what": "Third floor, outer side",
+      "value": 18.65,
+      "measure": "width_at",
+      "z": 276.13,
+      "source": "https://fr.wikipedia.org/wiki/Tour_Eiffel",
+      "hard": false
+    }
+  ]
 }

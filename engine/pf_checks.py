@@ -133,6 +133,118 @@ def landmark(H):
     pf.check(math.hypot(cx, cy) < max(20.0, 0.15 * (max(xs) - min(xs))), "the landmark's centre is %.0f m from the pin" % math.hypot(cx, cy), hard=False)
 
 
+def _hull(pts):
+    pts = sorted(set(pts))
+    if len(pts) < 3:
+        return pts
+    def half(seq):
+        h = []
+        for q in seq:
+            while len(h) >= 2 and (h[-1][0] - h[-2][0]) * (q[1] - h[-2][1]) - (h[-1][1] - h[-2][1]) * (q[0] - h[-2][0]) <= 0:
+                h.pop()
+            h.append(q)
+        return h[:-1]
+    return half(pts) + half(reversed(pts))
+
+
+def _sides(pts):
+    """Long and short side of the smallest rectangle round the points (their plan size, whatever way they face)."""
+    h = _hull([(round(x, 3), round(y, 3)) for x, y in pts])
+    if len(h) < 3:
+        return 0.0, 0.0
+    best = None
+    for i in range(len(h)):
+        (x0, y0), (x1, y1) = h[i], h[(i + 1) % len(h)]
+        L = math.hypot(x1 - x0, y1 - y0)
+        if L < 1e-6:
+            continue
+        c, s = (x1 - x0) / L, (y1 - y0) / L
+        us, vs = [x * c + y * s for x, y in h], [-x * s + y * c for x, y in h]
+        w, d = max(us) - min(us), max(vs) - min(vs)
+        if best is None or w * d < best[0]:
+            best = (w * d, max(w, d), min(w, d))
+    return best[1], best[2]
+
+
+def measure(objs):
+    """What the built landmark measures: heights, plan size, and the plan size of any slice."""
+    V = [o.matrix_world @ v.co for o in objs for v in o.data.vertices]
+    if not V:
+        return {}, V
+    zs = [v.z for v in V]
+    long_, short = _sides([(v.x, v.y) for v in V])
+    return {"height": max(zs), "foot": min(zs), "height_above_foot": max(zs) - min(zs), "long_side": long_, "short_side": short,
+            "width_x": max(v.x for v in V) - min(v.x for v in V), "depth_y": max(v.y for v in V) - min(v.y for v in V)}, V
+
+
+def facts(H):
+    """place.json "facts": the published figures the model must meet, measured on what was built. One row each:
+        {"what": "Height to the tip", "value": 351.5, "measure": "height", "tol": 0.02, "source": "https://..."}
+    measure is one of height, foot, height_above_foot, long_side, short_side, width_x, depth_y; "width_at" or
+    "short_at" with "z" (the plan size of the slice at that height); "top_of" or "count" with "match" (objects whose
+    name contains it); or a name landmark.py states itself (build() returns {"measures": {"stage_drop": 13.0}}).
+    tol is a share of the value (default 0.02, never tighter than 0.3 m; "tol_m" sets metres). A miss fails the build
+    ("hard": false makes it a warning). The stated landmark.height_m is always the first row. Written to
+    renders/ACCURACY.md and renders/accuracy.json (pf verify shows it)."""
+    objs = [o for o in pf.LANDMARK if o.type == "MESH"]
+    rows = list(cfg("facts", []) or [])
+    want_h = float(cfg("landmark.height_m", 0) or 0)
+    if want_h > 0 and not any(f.get("measure") == "height" for f in rows):
+        rows.insert(0, {"what": "Height (landmark.height_m)", "value": want_h, "measure": "height", "tol": 0.04, "tol_m": 2.0, "hard": False, "auto": True})
+    if not rows:
+        return
+    M, V = measure(objs) if objs else ({}, [])
+    names = [(o.name.lower(), o) for o in objs + [o for o in getattr(pf, "NEIGHBOURS", []) if o.type == "MESH"]]
+    out = []
+    for f in rows:
+        k, want = str(f.get("measure", "")), float(f.get("value", 0) or 0)
+        got = None
+        if k in M:
+            got = M[k]
+        elif k in ("width_at", "short_at") and V and "z" in f:
+            z0 = float(f["z"])
+            band = float(f.get("band", max(0.5, 0.01 * (M["height"] - M["foot"]))))
+            sl = [(v.x, v.y) for v in V if abs(v.z - z0) <= band]
+            if len(sl) >= 3:
+                got = _sides(sl)[0 if k == "width_at" else 1]
+        elif k in ("top_of", "count") and f.get("match"):
+            hit = [o for n, o in names if str(f["match"]).lower() in n]
+            if k == "count":
+                got = float(len(hit))
+            elif hit:
+                got = max((o.matrix_world @ v.co).z for o in hit for v in o.data.vertices)
+        elif k in pf.MEASURES:
+            got = float(pf.MEASURES[k])
+        tol = max(float(f.get("tol", 0.02)) * abs(want), float(f.get("tol_m", 0.0 if k == "count" else 0.3)))
+        row = {"what": f.get("what") or k, "measure": k, "published": want, "model": None if got is None else round(got, 2),
+               "tolerance": round(tol, 2), "source": f.get("source"), "unit": f.get("unit", "" if k == "count" else "m")}
+        if got is None:
+            row["status"] = "not measured"
+            pf.check(False, "facts: %r cannot be measured (measure=%r): see pf_checks.facts for the kinds" % (row["what"], k), hard=False)
+        else:
+            row["error"] = round(got - want, 2)
+            row["error_pct"] = round(100.0 * (got - want) / abs(want), 1) if want else None
+            row["status"] = "ok" if abs(got - want) <= tol else "off"
+            if row["status"] == "off" and not f.get("auto"):
+                pf.check(False, "facts: %s is %.2f in the model but %.2f is published (off by %.2f, allowed %.2f)" % (
+                    row["what"], got, want, got - want, tol), hard=f.get("hard", True) not in (False, 0, "0", "false"))
+        out.append(row)
+    d = os.path.join(pf.PROJECT, "renders")
+    os.makedirs(d, exist_ok=True)
+    json.dump({"name": cfg("name"), "rows": out}, open(os.path.join(d, "accuracy.json"), "w"), indent=1)
+    fmt = lambda v, u: "-" if v is None else ("%d" % v if u == "" else "%.1f %s" % (v, u))
+    with open(os.path.join(d, "ACCURACY.md"), "w") as fh:
+        fh.write("# %s: the model against the published figures\n\nFrom `pf verify` (measured on the built scene, not typed in).\n\n" % cfg("name"))
+        fh.write("| What | Published | Model | Off by | Allowed | Result |\n|---|---|---|---|---|---|\n")
+        for r in out:
+            off = "-" if r.get("error") is None else ("%+.1f %s" % (r["error"], r["unit"]) + (" (%+.1f%%)" % r["error_pct"] if r.get("error_pct") is not None else "")).replace(" )", ")")
+            what = "[%s](%s)" % (r["what"], r["source"]) if r.get("source") else r["what"]
+            fh.write("| %s | %s | %s | %s | %s | %s |\n" % (what, fmt(r["published"], r["unit"]), fmt(r["model"], r["unit"]), off,
+                                                          fmt(r["tolerance"], r["unit"]), r["status"]))
+    pf.log("check facts: %d row(s), %d off, %d not measured -> renders/ACCURACY.md" % (
+        len(out), sum(r["status"] == "off" for r in out), sum(r["status"] == "not measured" for r in out)))
+
+
 def life(mp, L):
     """Vehicles and people placed when their models are there and the map has streets for them."""
     adir = os.path.join(pf.PROJECT, "assets")
@@ -157,7 +269,7 @@ def far(mp):
 
 def run(mp, L, H):
     skip = set(cfg("checks.skip", []) or [])
-    for name, fn in (("named", lambda: named(mp)), ("water", lambda: water(mp)), ("landmark", lambda: landmark(H)),
+    for name, fn in (("named", lambda: named(mp)), ("water", lambda: water(mp)), ("landmark", lambda: landmark(H)), ("facts", lambda: facts(H)),
                      ("life", lambda: life(mp, L)), ("far", lambda: far(mp))):
         if name in skip:
             continue

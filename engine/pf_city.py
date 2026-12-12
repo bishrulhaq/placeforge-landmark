@@ -286,6 +286,7 @@ class Map:
 
     def __init__(self, path):
         d = json.load(open(path))
+        self.heights_credit = ((d.get("meta") or {}).get("heights") or {}).get("attribution")      # pf heights: who measured them
         # landmark.clear_rects: [[x0, y0, x1, y1], ...] the landmark's own walled plot (a garden, a court) that landmark.py
         # rebuilds: mapped buildings, parks, ponds, footpaths, trees and benches whose centre lies inside are dropped, and
         # nothing is generated there (kept_out). Empty by default.
@@ -993,12 +994,26 @@ def osm_buildings(mp, B, rng):
             if nb.get("roof"):
                 b = dict(b, roofcol=None, _roof=tuple(nb["roof"]))
         ox, oy, w, d, rot = obb(p)
-        boxy = ar / max(w * d, 1e-6) > 0.84 and len(p) <= 8
         shape = b.get("roof")
-        want_pitch = shape in ("gabled", "hipped", "pyramidal", "half-hipped", "gambrel", "mansard", "saltbox") or \
+        mapped_pitch = shape in ("gabled", "hipped", "pyramidal", "half-hipped", "gambrel", "mansard", "saltbox")
+        # a roof the map states is pitched is drawn pitched on a rougher outline too; a guessed one only on a clean rectangle
+        boxy = ar / max(w * d, 1e-6) > (0.72 if mapped_pitch else 0.84) and len(p) <= (12 if mapped_pitch else 8)
+        want_pitch = mapped_pitch or \
             (shape is None and b["k"] not in SHED and b["k"] != "ruins" and h < 11 and ar < 380 and r.random() < share)
         if want_pitch and boxy and z0 == 0:
-            B.box(ox, oy, w, d, h, rot, wall, colour(b.get("roofcol")) or jitter(r, pick(r, pitched)), 0.0, rnd, pitch=0.3 if min(w, d) < 14 else 0.18)
+            D = max(min(w, d), 0.5)
+            rise = (0.3 if D < 14 else 0.18) * D
+            if b.get("roofh"):                 # roof:height, as mapped
+                rise = float(b["roofh"])
+            elif b.get("rooflv"):
+                rise = float(b["rooflv"]) * float(cfg("region.floor_m", 3.2)) * 0.8
+            eaves = h
+            if b.get("h") and not (nb and nb.get("height_m")):
+                # a known height is the building's, roof included: a tagged one is the ridge, a measured one (pf heights:
+                # the median of the survey's points on the roof) the roof's middle. The walls stop below it.
+                rise = min(rise, 0.6 * h)
+                eaves = max(2.2, h - rise * (0.5 if b.get("hsrc") else 1.0))
+            B.box(ox, oy, w, d, eaves, rot, wall, colour(b.get("roofcol")) or jitter(r, pick(r, pitched)), 0.0, rnd, pitch=rise / D)
         else:
             roofc = b.get("_roof") or colour(b.get("roofcol")) or jitter(r, pick(r, flat))
             if b["k"] in SHED:

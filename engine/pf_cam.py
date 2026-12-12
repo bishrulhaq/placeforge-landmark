@@ -17,9 +17,10 @@ import pf_core as pf
 from pf_core import cfg, arg
 
 
-def photo_pose():
-    """(location, bearing, lens mm, shift_y, aspect) of the reference photo's camera, or None."""
-    c = cfg("camera") or {}
+def photo_pose(name=None):
+    """(location, bearing, lens mm, shift_y, aspect) of the reference photo's camera, or None. With a name: the
+    camera of another reference photo, place.json "cameras": {name: {...}} (pf camera --photo), view=photo:<name>."""
+    c = ((cfg("cameras") or {}).get(name) or {}) if name else (cfg("camera") or {})
     if not c.get("distance_m"):
         return None
     b = math.radians(c.get("bearing_deg", 0.0))
@@ -81,7 +82,12 @@ def camera(sc, mp, H):
     vs = views(mp, H)
     if name is None:
         name = "photo" if pose else "hero"
-    if name == "photo":
+    if name.startswith("photo:"):                 # a second (third ...) solved reference photo
+        pose = photo_pose(name.split(":", 1)[1])
+        if not pose:
+            raise SystemExit("pf: no solved camera '%s'. Solved: %s (run: pf camera <project> --photo refs/<file> ...)" % (
+                name, ", ".join(cfg("cameras") or {}) or "none"))
+    if name == "photo" or name.startswith("photo:"):
         if not pose:
             raise SystemExit("pf: view=photo needs place.json \"camera\" (run: pf camera ...). Views here: %s" % ", ".join(vs))
         loc, b, lens, shift, aspect = pose

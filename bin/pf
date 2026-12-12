@@ -7,15 +7,26 @@
   pf map <project> [--api] [--reuse]        real map data inside the radius -> map/osm.json + map/preview.png
   pf photos <project> [--query Q] [--max N] [--browser]     find reference photos when the user gave none:
                                             licensed sources first; --browser adds a web image search (opt-in)
-  pf terrain <project> [--source auto|ign|terrarium]    ground heights -> map/terrain.json (hilly places; IGN in France)
+  pf terrain <project> [--source auto|ign|gsi|3dep|terrarium]    ground heights -> map/terrain.json (hilly places; IGN in France,
+                                            GSI 5 m in Japan, USGS 3DEP in the United States, open terrain tiles elsewhere)
+  pf heights <project> [--source auto|plateau|file|overture] [--file buildings.geojson] [--reuse] [--force]
+                                            measured building heights for the footprints the map has none for (PLATEAU in Japan,
+                                            any GeoJSON of buildings elsewhere) -> map/heights.json, written into map/osm.json
   pf neighbours <project> [--top 25]        the notable buildings round the pin, most prominent first -> map/neighbours.md
   pf refs <project>                         contact sheet of the photos + the target with a pixel grid (for measuring)
   pf sun <project> --when "2021-03-14 15:30" --tz 5.5 [--write day|sunset]
   pf camera <project> --horizon ROW --base-row ROW --top-row ROW --height M --col COL
                       [--focal-mm 28 | --focal-px F] [--bearing DEG | --feature X,Y,COL]
+                      [--photo refs/FILE]   a second (third ...) photo: its camera is kept beside the target's, view photo:<file name>
   pf assets <project> [--remote]            fetch CC0 / CC-BY models and textures listed in assets/assets.json
   pf build <project> [key=value ...]        build the scene, render nothing (checks the scripts; any machine)
   pf render <project> [--view a,b] [--name loop01] [--final] [key=value ...]
+  pf outline <project> <render> [--photo NAME] [--cols A,B]     the landmark's outline against the sky, photo and render,
+                                            scored by shape alone (season and light do not count) -> <render>_outline.jpg
+  pf facade <project> <photo> --quad x1,y1,...,x4,y4 [--height M]   count one facade's floors and bays from a photo (corners
+                                            tl,tr,br,bl in pixels) -> refs/<photo>_facade.jpg
+  pf verify <project>                       measure the built landmark against the published figures in place.json "facts"
+                                            (and landmark.height_m) -> renders/ACCURACY.md; exit 2 when a figure is off
   pf compare <project> <render> [--target FILE]      side-by-side, blend, region numbers against the photo
   pf log <project> <loop> "<what changed>" "<next gap>" [--diff N]      one row in renders/LOOPS.md
   pf film plan <project> --seconds 30 [--tod day,sunset,night]          -> film/shots.json (edit it)
@@ -311,7 +322,8 @@ def cmd_camera(args):
     from PIL import Image
     proj = project(args)
     P = place(proj)
-    W, H = Image.open(target_of(proj)).size
+    extra = opt(args, "--photo")              # another reference photo: its camera goes to "cameras", the target's stays
+    W, H = Image.open(target_of(proj, extra)).size
     hz, vb, vt = (opt(args, k) for k in ("--horizon", "--base-row", "--top-row"))
     Ht, col = opt(args, "--height", P.get("landmark", {}).get("height_m")), opt(args, "--col", W / 2)
     if None in (hz, vb, vt) or not Ht:
@@ -344,9 +356,17 @@ def cmd_camera(args):
     if bearing is None:
         die("needs the compass: --bearing DEG (direction the photo looks; 0 = north, 90 = east), or --feature X,Y,COL "
             "(a building or shore corner at map metres X east, Y north of the pin, seen at photo column COL)")
-    P["camera"] = {"ref_w": W, "ref_h": H, "focal_px": round(F, 1), "horizon_row": hz, "height_m": round(ch, 1),
-                   "distance_m": round(d, 1), "bearing_deg": float(bearing), "offset_right_m": round(off, 1),
-                   "hfov_deg": round(math.degrees(2 * math.atan(W / 2 / F)), 1)}
+    solved = {"ref_w": W, "ref_h": H, "focal_px": round(F, 1), "horizon_row": hz, "height_m": round(ch, 1),
+              "distance_m": round(d, 1), "bearing_deg": float(bearing), "offset_right_m": round(off, 1),
+              "hfov_deg": round(math.degrees(2 * math.atan(W / 2 / F)), 1)}
+    if extra:
+        key = os.path.splitext(os.path.basename(extra))[0]
+        P.setdefault("cameras", {})[key] = dict(solved, photo=os.path.relpath(target_of(proj, extra), proj))
+        save_place(proj, P)
+        print("camera '%s': %.0f m from the landmark, bearing %.1f, %.1f mm lens. Render it with --view photo:%s, then: "
+              "pf outline %s <render> --photo %s" % (key, d, float(bearing), 36.0 * F / W, key, os.path.basename(proj), key))
+        return
+    P["camera"] = solved
     P.setdefault("landmark", {})["height_m"] = Ht
     save_place(proj, P)
     print("camera: %.0f m from the landmark, %.1f m above its ground, looking bearing %.1f, %.1f mm lens (written to place.json)"
@@ -477,6 +497,34 @@ def cmd_build(args):
     sys.exit(0 if "BUILD OK" in out else 1)
 
 
+def cmd_facade(args):
+    proj = project(args)
+    sys.exit(subprocess.run([sys.executable, os.path.join(TOOLS, "facade.py"), proj] + args).returncode)
+
+
+def cmd_outline(args):
+    proj = project(args)
+    sys.exit(subprocess.run([sys.executable, os.path.join(TOOLS, "outline.py"), proj] + args).returncode)
+
+
+def cmd_verify(args):
+    """Build the scene, measure the landmark, and compare with place.json "facts" (and landmark.height_m)."""
+    proj = project(args)
+    acc = os.path.join(proj, "renders", "accuracy.json")
+    if os.path.exists(acc):
+        os.remove(acc)
+    run_blender(proj, ["build=1", "life=0", "checks.strict=0"] + args, remote=False)
+    if not os.path.exists(acc):
+        die("verify: nothing measured. landmark.py must build the landmark, and place.json needs landmark.height_m or \"facts\".")
+    rows = json.load(open(acc))["rows"]
+    print()
+    print(open(os.path.join(proj, "renders", "ACCURACY.md")).read())
+    off = [r for r in rows if r["status"] != "ok"]
+    print("verify: %d of %d figures within tolerance%s" % (len(rows) - len(off), len(rows), "" if not off else
+          ". Fix the model (not the figure): " + ", ".join(r["what"] for r in off)))
+    sys.exit(2 if off else 0)
+
+
 def cmd_render(args):
     proj = project(args)
     P = place(proj)
@@ -487,7 +535,7 @@ def cmd_render(args):
     if remote:
         remote_sync(proj)
     for v in views:
-        kv = ["view=" + v, "name=%s_%s" % (name, v)] + ([] if final else ["pct=%d" % r["preview_pct"], "samples=%d" % r["preview_samples"]])
+        kv = ["view=" + v, "name=%s_%s" % (name, v.replace(":", "_"))] + ([] if final else ["pct=%d" % r["preview_pct"], "samples=%d" % r["preview_samples"]])
         if remote and not final and not any(a.startswith("fmt=") for a in args):
             kv.append("fmt=jpg")                # small previews travel better than 4 MB PNGs
         run_blender(proj, kv + args, remote=remote)
@@ -1003,7 +1051,7 @@ def cmd_neighbours(args):
     txt = "\n".join(lines)
     print(txt)
     with open(os.path.join(proj, "map", "neighbours.md"), "w") as f:
-        f.write("# Neighbours of %s: the %d most prominent mapped buildings\n\nFrom `pf neighbours`. Height **not mapped** means the engine guesses it: look it up.\n"
+        f.write("# Neighbours of %s: the %d most prominent mapped buildings\n\nFrom `pf neighbours`. Height **not mapped** means the engine guesses it: run `pf heights`, or look it up.\n"
                 "Override one in place.json: `\"neighbours\": [{\"match\": \"<part of its name>\", \"height_m\": 306, \"walls\": [r, g, b], \"glass\": 1}]`,\n"
                 "or point at it with `\"at\": [x, y]`. `\"drop\": true` removes the mapped stand-in when neighbours.py models it.\n\n%s\n\n(c) OpenStreetMap contributors\n" % (place(proj).get("name", ""), min(top, len(out)), txt))
     print("\nwritten: %s" % os.path.join(proj, "map", "neighbours.md"))
@@ -1019,8 +1067,13 @@ def cmd_terrain(args):
     sys.exit(subprocess.run([sys.executable, os.path.join(TOOLS, "terrain_fetch.py"), proj] + args).returncode)
 
 
-CMDS = {"terrain": cmd_terrain, "neighbours": cmd_neighbours, "photos": cmd_photos, "doctor": cmd_doctor, "locate": cmd_locate, "init": cmd_init, "map": cmd_map, "refs": cmd_refs, "sun": cmd_sun,
-        "camera": cmd_camera, "assets": cmd_assets, "build": cmd_build, "render": cmd_render, "compare": cmd_compare,
+def cmd_heights(args):
+    proj = project(args)
+    sys.exit(subprocess.run([sys.executable, os.path.join(TOOLS, "heights.py"), proj] + args).returncode)
+
+
+CMDS = {"terrain": cmd_terrain, "heights": cmd_heights, "neighbours": cmd_neighbours, "photos": cmd_photos, "doctor": cmd_doctor, "locate": cmd_locate, "init": cmd_init, "map": cmd_map, "refs": cmd_refs, "sun": cmd_sun,
+        "camera": cmd_camera, "assets": cmd_assets, "build": cmd_build, "render": cmd_render, "compare": cmd_compare, "verify": cmd_verify, "outline": cmd_outline, "facade": cmd_facade,
         "log": cmd_log, "film": cmd_film, "web": cmd_web, "shot": cmd_shot, "bake": cmd_bake, "inspect": cmd_inspect, "loop": cmd_loop, "gpu": cmd_gpu}
 
 if __name__ == "__main__":
