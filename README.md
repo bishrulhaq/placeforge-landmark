@@ -128,7 +128,7 @@ Eleven places, each built with the same commands. Every folder has the scene fil
     <td align="center" width="50%">
       <a href="examples/kiyomizu-dera"><img src="examples/kiyomizu-dera/media/style_diorama.jpg" alt="Kiyomizu-dera in Kyoto as a miniature: the main hall on its timber stage among autumn trees, the pagoda behind"></a><br>
       <b>Kiyomizu-dera</b>, Kyoto · stage 13 m above the slope<br>
-      <sub><a href="examples/kiyomizu-dera">Folder</a></sub>
+      <sub><a href="https://bishrulhaq.com/demos/kiyomizu-dera-3d.html">Live page</a> · <a href="examples/kiyomizu-dera">Folder</a></sub>
     </td>
     <td width="50%"></td>
   </tr>

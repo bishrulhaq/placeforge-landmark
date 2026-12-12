@@ -6,7 +6,7 @@ from licensed photos, a map pin and a 360 m radius. Use it as the worked example
 moved onto the mapped hall, a cliff the elevation tiles smooth away, and a timber frame that has to join cleanly at
 every post.
 
-**Article:** [bishrulhaq.com/posts/rebuild-any-landmark-in-3d](https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d)
+**Live 3D page:** [bishrulhaq.com/demos/kiyomizu-dera-3d.html](https://bishrulhaq.com/demos/kiyomizu-dera-3d.html)  ·  **Article:** [bishrulhaq.com/posts/rebuild-any-landmark-in-3d](https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d)
 
 **There is no film and there are no Cycles stills for this one.** Blender ran headless to build and export the scene,
 and the interactive Three.js page is the result. Every image below is a picture of that page.
