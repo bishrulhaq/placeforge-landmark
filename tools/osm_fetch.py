@@ -426,10 +426,20 @@ def main():
     far_r = min(8000.0, max(3000.0, 4 * radius)) if fr in ("auto", None, "") else float(fr)
     os.makedirs(os.path.join(proj, "map"), exist_ok=True)
     raw_p = os.path.join(proj, "map", "osm_raw.json")
+    # A download under 7 days old for the same pin and radii is used again (Overpass queries take minutes);
+    # --fresh always downloads, --reuse takes whatever is on disk. A changed pin or radius always downloads.
+    key_p = os.path.join(proj, "map", "osm_query.json")
+    key = {"lat": lat, "lon": lon, "radius_m": radius, "far_radius_m": far_r}
+    old = json.load(open(key_p)) if os.path.exists(key_p) else {}
+    age_d = (time.time() - old.get("time", 0)) / 86400.0
+    recent = "--fresh" not in args and {k: old.get(k) for k in key} == key and age_d < 7
+    reuse = "--reuse" in args or recent
+    if recent and "--reuse" not in args and os.path.exists(raw_p):
+        print("map data from %.1f day(s) ago, same pin and radius: reused (pf map --fresh downloads it again)" % age_d)
     src, far = "file", None
     if "--file" in args:
         raw = json.load(open(args[args.index("--file") + 1]))
-    elif "--reuse" in args and os.path.exists(raw_p):
+    elif reuse and os.path.exists(raw_p):
         raw = json.load(open(raw_p))
         src = "cached"
     else:
@@ -439,16 +449,18 @@ def main():
             raw = api_tiles(lat, lon, radius * 1.08)
             src = "osm-api"
         json.dump(raw, open(raw_p, "w"))
+        if src == "overpass":                         # the osm-api fallback has no far ring: not worth keeping for a week
+            json.dump(dict(key, time=time.time()), open(key_p, "w"))
     osm = convert(raw, lat, lon, radius * 1.08)
     if far_r > radius and "--file" not in args and "--nofar" not in args:
         far_p = os.path.join(proj, "map", "osm_far_raw.json")
-        fr = json.load(open(far_p)) if ("--reuse" in args and os.path.exists(far_p)) else overpass(q_far(lat, lon, far_r), 150)
+        fr = json.load(open(far_p)) if (reuse and os.path.exists(far_p)) else overpass(q_far(lat, lon, far_r), 150)
         if fr:
             json.dump(fr, open(far_p, "w"))
             far = convert(fr, lat, lon, far_r, far=True)
             far = {k: far[k] for k in ("water", "waterways", "coast", "roads", "rails", "areas")}
             fb_p = os.path.join(proj, "map", "osm_far_buildings_raw.json")
-            fb = json.load(open(fb_p)) if ("--reuse" in args and os.path.exists(fb_p)) else overpass(q_far_buildings(lat, lon, far_r), 240)
+            fb = json.load(open(fb_p)) if (reuse and os.path.exists(fb_p)) else overpass(q_far_buildings(lat, lon, far_r), 240)
             if fb:
                 json.dump(fb, open(fb_p, "w"))
                 far["buildings"] = far_buildings(fb, lat, lon, radius * 1.08)

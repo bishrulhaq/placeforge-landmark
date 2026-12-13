@@ -60,17 +60,22 @@ target() { # sets HOST PORT
     HOST="$(envget PF_SSH_HOST)"; PORT="$(envget PF_SSH_PORT)"; PORT="${PORT:-22}"
     [ -n "$HOST" ] || die "PF_COMPUTE=ssh needs PF_SSH_HOST in $PROJ/.env"; return
   fi
-  local j; j=$(cli show instance "$(iid)" --raw 2>/dev/null)
+  # the address is kept in $STATE/target after the first lookup: one Vast API call per machine, not one per command
+  local id; id="$(iid)"
+  if [ -s "$STATE/target" ]; then read -r TID HOST PORT < "$STATE/target"; [ "$TID" = "$id" ] && [ -n "$PORT" ] && return; fi
+  local j; j=$(cli show instance "$id" --raw 2>/dev/null)
   read -r HOST PORT < <(python3 -I -c '
 import json,sys
 d=json.loads(sys.stdin.read()); p=(d.get("ports") or {}).get("22/tcp")
 if p and d.get("public_ipaddr"): print(d["public_ipaddr"].strip(), p[0]["HostPort"])
 else: print(d.get("ssh_host",""), d.get("ssh_port",""))' <<<"$j")
   [ -n "$HOST" ] && [ -n "$PORT" ] || die "machine has no ssh address yet"
+  echo "$id $HOST $PORT" > "$STATE/target"
 }
+forget() { rm -f "$STATE/target"; }      # a connection failed: the next command asks Vast for the address again
 sshopts() { SSHO=(-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ServerAliveInterval=30); [ -n "$SSHKEY" ] && SSHO+=(-i "$SSHKEY"); return 0; }
 sshopts
-rsh() { target; ssh "${SSHO[@]}" -p "$PORT" "$RUSER@$HOST" "$@"; }
+rsh() { target; local rc=0; ssh "${SSHO[@]}" -p "$PORT" "$RUSER@$HOST" "$@" || rc=$?; [ $rc = 255 ] && forget; return $rc; }      # 255: ssh itself failed
 RSYNC=(rsync -az --partial --no-perms --no-owner --no-group --omit-dir-times --exclude '._*' --exclude '.DS_Store' --exclude '__pycache__')
 
 install() {
@@ -145,11 +150,11 @@ push)
   [ $# -ge 2 ] || die "usage: push <local dir> <remote dir> [rsync args]"
   src="${1%/}/"; dst="$2"; shift 2; target
   rsh "mkdir -p $dst"
-  "${RSYNC[@]}" "$@" -e "ssh ${SSHO[*]} -p $PORT" "$src" "$RUSER@$HOST:$dst/" ;;
+  "${RSYNC[@]}" "$@" -e "ssh ${SSHO[*]} -p $PORT" "$src" "$RUSER@$HOST:$dst/" || { rc=$?; forget; exit $rc; } ;;
 pull)
   [ $# -ge 2 ] || die "usage: pull <remote dir> <local dir> [rsync args]"
   src="${1%/}/"; dst="$2"; shift 2; target; mkdir -p "$dst"
-  "${RSYNC[@]}" "$@" -e "ssh ${SSHO[*]} -p $PORT" "$RUSER@$HOST:$src" "$dst/" ;;
+  "${RSYNC[@]}" "$@" -e "ssh ${SSHO[*]} -p $PORT" "$RUSER@$HOST:$src" "$dst/" || { rc=$?; forget; exit $rc; } ;;
 install) install ;;
 run)  rsh "cd \$HOME; $*" ;;
 bg)   n="$1"; shift; rsh "cd \$HOME; nohup bash -c $(printf %q "$*") > \$HOME/$n.log 2>&1 < /dev/null & echo started $n" ;;
@@ -160,6 +165,6 @@ down)
   [ "$MODE" = ssh ] && { echo "ssh machine: nothing to destroy (it is yours; stop it wherever you rent it)"; exit 0; }
   id=$(iid); cli destroy instance "$id" -y >/dev/null 2>&1 || cli destroy instance "$id"
   s=$(cat "$STATE/started" 2>/dev/null || date +%s); echo "destroyed $id after $(( ( $(date +%s) - s ) / 60 )) min ($(cat "$STATE/offer" 2>/dev/null))"
-  rm -f "$STATE/instance" "$STATE/offer" "$STATE/started" "$STATE/machine" ;;
+  rm -f "$STATE/instance" "$STATE/offer" "$STATE/started" "$STATE/machine" "$STATE/target" ;;
 *) sed -n '2,16p' "$0"; exit 1 ;;
 esac

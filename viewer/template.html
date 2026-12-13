@@ -128,7 +128,8 @@ document.getElementById('sub').textContent = `${Math.round(RG)} m radius · buil
   if (META.credit) { c.append(document.createElement('br'), META.credit); } }      // web.credit: other data credits (elevation tiles)
 
 // ------------------------------------------------------------------ renderer, scene, camera
-const renderer = new THREE.WebGLRenderer({ antialias: true, logarithmicDepthBuffer: true });
+const renderer = new THREE.WebGLRenderer({ antialias: false, logarithmicDepthBuffer: true });      // no MSAA backbuffer: the composer draws every frame and its last pass is one full-screen quad, which backbuffer MSAA cannot smooth
+const PR = () => Math.min(devicePixelRatio, Q.level >= 4 ? 1 : 1.5);      // pixel ratio cap; the governor drops it to 1 on a slow GPU
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.AgXToneMapping;
@@ -488,7 +489,7 @@ function initTerrain(buf) {
   const grids = ['fine', 'coarse'].filter(k => T[k]).map(k => { const g = T[k], c = META.chunks[g.chunk];
     return Object.assign({ z: new Float32Array(buf, c.off, c.n) }, g); });
   GZ = (x, y) => {
-    for (const g of grids) {
+    for (let gi = 0; gi < grids.length; gi++) { const g = grids[gi];
       const fx = (x - g.x0) / g.step, fy = (y - g.y0) / g.step;
       if (fx < 0 || fy < 0 || fx > g.nx - 1 || fy > g.ny - 1) continue;
       const i = Math.min(Math.floor(fx), g.nx - 2), j = Math.min(Math.floor(fy), g.ny - 2), a = fx - i, b = fy - j, z = g.z, n = g.nx;
@@ -836,7 +837,7 @@ function waterNormals() {
   const t = new THREE.DataTexture(d, S, S); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); t.needsUpdate = true; return t;
 }
 // planar reflection of the lake: the scene drawn again from a camera mirrored in the water plane, at half resolution
-const Q = { reflScale: 0.75, reflEvery: 1, level: 0, adapt: !location.hash.includes('q=high') };      // quality knobs the frame-rate governor turns down
+const Q = { reflScale: 0.75, reflEvery: 1, shadowEvery: 1, level: 0, adapt: !location.hash.includes('q=high') };      // quality knobs the frame-rate governor turns down
 const reflRT = new THREE.WebGLRenderTarget(512, 512, { type: THREE.HalfFloatType, samples: 0 });
 const reflU = { tex: { value: reflRT.texture }, mat: { value: new THREE.Matrix4() }, on: { value: 0 } };
 const reflCam = new THREE.PerspectiveCamera(), waterMeshes = [], waterAll = [];      // waterAll: every mesh with a water material (pools too), the surfaces that show the reflection
@@ -859,7 +860,7 @@ function renderReflection() {
   reflCam.updateProjectionMatrix(); reflCam.updateMatrixWorld();
   reflU.mat.value.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(reflCam.projectionMatrix).multiply(reflCam.matrixWorldInverse);
   for (const o of waterMeshes) o.visible = false;
-  const rv = REFL_HIDE.map(o => o.visible); for (const o of REFL_HIDE) o.visible = false;      // clouds and balloons only smudge the lake in its blurred reflection
+  const rv = _rv; rv.length = REFL_HIDE.length; for (let i = 0; i < REFL_HIDE.length; i++) { rv[i] = REFL_HIDE[i].visible; REFL_HIDE[i].visible = false; }      // clouds and balloons only smudge the lake in its blurred reflection
   // the reflection draws no sun shadows (as before: it used to read a shadow map left holding only the transparent casters)
   const su = renderer.shadowMap.needsUpdate, si = sun.shadow.intensity, tgt = renderer.getRenderTarget();
   renderer.shadowMap.needsUpdate = false; sun.shadow.intensity = 0;
@@ -1174,8 +1175,8 @@ function waterRect() {
   // the mirrored camera's picture is flipped left to right: a water pixel at screen (u, v) reads the reflection at (1 - u, v)
   reflRect[0] = Math.max(0, 1 - x1 - M); reflRect[1] = Math.max(0, y0 - M); reflRect[2] = Math.min(1, 1 - x0 + M); reflRect[3] = Math.min(1, y1 + M);
 }
-const CULL = [], _frus = new THREE.Frustum(), _pm = new THREE.Matrix4(), _ck = new Float64Array(36);
-let cullStatic = true;
+const CULL = [], _frus = new THREE.Frustum(), _pm = new THREE.Matrix4(), _ck = new Float64Array(36), _cv = new Float64Array(23), _rv = [], _fc = new THREE.Color();      // _cv, _rv, _fc: reused every frame, no garbage
+let cullStatic = true, cullMoved = true;
 function cullable(im, kind, sway = 0) {
   const g = im.geometry; if (!g.boundingSphere) g.computeBoundingSphere();
   CULL.push({ im, kind, sway, n: im.count, src: null, attrs: null });
@@ -1192,8 +1193,11 @@ function cullFrame() {
   const ly = lightDirW.y, tanEl = ly / Math.sqrt(Math.max(1 - ly * ly, 1e-6)), shad = sun.castShadow && sun.intensity > 0 && ly > 0.001;
   const Lcap = 3 * SC.right;
   // static sets: only when something that decides visibility changed
-  const k = _ck; let ch = false; const vals = [..._pm.elements, ly, lightDirW.x, lightDirW.z, refl ? 1 : 0, shad ? 1 : 0, SC.right, wy];
-  for (let i = 0; i < vals.length; i++) if (k[i] !== vals[i]) { k[i] = vals[i]; ch = true; }
+  const k = _ck, pe = _pm.elements; let ch = false; _cv[16] = ly; _cv[17] = lightDirW.x; _cv[18] = lightDirW.z; _cv[19] = refl ? 1 : 0; _cv[20] = shad ? 1 : 0; _cv[21] = SC.right; _cv[22] = wy;
+  for (let i = 0; i < 16; i++) _cv[i] = pe[i];
+  for (let i = 0; i < 23; i++) if (k[i] !== _cv[i]) { k[i] = _cv[i]; ch = true; }
+  // screen-size cull: an instance under ~1.5 px tall is not drawn (a walker past ~850 m, a car past ~2 km on a 1080p screen)
+  const cx = camera.position.x, cy = camera.position.y, cz = camera.position.z, pxK = renderer.domElement.height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * 1.5);
   if (ch) cullStatic = true;
   const p0 = P[0], p1 = P[1], p2 = P[2], p3 = P[3], p4 = P[4], p5 = P[5];
   const n0x = p0.normal.x, n0y = p0.normal.y, n0z = p0.normal.z, c0 = p0.constant, n1x = p1.normal.x, n1y = p1.normal.y, n1z = p1.normal.z, c1 = p1.constant;
@@ -1219,6 +1223,7 @@ function cullFrame() {
       const sc = Math.sqrt(Math.max(S[o] * S[o] + S[o + 1] * S[o + 1] + S[o + 2] * S[o + 2], S[o + 4] * S[o + 4] + S[o + 5] * S[o + 5] + S[o + 6] * S[o + 6], S[o + 8] * S[o + 8] + S[o + 9] * S[o + 9] + S[o + 10] * S[o + 10]));
       const r = br * sc;
       if (!(inside(x, y, z, r * 1.5 + L) || (refl && inside(x, 2 * wy - y, z, r)))) continue;
+      { const dx = x - cx, dy = y - cy, dz = z - cz, rk = r * pxK; if (dx * dx + dy * dy + dz * dz > rk * rk) continue; }
       if (st || m !== i) { for (let q = 0; q < 16; q++) M[m * 16 + q] = S[o + q];
         if (st) for (const [a, src] of C.attrs) { const is = a.itemSize; for (let q = 0; q < is; q++) a.array[m * is + q] = src[i * is + q]; } }
       m++; }
@@ -1226,7 +1231,7 @@ function cullFrame() {
     if (st) { im_.clearUpdateRanges(); im_.addUpdateRange(0, Math.max(m, 1) * 16); im_.needsUpdate = true;
       for (const [a] of C.attrs) { a.clearUpdateRanges(); a.addUpdateRange(0, Math.max(m, 1) * a.itemSize); a.needsUpdate = true; } }
   }
-  cullStatic = false;
+  cullMoved = ch; cullStatic = false;
 }
 window.__cull = CULL;
 
@@ -1401,7 +1406,7 @@ function buildJets(J) {
       const mr = (0.8 + h * 0.07) * (0.5 + 0.7 * k);
       o.position.set(x, y, z + mr * 0.25); o.scale.set(mr, mr, mr * 0.45); o.updateMatrix(); mi.setMatrixAt(i, o.matrix); });
     im.instanceMatrix.needsUpdate = true; mi.instanceMatrix.needsUpdate = true;
-    const c = new THREE.Color().setRGB(0.95 - 0.35 * nightU.value, 0.97 - 0.42 * nightU.value, 1.0 - 0.55 * nightU.value); m0.color.copy(c); m1.color.copy(c); });
+    const c = _fc.setRGB(0.95 - 0.35 * nightU.value, 0.97 - 0.42 * nightU.value, 1.0 - 0.55 * nightU.value); m0.color.copy(c); m1.color.copy(c); });
   return J.length;
 }
 
@@ -1972,10 +1977,12 @@ if (WC) {                                    // watercolour finish (as look.pain
 document.getElementById('snap').onclick = async () => {
   const btn = document.getElementById('snap'), pr0 = renderer.getPixelRatio(), k = Math.min(4096 / innerWidth, 4);
   btn.disabled = true; btn.textContent = 'Saving...';
-  renderer.setPixelRatio(k); composer.setPixelRatio(k);
-  for (let i = 0; i < 3; i++) { renderer.shadowMap.needsUpdate = true; renderReflection(); if (window.__tilt) window.__tilt(); composer.render(); }   // a few frames: AO and shadows settle
-  const blob = await new Promise(r => renderer.domElement.toBlob(r, 'image/png'));
-  renderer.setPixelRatio(pr0); composer.setPixelRatio(pr0);
+  let blob = null;
+  try { renderer.setPixelRatio(k); composer.setPixelRatio(k);
+    for (let i = 0; i < 3; i++) { renderer.shadowMap.needsUpdate = true; renderReflection(); if (window.__tilt) window.__tilt(); composer.render(); }   // a few frames: AO and shadows settle
+    blob = await new Promise(r => renderer.domElement.toBlob(r, 'image/png')); }
+  finally { renderer.setPixelRatio(pr0); composer.setPixelRatio(pr0); }      // a failed capture must not leave the viewer at 4x
+  if (!blob) { btn.disabled = false; btn.textContent = 'Save image'; return; }
   const v = document.querySelector('#views button.on')?.dataset.view || 'view';
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
   a.download = (META.name || 'place').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + STYLE + '-' + v + '.png';
@@ -1996,7 +2003,8 @@ setView(VIEWS[hash[0]] ? hash[0] : (TOY && VIEWS.diorama ? 'diorama' : order[0])
 controls.addEventListener('start', () => setFollow(false));
 if (hv.follow === 'heli') { setFollow(true); camera.fov = 38; camera.updateProjectionMatrix(); }
 if (hv.cam) { const c = hv.cam.split(',').map(Number); camera.position.copy(W(c[0], c[1], c[2])); controls.target.copy(W(c[3], c[4], c[5])); controls.update(); }
-addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); });
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setPixelRatio(PR()); composer.setPixelRatio(PR()); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); });      // a window dragged to another screen takes that screen's pixel ratio
 // keyboard flight: WASD / arrows move along the view direction on the ground, Q/E (PageDown/PageUp) down/up, Shift fast.
 // The orbit target moves with the camera so dragging still orbits afterwards.
 const keys = new Set();
@@ -2042,18 +2050,20 @@ renderer.setAnimationLoop(() => {
   sun.position.copy(controls.target).addScaledVector(lightDirW, 4000);
   sky.position.copy(camera.position);
   cullFrame();
-  renderer.shadowMap.needsUpdate = true;
+  renderer.shadowMap.needsUpdate = Q.shadowEvery === 1 || cullMoved || frames % Q.shadowEvery === 0;      // cullMoved: the view or the sun moved this frame
   renderReflection();
   if (window.__tilt) window.__tilt();
   composer.render();
   if (frames === 21) { qN = 0; qT0 = performance.now(); }
-  if (Q.adapt && frames > 20) {      // governor: if the page runs under 30 fps over 2 s, drop MSAA, then reflection cost, then AO quality
+  if (Q.adapt && frames > 20) {      // governor: if the page runs under 30 fps over 2 s, drop MSAA, then reflection cost, then AO quality, then pixel ratio, then shadow cost
     qN++; const dt = performance.now() - qT0;
     if (dt >= 2000) { const fps = qN / (dt / 1000); window.__fps = fps; qN = 0; qT0 = performance.now();
-      if (fps < 30 && Q.level < 3 && !document.hidden) { Q.level++;
+      if (fps < 30 && Q.level < 5 && !document.hidden) { Q.level++;
         if (Q.level === 1) { for (const t of [composer.renderTarget1, composer.renderTarget2]) { t.samples = 0; t.dispose(); } }
         if (Q.level === 2) { Q.reflScale = 0.5; Q.reflEvery = 2; }
         if (Q.level === 3) { try { ao.setQualityMode('Low'); } catch (e) { ao.configuration.aoSamples = 8; ao.configuration.denoiseSamples = 4; } }
+        if (Q.level === 4) { renderer.setPixelRatio(PR()); composer.setPixelRatio(PR()); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); }      // 1.5x to 1x: about 0.44 of the pixels
+        if (Q.level === 5) { Q.shadowEvery = 2; sun.shadow.mapSize.set(2048, 2048); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }      // movers' shadows redrawn every other frame, at half the size
         window.__quality = Q.level; } } }
   else if (!Q.adapt) qT0 = performance.now();
   if (++frames === 3) {                                        // the loading card (viewer/build.py) fades once the city has drawn

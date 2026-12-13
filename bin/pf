@@ -4,7 +4,8 @@
   pf doctor [project]                       what this machine can do (Blender, GPU, ffmpeg, Chrome) and what is missing
   pf locate "<name | maps link | lat,lon>"  find the pin
   pf init <dir> --name N --lat A --lon B --radius M [--photos DIR] [--target FILE] [--height M] [--far M]
-  pf map <project> [--api] [--reuse]        real map data inside the radius -> map/osm.json + map/preview.png
+  pf map <project> [--api] [--reuse|--fresh] real map data inside the radius -> map/osm.json + map/preview.png
+                                            (a download under 7 days old for the same pin and radius is reused)
   pf photos <project> [--query Q] [--max N] [--browser]     find reference photos when the user gave none:
                                             licensed sources first; --browser adds a web image search (opt-in)
   pf terrain <project> [--source auto|ign|gsi|3dep|terrarium]    ground heights -> map/terrain.json (hilly places; IGN in France,
@@ -30,7 +31,8 @@
   pf compare <project> <render> [--target FILE]      side-by-side, blend, region numbers against the photo
   pf log <project> <loop> "<what changed>" "<next gap>" [--diff N]      one row in renders/LOOPS.md
   pf film plan <project> --seconds 30 [--tod day,sunset,night]          -> film/shots.json (edit it)
-  pf film render <project> [--jobs N] [key=value ...]
+  pf film render <project> [--jobs N] [--no-watch] [key=value ...]   a rented machine is destroyed once film_raw.mp4 is down
+  pf film watch <project>                                              follow a film job started with --no-watch (or after Ctrl-C)
   pf film encode <project> [--music FILE --music-start S] [--out NAME]
   pf web <project>                          Blender -> Three.js: web/index.html (one file)
   pf shot <project> [view] [out.png] [--t SUN]     screenshot of the viewer (headless Chrome)
@@ -751,9 +753,55 @@ def film_check(proj, video, strict=False):
     return bad
 
 
+def film_watch(proj, total, every=60):
+    """Follow a film job on the render machine. At FILM DONE: pull film_raw.mp4, check it holds every frame, then
+    destroy a rented machine (billing stops). Anything wrong (no film, frames missing, the pull fails) leaves the
+    machine up and says so: the frames are still on it. Ctrl-C stops watching only; pf film watch <project> resumes."""
+    raw = os.path.join(proj, "film", "film_raw.mp4")
+    fails, last = 0, ""
+    print("watching the film job every %d s (Ctrl-C stops watching, not the render; pf film watch %s resumes)" % (every, proj))
+    try:
+        while True:
+            r = gpu(proj, "log", "film", "3", capture=True)
+            if r.returncode != 0:
+                fails += 1
+                if fails >= 10:
+                    die("the render machine has not answered for %d min: check pf gpu %s status (it is still billing)" % (fails * every // 60, proj))
+            else:
+                fails = 0
+                out = r.stdout.strip()
+                if "FILM DONE" in out:
+                    break
+                tail = out.splitlines()[-1][:120] if out else ""
+                if tail and tail != last:
+                    print(time.strftime("%H:%M"), tail, flush=True)
+                    last = tail
+            time.sleep(every)
+    except KeyboardInterrupt:
+        print("\nstopped watching; the render goes on. pf film watch %s resumes, pf gpu %s down stops billing" % (proj, proj))
+        sys.exit(130)
+    os.makedirs(os.path.dirname(raw), exist_ok=True)
+    if os.path.exists(raw):
+        os.replace(raw, raw[:-4] + "_previous.mp4")     # an older film here must not pass for the new one
+    remote_pull(proj, "film", pattern="film_raw.mp4")
+    if not os.path.exists(raw) or os.path.getsize(raw) < 10000:
+        die("FILM DONE but film_raw.mp4 did not come down: the machine stays up (pf film encode %s retries the pull)" % proj)
+    n = None
+    if shutil.which("ffprobe"):
+        q = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=nb_frames", "-of", "csv=p=0", raw],
+                           capture_output=True, text=True)
+        n = int(q.stdout.strip()) if q.stdout.strip().isdigit() else None
+    if n is not None and n < total:
+        die("film_raw.mp4 holds %d of %d frames: the machine stays up so the missing frames can be rendered (pf film render %s --confirmed)" % (n, total, proj))
+    print("film down: %s (%s frames)" % (raw, n if n is not None else "count unknown, no ffprobe"))
+    if mode(proj) == "vast":
+        gpu(proj, "down")
+    print("next: pf film encode %s" % proj)
+
+
 def cmd_film(args):
-    if not args or args[0] not in ("plan", "preview", "render", "check", "encode"):
-        die("pf film plan|preview|render|check|encode <project> ...")
+    if not args or args[0] not in ("plan", "preview", "render", "watch", "check", "encode"):
+        die("pf film plan|preview|render|watch|check|encode <project> ...")
     sub = args.pop(0)
     proj = project(args)
     P = place(proj)
@@ -827,9 +875,10 @@ def cmd_film(args):
     if sub == "render":
         pick = next((a for a in args if a.startswith("pick=")), None)
         confirmed = opt(args, "--confirmed", flag=True)
+        watch = not opt(args, "--no-watch", flag=True)
         bad = [a for a in args if a.startswith("-") and a != "--jobs"]
         if bad:
-            die("unknown option(s) for pf film render: %s (pick=N,..., key=value, --jobs N, --confirmed)" % " ".join(bad))
+            die("unknown option(s) for pf film render: %s (pick=N,..., key=value, --jobs N, --confirmed, --no-watch)" % " ".join(bad))
         remote = mode(proj) != "local"
         jobs = int(opt(args, "--jobs", 1))      # one Blender per GPU: two once drew every other frame with black roads (2026-12-01)
         film = P.get("film", {})
@@ -862,7 +911,13 @@ def cmd_film(args):
                 line += "for j in $(seq %d); do blender -b --python $HOME/pf/engine/pf_scene.py -- project=$HOME/pf/proj/%s %s frames=%d-%d > $HOME/film_%d_$j.log 2>&1 & done; wait; " % (jobs, slug(proj), q, a, e, a)
             line += "ffmpeg -y -loglevel error -framerate %d -start_number 1 -i film/frames/f%%05d.png -c:v libx264 -crf 14 -pix_fmt yuv420p film/film_raw.mp4; ls film/frames | wc -l; echo FILM DONE" % fps
             gpu(proj, "bg", "film", line)
-            print("started on the render machine. Watch: pf gpu %s log film   (ends with FILM DONE)\nthen: pf film encode %s   (pulls film_raw.mp4), and pf gpu %s down" % (proj, proj, proj))
+            if not watch:
+                print("started on the render machine. Watch: pf film watch %s   (pulls film_raw.mp4 and frees the machine at FILM DONE)" % proj)
+                return
+            film_watch(proj, total)
+        return
+    if sub == "watch":
+        film_watch(proj, total)
         return
     if sub == "check":
         film_check(proj, os.path.join(proj, "film", "film_raw.mp4"), strict=True)

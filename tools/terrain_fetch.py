@@ -18,11 +18,66 @@ Sources:
   auto       ign inside metropolitan France, gsi in Japan, 3dep in the contiguous United States, terrarium elsewhere.
              Points a national source does not cover are filled from terrarium.
 """
-import io, json, math, os, sys, time, urllib.request
+import io, json, math, os, sys, time, urllib.error, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 UA = {"User-Agent": "placeforge-terrain/1.0"}
 IGN = "https://data.geopf.fr/altimetrie/1.0/calcul/alti/rest/elevation.json"
 TT = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/%d/%d/%d.png"
+# Elevation tiles never change between runs: they are kept on disk and a second pf terrain (or another project
+# nearby) reads them from there. PF_TILE_CACHE moves the folder; deleting it is always safe.
+CACHE = os.environ.get("PF_TILE_CACHE") or os.path.join(os.path.expanduser("~"), ".cache", "placeforge", "tiles")
+NONE = b"none"                                    # the server has no tile here (GSI outside a survey): remembered too
+
+
+def cached(url, rel, tries=3):
+    """The tile's bytes from the disk cache, else downloaded (a few tries) and kept. None when the server has none."""
+    path = os.path.join(CACHE, rel)
+    if os.path.exists(path):
+        raw = open(path, "rb").read()
+        return None if raw == NONE else raw
+    raw = None
+    for k in range(tries):
+        try:
+            raw = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read()
+            break
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                raw = NONE
+                break
+            if k == tries - 1:
+                raise
+        except Exception:
+            if k == tries - 1:
+                raise
+        time.sleep(1 + 2 * k)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".part%d" % os.getpid()
+    open(tmp, "wb").write(raw)
+    os.replace(tmp, path)                         # never a half-written tile in the cache
+    return None if raw == NONE else raw
+
+
+def tiles_for(pts, z):
+    """Every z/x/y tile a bilinear sample at these (lat, lon) points reads (its 2 x 2 pixels can straddle a tile edge)."""
+    n, need = 2 ** z, set()
+    for lat, lon in pts:
+        fx = (lon + 180.0) / 360.0 * n * 256 - 0.5
+        fy = (1 - math.log(math.tan(math.radians(lat)) + 1 / math.cos(math.radians(lat))) / math.pi) / 2 * n * 256 - 0.5
+        x0, y0 = int(math.floor(fx)), int(math.floor(fy))
+        for x in (x0, x0 + 1):
+            for y in (y0, y0 + 1):
+                need.add((x // 256, y // 256))
+    return sorted(need)
+
+
+def prefetch(jobs, workers):
+    """Download [(url, rel)] side by side into the cache before the points are sampled one by one."""
+    todo = [j for j in jobs if not os.path.exists(os.path.join(CACHE, j[1]))]
+    if todo:
+        print("  fetching %d tile(s), %d at a time (%d already cached)" % (len(todo), workers, len(jobs) - len(todo)), flush=True)
+        with ThreadPoolExecutor(workers) as ex:
+            list(ex.map(lambda j: cached(*j), todo))
 
 
 def opt(args, k, d=None):
@@ -60,10 +115,18 @@ class Terrarium:
     def __init__(self, z=15):
         self.z, self.tiles = z, {}
 
+    def job(self, tx, ty):
+        return TT % (self.z, tx, ty), "terrarium/%d/%d/%d.png" % (self.z, tx, ty)
+
+    def prefetch(self, pts):
+        prefetch([self.job(*t) for t in tiles_for(pts, self.z)], 8)
+
     def tile(self, tx, ty):
         if (tx, ty) not in self.tiles:
             from PIL import Image
-            raw = urllib.request.urlopen(urllib.request.Request(TT % (self.z, tx, ty), headers=UA), timeout=60).read()
+            raw = cached(*self.job(tx, ty))
+            if raw is None:
+                raise RuntimeError("terrarium: no tile %d/%d/%d" % (self.z, tx, ty))
             self.tiles[(tx, ty)] = Image.open(io.BytesIO(raw)).convert("RGB").load()
         return self.tiles[(tx, ty)]
 
@@ -93,13 +156,17 @@ class GSI:
     def __init__(self):
         self.tiles, self.used = {}, {}
 
+    def prefetch(self, pts):
+        layer, z = self.LAYERS[0]                     # the 5 m laser survey covers most places; the other layers load as needed
+        prefetch([(GSI_T % (layer, z, tx, ty), "gsi/%s/%d/%d/%d.png" % (layer, z, tx, ty)) for tx, ty in tiles_for(pts, z)], 4)
+
     def tile(self, layer, z, tx, ty):
         k = (layer, tx, ty)
         if k not in self.tiles:
             from PIL import Image
             try:
-                raw = urllib.request.urlopen(urllib.request.Request(GSI_T % (layer, z, tx, ty), headers=UA), timeout=60).read()
-                self.tiles[k] = Image.open(io.BytesIO(raw)).convert("RGB").load()
+                raw = cached(GSI_T % (layer, z, tx, ty), "gsi/%s/%d/%d/%d.png" % (layer, z, tx, ty))
+                self.tiles[k] = None if raw is None else Image.open(io.BytesIO(raw)).convert("RGB").load()
             except Exception:
                 self.tiles[k] = None                  # no survey here in this layer
         return self.tiles[k]
@@ -227,14 +294,18 @@ def main():
         x0, y0, st, nx, ny = grid(E, st)
         pts = [to_ll(x0 + i * st, y0 + j * st) for j in range(ny) for i in range(nx)]
         print("%s grid: %d x %d at %.0f m (%d points) from %s" % (key, nx, ny, st, len(pts), src), flush=True)
+        if src == "gsi":
+            gsi.prefetch(pts)
         if src in ("ign", "gsi", "3dep"):
             z = ign_heights(pts) if src == "ign" else [gsi.at(*p) for p in pts] if src == "gsi" else dep_heights(to_ll, x0, y0, st, nx, ny)
             nmiss = sum(v is None for v in z)
             if nmiss:                                    # outside the national model (sea, border, no survey): the tiles fill in
                 print("  %d point(s) without %s data: filled from Terrarium" % (nmiss, src))
                 filled += nmiss
+                tt.prefetch([p for v, p in zip(z, pts) if v is None])
                 z = [v if v is not None else tt.at(*p) for v, p in zip(z, pts)]
         else:
+            tt.prefetch(pts)
             z = [tt.at(*p) for p in pts]
             z = smooth(z, nx, 2 if key == "fine" else 1)
         zs[key] = (fill_gaps(z, nx), x0, y0, st, nx, ny)

@@ -159,7 +159,8 @@ pf map P            # -> P/map/osm.json and P/map/preview.png
 
 Read `map/preview.png`: the pin must sit on the landmark, the red ring is the radius. Overpass is tried first and
 is often down; the OpenStreetMap API is the fallback (complete inside the radius, no far ring). `pf map P --reuse`
-later adds the far ring (coast, big water, land use out to `far_radius_m`) when Overpass answers. If the report
+later adds the far ring (coast, big water, land use out to `far_radius_m`) when Overpass answers. A download under 7 days old for
+the same pin and radii is reused on its own; `pf map P --fresh` fetches it again. If the report
 says only a few buildings are mapped, the generator fills the streets; raise `infill.density`.
 
 ### Ground heights, checks and the finish the engine adds
