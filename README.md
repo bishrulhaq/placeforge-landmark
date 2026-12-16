@@ -60,7 +60,7 @@ loop: render, compare with the photo by numbers and by eye, fix the worst gap, r
 <a id="examples"></a>
 ## Examples
 
-Thirteen places, each built with the same commands. Every folder has the scene files and the run steps. Four have stills and a film; the Taj Mahal, the Golden Gate Bridge, the Sydney Opera House, the Petronas Twin Towers, the Colosseum, Machu Picchu, Kiyomizu-dera, Tokyo Tower and the Montreal Biosphere are Three.js pages only, with no film.
+Fourteen places, each built with the same commands. Every folder has the scene files and the run steps. Four have stills and a film; the Taj Mahal, the Golden Gate Bridge, the Sydney Opera House, the Petronas Twin Towers, the Colosseum, Machu Picchu, Kiyomizu-dera, Tokyo Tower, the Washington Monument and the Montreal Biosphere are Three.js pages only, with no film.
 
 <div align="center">
 <table>
@@ -134,6 +134,13 @@ Thirteen places, each built with the same commands. Every folder has the scene f
       <a href="examples/tokyo-tower"><img src="examples/tokyo-tower/media/hero.jpg" alt="Tokyo Tower in its district: orange and white lattice tower, the towers of Minato behind"></a><br>
       <b>Tokyo Tower</b>, Tokyo · 333 m, four published figures checked<br>
       <sub><a href="examples/tokyo-tower">Folder</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <a href="examples/washington-monument"><img width="480" src="examples/washington-monument/media/hero.jpg" alt="Washington Monument on the National Mall"></a><br>
+      <b>Washington Monument</b>, Washington, DC · three published dimensions checked<br>
+      <sub><a href="examples/washington-monument">Folder</a></sub>
     </td>
   </tr>
   <tr>

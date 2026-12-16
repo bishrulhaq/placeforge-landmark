@@ -1,0 +1,7 @@
+# Washington Monument, National Mall
+
+The [National Park Service pin](https://www.nps.gov/wamo/planyourvisit/directions.htm) is 38.889463, -77.035237. Local axes point east, north and up, in metres. The model uses the historic entrance datum and the dimensions in the [National Register nomination, page 37](https://npgallery.nps.gov/pdfhost/docs/NRHP/Text/66000035.pdf#page=37). The published height of 555 feet 5⅛ inches is 169.294 m rounded. The Wikidata import quotes 169.046 m. These builds consistently use the NPS historic figure.
+
+The 55 ft 1½ in base narrows to 34 ft 5½ in at 500 ft. Marble changes at 150 ft. The [NPS FAQ](https://www.nps.gov/wamo/faqs.htm) describes the different quarries and the two windows per face. The shaft uses simplified two-foot courses with recessed joints. The entrance dimensions follow the nomination. Window positions, vestibule, plaza, lighting, flag folds and pole placement are approximate. The flags use simplified stripes and a blue canton. Seasonal scenes and balloons are artistic variations.
+
+The main visual reference is Oren Rozen's [2025 photo](https://commons.wikimedia.org/wiki/File:Washington_250424_Washington_Monument_01.jpg), CC BY-SA 4.0. See refs/CREDITS.md for the full reference list. No reference photos are in the exports. Map data © OpenStreetMap contributors, elevation from USGS 3D Elevation Program. Nearby buildings use the map and procedural detail. This is a viewer build with no Cycles photo-match score.

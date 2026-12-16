@@ -1,0 +1,123 @@
+{
+  "name": "Washington Monument",
+  "lat": 38.889463,
+  "lon": -77.035237,
+  "radius_m": 1000.0,
+  "far_radius_m": "auto",
+  "landmark": {
+    "height_m": 169.294,
+    "clear_radius_m": 38
+  },
+  "refs": {
+    "target": "refs/cc_01_wikidata.jpg"
+  },
+  "camera": {},
+  "views": {
+    "hero": {
+      "label": "Monument hill",
+      "from": [
+        235,
+        -307,
+        150
+      ],
+      "to": [
+        0,
+        0,
+        84
+      ],
+      "lens": 36
+    },
+    "deck": {
+      "label": "Observation windows",
+      "from": [
+        42,
+        -39,
+        168
+      ],
+      "to": [
+        0,
+        0,
+        151
+      ],
+      "lens": 36
+    },
+    "mall": {
+      "label": "The Mall",
+      "from": [
+        -375,
+        0,
+        60
+      ],
+      "to": [
+        0,
+        0,
+        65
+      ],
+      "lens": 36
+    },
+    "flags": {
+      "label": "Flag circle",
+      "from": [
+        66,
+        -31,
+        7
+      ],
+      "to": [
+        0,
+        0,
+        12
+      ],
+      "lens": 36
+    }
+  },
+  "time": {
+    "tod": "day"
+  },
+  "look": {},
+  "region": {
+    "trees": {
+      "broad": 0.5,
+      "round": 0.3,
+      "tall": 0.15,
+      "palm": 0,
+      "conifer": 0.05
+    },
+    "street_tree": "broad"
+  },
+  "facts": [
+    {
+      "what": "Tip",
+      "measure": "height",
+      "value": 169.294,
+      "source": "https://npgallery.nps.gov/pdfhost/docs/NRHP/Text/66000035.pdf#page=37",
+      "tol": 0.001,
+      "tol_m": 0.05
+    },
+    {
+      "what": "Shaft",
+      "measure": "top_of",
+      "value": 152.4,
+      "source": "https://npgallery.nps.gov/pdfhost/docs/NRHP/Text/66000035.pdf#page=37",
+      "tol": 0.001,
+      "tol_m": 0.05,
+      "match": "mall shaft"
+    },
+    {
+      "what": "Width at deck",
+      "measure": "width_at",
+      "value": 10.5029,
+      "source": "https://npgallery.nps.gov/pdfhost/docs/NRHP/Text/66000035.pdf#page=37",
+      "tol": 0.001,
+      "tol_m": 0.05,
+      "z": 152.4,
+      "band": 0.03
+    }
+  ],
+  "web": {
+    "credit": "Elevation from USGS 3D Elevation Program",
+    "loader": {
+      "place": "Washington, DC, USA",
+      "status": "Building the National Mall…"
+    }
+  }
+}
