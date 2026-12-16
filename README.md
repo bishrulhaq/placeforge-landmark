@@ -50,9 +50,9 @@ loop: render, compare with the photo by numbers and by eye, fix the worst gap, r
 <div align="center">
 <table>
   <tr>
-    <td align="center" width="33%"><a href="examples/lotus-tower"><img src="examples/lotus-tower/media/still_photo_view.jpg" alt="A Cycles still of the Lotus Tower matched to a reference photo"></a><br><b>Stills</b><br><sub>Blender Cycles, matched to your reference photo</sub></td>
-    <td align="center" width="33%"><a href="examples/lotus-tower/media/lotus_tower_film.mp4"><img src="examples/lotus-tower/media/film_sunset.jpg" alt="A frame of the film at sunset"></a><br><b>A film</b><br><sub>Any length: day, sunset, night, with traffic, people, trains and a helicopter</sub></td>
-    <td align="center" width="33%"><a href="https://bishrulhaq.com/demos/lotus-tower-3d.html"><img src="examples/lotus-tower/media/viewer_day.jpg" alt="The interactive Three.js page"></a><br><b>An interactive page</b><br><sub>One HTML file: orbit, views, time of day, weather, looks, image export</sub></td>
+    <td align="center" width="33%"><a href="examples/lotus-tower"><img src="docs/cards/what-stills.webp" alt="A Cycles still of the Lotus Tower matched to a reference photo"></a><br><b>Stills</b><br><sub>Blender Cycles, matched to your reference photo</sub></td>
+    <td align="center" width="33%"><a href="examples/lotus-tower/media/lotus_tower_film.mp4"><img src="docs/cards/what-film.webp" alt="A frame of the film at sunset"></a><br><b>A film</b><br><sub>Any length: day, sunset, night, with traffic, people, trains and a helicopter</sub></td>
+    <td align="center" width="33%"><a href="https://bishrulhaq.com/demos/lotus-tower-3d.html"><img src="docs/cards/what-page.webp" alt="The interactive Three.js page"></a><br><b>An interactive page</b><br><sub>One HTML file: orbit, views, time of day, weather, looks, image export</sub></td>
   </tr>
 </table>
 </div>
@@ -60,101 +60,101 @@ loop: render, compare with the photo by numbers and by eye, fix the worst gap, r
 <a id="examples"></a>
 ## Examples
 
-Fifteen places, each built with the same commands. Every folder has the scene files and the run steps. Four have stills and a film; the Taj Mahal, the Golden Gate Bridge, the Sydney Opera House, the Petronas Twin Towers, the Colosseum, Machu Picchu, Kiyomizu-dera, Tokyo Tower, the Washington Monument, the Montreal Biosphere and the Leaning Tower of Pisa are Three.js pages only, with no film.
+Fifteen places, all built with the same commands. Each folder has the scene files and the steps to run them, and every
+place has a live 3D page you can open in your browser. Lotus Tower, Burj Khalifa, Oriental Pearl and Eiffel Tower also
+have stills and a film.
 
 <div align="center">
 <table>
   <tr>
-    <td align="center" width="50%">
-      <a href="examples/lotus-tower"><img src="examples/lotus-tower/media/still_drone_v2.jpg" alt="The Lotus Tower and Beira Lake from a drone"></a><br>
+    <td colspan="2" valign="top" align="center">
+      <a href="examples/lotus-tower"><img width="100%" src="docs/cards/lotus-tower.webp" alt="The Lotus Tower and Beira Lake from a drone"></a><br>
       <b>Lotus Tower</b>, Colombo · 351.5 m<br>
       <sub><a href="https://bishrulhaq.com/demos/lotus-tower-3d.html">Live page</a> · <a href="examples/lotus-tower/media/lotus_tower_film.mp4">Film</a> · <a href="examples/lotus-tower">Folder</a></sub>
     </td>
-    <td align="center" width="50%">
-      <a href="examples/burj-khalifa"><img src="examples/burj-khalifa/media/still_hero.jpg" alt="The Burj Khalifa and Downtown Dubai"></a><br>
+  </tr>
+  <tr>
+    <td width="50%" valign="top" align="center">
+      <a href="examples/burj-khalifa"><img width="100%" src="docs/cards/burj-khalifa.webp" alt="The Burj Khalifa and Downtown Dubai"></a><br>
       <b>Burj Khalifa</b>, Dubai · 829.8 m<br>
       <sub><a href="https://bishrulhaq.com/demos/burj-khalifa-3d.html">Live page</a> · <a href="examples/burj-khalifa/media/burj_khalifa_film.mp4">Film</a> · <a href="examples/burj-khalifa">Folder</a></sub>
     </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <a href="examples/oriental-pearl"><img src="examples/oriental-pearl/media/still_sunset.jpg" alt="The Oriental Pearl Tower across the Huangpu at sunset"></a><br>
+    <td width="50%" valign="top" align="center">
+      <a href="examples/oriental-pearl"><img width="100%" src="docs/cards/oriental-pearl.webp" alt="The Oriental Pearl Tower across the Huangpu at sunset"></a><br>
       <b>Oriental Pearl Tower</b>, Shanghai · 468 m<br>
       <sub><a href="https://bishrulhaq.com/demos/oriental-pearl-3d.html">Live page</a> · <a href="examples/oriental-pearl/media/oriental_pearl_film.mp4">Film</a> · <a href="examples/oriental-pearl">Folder</a></sub>
     </td>
-    <td align="center" width="50%">
-      <a href="examples/eiffel-tower"><img src="examples/eiffel-tower/media/film_sunset.jpg" alt="The Eiffel Tower in a low sun seen from the Trocadero"></a><br>
+  </tr>
+  <tr>
+    <td width="50%" valign="top" align="center">
+      <a href="examples/eiffel-tower"><img width="100%" src="docs/cards/eiffel-tower.webp" alt="The Eiffel Tower in a low sun seen from the Trocadero"></a><br>
       <b>Eiffel Tower</b>, Paris · 330 m<br>
       <sub><a href="https://bishrulhaq.com/demos/eiffel-tower-3d.html">Live page</a> · <a href="examples/eiffel-tower/media/eiffel_tower_film.mp4">Film</a> · <a href="examples/eiffel-tower">Folder</a></sub>
     </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <a href="examples/taj-mahal"><img src="examples/taj-mahal/media/style_diorama.jpg" alt="The Taj Mahal and its walled garden beside the Yamuna as a miniature"></a><br>
+    <td width="50%" valign="top" align="center">
+      <a href="examples/taj-mahal"><img width="100%" src="docs/cards/taj-mahal.webp" alt="The Taj Mahal and its walled garden beside the Yamuna as a miniature"></a><br>
       <b>Taj Mahal</b>, Agra · 73 m<br>
       <sub><a href="https://bishrulhaq.com/demos/taj-mahal-3d.html">Live page</a> · <a href="examples/taj-mahal">Folder</a></sub>
     </td>
-    <td align="center" width="50%">
-      <a href="examples/golden-gate-bridge"><img src="examples/golden-gate-bridge/media/style_diorama.jpg" alt="The Golden Gate Bridge across the strait as a miniature, with the Marin Headlands behind"></a><br>
+  </tr>
+  <tr>
+    <td width="50%" valign="top" align="center">
+      <a href="examples/golden-gate-bridge"><img width="100%" src="docs/cards/golden-gate-bridge.webp" alt="The Golden Gate Bridge across the strait as a miniature, with the Marin Headlands behind"></a><br>
       <b>Golden Gate Bridge</b>, San Francisco · 227.4 m towers<br>
       <sub><a href="https://bishrulhaq.com/demos/golden-gate-bridge-3d.html">Live page</a> · <a href="examples/golden-gate-bridge">Folder</a></sub>
     </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <a href="examples/sydney-opera-house"><img src="examples/sydney-opera-house/media/style_diorama.jpg" alt="The Sydney Opera House on Bennelong Point as a miniature, with the Harbour Bridge behind"></a><br>
+    <td width="50%" valign="top" align="center">
+      <a href="examples/sydney-opera-house"><img width="100%" src="docs/cards/sydney-opera-house.webp" alt="The Sydney Opera House on Bennelong Point as a miniature, with the Harbour Bridge behind"></a><br>
       <b>Sydney Opera House</b>, Sydney · 67 m<br>
       <sub><a href="https://bishrulhaq.com/demos/sydney-opera-house-3d.html">Live page</a> · <a href="examples/sydney-opera-house">Folder</a></sub>
     </td>
-    <td align="center" width="50%">
-      <a href="examples/petronas-towers"><img src="examples/petronas-towers/media/style_diorama.jpg" alt="The Petronas Twin Towers and their skybridge over KLCC Park as a miniature"></a><br>
+  </tr>
+  <tr>
+    <td width="50%" valign="top" align="center">
+      <a href="examples/petronas-towers"><img width="100%" src="docs/cards/petronas-towers.webp" alt="The Petronas Twin Towers and their skybridge over KLCC Park as a miniature"></a><br>
       <b>Petronas Twin Towers</b>, Kuala Lumpur · 451.9 m<br>
       <sub><a href="https://bishrulhaq.com/demos/petronas-towers-3d.html">Live page</a> · <a href="examples/petronas-towers">Folder</a></sub>
     </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <a href="examples/colosseum"><img src="examples/colosseum/media/style_diorama.jpg" alt="The Colosseum in Rome as a miniature, with its tall north wall and the lower broken south ring"></a><br>
+    <td width="50%" valign="top" align="center">
+      <a href="examples/colosseum"><img width="100%" src="docs/cards/colosseum.webp" alt="The Colosseum in Rome as a miniature, with its tall north wall and the lower broken south ring"></a><br>
       <b>Colosseum</b>, Rome · 48.5 m<br>
       <sub><a href="https://bishrulhaq.com/demos/colosseum-3d.html">Live page</a> · <a href="examples/colosseum">Folder</a></sub>
     </td>
-    <td align="center" width="50%">
-      <a href="examples/machu-picchu"><img src="examples/machu-picchu/media/style_diorama.jpg" alt="Machu Picchu as a miniature, with Huayna Picchu behind and the Urubamba gorge on both sides"></a><br>
+  </tr>
+  <tr>
+    <td width="50%" valign="top" align="center">
+      <a href="examples/machu-picchu"><img width="100%" src="docs/cards/machu-picchu.webp" alt="Machu Picchu as a miniature, with Huayna Picchu behind and the Urubamba gorge on both sides"></a><br>
       <b>Machu Picchu</b>, Peru · 2,430 m<br>
       <sub><a href="https://bishrulhaq.com/demos/machu-picchu-3d.html">Live page</a> · <a href="examples/machu-picchu">Folder</a></sub>
     </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <a href="examples/kiyomizu-dera"><img src="examples/kiyomizu-dera/media/style_diorama.jpg" alt="Kiyomizu-dera in Kyoto as a miniature: the main hall on its timber stage among autumn trees, the pagoda behind"></a><br>
+    <td width="50%" valign="top" align="center">
+      <a href="examples/kiyomizu-dera"><img width="100%" src="docs/cards/kiyomizu-dera.webp" alt="Kiyomizu-dera in Kyoto as a miniature: the main hall on its timber stage among autumn trees, the pagoda behind"></a><br>
       <b>Kiyomizu-dera</b>, Kyoto · stage 13 m above the slope<br>
       <sub><a href="https://bishrulhaq.com/demos/kiyomizu-dera-3d.html">Live page</a> · <a href="examples/kiyomizu-dera">Folder</a></sub>
     </td>
-    <td align="center" width="50%">
-      <a href="examples/tokyo-tower"><img src="examples/tokyo-tower/media/hero.jpg" alt="Tokyo Tower in its district: orange and white lattice tower, the towers of Minato behind"></a><br>
+  </tr>
+  <tr>
+    <td width="50%" valign="top" align="center">
+      <a href="examples/tokyo-tower"><img width="100%" src="docs/cards/tokyo-tower.webp" alt="Tokyo Tower in its district: orange and white lattice tower, the towers of Minato behind"></a><br>
       <b>Tokyo Tower</b>, Tokyo · 333 m, four published figures checked<br>
-      <sub><a href="examples/tokyo-tower">Folder</a></sub>
+      <sub><a href="https://bishrulhaq.com/demos/tokyo-tower-3d.html">Live page</a> · <a href="examples/tokyo-tower">Folder</a></sub>
     </td>
-  </tr>
-  <tr>
-    <td align="center" colspan="2">
-      <a href="examples/washington-monument"><img width="480" src="examples/washington-monument/media/hero.jpg" alt="Washington Monument on the National Mall"></a><br>
+    <td width="50%" valign="top" align="center">
+      <a href="examples/washington-monument"><img width="100%" src="docs/cards/washington-monument.webp" alt="Washington Monument on the National Mall"></a><br>
       <b>Washington Monument</b>, Washington, DC · three published dimensions checked<br>
-      <sub><a href="examples/washington-monument">Folder</a></sub>
+      <sub><a href="https://bishrulhaq.com/demos/washington-monument-3d.html">Live page</a> · <a href="examples/washington-monument">Folder</a></sub>
     </td>
   </tr>
   <tr>
-    <td align="center" colspan="2">
-      <a href="examples/montreal-biosphere"><img width="480" src="examples/montreal-biosphere/media/hero.jpg" alt="The Montreal Biosphere on Île Sainte-Hélène, a steel lattice dome with glass panes, the downtown towers and Mount Royal behind"></a><br>
+    <td width="50%" valign="top" align="center">
+      <a href="examples/montreal-biosphere"><img width="100%" src="docs/cards/montreal-biosphere.webp" alt="The Montreal Biosphere on Île Sainte-Hélène, a steel lattice dome with glass panes, the downtown towers and Mount Royal behind"></a><br>
       <b>Montreal Biosphere</b>, Montréal · 62 m, 16-frequency geodesic dome<br>
-      <sub><a href="examples/montreal-biosphere">Folder</a></sub>
+      <sub><a href="https://bishrulhaq.com/demos/montreal-biosphere-3d.html">Live page</a> · <a href="examples/montreal-biosphere">Folder</a></sub>
     </td>
-  </tr>
-  <tr>
-    <td align="center" colspan="2">
-      <a href="examples/leaning-tower-of-pisa"><img width="480" src="examples/leaning-tower-of-pisa/media/hero.jpg" alt="Leaning Tower of Pisa and Pisa Cathedral on the green lawns of Piazza dei Miracoli"></a><br>
+    <td width="50%" valign="top" align="center">
+      <a href="examples/leaning-tower-of-pisa"><img width="100%" src="docs/cards/leaning-tower-of-pisa.webp" alt="Leaning Tower of Pisa and Pisa Cathedral on the green lawns of Piazza dei Miracoli"></a><br>
       <b>Leaning Tower of Pisa</b>, Pisa · 56.7 m, 3.97° lean with straighter belfry and Piazza dei Miracoli<br>
-      <sub><a href="examples/leaning-tower-of-pisa">Folder</a> · <a href="https://bishrulhaq.com/demos/leaning-tower-of-pisa-3d.html">Live 3D page</a></sub>
+      <sub><a href="https://bishrulhaq.com/demos/leaning-tower-of-pisa-3d.html">Live page</a> · <a href="examples/leaning-tower-of-pisa">Folder</a></sub>
     </td>
   </tr>
 </table>
@@ -163,7 +163,7 @@ Fifteen places, each built with the same commands. Every folder has the scene fi
 <a id="looks"></a>
 ## Looks
 
-The same scene in three finishes. One word switches it: `look.style=photo | diorama | watercolour`, in `place.json`
+You can draw the same scene three ways. Set `look.style=photo | diorama | watercolour` in `place.json`
 or on any render command. The web page has a Look switch and a Save image button (a PNG of the view, up to 4K).
 
 | | Diorama | Watercolour |
@@ -213,8 +213,8 @@ or 1:1, with a slow orbit and a one second crossfade from the end into the start
 
 <p align="center"><sub>Loop 1 to loop 22 of the Lotus Tower. The bar is the difference from the reference photo: lower is better.</sub></p>
 
-Each round renders, compares and fixes the one to three largest gaps. Wide view first, then the district, the
-landmark, the street, a single detail. Each finished project adds its lessons to `references/lessons.md`, which the
+Each round renders, compares and fixes the one to three largest gaps. It starts with the wide view, then moves to the
+district, the landmark, the street and single details. Each finished project adds its lessons to `references/lessons.md`, which the
 skill reads before the next place.
 
 <details>
@@ -293,7 +293,7 @@ What you need:
 
 ### Codex and Gemini CLI
 
-Both tools discover the same skill. For a personal installation, clone once.
+Both tools find the same skill, so for a personal install you only clone it once.
 
 ```bash
 git clone https://github.com/bishrulhaq/placeforge-landmark ~/.agents/skills/placeforge-landmark
