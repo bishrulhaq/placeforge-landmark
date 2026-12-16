@@ -81,5 +81,20 @@ def build(mp):
             for k in range(10):
                 u,v=k/10,j/13
                 face([point(u,v),point(u+.1,v),point(u+.1,v+1/13),point(u,v+1/13)],6 if k<4 and j<7 else 7 if j%2 else 5)
+        # 50 white stars on the blue canton: 9 rows of 6 and 5, on both faces of the cloth
+        def star(u,v,r,side):
+            o=.012*side
+            def at(uu,vv):
+                return b.verts.new((x+2.74*uu,y+.21*math.sin(8*uu+a)+o,9.6-1.45*vv-.13*uu))
+            du,dv=r/2.74,r/1.45
+            for rr,pts in ((1.0,((du,0),(0,dv),(-du,0),(0,-dv))),(.62,((du*.7,dv*.7),(-du*.7,dv*.7),(-du*.7,-dv*.7),(du*.7,-dv*.7)))):
+                vs=[at(u+pu,v+pv) for pu,pv in pts]
+                if side<0: vs=vs[::-1]
+                face(vs,7)
+        for row in range(9):
+            n=6 if row%2==0 else 5
+            for col in range(n):
+                u=.4*(col+(.5 if n==6 else 1.0))/6; v=7/13*(row+.5)/9
+                for side in (1,-1): star(u,v,.034,side)
     pf.mesh_obj('Flag circle',b,mats)
     return {'height':TOP}
