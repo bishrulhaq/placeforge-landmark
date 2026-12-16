@@ -28,6 +28,8 @@ def mat_info(m, obj_name):
         d["facade"] = {k: (list(v) if hasattr(v, "__len__") else float(v)) for k, v in m["pf_facade"].to_dict().items()}
     if "pf_panels" in m:                # glazed panels drawn from UVs (pf.viewer_panels)
         d["panels"] = {k: (list(v) if hasattr(v, "__len__") else float(v)) for k, v in m["pf_panels"].to_dict().items()}
+    if "pf_wire" in m:                  # thin tubes kept at least a pixel wide (pf.viewer_wire)
+        d["wire"] = round(float(m["pf_wire"]), 4)
     if "pf_show" in m:                  # a cycling light show at night (pf.viewer_show)
         s = m["pf_show"].to_dict()
         d["show"] = {"colors": [list(c) for c in s["colors"]], "step": float(s["step"]), "fade": float(s["fade"]), "strength": float(s["strength"])}

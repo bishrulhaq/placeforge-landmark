@@ -637,6 +637,12 @@ def viewer_show(m, colors, step=1.1, fade=0.35, strength=0.35):
     return m
 
 
+def viewer_wire(m, radius):
+    """Thin tubes (a space frame, cables) as open prisms with smooth radial normals: the page widens them to about a pixel
+    when they are smaller than that, and fades see-through ones to match, so a lattice stays lines and not dots."""
+    m["pf_wire"] = float(radius)
+
+
 def viewer_emission(m, color, strength=1.0):
     """The light a node-driven material gives off at night in the Three.js viewer (the viewer fades it in after dusk)."""
     m["pf_emit"] = [c * strength for c in color[:3]]

@@ -1017,12 +1017,36 @@ function material(info) {
     sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       if (vNw.y > 0.85) diffuseColor.rgb = pfPave(vec2(vW.x, -vW.z), diffuseColor.rgb, ${info.name === 'paver' ? '0.9' : '1.6'});`); };
   if (info.kind === 'glass') { m.roughness = Math.min(info.rough, 0.12); m.envMapIntensity = 1.6; }
+  if (info.kind === 'glass' && m.transparent && !info.facade) clearGlass(m);
+  if (info.wire) wireShader(m, info.wire);
   if (info.facade) facadeShader(m, info.facade);
   if (info.panels) panelShader(m, info.panels);
   if (info.show) showLights(m, info.show, info.emit[0] + info.emit[1] + info.emit[2] > 0);
   if (/shrub|hedge/.test(info.name)) windWrap(m, 0.12);      // clipped hedges and shrub beds sway a little in the gusts
   if (info.kind !== 'glass' && !info.panels && !m.transparent) seasonWrap(m, info.kind === 'grass' || /^(sand|embankment)$/.test(info.name) ? 2 : /^(asphalt|road_paint|ballast)$/.test(info.name) ? 1 : 0);      // snow, litter, petals, wet
   return m;
+}
+// Clear glazing (a glass material with alpha): almost invisible face on, a sky reflection toward grazing angles, sun glints kept bright.
+function clearGlass(m) {
+  m.depthWrite = false;
+  m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', `
+      { float nv = abs(dot(normalize(normal), normalize(vViewPosition))), fr = pow(1.0 - nv, 3.0);
+        float gl = dot(reflectedLight.directSpecular, vec3(0.333));
+        diffuseColor.a = clamp(diffuseColor.a + 0.42 * fr + 0.6 * min(gl, 1.0), 0.0, 0.85); }
+      #include <opaque_fragment>`); };
+  m.customProgramCacheKey = () => 'clearglass';
+}
+// Thin tubes (engine: pf.viewer_wire): pushed out along their radial normals to at least ~0.55 px radius; see-through ones fade by the same share.
+const WIRE_H = { value: 1000 };
+function wireShader(m, r) {
+  m.onBeforeCompile = sh => { sh.uniforms.uWireH = WIRE_H;
+    sh.vertexShader = 'uniform float uWireH; varying float vWire;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+      { float wz = -(modelViewMatrix * vec4(transformed, 1.0)).z, wr = ${r.toFixed(4)};
+        float ex = clamp(0.55 * 2.0 * wz / (projectionMatrix[1][1] * uWireH) - wr, 0.0, 1.5);
+        transformed += normalize(objectNormal) * ex; vWire = wr / (wr + ex); }`);
+    sh.fragmentShader = 'varying float vWire;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `${m.transparent ? 'diffuseColor.a *= vWire;' : ''}
+      #include <opaque_fragment>`); };
+  m.customProgramCacheKey = () => 'wire' + r + m.transparent;
 }
 // Glazed panels drawn from the mesh's UVs (engine: pf.viewer_panels), the same grid as the Cycles shader: a mullion every
 // 1/cols of each half, a transom every 1/rows, a light frame at the edges and a ridge down the middle, each pane its own
@@ -1106,6 +1130,8 @@ function buildMeshes(buf) {
     const mesh = new THREE.Mesh(g, gr.mat.kind === 'water' || mm === GROUND_MAT ? mm : bkWrap(mm));      // baked light on ground-level faces
     const flatGround = /^(roads|rails|areas|water|sea|islands|shore|bridges)$/.test(o.name);
     mesh.castShadow = !flatGround || o.name === 'bridges'; mesh.receiveShadow = true;
+    if (gr.mat.wire) mesh.onBeforeRender = r => { const t = r.getRenderTarget(); WIRE_H.value = t ? t.height : r.domElement.height; };
+    if (gr.mat.kind === 'glass' && gr.mat.alpha < 0.99) mesh.castShadow = false;
     mesh.name = o.name;
     if (gr.mat.kind === 'water' && gr.mat.name !== 'pool') waterMeshes.push(mesh);
     if (gr.mat.kind === 'water') waterAll.push(mesh);

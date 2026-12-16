@@ -1790,6 +1790,9 @@ def ground(mp):
             (x0, y0), (x1, y1) = p[i], p[(i + 1) % n]
             if max(x0 * x0 + y0 * y0, x1 * x1 + y1 * y1) > (mp.R * 1.1) ** 2 or math.hypot(x1 - x0, y1 - y0) < 0.3:
                 continue
+            ex, ey = (y0 - y1) / math.hypot(x1 - x0, y1 - y0) * 5.0, (x1 - x0) / math.hypot(x1 - x0, y1 - y0) * 5.0
+            if mp.in_water((x0 + x1) / 2 + ex, (y0 + y1) / 2 + ey) and mp.in_water((x0 + x1) / 2 - ex, (y0 + y1) / 2 - ey):
+                continue                                        # a seam between two pieces of one river, not a shore
             if shore == "wall" and pf.TERRAIN:                 # a quay wall from the water up to the bank
                 L = math.hypot(x1 - x0, y1 - y0)
                 nx, ny = -(y1 - y0) / L, (x1 - x0) / L

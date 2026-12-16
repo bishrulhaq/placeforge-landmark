@@ -164,3 +164,14 @@ improves from one use to the next.
 - Reading widths off a photo needs the view angle to the faces. Tokyo Tower came out 15 % slim from assuming a
   corner-on view; the test that caught it: the widths must fall on one smooth curve down to the published base.
 
+## Montreal Biosphere (December 2026)
+
+- An island in a river is an inner ring of the water relation. Without `shapely` the map step leaves it flooded and
+  prints a note. With it, the river is split into pieces that have no holes, and no bank is drawn where pieces meet.
+- 26,000 thin tubes turned into dots at a distance. Mark their material with `pf.viewer_wire(mat, radius)`.
+- A transparent glass material without a facade grid is drawn as clear glazing: faint face on, reflective toward the edge.
+  Keep the alpha low (0.055 here), or the dome looks like frosted plastic.
+- `pf web` spent over 13 minutes merging a perfectly flat river bed. `web.simplify_deg: 0` brought it down to 2.
+- A bridge over water is drawn flat on the map. For a high one, take its roads out of `map/osm.json`, model the bridge
+  in `neighbours.py` and repeat that after every `pf map`.
+- Material names containing "sea" are drawn as water.

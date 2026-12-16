@@ -60,7 +60,7 @@ loop: render, compare with the photo by numbers and by eye, fix the worst gap, r
 <a id="examples"></a>
 ## Examples
 
-Twelve places, each built with the same commands. Every folder has the scene files and the run steps. Four have stills and a film; the Taj Mahal, the Golden Gate Bridge, the Sydney Opera House, the Petronas Twin Towers, the Colosseum, Machu Picchu, Kiyomizu-dera and Tokyo Tower are Three.js pages only, with no film.
+Thirteen places, each built with the same commands. Every folder has the scene files and the run steps. Four have stills and a film; the Taj Mahal, the Golden Gate Bridge, the Sydney Opera House, the Petronas Twin Towers, the Colosseum, Machu Picchu, Kiyomizu-dera, Tokyo Tower and the Montreal Biosphere are Three.js pages only, with no film.
 
 <div align="center">
 <table>
@@ -136,6 +136,13 @@ Twelve places, each built with the same commands. Every folder has the scene fil
       <sub><a href="examples/tokyo-tower">Folder</a></sub>
     </td>
   </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <a href="examples/montreal-biosphere"><img width="480" src="examples/montreal-biosphere/media/hero.jpg" alt="The Montreal Biosphere on Île Sainte-Hélène, a steel lattice dome with glass panes, the downtown towers and Mount Royal behind"></a><br>
+      <b>Montreal Biosphere</b>, Montréal · 62 m, 16-frequency geodesic dome<br>
+      <sub><a href="examples/montreal-biosphere">Folder</a></sub>
+    </td>
+  </tr>
 </table>
 </div>
 
@@ -158,6 +165,7 @@ or on any render command. The web page has a Look switch and a Save image button
 | **Colosseum** | <img src="examples/colosseum/media/style_diorama.jpg" width="420" alt="The Colosseum as a miniature diorama"> | <img src="examples/colosseum/media/style_watercolour.jpg" width="420" alt="The Colosseum as a watercolour painting"> |
 | **Machu Picchu** | <img src="examples/machu-picchu/media/style_diorama.jpg" width="420" alt="Machu Picchu as a miniature diorama"> | <img src="examples/machu-picchu/media/style_watercolour.jpg" width="420" alt="Machu Picchu as a watercolour painting"> |
 | **Kiyomizu-dera** | <img src="examples/kiyomizu-dera/media/style_diorama.jpg" width="420" alt="Kiyomizu-dera as a miniature diorama"> | <img src="examples/kiyomizu-dera/media/style_watercolour.jpg" width="420" alt="Kiyomizu-dera as a watercolour painting"> |
+| **Montreal Biosphere** | <img src="examples/montreal-biosphere/media/style_diorama.jpg" width="420" alt="The Montreal Biosphere as a miniature diorama"> | <img src="examples/montreal-biosphere/media/style_watercolour.jpg" width="420" alt="The Montreal Biosphere as a watercolour painting"> |
 
 Photo, the default, uses physically based light and is matched to your reference photo. Diorama turns the place
 into a model city on a table: clean walls, saturated colour, a soft sun, faceted trees in greens with a few autumn colours,

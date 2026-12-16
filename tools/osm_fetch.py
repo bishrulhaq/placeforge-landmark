@@ -190,6 +190,43 @@ def rings(ways_pts):
     return out
 
 
+def cut_holes(outers, inners, half=20000.0, min_area=30.0):
+    """Water with islands in it. The engine fills simple polygons only, so the islands (a multipolygon's inner rings) are
+    taken out and what is left is split through them into pieces without holes. Needs shapely; without it the
+    islands stay flooded and a note says so."""
+    try:
+        from shapely.geometry import Polygon, box
+        from shapely.ops import unary_union
+    except ImportError:
+        print("NOTE: %d island(s) in the mapped water are drawn as water (pip install shapely, then pf map again)" % len(inners))
+        return outers
+    fix = lambda r: Polygon(r).buffer(0)
+    g = unary_union([fix(r) for r in outers]).intersection(box(-half, -half, half, half))
+    g = g.difference(unary_union([fix(r) for r in inners]))
+    out, todo = [], [g]
+    while todo:
+        q = todo.pop()
+        if q.is_empty or q.area < min_area:
+            continue
+        if q.geom_type != "Polygon":
+            todo += list(getattr(q, "geoms", []))
+        elif q.interiors:                              # cut through the largest island, along its shorter way across
+            x0, y0, x1, y1 = max((Polygon(r) for r in q.interiors), key=lambda r: r.area).bounds
+            a, b, c, e = q.bounds
+            xm, ym = (x0 + x1) / 2, (y0 + y1) / 2
+            if x1 - x0 <= y1 - y0:
+                todo += [q.intersection(box(a, b, c, ym)), q.intersection(box(a, ym, c, e))]
+            else:
+                todo += [q.intersection(box(a, b, xm, e)), q.intersection(box(xm, b, c, e))]
+        else:
+            out.append([(round(x, 2), round(y, 2)) for x, y in q.exterior.coords[:-1]])
+    return out
+
+
+def is_water(t):
+    return t.get("natural") == "water" or t.get("waterway") in ("riverbank", "dock") or t.get("landuse") in ("reservoir", "basin")
+
+
 def convert(d, lat0, lon0, radius, far=False):
     ky, kx = 110574.0, 111320.0 * math.cos(math.radians(lat0))
     nodes = {e["id"]: e for e in d["elements"] if e["type"] == "node"}
@@ -220,7 +257,13 @@ def convert(d, lat0, lon0, radius, far=False):
         for m in e.get("members", []):
             if m["type"] == "way" and not ways.get(m["ref"], {}).get("tags"):
                 in_rel.add(m["ref"])
-        for ring in rings(outer):
+        closed = rings(outer)
+        if closed and is_water(t):
+            inner = rings([pts(ways[m["ref"]]) for m in e.get("members", []) if m["type"] == "way" and m.get("role") == "inner"
+                           and m["ref"] in ways])
+            if inner:
+                closed = cut_holes(closed, inner)
+        for ring in closed:
             rel_items.append((t, ring))
 
     def area_kind(t):
@@ -267,7 +310,7 @@ def convert(d, lat0, lon0, radius, far=False):
             if "h" not in m and "lv" not in m:
                 m["h"] = 24.0
             out["buildings"].append(m)
-        elif t.get("natural") == "water" or t.get("waterway") in ("riverbank", "dock") or t.get("landuse") in ("reservoir", "basin"):
+        elif is_water(t):
             out["water"].append({"p": p, "k": t.get("water", "water"), "name": t.get("name")})
         else:
             k = area_kind(t)

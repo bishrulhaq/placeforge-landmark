@@ -1,0 +1,167 @@
+{
+ "name": "Montreal Biosphere",
+ "lat": 45.51409,
+ "lon": -73.53143,
+ "radius_m": 1500.0,
+ "far_radius_m": "auto",
+ "landmark": {
+  "height_m": 62,
+  "clear_radius_m": 0,
+  "remove_names": [
+   "Biosphère"
+  ],
+  "foot_m": -1.5
+ },
+ "refs": {
+  "target": "refs/cc_01_wikidata.jpg",
+  "since": 1995
+ },
+ "camera": {},
+ "views": {
+  "hero": {
+   "label": "The dome and the city",
+   "from": [
+    215,
+    118,
+    62
+   ],
+   "to": [
+    -40,
+    -22,
+    34
+   ],
+   "lens": 32
+  },
+  "pond": {
+   "label": "Across the pond",
+   "from": [
+    -34,
+    -84,
+    2.2
+   ],
+   "to": [
+    0,
+    0,
+    26
+   ],
+   "lens": 24,
+   "level": true
+  },
+  "entrance": {
+   "label": "Entrance promenade",
+   "from": [
+    -17,
+    -135,
+    1.8
+   ],
+   "to": [
+    0,
+    0,
+    27
+   ],
+   "lens": 30,
+   "level": true
+  },
+  "lattice": {
+   "label": "Inside the lattice",
+   "from": [
+    -14,
+    -30,
+    24
+   ],
+   "to": [
+    10,
+    6,
+    26
+   ],
+   "lens": 22
+  },
+  "river": {
+   "label": "St. Lawrence and skyline",
+   "from": [
+    640,
+    330,
+    150
+   ],
+   "to": [
+    -500,
+    -260,
+    30
+   ],
+   "lens": 55
+  },
+  "diorama": {
+   "label": "Miniature",
+   "from": [
+    270,
+    170,
+    170
+   ],
+   "to": [
+    -10,
+    0,
+    18
+   ],
+   "lens": 38
+  },
+  "bridge": {
+   "label": "Jacques-Cartier Bridge",
+   "from": [
+    210,
+    -190,
+    80
+   ],
+   "to": [
+    -160,
+    160,
+    30
+   ],
+   "lens": 32
+  }
+ },
+ "time": {
+  "tod": "day"
+ },
+ "look": {},
+ "region": {
+  "drive": "right",
+  "trees": {
+   "round": 0.42,
+   "broad": 0.36,
+   "tall": 0.04,
+   "palm": 0.0,
+   "conifer": 0.18
+  },
+  "street_tree": "round",
+  "pitched_share": 0.2
+ },
+ "facts": [
+  {
+   "what": "Height",
+   "value": 62,
+   "measure": "height",
+   "tol": 0.01,
+   "source": "https://en.wikipedia.org/wiki/Montreal_Biosphere"
+  },
+  {
+   "what": "Dome diameter (250 ft)",
+   "value": 76.2,
+   "measure": "width_at",
+   "z": 23.85,
+   "tol": 0.01,
+   "source": "https://groups.google.com/g/geodesichelp/c/fIuS_UfEP6c/m/j4Cm1sylAQAJ"
+  }
+ ],
+ "web": {
+  "credit": "Elevation from USGS 3D Elevation Program",
+  "loader": {
+   "place": "Montréal, Québec, Canada",
+   "status": "Building Île Sainte-Hélène…"
+  },
+  "simplify_deg": 0,
+  "links": {
+   "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+   "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+  }
+ }
+}

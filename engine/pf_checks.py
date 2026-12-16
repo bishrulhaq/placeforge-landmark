@@ -270,8 +270,17 @@ def movers(mp, L):
         return
     import pf_city as city
     gz = pf.gz if pf.TERRAIN else (lambda x, y, field="dry": 0.0)
-    span = [q for r in mp.roads if r.get("bridge") for q in r["p"]] + [q for t in getattr(mp, "rails", []) or [] for q in (t.get("p") if isinstance(t, dict) else t) or []]
-    bridged = lambda x, y: any(abs(q[0] - x) < 60 and abs(q[1] - y) < 60 for q in span)
+    lines = [r["p"] for r in mp.roads if r.get("bridge")] + [(t.get("p") if isinstance(t, dict) else t) or [] for t in getattr(mp, "rails", []) or []]
+    span = [(a, b) for p in lines for a, b in zip(p, p[1:])]
+
+    def bridged(x, y, m=60.0):                       # near the line itself: a straight bridge has map points at its ends only
+        for (ax, ay), (bx, by) in span:
+            if min(ax, bx) - m < x < max(ax, bx) + m and min(ay, by) - m < y < max(ay, by) + m:
+                dx, dy = bx - ax, by - ay
+                f = max(0.0, min(1.0, ((x - ax) * dx + (y - ay) * dy) / max(dx * dx + dy * dy, 1e-9)))
+                if math.hypot(ax + f * dx - x, ay + f * dy - y) < m:
+                    return True
+        return False
     boat = {i for i, r in enumerate(getattr(L, "roles", [])) if r == "boat"}
     n = {"boat": 0, "car": 0, "person": 0}
     bad = {"boat ashore": [], "boat off the water's surface": [], "vehicle in the water": [], "vehicle off the ground": [], "person in the water": []}

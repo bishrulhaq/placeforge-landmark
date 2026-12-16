@@ -49,6 +49,7 @@ turned to true north at the end (see `TURN` in the Lotus example).
 | `pf.viewer_color(mat, colour, rough, metal)` | The average colour a node-driven material shows in the Three.js page |
 | `pf.viewer_emission(mat, colour, strength)` | Its night glow in the Three.js page |
 | `pf.viewer_facade(mat, floor, panel, sill, fin, spandrel, fin_color, vary, lit, lit_color)` | The floors, mullions and lit rooms of a curtain wall in the Three.js page, drawn there from world position. `look.mat_glass` sets it itself |
+| `pf.viewer_wire(mat, radius)` | Thin tubes (a space frame, cables) built as open prisms with smooth radial normals. The page widens them to about a pixel when they get smaller than that, so a lattice stays lines and does not break into dots |
 
 ## Order of work (each step is a loop: `pf render P --view close`)
 
