@@ -60,7 +60,7 @@ loop: render, compare with the photo by numbers and by eye, fix the worst gap, r
 <a id="examples"></a>
 ## Examples
 
-Fourteen places, each built with the same commands. Every folder has the scene files and the run steps. Four have stills and a film; the Taj Mahal, the Golden Gate Bridge, the Sydney Opera House, the Petronas Twin Towers, the Colosseum, Machu Picchu, Kiyomizu-dera, Tokyo Tower, the Washington Monument and the Montreal Biosphere are Three.js pages only, with no film.
+Fifteen places, each built with the same commands. Every folder has the scene files and the run steps. Four have stills and a film; the Taj Mahal, the Golden Gate Bridge, the Sydney Opera House, the Petronas Twin Towers, the Colosseum, Machu Picchu, Kiyomizu-dera, Tokyo Tower, the Washington Monument, the Montreal Biosphere and the Leaning Tower of Pisa are Three.js pages only, with no film.
 
 <div align="center">
 <table>
@@ -148,6 +148,13 @@ Fourteen places, each built with the same commands. Every folder has the scene f
       <a href="examples/montreal-biosphere"><img width="480" src="examples/montreal-biosphere/media/hero.jpg" alt="The Montreal Biosphere on Île Sainte-Hélène, a steel lattice dome with glass panes, the downtown towers and Mount Royal behind"></a><br>
       <b>Montreal Biosphere</b>, Montréal · 62 m, 16-frequency geodesic dome<br>
       <sub><a href="examples/montreal-biosphere">Folder</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <a href="examples/leaning-tower-of-pisa"><img width="480" src="examples/leaning-tower-of-pisa/media/hero.jpg" alt="Leaning Tower of Pisa and Pisa Cathedral on the green lawns of Piazza dei Miracoli"></a><br>
+      <b>Leaning Tower of Pisa</b>, Pisa · 56.7 m, 3.97° lean with straighter belfry and Piazza dei Miracoli<br>
+      <sub><a href="examples/leaning-tower-of-pisa">Folder</a> · <a href="https://bishrulhaq.com/demos/leaning-tower-of-pisa-3d.html">Live 3D page</a></sub>
     </td>
   </tr>
 </table>

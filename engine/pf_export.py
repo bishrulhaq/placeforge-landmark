@@ -250,47 +250,72 @@ def export(mp, B, trees, H, life=None):
             if tmp:
                 bpy.data.meshes.remove(me)
             continue
+        import numpy as np
         mw = o.matrix_world
         nm = mw.to_3x3().inverted_safe().transposed()
-        by_mat, by_uv = {}, {}
         q = 0 if o in pf.LANDMARK else int(cfg("web.quant", 64))
         wlift = float(cfg("web.water_lift", 0.3)) if wgrid and o.name not in ("water", "shore", "ground", "sea", "bridges") and o not in pf.LANDMARK else 0.0
         wext = wgrid[1] if wgrid else 0.0
         lift = {"asphalt": float(cfg("web.deck_lift", 0.04)), "road_paint": 0.06, "paver": 2 * float(cfg("web.deck_lift", 0.04))} if o.name == "bridges" else None     # deck surfaces over the concrete: no flicker
-        vs = me.vertices
         uvd = me.uv_layers.active.data if me.uv_layers.active else None
         want = {i for i, m in enumerate(me.materials) if panelled(m)} if uvd else set()
-        for t in me.loop_triangles:
-            if baked and t.material_index not in want:
-                continue
-            L = by_mat.setdefault(t.material_index, [])
-            for k in range(3):
-                co = mw @ vs[t.vertices[k]].co
-                n = (nm @ Vector(t.split_normals[k] if t.use_smooth else t.normal)).normalized()
-                if wlift and (co.x < wext and co.x > -wext and co.y < wext and co.y > -wext):
-                    wz = wgrid[0][int((co.y + wext) / wgrid[2]), int((co.x + wext) / wgrid[2])]
-                    if wz == wz and wz - 0.15 < co.z < wz + wlift:        # NaN-safe: lying on the water surface
-                        co.z = wz + wlift
-                if lift:
-                    co.z += lift.get(me.materials[t.material_index].name if t.material_index < len(me.materials) and me.materials[t.material_index] else "", 0.0)
-                if q:                       # fewer distinct bits: the same page compresses much better (1.5 cm, 1/128)
-                    L += [round(co.x * q) / q, round(co.y * q) / q, round(co.z * 256) / 256,
-                          round(n[0] * 128) / 128, round(n[1] * 128) / 128, round(n[2] * 128) / 128]
-                else:
-                    L += [co.x, co.y, co.z, n[0], n[1], n[2]]
-            if t.material_index in want:
-                by_uv.setdefault(t.material_index, []).extend(c for k in range(3) for c in uvd[t.loops[k]].uv)
+        T, V, L_ = len(me.loop_triangles), len(me.vertices), len(me.loops)
+        vco = np.empty(V * 3, np.float32); me.vertices.foreach_get("co", vco); vco = vco.reshape(V, 3)
+        mw_m = np.array(mw.to_3x3(), dtype=np.float32); mw_t = np.array(mw.translation, dtype=np.float32)
+        wco = vco @ mw_m.T + mw_t
+        tv = np.empty(T * 3, np.int32); me.loop_triangles.foreach_get("vertices", tv); tv = tv.reshape(T, 3)
+        tl = np.empty(T * 3, np.int32); me.loop_triangles.foreach_get("loops", tl); tl = tl.reshape(T, 3)
+        tmi = np.empty(T, np.int32); me.loop_triangles.foreach_get("material_index", tmi)
+        tsm = np.empty(T, np.bool_); me.loop_triangles.foreach_get("use_smooth", tsm)
+        tnrm = np.empty(T * 3, np.float32); me.loop_triangles.foreach_get("normal", tnrm); tnrm = tnrm.reshape(T, 3)
+        cnrm = np.empty(L_ * 3, np.float32); me.corner_normals.foreach_get("vector", cnrm); cnrm = cnrm.reshape(L_, 3)
+        p = wco[tv]
+        nrm = np.where(tsm[:, None, None], cnrm[tl], tnrm[:, None, :])
+        wnrm = nrm @ np.array(nm, dtype=np.float32).T
+        lens = np.linalg.norm(wnrm, axis=-1, keepdims=True)
+        wnrm = np.where(lens > 1e-12, wnrm / np.maximum(lens, 1e-12), 0.0)
+        if wlift:
+            in_w = (p[..., 0] < wext) & (p[..., 0] > -wext) & (p[..., 1] < wext) & (p[..., 1] > -wext)
+            if in_w.any():
+                ix = ((p[..., 0][in_w] + wext) / wgrid[2]).astype(np.int32)
+                iy = ((p[..., 1][in_w] + wext) / wgrid[2]).astype(np.int32)
+                wz = wgrid[0][iy, ix]
+                pz = p[..., 2][in_w]
+                fix = (wz == wz) & (wz - 0.15 < pz) & (pz < wz + wlift)        # NaN-safe: lying on the water surface
+                if fix.any():
+                    pz[fix] = wz[fix] + wlift
+                    p[..., 2][in_w] = pz
+        uv_arr = None
+        if want:
+            uv_arr = np.empty(L_ * 2, np.float32); uvd.foreach_get("uv", uv_arr); uv_arr = uv_arr.reshape(L_, 2)
         groups = []
-        for mi in sorted(by_mat):
+        for mi in sorted(np.unique(tmi).tolist()):
+            if baked and mi not in want:
+                continue
             m = me.materials[mi] if mi < len(me.materials) else None
-            a = array("f", by_mat[mi])
-            groups.append({"mat": mat_info(m, o.name), "off": len(buf), "n": len(a) // 6})
+            sel = tmi == mi
+            ps = p[sel]
+            ns = wnrm[sel]
+            if lift:
+                dz = lift.get(m.name if m else "", 0.0)
+                if dz:
+                    ps = ps.copy(); ps[..., 2] += dz
+            if q:                       # fewer distinct bits: the same page compresses much better (1.5 cm, 1/128)
+                ps = ps.copy()
+                ps[..., 0] = np.rint(ps[..., 0] * q) / q
+                ps[..., 1] = np.rint(ps[..., 1] * q) / q
+                ps[..., 2] = np.rint(ps[..., 2] * 256.0) / 256.0
+                ns = np.rint(ns * 128.0) / 128.0
+            inter = np.empty((ps.shape[0], 3, 6), dtype=np.float32)
+            inter[..., :3] = ps
+            inter[..., 3:] = ns
+            groups.append({"mat": mat_info(m, o.name), "off": len(buf), "n": inter.size // 6})
             if groups[-1]["mat"]["kind"] == "water":
-                groups[-1]["zs"] = a[2::6].tolist()[::9]        # sampled heights, only to place the ground disc; dropped before the JSON
-            buf.extend(a.tobytes())
-            if mi in by_uv:
+                groups[-1]["zs"] = inter[..., 2].ravel()[::9].tolist()        # sampled heights, only to place the ground disc; dropped before the JSON
+            buf.extend(inter.tobytes())
+            if mi in want:
                 groups[-1]["uv"] = len(buf)
-                buf.extend(array("f", by_uv[mi]).tobytes())
+                buf.extend(uv_arr[tl[sel]].astype(np.float32, copy=False).tobytes())
         meshes.append({"name": o.name, "groups": groups})
         if tmp:
             bpy.data.meshes.remove(me)
@@ -324,7 +349,7 @@ def export(mp, B, trees, H, life=None):
             "weather": str(cfg("look.weather", "fair")).lower(), "photo": {"from": list(pose[0]), "bearing": pose[1], "lens": pose[2]} if pose else None,
             "sun": {"elevation": cfg("time.day.sun_elevation"), "bearing": cfg("time.day.sun_bearing"),
                     "sunset_bearing": cfg("time.sunset.sun_bearing")},
-            "water": cfg("region.water"), "sea": cfg("region.sea"), "ground": cfg("region.ground", None), "chunks": chunks, "meshes": meshes,
+            "sea": cfg("region.sea"), "ground": cfg("region.ground", None), "chunks": chunks, "meshes": meshes,
             "tree_kinds": ["broad", "round", "tall", "palm", "conifer"], "life": lf, "terrain": terr,
             "dio_trees": cfg("web.diorama_trees") or None,
             "flood": cfg("web.floodlights") or None,

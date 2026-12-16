@@ -995,7 +995,9 @@ def cmd_shot(args):
     view = args[0] if args else "hero"
     out = args[1] if len(args) > 1 else os.path.join(proj, "web", "shot_%s%s.png" % (view, "_t" + t if t else ""))
     url = "file://%s/web/index.html#%s%s" % (urllib.parse.quote(proj), view, "&t=" + t if t else "")
-    subprocess.run([sys.executable, os.path.join(TOOLS, "shot.py"), url, out, "3", "1500x1000"])
+    r = subprocess.run([sys.executable, os.path.join(TOOLS, "shot.py"), url, out, "3", "1500x1000"])
+    if r.returncode:
+        sys.exit(r.returncode)
     print("screenshot:", out)
 
 

@@ -1,0 +1,196 @@
+{
+  "name": "Leaning Tower of Pisa",
+  "lat": 43.7230159,
+  "lon": 10.3966322,
+  "radius_m": 800.0,
+  "far_radius_m": "auto",
+  "landmark": {
+    "height_m": 56.67,
+    "clear_radius_m": 16
+  },
+  "refs": {},
+  "camera": {},
+  "views": {
+    "hero": {
+      "label": "Piazza dei Miracoli",
+      "from": [
+        -125,
+        -95,
+        48
+      ],
+      "to": [
+        -6,
+        -2,
+        28
+      ],
+      "lens": 38
+    },
+    "close": {
+      "label": "Colonnades & Lean",
+      "from": [
+        48,
+        -12,
+        34
+      ],
+      "to": [
+        0,
+        -2,
+        32
+      ],
+      "lens": 42
+    },
+    "belfry": {
+      "label": "Bell Chamber",
+      "from": [
+        26,
+        -18,
+        56
+      ],
+      "to": [
+        0,
+        -3,
+        48
+      ],
+      "lens": 45
+    },
+    "piazza": {
+      "label": "Duomo & Baptistery",
+      "from": [
+        115,
+        -120,
+        95
+      ],
+      "to": [
+        -45,
+        15,
+        22
+      ],
+      "lens": 34
+    },
+    "diorama": {
+      "label": "Diorama",
+      "from": [
+        155,
+        -175,
+        155
+      ],
+      "to": [
+        -25,
+        10,
+        16
+      ],
+      "lens": 38
+    }
+  },
+  "time": {
+    "tod": "day",
+    "day": {
+      "sun_elevation": 44,
+      "sun_bearing": 148
+    },
+    "sunset": {
+      "sun_elevation": 9,
+      "sun_bearing": 255
+    }
+  },
+  "look": {
+    "weather": "fair"
+  },
+  "region": {
+    "drive": "right",
+    "floor_m": 3.4,
+    "pitched_share": 0.88,
+    "glass_share": 0.0,
+    "walls": [
+      [[0.68, 0.54, 0.36], 0.30],
+      [[0.62, 0.44, 0.28], 0.20],
+      [[0.74, 0.66, 0.52], 0.25],
+      [[0.58, 0.46, 0.32], 0.10],
+      [[0.72, 0.58, 0.40], 0.15]
+    ],
+    "roofs_pitched": [
+      [[0.44, 0.16, 0.08], 0.35],
+      [[0.38, 0.14, 0.07], 0.30],
+      [[0.50, 0.20, 0.10], 0.20],
+      [[0.34, 0.13, 0.07], 0.15]
+    ],
+    "roofs_flat": [
+      [[0.48, 0.42, 0.35], 0.55],
+      [[0.44, 0.36, 0.28], 0.45]
+    ],
+    "trees": {
+      "broad": 0.42,
+      "round": 0.22,
+      "tall": 0.28,
+      "palm": 0.03,
+      "conifer": 0.05
+    },
+    "street_tree": "broad"
+  },
+  "neighbours": [
+    {
+      "at": [-60, 30],
+      "r": 70,
+      "drop": true
+    },
+    {
+      "at": [-180, 30],
+      "r": 32,
+      "walls": [0.85, 0.81, 0.73],
+      "roof": [0.48, 0.20, 0.10],
+      "glass": 0
+    },
+    {
+      "match": "Monumental Cemetery",
+      "walls": [0.83, 0.79, 0.71],
+      "roof": [0.44, 0.17, 0.09],
+      "glass": 0
+    },
+    {
+      "match": "Museo dell'Opera del Duomo",
+      "walls": [0.72, 0.54, 0.35],
+      "roof": [0.44, 0.16, 0.08],
+      "glass": 0
+    }
+  ],
+  "facts": [
+    {
+      "what": "Top (north/high side)",
+      "measure": "height",
+      "value": 56.67,
+      "source": "Opera della Primaziale Pisana / Wikipedia",
+      "tol": 0.002,
+      "tol_m": 0.1
+    },
+    {
+      "what": "Base outer diameter",
+      "measure": "width_at",
+      "value": 15.484,
+      "source": "Opera della Primaziale Pisana",
+      "tol": 0.015,
+      "tol_m": 0.25,
+      "z": 5.0,
+      "band": 0.4
+    },
+    {
+      "what": "Belfry top",
+      "measure": "top_of",
+      "value": 56.67,
+      "source": "Opera della Primaziale Pisana",
+      "tol": 0.002,
+      "tol_m": 0.1,
+      "match": "pisa belfry"
+    }
+  ],
+  "web": {
+    "credit": "Elevation: AWS Terrain Tiles (Mapzen / Tilezen)",
+    "water": {
+      "deep": [0.025, 0.055, 0.048],
+      "shallow": [0.075, 0.115, 0.085]
+    },
+    "loader": {
+      "place": "Pisa, Tuscany, Italy",
+      "status": "Building Piazza dei Miracoli…"
+    }
+  }
+}
