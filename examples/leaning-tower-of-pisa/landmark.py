@@ -1,8 +1,12 @@
 """Leaning Tower of Pisa (Torre di Pisa). Dimensions and notes in RESEARCH.md."""
-import math
+import math, os, sys
 import bmesh
 from mathutils import Vector
 import pf_core as pf
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import town                      # the old town, drawn as Pisa (see town.py); installs before the city is built
+town.install()
 
 KEEP_OUT = [(0, 0, 14.5)]
 
@@ -199,6 +203,30 @@ def _add_bell(bm, ang, r_bell, s_hang, scale, mat_bronze):
             bm.faces.new((ra[k], ra[kn], rb[kn], rb[k])).material_index = mat_bronze
 
 
+def _add_bell_beam(bm, ang, r_b, s_hang, mat):
+    """Oak headstock the bell hangs from: a beam across the bay, ends sunk into the arcade spandrels either side."""
+    half = math.radians(11.0)
+    w = 0.07
+    pts = []
+    for sign in (-1, 1):
+        a = ang + sign * half
+        for dr in (-w, w):
+            for ds in (-0.03, 0.13):
+                pts.append(bm.verts.new(_pt((r_b + dr) * math.cos(a), (r_b + dr) * math.sin(a), s_hang + ds)))
+    # pts index: sign(0,1) * 4 + dr(0,1) * 2 + ds(0,1)
+    P = lambda sg, d, t: pts[sg * 4 + d * 2 + t]
+    quads = [
+        (P(0, 0, 0), P(0, 1, 0), P(0, 1, 1), P(0, 0, 1)),
+        (P(1, 0, 0), P(1, 0, 1), P(1, 1, 1), P(1, 1, 0)),
+        (P(0, 0, 0), P(0, 0, 1), P(1, 0, 1), P(1, 0, 0)),
+        (P(0, 1, 0), P(1, 1, 0), P(1, 1, 1), P(0, 1, 1)),
+        (P(0, 0, 1), P(0, 1, 1), P(1, 1, 1), P(1, 0, 1)),
+        (P(0, 0, 0), P(1, 0, 0), P(1, 1, 0), P(0, 1, 0)),
+    ]
+    for q in quads:
+        bm.faces.new(q).material_index = mat
+
+
 def build(mp):
     # Authentic San Giuliano white/warm cream marble, pale grey marble bands, shadowed limestone, dark bronze, basin stone
     mats = [
@@ -234,7 +262,7 @@ def build(mp):
     n1 = 15
     for i in range(n1):
         ang = (i + 0.5) * 2.0 * math.pi / n1
-        _add_column(bm, ang, BASE_R + 0.02, -0.2, 7.8, 0.28, 0, 2, segs=8)
+        _add_column(bm, ang, BASE_R + 0.17, -0.2, 7.8, 0.28, 0, 2, segs=8)
     _add_arcade_band(bm, n1, BASE_R - 0.04, BASE_R + 0.24, 7.75, 10.45, 1.35, 0, 3, steps=6)
 
     # Entrance portal on the west-southwest side (dark bronze door recessed into Story 1)
@@ -252,7 +280,7 @@ def build(mp):
     bm.faces.new(v_door).material_index = 4
 
     # Heavy cornice at top of Story 1
-    _add_cornice(bm, 5.95, BASE_R + 0.12, 10.45, 0.65, segs, 0, 2)
+    _add_cornice(bm, BASE_R + 0.02, BASE_R + 0.12, 10.48, 0.62, segs, 0, 2)
 
     # Stories 2-7: 6 open colonnade galleries (30 columns + 30 arches each!)
     s_cur = 11.10
@@ -285,11 +313,11 @@ def build(mp):
         _add_arcade_band(bm, n_col, r_col - 0.18, r_outer, col_top - 0.05, s_next - 0.48, 0.76, 0, 2, steps=5)
 
         # Gallery cornice & floor slab for the story above
-        _add_cornice(bm, r_core - 0.05, r_outer + 0.04, s_next - 0.48, 0.48, segs, 0, 2)
+        _add_cornice(bm, r_core + 0.03, r_outer + 0.04, s_next - 0.45, 0.45, segs, 0, 2)
         s_cur = s_next
 
     # Top of 7th-story terrace deck + subtle perimeter safety railing
-    _add_annulus(bm, BELFRY_R - 0.1, BASE_R - 0.10, s_cur, segs, 2, up=True)
+    _add_annulus(bm, BELFRY_R + 0.05, BASE_R - 0.10, s_cur + 0.02, segs, 2, up=True)
     _add_ring_tube(bm, BASE_R - 0.22, BASE_R - 0.22, s_cur + 0.95, s_cur + 1.03, 48, 6)
     for i in range(30):
         ang = i * 2.0 * math.pi / 30
@@ -299,11 +327,11 @@ def build(mp):
 
     # ------------------------------------------------------------------ 2. Belfry / Bell Chamber (Story 8)
     bm = bmesh.new()
-    s_b0 = s_cur
+    s_b0 = s_cur + 0.05          # 3 cm above the terrace deck so the plinth touches nothing it would cross
     s_b_cornice = s_top - 1.05
 
     # Belfry plinth / base drum
-    _add_ring_tube(bm, BELFRY_R + 0.12, BELFRY_R + 0.06, s_b0, s_b0 + 1.55, 48, 0)
+    _add_ring_tube(bm, BELFRY_R + 0.12, BELFRY_R + 0.12, s_b0, s_b0 + 1.55, 48, 0)
     _add_ring_tube(bm, BELFRY_R - 0.65, BELFRY_R - 0.65, s_b0, s_b0 + 1.55, 48, 3)
     _add_annulus(bm, BELFRY_R - 0.65, BELFRY_R + 0.12, s_b0 + 1.55, 48, 2, up=True)
 
@@ -313,7 +341,7 @@ def build(mp):
     for i in range(n_b):
         ang = i * 2.0 * math.pi / n_b
         # Engaged outer pilaster/column on each pier
-        _add_column(bm, ang, BELFRY_R + 0.02, s_b0 + 1.50, s_b_spring, 0.24, 0, 2, segs=8)
+        _add_column(bm, ang, BELFRY_R + 0.02, s_b0 + 1.58, s_b_spring, 0.24, 0, 2, segs=8)
         # Solid pier core between the arches
         da_p = math.radians(5.2)
         for sign in (-1, 1):
@@ -322,12 +350,12 @@ def build(mp):
         cal, sal = math.cos(ang - da_p), math.sin(ang - da_p)
         car, sar = math.cos(ang + da_p), math.sin(ang + da_p)
         r_i, r_o = BELFRY_R - 0.72, BELFRY_R
-        p0 = bm.verts.new(_pt(r_o * cal, r_o * sal, s_b0 + 1.50))
-        p1 = bm.verts.new(_pt(r_o * car, r_o * sar, s_b0 + 1.50))
+        p0 = bm.verts.new(_pt(r_o * cal, r_o * sal, s_b0 + 1.58))
+        p1 = bm.verts.new(_pt(r_o * car, r_o * sar, s_b0 + 1.58))
         p2 = bm.verts.new(_pt(r_o * car, r_o * sar, s_b_spring))
         p3 = bm.verts.new(_pt(r_o * cal, r_o * sal, s_b_spring))
-        q0 = bm.verts.new(_pt(r_i * cal, r_i * sal, s_b0 + 1.50))
-        q1 = bm.verts.new(_pt(r_i * car, r_i * sar, s_b0 + 1.50))
+        q0 = bm.verts.new(_pt(r_i * cal, r_i * sal, s_b0 + 1.58))
+        q1 = bm.verts.new(_pt(r_i * car, r_i * sar, s_b0 + 1.58))
         q2 = bm.verts.new(_pt(r_i * car, r_i * sar, s_b_spring))
         q3 = bm.verts.new(_pt(r_i * cal, r_i * sar, s_b_spring))
         bm.faces.new((p0, p1, p2, p3)).material_index = 0
@@ -339,17 +367,18 @@ def build(mp):
     _add_arcade_band(bm, n_b, BELFRY_R - 0.72, BELFRY_R + 0.05, s_b_spring, s_b_cornice, 1.35, 0, 2, steps=6)
 
     # Dark inner bell-chamber floor & recessed inner drum (open-air central well)
-    _add_annulus(bm, 3.2, BELFRY_R - 0.65, s_b0 + 1.55, 36, 3, up=True)
-    _add_ring_tube(bm, 3.2, 3.2, s_b0 - 2.0, s_b0 + 1.55, 36, 3)
+    _add_annulus(bm, 3.2, BELFRY_R - 0.65, s_b0 + 1.55, 48, 3, up=True)
+    _add_ring_tube(bm, 3.2, 3.2, s_b0 + 0.02, s_b0 + 1.55, 48, 3, cap_bot=True)
 
     # 7 historic bronze bells suspended inside 7 of the 12 belfry bays
     bell_bays = [(0, 1.25), (2, 1.05), (4, 0.95), (5, 0.85), (7, 1.15), (9, 0.90), (11, 0.80)]
     for bay, sc in bell_bays:
         ang = (bay + 0.5) * 2.0 * math.pi / n_b
         _add_bell(bm, ang, BELFRY_R - 0.45, s_b_spring + 0.35, sc, 4)
+        _add_bell_beam(bm, ang, BELFRY_R - 0.45, s_b_spring + 0.35, 4)
 
     # Belfry top cornice & stepped parapet reaching exact TOP_H (56.67 m on north rim)
-    _add_cornice(bm, BELFRY_R - 0.75, BELFRY_R + 0.04, s_b_cornice, 0.55, 48, 0, 2)
+    _add_cornice(bm, BELFRY_R - 0.75, BELFRY_R + 0.04, s_b_cornice + 0.03, 0.52, 48, 0, 2)
     _add_ring_tube(bm, BELFRY_R + 0.22, BELFRY_R + 0.22, s_b_cornice + 0.55, s_top, 48, 0)
     _add_ring_tube(bm, BELFRY_R - 0.45, BELFRY_R - 0.45, s_b_cornice + 0.55, s_top, 48, 2)
     _add_annulus(bm, BELFRY_R - 0.45, BELFRY_R + 0.22, s_top, 48, 0, up=True)
@@ -367,9 +396,25 @@ def build(mp):
             j = (i + 1) % segs_c
             bm.faces.new((v0[i], v1[i], v1[j], v0[j])).material_index = m
 
-    _flat_annulus(BASE_R - 0.2, 10.6, 0.04, 0.04, 5)
-    _flat_annulus(10.6, 11.2, 0.04, 0.42, 2)
-    _flat_annulus(11.2, 13.8, 0.42, 0.10, 5)
+    # The basin is a solid ring cut into 16 bays with 4 cm joints (pf inspect reads a closed hoop round the shaft
+    # as a part that encloses it). Profile: floor, curb ramp, outer slope, then down and back under the floor.
+    prof = [(BASE_R - 0.2, 0.04), (10.6, 0.04), (11.2, 0.42), (13.8, 0.10), (13.8, -0.78), (BASE_R - 0.2, -0.78)]
+    mats_p = [5, 2, 5, 5, 5, 5]                       # material of the edge that starts at each profile point
+    nb, steps = 16, 3
+    for bay in range(nb):
+        a0 = 2 * math.pi * bay / nb + 0.0015
+        a1 = 2 * math.pi * (bay + 1) / nb - 0.0015
+        ring = []
+        for k in range(steps + 1):
+            a = a0 + (a1 - a0) * k / steps
+            ring.append([bm.verts.new((r * math.cos(a), r * math.sin(a), z)) for r, z in prof])
+        for k in range(steps):
+            for i in range(len(prof)):
+                j = (i + 1) % len(prof)
+                bm.faces.new((ring[k][i], ring[k + 1][i], ring[k + 1][j], ring[k][j])).material_index = mats_p[i]
+        bm.faces.new(ring[0][::-1]).material_index = 5
+        bm.faces.new(ring[-1]).material_index = 5
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
 
     pf.mesh_obj("Pisa catino", bm, mats)
 

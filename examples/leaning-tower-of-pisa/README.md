@@ -1,8 +1,16 @@
 # Leaning Tower of Pisa, Pisa
 
-![Leaning Tower of Pisa on Piazza dei Miracoli](media/hero.jpg)
+![The Leaning Tower, the Cathedral and the Baptistery on Piazza dei Miracoli](media/hero.jpg)
 
-This interactive example uses an 800 m detailed map and a 3.2 km outer ring on AWS Terrain Tiles elevation. The model includes the sunken circular *catino* basin, the 15-arch blind ground arcade with bronze entrance door, six 30-column open colonnade galleries, the top gallery safety rail, the narrower 12-arch belfry with seven bronze bells, and the subtle banana curve from medieval tilt-correction attempts (3.97° overall lean, straighter ~2.2° belfry). Beside it, `neighbours.py` restores the 18 mapped OpenStreetMap green lawns of Piazza dei Miracoli and models the Romanesque Pisa Cathedral (Duomo). The [measurement report](ACCURACY.md) checks three published dimensions. The [research notes](RESEARCH.md) record sources and architectural details.
+This interactive example uses an 800 m detailed map and a 3.2 km outer ring on AWS Terrain Tiles elevation.
+
+The tower has its sunken marble basin, the 15-arch blind ground arcade with the bronze door, six open galleries of 30 columns each, the rail on the top gallery, and the narrower 12-arch belfry with seven bells. It leans 3.97°, and the belfry is straighter than the shaft, as the medieval builders left it.
+
+`monuments.py` models the rest of the square at its mapped outlines: the Cathedral (Latin cross, four gallery tiers on the west front, banded marble, elliptical dome), the Baptistery (arcade, loggia, Gothic gables, a dome that is red tile on one side and lead on the other), the Camposanto and the crenellated city wall. `neighbours.py` lays the lawn and the stone paths from `data/piazza.json`.
+
+`town.py` draws the old town as Pisa: plaster houses of two to four storeys in ochre, cream and salmon under terracotta roofs, with windows and doors as geometry near the square. It replaces the engine's generic blocks for this project and caps the few taller mapped buildings, which is an editorial choice.
+
+The [measurement report](ACCURACY.md) checks six published dimensions. The [research notes](RESEARCH.md) record the sources and say which details are estimated.
 
 ## Rebuild
 
@@ -12,10 +20,10 @@ Copy the folder to a working directory. From the PlaceForge repository, substitu
 python3 bin/pf map P
 python3 bin/pf terrain P
 python3 bin/pf web P
-python3 bin/pf shot P hero
+python3 bin/pf shot P piazza
 python3 bin/pf inspect P --no-views
 ```
 
-Open `P/web/index.html`. The page loads Three.js from a CDN. The model needs no source photos to rebuild. This example covers the interactive viewer only.
+Open `P/web/index.html`. The page loads Three.js from a CDN. The model needs no source photos to rebuild. `data/piazza.json` is included; `python3 P/prep_piazza.py` (needs shapely) makes it again from the map. The [reference list](CREDITS.md) records the images used for research. This example covers the interactive viewer only.
 
 Map data © OpenStreetMap contributors. Elevation: AWS Terrain Tiles (Mapzen / Tilezen).

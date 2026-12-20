@@ -152,8 +152,8 @@ have stills and a film.
       <sub><a href="https://bishrulhaq.com/demos/montreal-biosphere-3d.html">Live page</a> · <a href="examples/montreal-biosphere">Folder</a></sub>
     </td>
     <td width="50%" valign="top" align="center">
-      <a href="examples/leaning-tower-of-pisa"><img width="100%" src="docs/cards/leaning-tower-of-pisa.webp" alt="Leaning Tower of Pisa and Pisa Cathedral on the green lawns of Piazza dei Miracoli"></a><br>
-      <b>Leaning Tower of Pisa</b>, Pisa · 56.7 m, 3.97° lean with straighter belfry and Piazza dei Miracoli<br>
+      <a href="examples/leaning-tower-of-pisa"><img width="100%" src="docs/cards/leaning-tower-of-pisa.webp" alt="The Leaning Tower of Pisa with the Cathedral and the Baptistery on the lawns of Piazza dei Miracoli, the old town of terracotta roofs behind"></a><br>
+      <b>Leaning Tower of Pisa</b>, Pisa · 56.7 m, 3.97° lean, six published dimensions checked<br>
       <sub><a href="https://bishrulhaq.com/demos/leaning-tower-of-pisa-3d.html">Live page</a> · <a href="examples/leaning-tower-of-pisa">Folder</a></sub>
     </td>
   </tr>
