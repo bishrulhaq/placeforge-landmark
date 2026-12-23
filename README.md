@@ -60,8 +60,8 @@ loop: render, compare with the photo by numbers and by eye, fix the worst gap, r
 <a id="examples"></a>
 ## Examples
 
-Fifteen places, all built with the same commands. Each folder has the scene files and the steps to run them, and every
-place has a live 3D page you can open in your browser. Lotus Tower, Burj Khalifa, Oriental Pearl and Eiffel Tower also
+Sixteen places, all built with the same commands. Each folder has the scene files and the steps to run them, and every
+place except Neuschwanstein has a live 3D page you can open in your browser. Lotus Tower, Burj Khalifa, Oriental Pearl and Eiffel Tower also
 have stills and a film.
 
 <div align="center">
@@ -156,6 +156,14 @@ have stills and a film.
       <b>Leaning Tower of Pisa</b>, Pisa · 56.7 m, 3.97° lean, six published dimensions checked<br>
       <sub><a href="https://bishrulhaq.com/demos/leaning-tower-of-pisa-3d.html">Live page</a> · <a href="examples/leaning-tower-of-pisa">Folder</a></sub>
     </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top" align="center">
+      <a href="examples/neuschwanstein"><img width="100%" src="docs/cards/neuschwanstein.webp" alt="Neuschwanstein Castle as a miniature: the red gatehouse, the white towers, forest all round and the Alpsee behind"></a><br>
+      <b>Neuschwanstein Castle</b>, Bavaria · 65 m north tower, on 1 m survey ground<br>
+      <sub><a href="examples/neuschwanstein">Folder</a></sub>
+    </td>
+    <td width="50%"></td>
   </tr>
 </table>
 </div>
