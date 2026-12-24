@@ -4,9 +4,10 @@ Each one cost a render before it was seen: a coast that closed into a sea over t
 error), a named mall the fetcher dropped, a neighbours entry that matched nothing, a landmark at the wrong height.
 pf_scene runs these after the build; a failed hard check stops the run with exit code 3 before any render, export
 or bake. place.json "checks": {"strict": false} turns the stop into a warning; "checks": {"skip": ["named"]}
-skips single checks (names: named, water, landmark, life, far).
+skips single checks (names: named, water, landmark, life, movers, decks, moving, far).
 """
-import json, math, os
+import bpy, json, math, os, re
+from mathutils import Vector
 
 import pf_core as pf
 from pf_core import cfg
@@ -297,6 +298,8 @@ def movers(mp, L):
                     bad["boat off the water's surface"].append((x, y))
             else:
                 n["car"] += 1
+                if c[2] in L.lane_z:                        # it rides a modelled deck (place.json decks)
+                    continue
                 if mp.in_water(x, y) and not bridged(x, y):
                     bad["vehicle in the water"].append((x, y))
                 elif abs(z - c[6] - gz(x, y)) > 0.05:
@@ -304,7 +307,7 @@ def movers(mp, L):
         for o, mi, pi, s0, v, off, ph in L.walkers:
             n["person"] += 1
             x, y = o.location.x, o.location.y
-            if mp.in_water(x, y) and not bridged(x, y):
+            if mp.in_water(x, y) and not bridged(x, y) and pi not in L.path_z:      # path_z: a deck or a stage of the project's own
                 bad["person in the water"].append((x, y))
     L.update(0, 0.0)
     pf.log("check movers: %d boat, %d vehicle and %d person positions over 4 moments; %s" % (
@@ -316,15 +319,198 @@ def movers(mp, L):
                 len(v), tot, k, v[0][0], v[0][1]), hard=len(v) > 0.01 * tot)
 
 
+def on_open_water(mp, life):
+    """Mapped bridge ways, vehicles and lamps over water with no deck under them: a bridge the project models high up
+    while the map's road, its cars and its lamps lie on the water below it. Such a bridge belongs in place.json decks."""
+    from mathutils.bvhtree import BVHTree
+    import pf_city as city
+    dg = bpy.context.evaluated_depsgraph_get()
+    objs = [bpy.data.objects.get(n) for n in ("bridges", "deck_ways")] + list(pf.LANDMARK) + list(pf.NEIGHBOURS)
+    trees = []
+    for o in objs:
+        if o is not None and o.type == "MESH" and len(o.data.polygons):
+            V = [o.matrix_world @ v.co for v in o.data.vertices]
+            trees.append(BVHTree.FromPolygons(V, [tuple(p.vertices) for p in o.data.polygons]))
+    gz = pf.gz if pf.TERRAIN else (lambda x, y, field="dry": 0.0)
+
+    def decked(x, y, z):                     # a surface within 1.5 m under the thing's foot
+        o, down = Vector((x, y, z + 1.0)), Vector((0, 0, -1))
+        return any(t.ray_cast(o, down, 2.5)[0] is not None for t in trees)
+    bad = {}
+
+    def look(kind, x, y, z):
+        if mp.in_water(x, y) and z - gz(x, y, "z") > -1.0 and not decked(x, y, z):
+            bad.setdefault(kind, []).append((x, y))
+    for r in mp.roads:
+        if r.get("bridge"):
+            for x, y, *_ in city.dense(r["p"], 10.0):
+                u = mp.deck_at(x, y)
+                look("mapped bridge way", x, y, u[1] if u else gz(x, y))
+    if life is not None:
+        boat = {i for i, r in enumerate(life.roles) if r == "boat"}
+        life.update(0, 0.0)
+        for c in life.cars:
+            if c[1] not in boat:
+                look("vehicle", c[0].location.x, c[0].location.y, c[0].location.z - c[6])
+    for i, q in enumerate(getattr(mp, "lamps", []) or []):
+        look("lamp", q[0], q[1], mp.deck_lamp_z.get(i, gz(q[0], q[1])))
+    for kind, v in bad.items():
+        pf.check(False, "bridges: %d %s position(s) over water with no deck under them, e.g. at (%.0f, %.0f). Give the modelled bridge in place.json \"decks\"" % (len(v), kind, v[0][0], v[0][1]), hard=False)
+    pf.log("check decks: %s" % (", ".join("%d %s over open water" % (len(v), k) for k, v in bad.items()) or "no bridge way, vehicle or lamp over water without a deck"))
+
+
+def water_top(x, y, z, gz):
+    """The height of the water as drawn at (x, y): the scene's water mesh, or the survey where there is none."""
+    for name in ("water", "sea"):
+        o = bpy.context.scene.objects.get(name)
+        if o is not None and o.type == "MESH":
+            inv = o.matrix_world.inverted()
+            a, b = inv @ Vector((x, y, z + 100.0)), inv @ Vector((x, y, z - 100.0))
+            ok, loc, _, _ = o.ray_cast(a, (b - a).normalized(), distance=(b - a).length)
+            if ok:
+                return (o.matrix_world @ loc).z
+    return gz(x, y, "z")
+
+
+def ride(mp, r, gz):
+    """One ride (pf.ride): a path it can follow without jumps; a boat stays on the water, a shuttle ends at its stations."""
+    name, P = r["o"].name, r["path"]
+    if not pf.check(len(P) >= 2, "moving: ride %r needs a path of two points or more" % name):
+        return
+    if r["mode"] == "loop" and r["speed"]:
+        pf.check(math.dist(P[0], P[-1]) <= 1.0, "moving: ride %r loops, but its path ends %.0f m from where it starts: close it" % (name, math.dist(P[0], P[-1])))
+    if r["mode"] == "shuttle" and r["speed"]:
+        pf.check(0 < r["ramp"] <= r["len"] / r["speed"] + 1e-6, "moving: ride %r: ramp %.0f s must be above 0 and no longer than the run takes at full speed" % (name, r["ramp"]))
+    for k, want in enumerate(r.get("stations") or ()):
+        off = math.dist(P[-k], want)                          # k 0: the first point, 1: the last
+        pf.check(off <= 1.0, "moving: ride %r ends %.1f m from its station" % (name, off))
+    period = max(r["len"] / r["speed"] * 2 + 2 * r["dwell"] + 2 * r["ramp"], 1.0) if r["speed"] else 10.0
+    dry = high = low = 0
+    for i in range(200):
+        q = pf.ride_state(r, period * i / 200)
+        if q is None:
+            continue
+        x, y, z = q[:3]
+        if r["water"]:
+            dry += not mp.in_water(x, y)
+            high = max(high, abs(z - water_top(x, y, z, gz)))
+        else:
+            low = max(low, gz(x, y, "z") - z)
+    pf.check(not dry, "moving: ride %r floats, but its path leaves the water (%d of 200 moments)" % (name, dry))
+    pf.check(high <= 0.6, "moving: ride %r floats %.1f m off the water surface" % (name, high), hard=False)
+    pf.check(low <= 1.0, "moving: ride %r runs %.1f m below the ground" % (name, low), hard=False)
+
+
+def moving(mp):
+    """The registered movers (pf.clock, pf.spin, pf.flag, pf.fall) are what they say: every part is there, a clock's
+    hands were modelled at 12, its normal points out of the dial, a flag hangs above the ground, a fall runs downhill to
+    the ground or to water. And an object named like one of these with nothing registered is a thing left frozen."""
+    gz = pf.gz if pf.TERRAIN else (lambda x, y, field="dry": 0.0)
+    alive = {o.name for o in bpy.context.scene.objects}
+    parts = pf.moving_objects()
+    gone = 0
+    for o in parts:
+        try:
+            gone += o.name not in alive or not o.data or not len(o.data.vertices)
+        except ReferenceError:
+            gone += 1
+    pf.check(not gone, "moving: %d registered part(s) are missing or empty (removed or joined after registering)" % gone)
+    if gone:
+        return
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    for i, c in enumerate(pf.CLOCKS):
+        C, n, up = c["c"], c["n"], c["up"]
+        up = (up - n * up.dot(n)).normalized()
+        right = up.cross(n)                                   # 3 o'clock, seen from outside
+        kinds = {k for k, _, _ in c["hands"]}
+        pf.check({"h", "m"} <= kinds, "moving: clock %d has no %s hand" % (i, "hour" if "h" not in kinds else "minute"))
+        for k in sorted(kinds):
+            V = [o.matrix_world @ v.co - C for kk, o, _ in c["hands"] if kk == k for v in o.data.vertices]
+            far_ = max(math.hypot(p.dot(right), p.dot(up)) for p in V)
+            ends = [p for p in V if math.hypot(p.dot(right), p.dot(up)) > 0.97 * far_]      # the tip reaches farther than any tail; a blunt one has corners
+            tip = sum(ends, V[0] * 0.0) / len(ends)
+            a = math.degrees(math.atan2(tip.dot(right), tip.dot(up)))
+            pf.check(abs(a) <= 4.0, "moving: clock %d %s hand points %.0f degrees from 12 as modelled: model it at 12 (pointing along face_up)" % (i, {"h": "hour", "m": "minute", "s": "second"}[k], a))
+        # nothing may stand right in front of the dial, and seen from its back there is the building
+        own = {o.name for _, o, _ in c["hands"]}
+        start, hit_name, dist = C + n * 0.6, None, None
+        for _ in range(8):
+            ok, loc, _, _, obj, _ = bpy.context.scene.ray_cast(dg, start, n, distance=6.0)
+            if not ok:
+                break
+            if obj.name in own:
+                start = loc + n * 0.01
+                continue
+            hit_name, dist = obj.name, (loc - C).length
+            break
+        pf.check(hit_name is None, "moving: clock %d: %s stands %.1f m in front of the dial: the normal must point out of it (or the hands are buried)" % (i, hit_name, dist or 0.0))
+    for i, f in enumerate(pf.FLAGS):
+        for end, p in (("foot", f["B"]), ("top", f["T"])):
+            h = p[2] - gz(p[0], p[1])
+            pf.check(h > 1.0, "moving: flag %d: the %s of its hoist is %.1f m above the ground" % (i, end, h))
+    for f in pf.FALLS:
+        P = f["points"]
+        pf.check(len(P) >= 2 and all(b[2] <= a[2] + 0.05 for a, b in zip(P, P[1:])) and P[-1][2] < P[0][2],
+                 "moving: fall %r must run downhill from its first point to its last" % f["name"])
+        x, y, z = P[-1]
+        h = z - gz(x, y, "z")
+        pf.check(mp.in_water(x, y) or -1.5 <= h <= 1.5, "moving: fall %r ends %.1f m above the ground: it must reach the ground or water" % (f["name"], h), hard=False)
+    for r in pf.rides():
+        ride(mp, r, gz)
+    words = {"clock": pf.CLOCKS, "clocks": pf.CLOCKS, "dial": pf.CLOCKS, "dials": pf.CLOCKS, "zifferblatt": pf.CLOCKS,
+             "flag": pf.FLAGS, "flags": pf.FLAGS, "waterfall": pf.FALLS, "waterfalls": pf.FALLS}
+    frozen = sorted(o.name for o in bpy.context.scene.objects if o.type == "MESH" and any(w in words and not words[w] for w in re.split(r"[^a-z]+", o.name.lower())))
+    pf.check(not frozen, "moving: %s: named like a clock, flag or waterfall but nothing is registered to move (pf.clock, pf.flag, pf.fall)" % ", ".join(frozen[:6]), hard=False)
+    pf.log("check moving: %d dial(s), %d spinning, %d flag(s), %d fall(s), %d ride(s)" % (len(pf.CLOCKS), len(pf.SPINS), len(pf.FLAGS), len(pf.FALLS), len(pf.rides())))
+
+
 def far(mp):
     if mp.has_far and mp.far_buildings == [] and mp.FR > mp.R * 1.5:
         pf.check(False, "the far ring has no mapped buildings: run pf map --reuse when Overpass answers", hard=False)
 
 
+def views(mp, H):
+    """Every view button must show something. The automatic cameras are placed as if the site were flat and open: on a
+    hill or in a wood they land in the ground, in a crown or face the sky. Those are moved; the project's own are reported."""
+    import pf_cam
+    own, trees, bad = cfg("views") or {}, getattr(pf, "TREES_AT", None) or [], 0
+    for name, d in pf_cam.views(mp, H).items():
+        if d.get("hidden"):
+            continue
+        why = pf_cam.view_fault(d, mp, trees, H)
+        if not why:
+            continue
+        bad += 1
+        fix = None
+        if name not in own and name != "top":
+            (x, y, z), to = d["from"], d["to"]
+            up = z - pf.gz(x, y) if name == "street" else None
+            for lift in ((0.0,) if up is not None else (0.0, 0.25 * H, 0.6 * H, 1.2 * H)):
+                for k in range(1, 24):
+                    a = (k // 2 + 1) * (1 if k % 2 else -1) * math.radians(15) if k > 1 or lift == 0 else 0.0
+                    px, py = x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)
+                    if mp.in_water(px, py) and up is not None or mp.in_building(px, py):
+                        continue
+                    t = dict(d, **{"from": [px, py, (pf.gz(px, py) + up) if up is not None else max(z, pf.gz(px, py) + 8.0) + lift], "to": to})
+                    if not pf_cam.view_fault(t, mp, trees, H):
+                        fix = t
+                        break
+                if fix:
+                    break
+        if fix:
+            pf_cam.FIXED[name] = fix
+            pf.log("check views: '%s': %s; moved to %s" % (name, why, [round(v, 1) for v in fix["from"]]))
+        else:
+            pf.check(False, "view '%s': %s (give it its own camera in place.json \"views\")" % (name, why), hard=False)
+    if not bad:
+        pf.log("check views: every view button shows the place")
+
+
 def run(mp, L, H):
     skip = set(cfg("checks.skip", []) or [])
     for name, fn in (("named", lambda: named(mp)), ("water", lambda: water(mp)), ("landmark", lambda: landmark(H)), ("facts", lambda: facts(H)),
-                     ("life", lambda: life(mp, L)), ("movers", lambda: movers(mp, L)), ("far", lambda: far(mp))):
+                     ("life", lambda: life(mp, L)), ("movers", lambda: movers(mp, L)), ("decks", lambda: on_open_water(mp, L)), ("moving", lambda: moving(mp)), ("far", lambda: far(mp)), ("views", lambda: views(mp, H))):
         if name in skip:
             continue
         try:

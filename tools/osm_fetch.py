@@ -2,6 +2,7 @@
 
     python3 osm_fetch.py <project dir>                 (reads place.json: lat, lon, radius_m, far_radius_m)
     python3 osm_fetch.py <project dir> --file x.json   (use a saved Overpass / OSM API JSON extract instead of the network)
+    python3 osm_fetch.py <project dir> --water         (offline: only the water shapes of map/osm.json, made again from the saved download)
 
 Sources, tried in order: Overpass mirrors (one filtered query), then the OpenStreetMap API in tiles (always complete
 but only practical up to about 3 km). The far ring (coast, big water, main roads, land use out to far_radius_m) needs
@@ -86,7 +87,7 @@ def q_near(lat, lon, r):
            'way%s[natural]', 'relation%s[natural]', 'way%s[waterway]', 'relation%s[waterway]', 'way%s[landuse]',
            'relation%s[landuse]', 'way%s[leisure]', 'relation%s[leisure]', 'way%s[amenity~"parking|fountain"]',
            'way%s[man_made~"pier|breakwater|bridge|groyne"]', 'way%s[place=square]', 'node%s[natural=tree]',
-           'node%s[highway=street_lamp]', 'node%s[amenity~"fountain|bench"]']
+           'node%s[highway=street_lamp]', 'node%s[amenity~"fountain|bench"]', 'way%s[route=ferry]']
     return "[out:json][timeout:90];(%s);out body;>;out skel qt;" % "".join(s % a + ";" for s in sel)
 
 
@@ -244,7 +245,7 @@ def convert(d, lat0, lon0, radius, far=False):
     def near(p, m=1.0):
         return any(x * x + y * y <= (radius * m) ** 2 for x, y in p)
 
-    out = {"buildings": [], "roads": [], "rails": [], "water": [], "waterways": [], "coast": [], "areas": [],
+    out = {"buildings": [], "roads": [], "rails": [], "water": [], "waterways": [], "coast": [], "areas": [], "ferries": [],
            "trees": [], "points": []}
     in_rel = set()
     rel_items = []
@@ -338,6 +339,8 @@ def convert(d, lat0, lon0, radius, far=False):
             if far or near(p):
                 out["rails"].append({"p": p, "k": t["railway"], "service": t.get("service", "main"),
                                      "bridge": t.get("bridge", "no") != "no", "tunnel": t.get("tunnel", "no") != "no"})
+        elif t.get("route") == "ferry":
+            out["ferries"].append({"p": p, "name": t.get("name")})
         elif t.get("waterway") in ("river", "canal", "stream", "drain", "ditch") and not closed:
             if far or near(p):
                 wd = num(t.get("width")) or {"river": 30.0, "canal": 10.0, "stream": 3.0, "drain": 2.0, "ditch": 1.5}[t["waterway"]]
@@ -458,6 +461,24 @@ def preview(osm, path, radius, camera=None, size=1400):
     print("map preview:", path)
 
 
+def water_only(proj, lat, lon, radius, far_r):
+    """Make the water shapes of map/osm.json again from the saved download and leave the rest of the file as it is. For maps
+    fetched before islands were cut out of rivers and lakes, or without shapely: the islands were drawn as water."""
+    at = lambda n: os.path.join(proj, "map", n)
+    if not (os.path.exists(at("osm.json")) and os.path.exists(at("osm_raw.json"))):
+        raise SystemExit("pf map --water needs map/osm.json and map/osm_raw.json: run pf map first")
+    osm = json.load(open(at("osm.json")))
+    was = len(osm["water"]) + len((osm.get("far") or {}).get("water") or [])
+    osm["water"] = convert(json.load(open(at("osm_raw.json"))), lat, lon, radius * 1.08)["water"]
+    if osm.get("far") and os.path.exists(at("osm_far_raw.json")):
+        osm["far"]["water"] = convert(json.load(open(at("osm_far_raw.json"))), lat, lon, far_r, far=True)["water"]
+    osm.get("meta", {}).get("counts", {})["water"] = len(osm["water"])
+    with open(at("osm.json.new"), "w") as f:
+        json.dump(osm, f, separators=(",", ":"))
+    os.replace(at("osm.json.new"), at("osm.json"))
+    print("map: water shapes %d, before %d; everything else in map/osm.json kept" % (len(osm["water"]) + len((osm.get("far") or {}).get("water") or []), was))
+
+
 def main():
     args = sys.argv[1:]
     if not args:
@@ -468,6 +489,8 @@ def main():
     fr = place.get("far_radius_m", "auto")
     far_r = min(8000.0, max(3000.0, 4 * radius)) if fr in ("auto", None, "") else float(fr)
     os.makedirs(os.path.join(proj, "map"), exist_ok=True)
+    if "--water" in args:
+        return water_only(proj, lat, lon, radius, far_r)
     raw_p = os.path.join(proj, "map", "osm_raw.json")
     # A download under 7 days old for the same pin and radii is used again (Overpass queries take minutes);
     # --fresh always downloads, --reuse takes whatever is on disk. A changed pin or radius always downloads.

@@ -657,6 +657,10 @@ def run(sc, mp, B, trees, H):
     # hand-built meshes
     objs = []
     jets = {j[0].name for j in pf.JETS if j[0] is not None}              # fountain jets: the page draws its own
+    movers = pf.moving_objects()                                          # moving parts: the page draws its own, and their shadows are never baked in
+    for o in movers:
+        o.hide_render = True
+    jets |= {o.name for o in movers}
     if do_meshes:
         for o in list(bpy.context.scene.objects):
             if o.type != "MESH" or o.name in SKIP or o.name.startswith(("ll", "life_", "pf_tmp", "pfbk_")) or not o.visible_get():

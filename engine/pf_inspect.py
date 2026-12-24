@@ -339,7 +339,7 @@ def run(mp=None, audited=None, outdir=None):
     # pf_ground: a modelled ground (terraces cut into a hillside) that parts stand on and are set into, like the city's
     # blocks: it holds them up, but it is not a building part, so walls set into it are not "piercing" it
     grounds = {o.name for o in bpy.data.objects if o.get("pf_ground")}
-    audited = audited - grounds
+    audited = audited - grounds - {o.name for o in pf.moving_objects()}      # hands, cloth, water: pf_checks.moving looks at those
     LANDMARK_NAMES.update(o.name for o in getattr(pf, "LANDMARK", []))
     if blocks:
         audited.add("city")
@@ -438,7 +438,10 @@ def run(mp=None, audited=None, outdir=None):
                 continue
             k = (min(ea, eb), max(ea, eb)) if name == "aa" else (ea, eb)
             r = pairs.setdefault(k, [set(), np.zeros(3)])
-            r[0].add((i, j) if k == (ea, eb) else (j, i))
+            hit = (i, j) if k == (ea, eb) else (j, i)
+            if hit in r[0]:                               # a tree against itself gives each pair both ways round: once is enough for the place
+                continue
+            r[0].add(hit)
             r[1] += (S.PC[aidx[i]] + S.PC[bi[j]]) / 2
     crossing = {e for k in pairs for e in k if e >= 0}        # a part that crosses another is held by it (or pierces it): not floating
 

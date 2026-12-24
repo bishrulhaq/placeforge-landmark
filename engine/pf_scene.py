@@ -88,10 +88,13 @@ def main():
         nbm.build(mp)
         pf.NEIGHBOURS = [o for o in bpy.data.objects if o not in before and o.type == "MESH"]
         pf.log("neighbours: %d hand-modelled object(s)" % len(pf.NEIGHBOURS))
+    import pf_relief                               # hills and mountains past the terrain grid (pf relief P made the data)
+    pf_relief.build()
     if H <= 0:                                    # no model, no stated height: the tallest mapped thing at the pin
         H = max([b.get("h", 0) or 0 for b in mp.buildings if city.inside(b["p"], 0.0, 0.0)] + [30.0])
     rng = random.Random(7)
     trees = city.finish(mp, B, trees, rng)
+    pf.TREES_AT = trees
     reach = max(mp.FR * 4.0, 25000.0)
     look.haze(max(reach, 60000.0))              # far enough to be opaque at its edge; a box as big as the ground shows a hard line at the horizon
     look.clouds(reach)
@@ -121,6 +124,9 @@ def main():
         import pf_export
         pf_export.export(mp, B, trees, H, life)
         return
+    for o in bpy.data.objects:                     # things that stand only part of the year (pf.only_in)
+        if o.get("pf_season") and cfg("look.season", "summer") not in str(o["pf_season"]).split(","):
+            o.hide_render = True
     c = cam.camera(sc, mp, H) if not anim else None
     if c is not None:
         look.frame_toy_clouds(sc, c, pf.LANDMARK)        # still: clouds fully in frame (6% margin) or fully out, none over the landmark
@@ -150,6 +156,7 @@ def main():
         for sock, fn in pf.TIMED:
             sock.default_value = fn(t)
         pf.jets_update(t)
+        pf.movers_update(t)
         if life:
             life.update(f, t)
         if lm and hasattr(lm, "update"):

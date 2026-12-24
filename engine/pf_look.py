@@ -788,6 +788,7 @@ def mat_buildings():
     col, roof, glass, rnd = attr(nt, "col", "Color"), attr(nt, "roof"), attr(nt, "glass"), attr(nt, "rnd")
     P, N = g.outputs["Position"], g.outputs["Normal"]
     _, _, pz = sep(nt, P)
+    zg = M(nt, "SUBTRACT", pz, attr(nt, "gz"))         # height above the ground at the wall (0 on a flat place)
     _, _, nz = sep(nt, N)
     wall = maprange(nt, M(nt, "ABSOLUTE", nz), 0.6, 0.3)
     tang = VM(nt, "NORMALIZE", VM(nt, "CROSS_PRODUCT", N, (0.0, 0.0, 1.0)))
@@ -798,7 +799,7 @@ def mat_buildings():
     wtop = M(nt, "ADD", 0.82, M(nt, "MULTIPLY", M(nt, "FRACT", M(nt, "MULTIPLY", rnd, 3.1)), 0.1))
     wv = M(nt, "MULTIPLY", M(nt, "GREATER_THAN", fz, 0.30), M(nt, "LESS_THAN", fz, wtop))
     wh = M(nt, "MULTIPLY", M(nt, "GREATER_THAN", fh, ww), M(nt, "LESS_THAN", fh, M(nt, "SUBTRACT", 1.0, ww)))
-    above = M(nt, "GREATER_THAN", pz, 2.8)
+    above = M(nt, "GREATER_THAN", zg, 2.8)
     win = M(nt, "MULTIPLY", M(nt, "MULTIPLY", wv, wh), above)
     # curtain walls (glass = 1): a pane grid PW wide and one floor tall; under each floor's vision glass a spandrel
     # band; a mullion between panes. Every tower gets its own tint, band height and style from rnd: ribbon windows
@@ -825,7 +826,7 @@ def mat_buildings():
     dirt = maprange(nt, streak, 0.45, 0.75, 1.0, 1.0 - 0.6 * wk)
     patch = maprange(nt, noise_t(nt, P, 0.35, 4, 0.6), 0.3, 0.7, 1.0 - 0.7 * wk, 1.05)
     slab = M(nt, "LESS_THAN", fz, 0.07)
-    ground_dirt = maprange(nt, pz, 0.0, 2.5, 1.0 - 0.6 * wk, 1.0)
+    ground_dirt = maprange(nt, zg, 0.0, 2.5, 1.0 - 0.6 * wk, 1.0)
     sill = maprange(nt, noise_t(nt, VM(nt, "MULTIPLY", P, (0.6, 0.6, 0.12)), 1.5, 3, 0.5), 0.5, 0.8, 1.0, 1.0 - 0.4 * wk)
     shade = M(nt, "ADD", M(nt, "MULTIPLY", M(nt, "MULTIPLY", dirt, ground_dirt), sill), M(nt, "MULTIPLY", slab, 0.18))
     under = M(nt, "MULTIPLY", M(nt, "MULTIPLY", wh, M(nt, "LESS_THAN", fz, 0.30)), M(nt, "MULTIPLY", above, has_win))
@@ -1033,18 +1034,20 @@ def mat_water(name, color, rough=0.05, wave=1.0, spec=0.5):
     return m
 
 
-def mat_embankment():
-    """Concrete with a dark wet band and algae stain at the waterline, streaks above."""
+def mat_embankment(z0=0.0):
+    """Concrete with a dark wet band and algae stain at the waterline (the water stands at z0), streaks above."""
     m, nt, out = new_mat("embankment")
     g = geo(nt)
     P = g.outputs["Position"]
     _, _, pz = sep(nt, P)
-    wl = maprange(nt, M(nt, "ADD", pz, M(nt, "MULTIPLY", noise_t(nt, P, 1.5, 3, 0.6), 0.25)), 0.55, 0.25, 0.0, 1.0)
+    wl = maprange(nt, M(nt, "ADD", pz, M(nt, "MULTIPLY", noise_t(nt, P, 1.5, 3, 0.6), 0.25)), z0 + 0.55, z0 + 0.25, 0.0, 1.0)
     streak = maprange(nt, noise_t(nt, VM(nt, "MULTIPLY", P, (3.0, 3.0, 0.25)), 1.0, 4, 0.6), 0.45, 0.7, 0.0, 1.0)
-    base = mix(nt, M(nt, "MULTIPLY", streak, 0.5), (0.42, 0.41, 0.38, 1), (0.28, 0.28, 0.25, 1))
+    c = pf.cfg("region.quay_color", None) or (0.42, 0.41, 0.38)          # the wall's stone; streaks are two thirds of it
+    base = mix(nt, M(nt, "MULTIPLY", streak, 0.5), (*c, 1), (*(0.67 * x for x in c), 1))
     hb = nd(nt, "ShaderNodeBump", {"Strength": 0.25, "Distance": 0.02})
     nt.links.new(noise_t(nt, P, 6.0, 4, 0.6), hb.inputs["Height"])
     p = principled(nt, mix(nt, wl, base, (0.07, 0.09, 0.04, 1)), M(nt, "SUBTRACT", 0.88, M(nt, "MULTIPLY", wl, 0.45)), spec=0.4, normal=hb.outputs[0])
+    pf.viewer_color(m, tuple(0.78 * x for x in c), 0.9)
     nt.links.new(p.outputs[0], out.inputs[0])
     return m
 

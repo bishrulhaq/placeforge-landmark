@@ -141,6 +141,8 @@ class Page:
             if m.get("method") == "Runtime.exceptionThrown":
                 d = m["params"]["exceptionDetails"]
                 self.errors.append((d.get("exception", {}).get("description") or d.get("text") or "")[:300])
+            if m.get("method") == "Runtime.consoleAPICalled" and m["params"].get("type") == "error":      # a shader that fails to compile throws nothing: its objects vanish
+                self.errors.append(" ".join(str(x.get("value", x.get("description", ""))) for x in m["params"].get("args", []))[:300])
 
     def ev(self, js, wait=False):
         return self.call("Runtime.evaluate", expression=js, awaitPromise=wait, returnByValue=True).get("result", {}).get("value")

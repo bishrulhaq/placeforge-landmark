@@ -160,7 +160,8 @@ pf map P            # -> P/map/osm.json and P/map/preview.png
 Read `map/preview.png`: the pin must sit on the landmark, the red ring is the radius. Overpass is tried first and
 is often down; the OpenStreetMap API is the fallback (complete inside the radius, no far ring). `pf map P --reuse`
 later adds the far ring (coast, big water, land use out to `far_radius_m`) when Overpass answers. A download under 7 days old for
-the same pin and radii is reused on its own; `pf map P --fresh` fetches it again. If the report
+the same pin and radii is reused on its own; `pf map P --fresh` fetches it again. Islands in rivers and lakes need
+`pip install shapely`; `pf map P --water` cuts them out of a map fetched without it, offline, and changes nothing else. If the report
 says only a few buildings are mapped, the generator fills the streets; raise `infill.density`.
 
 ### Ground heights, checks and the finish the engine adds
@@ -183,6 +184,11 @@ says only a few buildings are mapped, the generator fills the streets; raise `in
   contiguous United States, open terrain tiles elsewhere. `--source ign|gsi|3dep|terrarium` forces one.
   A sea has one level: water cells the source puts below mean sea level (a seabed) are lifted to it, so the surface
   has no steps (`terrain.sea_level: false` turns this off for a place below sea level).
+- `pf relief P` (after `pf terrain`, for an inland place with hills or mountains in view) makes the real country beyond the detailed
+  ground, out to 28 km: a net with the true skyline and two textures with the satellite land cover (woods, meadows, rock faces,
+  towns, lakes) and the slope directions. The film and the page drape them over the ground past the planted trees and over the
+  net, so no seam shows. Without it a far hill is a smooth green lump. It costs one draw and about 60,000 triangles. Credit the
+  two sources it prints. Not for coasts yet: the open sea is not clipped.
 - Every build ends with checks (`check ...` in the log): named buildings of the map missing from the scene, the water share,
   the landmark's height and footing against `landmark.height_m`, life placed and where it belongs (`check movers`: boats on water at its
   surface, vehicles and people on the ground and out of the water, sampled at four moments of their run), the far ring filled. A failed check stops the
@@ -330,6 +336,9 @@ The loop is recursive in three ways:
 
 ### The detail pass
 
+For everything that moves or lives in the place (clocks, flags, water, crowds, seasons), work through
+[references/alive.md](references/alive.md): what to look for by kind of place, which tool builds it, how to check it.
+
 A viewer forgives a wrong tone long before a missing railing. After the wide view converges, zoom each close-up
 photo to full size and write a table in `renders/LOOPS.md`: one row per small thing seen, a column "in the model"
 (yes, no, cannot be seen from any view), and close each "no" before the finals. Look for:
@@ -343,9 +352,14 @@ photo to full size and write a table in `renders/LOOPS.md`: one row per small th
   mapped under another tag can be missing altogether.
 - **At night:** aviation lights (red, steady or blinking) on every tall thing, strobes, the landmark's own lighting
   scheme as it is on an ordinary night, lit entrances, lamps along the water.
-- **In motion (film and viewer):** whatever moves in the real place and is missing here, as long as it can move
-  honestly: fountain jets, boats, lifts, blinking lights. A frozen thing that should move is worse than no thing.
-  Fountain jets registered with `pf.jet(...)` run the same show in the film and on the page.
+- **In motion (film and viewer): what moves in the real place must move here.** A frozen thing that should move is
+  worse than no thing. Go through this list for every place and give each item a row: clocks (`pf.clock`, with
+  `timezone` in place.json), flags (`pf.flag`), weather vanes, wheels and sails (`pf.spin`), waterfalls and cascades
+  (`pf.fall`), fountains (`pf.jet`), rivers and sea (the map's water), smoke and steam, lifts, cable cars and gliders (`pf.ride`), boats
+  (`life.boat_lanes`, or `pf.ride` for a few on their own courses), searchlight beams and blinking lights (`pf.time_value`, `pf.viewer_show`). Registered movers run
+  the same motion in the film and on the page; a thing with no way to move honestly is reported, not faked.
+  `pf build` checks them (`check moving`) and warns when an object is named like a clock, flag or waterfall and nothing
+  is registered. How to model each: [references/landmark.md](references/landmark.md), "Moving parts".
 
 **The identity check (`pf inspect`) closes the detail pass.** Run `pf inspect <project> --pages` after every change to
 `landmark.py` or `neighbours.py` (and `pf web` first, so the page shows the current model). It must pass, and its
@@ -427,6 +441,7 @@ A `heli` shot flies beside the helicopter with the landmark behind it: `{"move":
 ```bash
 pf web P                      # -> P/web/index.html, one self-contained file
 pf shot P photo --t 40        # headless Chrome screenshot (view name, sun elevation); also prints the frame rate
+pf test P                     # does what a visitor does (seasons, weather, night, a tab left open) and reports what breaks
 ```
 
 The page shows the same city and landmark with orbit controls, view buttons and a time-of-day slider, and the same
@@ -451,6 +466,16 @@ pf bake P --remote            # -> P/web/bake/ (ground.jpg, top.jpg, z.png, bake
 pf web P && pf shot P hero    # the page now carries it; run pf bake again after the city or a model changes
 ```
 
+
+Every export also prints `check views`: each view button must show the place. A camera the engine placed itself is moved
+when it stands in the ground, in a tree or in a wall, or sees only sky; a view written in `place.json` only gets a warning.
+On a narrow screen the page starts with its panel closed and a wider lens, so look at it once at 390 x 844 as well.
+
+Every export prints `check budget`: page size, mesh triangles, trees, mesh draw calls and texture memory
+against limits, with a hint where one is over (a warning, never a failure). `pf bench P` measures the page in headless
+Chrome: load steps, memory, frame time and draw calls per view. Read [references/performance.md](references/performance.md)
+before changing the renderer or when a page is slow, and check a change with `tools/samepic.py` (same frozen views
+before and after, compared pixel by pixel).
 
 ## 8b. Looks: photo, diorama, watercolour
 
@@ -489,7 +514,7 @@ Traps and their fixes (slow hosts, OptiX failures, killed jobs, transfers): [ref
 - A coast stretch that stops inside the far radius (a canal bank mapped as coastline) cannot be closed into sea;
   the engine drops a sea polygon that would cover the pin and says so in the build log.
 - A camera with a tilted horizon or strong lens distortion will not match exactly.
-- Traffic follows lanes at one speed per lane: no junction rules, no overtaking. People walk; they do not stand, sit or cross.
+- Traffic follows lanes at one speed per lane: no junction rules, no overtaking. People walk the mapped paths and the walks you add (`pf.walk`), and stand where you put them (`pf.stand`); they do not sit or cross a street.
 - One helicopter on a circle (`life.helicopter`, `life.heli_radius`, `life.heli_height`, `life.heli_bearing`, `life.heli_speed`). It flies
   nose first, banked for its speed and radius, and its circle is moved out or up to stay `life.heli_clear_m` (60 m) clear of the
   landmark and of every building by its track; the build log says when it was moved. It does not weave between buildings, land or hover.

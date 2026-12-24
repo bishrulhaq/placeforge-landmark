@@ -18,6 +18,9 @@ import pf_city as city
 from pf_core import cfg
 
 POSES = 6
+# where each boat model's painted waterline lies above its keel, as a share of its length (read off the models: the top of the
+# blue boot stripe over the red bottom). "tourboat" is built by the engine with the waterline at 0.8 of 32 m.
+WATERLINE = {"ferry.glb": 0.0554, "cargo-ship.glb": 0.060, "tugboat.glb": 0.160, "tourboat": 0.8 / 32.0}
 # paint jobs for cars: (hue shift, saturation x, value x). Neutral parts (bumpers, glass, lamps) barely move.
 PAINTS = [(0.0, 1.0, 1.0), (0.0, 0.06, 1.45), (0.0, 0.08, 0.32), (0.0, 0.05, 0.85), (0.42, 0.9, 0.75), (0.58, 1.0, 0.9), (0.80, 0.7, 0.6)]
 _NOT_BODY = ("glass", "window", "light", "lamp", "tire", "tyre", "wheel", "rim", "hub", "trim", "black", "grey", "gray", "display")
@@ -335,6 +338,9 @@ class Life:
         self.cars, self.parked, self.walkers, self.trains = [], [], [], []
         self.heli = None
         self.lamps_live = []                       # (point light, car index): head-lamp pools at night
+        self.path_z = {}                           # path index -> heights of its points, for walks that leave the ground (pf.walk)
+        self.lane_z, self.track_z = {}, {}         # the same for vehicle lanes and train tracks that go over a modelled deck
+        self.still = []                            # per person model: the pose with the feet together, for people who stand
 
     def car_xy(self, c, t):
         _, pi, li, s0, v, off, z = c
@@ -349,22 +355,26 @@ class Life:
             boat = self._boat = {i for i, r in enumerate(self.roles) if r == "boat"}
         for c in self.cars:
             x, y, a = self.car_xy(c, t)
-            c[0].location, c[0].rotation_euler = (x, y, c[6] + gz(x, y, "z" if c[1] in boat else "dry")), (0, 0, a)
+            zs = self.lane_z.get(c[2])
+            z = gz(x, y, "z" if c[1] in boat else "dry") if zs is None else height_at(self.lanes[c[2]][0], zs, (c[3] + c[4] * t) % self.lanes[c[2]][1])
+            c[0].location, c[0].rotation_euler = (x, y, c[6] + z), (0, 0, a)
         for lo, ci in self.lamps_live:
             x, y, a = self.car_xy(self.cars[ci], t)
-            lo.location = (x + math.cos(a) * 3.2, y + math.sin(a) * 3.2, 0.7 + gz(x, y))
+            lo.location = (x + math.cos(a) * 3.2, y + math.sin(a) * 3.2, 0.7 + self.cars[ci][0].location.z)
         for o, mi, pi, s0, v, off, ph in self.walkers:
             p, L = self.paths[pi]
             s = (s0 + abs(v) * t) % L
-            x, y, a = city.walk(p, s if v > 0 else L - s)
+            x, y, a = city.walk(p, s if v >= 0 else L - s)
             px_, py_ = x - math.sin(a) * off, y + math.cos(a) * off
-            o.location = (px_, py_, 0.16 + gz(px_, py_))
-            o.rotation_euler = (0, 0, a if v > 0 else a + math.pi)
-            o.data = self.people[mi][int((t * 1.9 + ph) * POSES) % POSES]
+            zs = self.path_z.get(pi)
+            o.location = (px_, py_, 0.16 + gz(px_, py_) if zs is None else height_at(p, zs, s if v >= 0 else L - s) + 0.02)
+            o.rotation_euler = (0, 0, a if v >= 0 else a + math.pi)
+            o.data = self.people[mi][int((t * 1.9 + ph) * POSES) % POSES if v else self.still[mi]]
         for o, pi, ti, s0, v in self.trains:
             p, L = self.tracks[ti]
             x, y, a = city.walk(p, (s0 + v * t) % L)
-            o.location, o.rotation_euler = (x, y, 0.30 + gz(x, y)), (0, 0, a)
+            zs = self.track_z.get(ti)
+            o.location, o.rotation_euler = (x, y, 0.30 + (gz(x, y) if zs is None else height_at(p, zs, (s0 + v * t) % L))), (0, 0, a)
         h = self.heli
         if h:
             x, y, z, ang = pf.heli_at(h, t)                # clockwise seen from above, nose first
@@ -383,6 +393,11 @@ class Life:
             d["people"].append([soup(me, 4000) for me in poses])       # people are not decimated: a low-poly figure falls apart
         r3 = lambda p: [round(v, 2) for q in p for v in q]
         d["lanes"], d["paths"], d["tracks"] = [r3(p) for p, _ in self.lanes], [r3(p) for p, _ in self.paths], [r3(p) for p, _ in self.tracks]
+        d["path_z"] = {str(i): [round(z, 2) for z in zs] for i, zs in self.path_z.items()}
+        d["still"] = self.still
+        for k, m in (("lane_z", self.lane_z), ("track_z", self.track_z)):
+            if m:
+                d[k] = {str(i): [round(z, 2) for z in zs] for i, zs in m.items()}
         d["cars"] = [v for c in self.cars for v in (c[1], c[2], c[3], c[4], c[5], c[6])]
         d["parked"] = [v for c in self.parked for v in c]
         d["walkers"] = [v for w in self.walkers for v in (w[1], w[2], w[3], w[4], w[5], w[6])]
@@ -393,6 +408,148 @@ class Life:
             d["heli"].update(main_hub=list(h["main"].location), tail_hub=list(h["tail"].location),
                              soups=[soup(h["body"].data, 4200), soup(h["main"].data, 500), soup(h["tail"].data, 200)])
         return d
+
+
+def over_decks(mp, path, lift=0.0):
+    """A way for movers where the map has modelled decks: its pieces as (points, heights). Heights are None for a piece
+    that never leaves the ground (its points are then the way's own). lift: walkers' height over the ground. Where the
+    deck stands more than 2.5 m off the ground at its end, the way is cut there, so nothing climbs straight up a face.
+    A deck with "traffic": false takes no movers."""
+    if not mp.decks:
+        return [(path, None)]
+    cut = mp.on_deck(path)
+    if all(d is None for d, _, _ in cut):
+        return [(path, None)]
+    gz = pf.gz if pf.TERRAIN else (lambda x, y: 0.0)
+    out, pts, zs = [], [], []
+    for d, q, z in cut + [(False, None, None)]:
+        if q is not None and not (d and not d["traffic"]):
+            z = z or [gz(*p) + lift for p in q]
+            k = 1 if pts and math.dist(pts[-1], q[0]) < 0.01 else 0
+            if not pts or (k and abs(zs[-1] - z[0]) <= 2.5):
+                if k and d:
+                    zs[-1] = z[0]
+                pts, zs = pts + q[k:], zs + z[k:]
+                continue
+        if len(pts) > 1:
+            out.append((pts, zs))
+        pts, zs = ([], []) if q is None or (d and not d["traffic"]) else (list(q), list(z))
+    return out
+
+
+def height_at(p, zs, s):
+    """Height at distance s along a polyline whose points carry heights."""
+    for i in range(len(p) - 1):
+        L = math.hypot(p[i + 1][0] - p[i][0], p[i + 1][1] - p[i][1])
+        if s <= L or i == len(p) - 2:
+            return zs[i] + (zs[i + 1] - zs[i]) * min(max(s / max(L, 1e-6), 0.0), 1.0)
+        s -= L
+    return zs[-1]
+
+
+def outside(line, zones):
+    """The pieces of a road outside the car-free circles (place.json life.no_cars: [x, y, radius])."""
+    if not zones:
+        return [line]
+    out, run, last = [], [], None                  # last: the newest sample outside, so a run reaches the circle's edge
+    for a, b in zip(line, line[1:]):
+        n = max(1, int(math.dist(a[:2], b[:2]) / 5.0))
+        for k in range(n + 1):
+            q = (a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n)
+            if any(math.hypot(q[0] - x, q[1] - y) < r for x, y, r in zones):
+                if run and math.dist(run[-1], last) > 0.01:
+                    run.append(last)
+                if len(run) > 1:
+                    out.append(run)
+                run = []
+                continue
+            last = q
+            if (k in (0, n) or not run) and (not run or math.dist(run[-1], q) > 0.01):
+                run.append(q)
+    if len(run) > 1:
+        out.append(run)
+    return out
+
+
+def tour_boat():
+    """A long, low, glazed tour boat as city rivers carry them (32 by 6.8 m): +X forward, keel at z 0."""
+    bm = bmesh.new()
+    mats = [pf.simple_mat(n, c, r, m) for n, c, r, m in (("tourboat_bottom", (0.20, 0.03, 0.02), 0.6, 0.0), ("tourboat_hull", (0.02, 0.04, 0.08), 0.35, 0.1),
+                                                         ("tourboat_white", (0.68, 0.67, 0.63), 0.4, 0.0), ("tourboat_window", (0.03, 0.05, 0.07), 0.08, 0.5))]
+
+    def prism(plan, z0, z1, mat, top=True, grow=1.0):
+        lo = [bm.verts.new((x, y, z0)) for x, y in plan]
+        hi = [bm.verts.new((x * grow, y * grow, z1)) for x, y in plan]
+        for i in range(len(plan)):
+            j = (i + 1) % len(plan)
+            bm.faces.new((lo[i], lo[j], hi[j], hi[i])).material_index = mat
+        if top:
+            bm.faces.new(hi).material_index = mat
+    hull = [(-16.0, -3.0), (-14.0, -3.4), (8.0, -3.4), (13.0, -2.4), (16.0, 0.0), (13.0, 2.4), (8.0, 3.4), (-14.0, 3.4), (-16.0, 3.0)]
+    prism([(x * 0.95, y * 0.9) for x, y in hull], 0.0, 0.8, 0, False, 1.05)
+    prism(hull, 0.8, 1.55, 1, False)
+    prism(hull, 1.55, 1.85, 2)
+    cabin = [(-12.5, -2.8), (8.0, -2.8), (11.0, -1.4), (11.0, 1.4), (8.0, 2.8), (-12.5, 2.8)]
+    prism(cabin, 1.85, 3.75, 3, False)
+    prism([(x * 1.03, y * 1.08) for x, y in cabin], 3.75, 4.0, 2)
+    for k in range(10):                                  # window posts
+        for y in (-2.84, 2.84):
+            prism([(-12.5 + 2.27 * k - 0.07, y - 0.05), (-12.5 + 2.27 * k + 0.07, y - 0.05), (-12.5 + 2.27 * k + 0.07, y + 0.05), (-12.5 + 2.27 * k - 0.07, y + 0.05)], 1.85, 3.75, 2, False)
+    for y in (-2.8, 2.8):                                # the rail of the open deck on the roof
+        prism([(-12.0, y - 0.03), (6.0, y - 0.03), (6.0, y + 0.03), (-12.0, y + 0.03)], 4.92, 5.0, 2)
+        for k in range(10):
+            prism([(-12.0 + 2.0 * k - 0.03, y - 0.03), (-12.0 + 2.0 * k + 0.03, y - 0.03), (-12.0 + 2.0 * k + 0.03, y + 0.03), (-12.0 + 2.0 * k - 0.03, y + 0.03)], 4.0, 4.92, 2, False)
+    prism([(7.0, -1.3), (9.4, -1.0), (9.4, 1.0), (7.0, 1.3)], 4.0, 5.0, 3, False)      # wheelhouse
+    prism([(6.8, -1.5), (9.7, -1.15), (9.7, 1.15), (6.8, 1.5)], 5.0, 5.18, 2)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    me = bpy.data.meshes.new("life_m_tourboat")
+    bm.to_mesh(me)
+    bm.free()
+    for m in mats:
+        me.materials.append(m)
+    return me
+
+
+def water_at(mp, path):
+    """What water a boat lane lies on: (open sea or harbour?, median width in metres)."""
+    L = city.length(path)
+    pts = [city.walk(path, L * (k + 0.5) / 15) for k in range(15)]
+    sea = [p for p in mp.sea] + [p for p, (kd, _) in zip(mp.water, mp.water_tags) if kd in city.OPEN_SEA]
+    salt = sum(any(city.inside(p, x, y) for p in sea) for x, y, _ in pts)
+    widths = []
+    for x, y, a in pts:
+        if x * x + y * y > (mp.FR * 1.05) ** 2 or not mp.in_water(x, y):
+            continue
+        w = 0.0
+        for side in (1.0, -1.0):
+            d = 0.0
+            while d < 400.0 and mp.in_water(x - side * math.sin(a) * (d + 8.0), y + side * math.cos(a) * (d + 8.0)):
+                d += 8.0
+            w += d
+        widths.append(w)
+    return salt > 7, sorted(widths)[len(widths) // 2] if widths else 0.0
+
+
+def boats_for(mp, path, names):
+    """The boat models that belong on a lane's water. names: {model name: proto index}. place.json life.boat_models
+    overrides. Sea and harbour: ferries and ships. A river, canal or lake: tour boats, ferries only where the map has a
+    ferry route, ships only where the water is at least 250 m wide."""
+    want = cfg("life.boat_models", None)
+    if want:
+        return [names[n] for n in want if n in names]
+    salt, wide = water_at(mp, path)
+    out = []
+    for n, i in names.items():
+        ship = n.startswith(("cargo", "tug"))
+        if n == "tourboat":
+            ok = not salt
+        elif ship:
+            ok = wide >= (150.0 if salt else 250.0)
+        else:
+            ok = salt or bool(mp.ferries)
+        if ok:
+            out.append(i)
+    return out
 
 
 def build(mp, rng, H=60.0):
@@ -412,7 +569,7 @@ def build(mp, rng, H=60.0):
     protos = pf.collection("life_protos", hidden=True)    # the source models sit at the origin: never rendered (an open landmark showed them)
     coll = pf.collection("life")
     L_ = Life()
-    by_role = {}
+    by_role, boat_names, keel = {}, {}, {}
     for k, m in sorted(have.items()):
         path = os.path.join(mdir, m["file"])
         role = m["role"]
@@ -432,8 +589,18 @@ def build(mp, rng, H=60.0):
                 continue
             for me in (paint_variants(o.data, rng, 4) if role in ("car", "van") else [o.data]):
                 by_role.setdefault(role, []).append(len(L_.protos))
+                if role == "boat":
+                    boat_names[k] = len(L_.protos)
+                    if m["file"] in WATERLINE:
+                        keel[len(L_.protos)] = WATERLINE[m["file"]] * float(m.get("length", 40.0))
                 L_.protos.append(me)
                 L_.roles.append(role)
+    if boat_names and "tourboat" not in skipm and (cfg("life.boat_lanes") or []):
+        boat_names["tourboat"] = len(L_.protos)
+        keel[len(L_.protos)] = 0.8
+        by_role["boat"].append(len(L_.protos))
+        L_.protos.append(tour_boat())
+        L_.roles.append("boat")
     if night:                                           # head and tail lamps glow on every model that names them
         seen = set()
         for me in L_.protos:
@@ -451,47 +618,54 @@ def build(mp, rng, H=60.0):
                     if m and "window" in m.name.lower() and m.name not in seen:
                         seen.add(m.name)
                         pf.add_emission(m, (1.0, 0.82, 0.55), 4.0)
+    if not cfg("region.drive"):
+        pf.CHECKS.append((False, "region.drive is not set in place.json: traffic keeps to the right; set \"left\" or \"right\" for the country"))
     side = -1.0 if cfg("region.drive", "right") == "right" else 1.0       # offset to the left of travel is positive
     cars = by_role.get("car", []) + by_role.get("van", [])
     if cars and kv > 0:
-        for r in mp.drive:
+        zones = [tuple(map(float, z)) for z in (cfg("life.no_cars", []) or [])]
+        for r, up in [(dict(r, p=q), zs) for r in mp.drive for q0 in outside(r["p"], zones) for q, zs in over_decks(mp, q0)]:
             Lr = city.length(r["p"])
             if Lr < 80 or r["w"] < 5:
                 continue
             big = r["k"] in city.BIG
-            lanes = [(r["p"], side * r["w"] / 4 if not r["oneway"] else 0.0)]
+            lanes = [(r["p"], side * r["w"] / 4 if not r["oneway"] else 0.0, up)]
             if not r["oneway"]:
-                lanes.append((r["p"][::-1], side * r["w"] / 4))
-            for path, off in lanes:
+                lanes.append((r["p"][::-1], side * r["w"] / 4, up and up[::-1]))
+            for path, off, zs in lanes:
                 li = len(L_.lanes)
                 L_.lanes.append((path, Lr))
+                if zs:
+                    L_.lane_z[li] = zs
                 v = rng.uniform(9, 13) if big else rng.uniform(5, 8)
                 s = rng.uniform(0, 40)
                 while s < Lr - 10 and len(L_.cars) < 1800:
                     x, y, _ = city.walk(path, s)
                     if x * x + y * y < (mp.R * 1.05) ** 2 and rng.random() < kv:
-                        pi = rng.choice(by_role["bus"]) if (big and by_role.get("bus") and rng.random() < 0.07) else rng.choice(cars)
+                        pi = rng.choice(by_role["bus"]) if (big and by_role.get("bus") and rng.random() < float(cfg("life.bus_share", 0.07))) else rng.choice(cars)
                         o = bpy.data.objects.new("life_car", L_.protos[pi])
                         coll.objects.link(o)
                         L_.cars.append([o, pi, li, s, v, off, 0.07])
                     s += rng.uniform(14, 50) / max(kv, 0.1) * (0.6 if big else 1.0)
-        for a in mp.areas:                                        # parked cars
-            if a["k"] != "parking" or a["far"]:
-                continue
-            cx, cy, w, d, rot = city.obb(a["p"])
-            c, s_ = math.cos(rot), math.sin(rot)
-            u = -w / 2 + 2.0
-            while u < w / 2 - 1.5 and len(L_.parked) < 800:
-                for vrow in ([-d / 2 + 3.0, d / 2 - 3.0] if d > 12 else [0.0]):
-                    x, y = cx + u * c - vrow * s_, cy + u * s_ + vrow * c
-                    if rng.random() < 0.6 and city.inside(a["p"], x, y) and not mp.in_building(x, y):
-                        pi = rng.choice(cars)
-                        o = bpy.data.objects.new("life_parked", L_.protos[pi])
-                        ra = rot + math.pi / 2 + (math.pi if rng.random() < 0.5 else 0)
-                        o.location, o.rotation_euler = (x, y, 0.04 + pf.gz(x, y)), (0, 0, ra)
-                        coll.objects.link(o)
-                        L_.parked.append((pi, round(x, 2), round(y, 2), round(ra, 3)))
-                u += 2.7
+        free = [tuple(map(float, z)) for z in (cfg("life.no_cars", []) or [])]
+        for a in city.car_parks(mp):                              # parked cars
+            gap = 0
+            for x, y, h, _ in city.parking_bays(mp, a):
+                if len(L_.parked) >= 800:
+                    break
+                if gap or rng.random() < 0.10:                   # empty bays come in stretches, as they do
+                    gap = (gap or rng.randint(2, 5)) - 1
+                    continue
+                if rng.random() > 0.78 or any(math.hypot(x - zx, y - zy) <= zr for zx, zy, zr in free):
+                    continue
+                e, f = rng.uniform(-0.3, 0.3), rng.uniform(-0.18, 0.18)          # nobody parks to the centimetre
+                x, y = x + e * math.cos(h) - f * math.sin(h), y + e * math.sin(h) + f * math.cos(h)
+                pi = rng.choice(cars)
+                o = bpy.data.objects.new("life_parked", L_.protos[pi])
+                ra = h + (math.pi if rng.random() < 0.3 else 0) + rng.uniform(-0.05, 0.05)
+                o.location, o.rotation_euler = (x, y, 0.04 + pf.gz(x, y)), (0, 0, ra)
+                coll.objects.link(o)
+                L_.parked.append((pi, round(x, 2), round(y, 2), round(ra, 3)))
         if night:                                               # a pool of light ahead of the nearest moving cars
             ld = bpy.data.lights.new("car_light", "POINT")
             ld.energy, ld.color, ld.shadow_soft_size = 260.0, (1.0, 0.93, 0.8), 0.3
@@ -507,48 +681,89 @@ def build(mp, rng, H=60.0):
         nb0 = len(L_.cars)
         draft = float(cfg("life.boat_draft", 1.6))
         for path in blanes:
-            path = [tuple(map(float, q)) for q in path]
+            path = city.fillet([tuple(map(float, q)) for q in path], float(cfg("life.boat_turn", 45)))
             Lb = city.length(path)
             offs = [float(o) for o in (cfg("life.boat_offsets", [70, 150]) or [70, 150])]   # metres off the centre line, each way
-            for pth, off in [(q, side * o) for q in (path, path[::-1]) for o in offs]:
+            fit = boats_for(mp, path, boat_names)
+            if not fit:
+                pf.log("life: no boat model suits the water of a lane (life.boat_models): it stays empty")
+                continue
+            loop = math.dist(path[0], path[-1]) < 1.0           # a closed lane (a ferry in and out of its quay): one way round, no offset
+            for pth, off in [(path, 0.0)] if loop else [(q, side * o) for q in (path, path[::-1]) for o in offs]:
                 li = len(L_.lanes)
                 L_.lanes.append((pth, Lb))
                 v = rng.uniform(2.5, 5.0)
                 s = rng.uniform(0, 300)
                 while s < Lb:
                     if rng.random() < kb:
-                        pi = rng.choice(boats)
+                        pi = rng.choice(fit)
                         o = bpy.data.objects.new("life_boat", L_.protos[pi])
                         coll.objects.link(o)
-                        L_.cars.append([o, pi, li, s, v, off + rng.uniform(-1, 1) * float(cfg("life.boat_jitter", 15)), 0.10 - draft])
+                        L_.cars.append([o, pi, li, s, v, off + (0.0 if loop else rng.uniform(-1, 1) * float(cfg("life.boat_jitter", 15))), 0.10 - keel.get(pi, draft)])
                     s += rng.uniform(260, 620)
         pf.log("life: %d boats on %d river lane(s)" % (len(L_.cars) - nb0, len(blanes)))
     if L_.people and kp > 0:
         near = min(mp.R, 600.0)
         paths = [(r["p"], 0.0) for r in mp.roads if r["foot"] and city.length(r["p"]) > 25]
         paths += [(r["p"], sd * (r["w"] / 2 + 1.05)) for r in mp.drive if r["k"] not in ("motorway", "trunk") for sd in (1, -1)]
-        for path, off in paths:
+        for path, off, zs in [(q, off, zs) for p, off in paths for q, zs in over_decks(mp, p, 0.14)]:
             Lp, s = city.length(path), rng.uniform(0, 30)
             pi = None
             while s < Lp - 2 and len(L_.walkers) < 900:
                 x, y, a = city.walk(path, s)
                 px, py = x - math.sin(a) * off, y + math.cos(a) * off
-                if px * px + py * py < near * near and rng.random() < kp and not mp.in_water(px, py) and not mp.in_building(px, py):
+                if px * px + py * py < near * near and rng.random() < kp and (mp.deck_at(x, y) or not mp.in_water(px, py) and not mp.in_building(px, py)):
                     if pi is None:
                         pi = len(L_.paths)
                         L_.paths.append((path, Lp))
+                        if zs:
+                            L_.path_z[pi] = zs
                     mi = rng.randrange(len(L_.people))
                     o = bpy.data.objects.new("life_walker", L_.people[mi][0])
                     coll.objects.link(o)
                     L_.walkers.append((o, mi, pi, s, rng.choice((1, -1)) * rng.uniform(1.1, 1.5), off + rng.uniform(-0.5, 0.5), rng.random()))
                 s += rng.uniform(12, 45) / max(kp, 0.1)
+    walks = pf.WALKS + [([tuple(map(float, q)) for q in w["p"]], int(w.get("people", 12)), float(w.get("width", 1.6)) / 2) for w in (cfg("life.walks", []) or [])]
+    if L_.people and (walks or pf.STANDS):          # people where the map has no path: stages, stairs, decks, viewpoints
+        gz = pf.gz if pf.TERRAIN else (lambda x, y: 0.0)
+        for poses in L_.people:                     # the pose with the feet closest together stands
+            top = max(v.co.z for v in poses[0].vertices)
+            spread = [max(xs) - min(xs) for xs in ([v.co.x for v in me.vertices if v.co.z < 0.35 * top] for me in poses)]
+            L_.still.append(spread.index(min(spread)))
+
+        def person(pi, s, v, off):
+            mi = rng.randrange(len(L_.people))
+            o = bpy.data.objects.new("life_walker", L_.people[mi][0])
+            coll.objects.link(o)
+            L_.walkers.append((o, mi, pi, s, v, off, rng.random()))
+        for pts, n, half in walks:
+            if len(pts) < 2 or city.length([q[:2] for q in pts]) < 0.5:
+                pf.log("life: a walk with fewer than two points is skipped:", pts)
+                continue
+            z = [q[2] if len(q) > 2 else None for q in pts]
+            ring = pts + pts[-2::-1]                # there and back again, so nobody jumps from the end to the start
+            p2, zs = [q[:2] for q in ring], [q[2] if len(q) > 2 else gz(*q[:2]) + 0.14 for q in ring]
+            pi, Lw = len(L_.paths), city.length(p2)
+            L_.paths.append((p2, Lw))
+            L_.path_z[pi] = zs
+            for k in range(n):
+                person(pi, Lw * (k + rng.random()) / n, rng.uniform(0.7, 1.2), -rng.uniform(0.15, max(0.2, half)))
+        for x, y, z, a in pf.STANDS:
+            pi = len(L_.paths)
+            L_.paths.append(([(x, y), (x + math.cos(a), y + math.sin(a))], 1.0))
+            L_.path_z[pi] = [gz(x, y) + 0.14 if z is None else z] * 2
+            person(pi, 0.0, 0.0, 0.0)
+        pf.log("life: %d walk(s) of the project's own, %d people standing" % (len(walks), len(pf.STANDS)))
     if by_role.get("loco") and by_role.get("coach"):
         for tr in mp.tracks[:4:2]:
-            Lt = city.length(tr["p"])
+            path, zs = max(over_decks(mp, tr["p"]) or [([(0, 0), (0, 0)], None)], key=lambda c: city.length(c[0]))
+            Lt = city.length(path)
             if Lt < 300:
                 continue
             ti = len(L_.tracks)
-            L_.tracks.append((tr["p"], Lt))
+            L_.tracks.append((path, Lt))
+            if zs:
+                L_.track_z[ti] = zs
             s0 = rng.uniform(0, Lt)
             for k in range(6):
                 pi = by_role["loco"][0] if k == 0 else by_role["coach"][0]

@@ -4,12 +4,14 @@
   pf doctor [project]                       what this machine can do (Blender, GPU, ffmpeg, Chrome) and what is missing
   pf locate "<name | maps link | lat,lon>"  find the pin
   pf init <dir> --name N --lat A --lon B --radius M [--photos DIR] [--target FILE] [--height M] [--far M]
-  pf map <project> [--api] [--reuse|--fresh] real map data inside the radius -> map/osm.json + map/preview.png
+  pf map <project> [--api] [--reuse|--fresh|--water] real map data inside the radius -> map/osm.json + map/preview.png
                                             (a download under 7 days old for the same pin and radius is reused)
   pf photos <project> [--query Q] [--max N] [--browser]     find reference photos when the user gave none:
                                             licensed sources first; --browser adds a web image search (opt-in)
   pf terrain <project> [--source auto|ign|gsi|3dep|terrarium]    ground heights -> map/terrain.json (hilly places; IGN in France,
                                             GSI 5 m in Japan, USGS 3DEP in the United States, open terrain tiles elsewhere)
+  pf relief <project>                        hills and mountains out to 28 km with satellite land cover -> map/relief.* (after
+                                            pf terrain; inland places: needs numpy, scipy, Pillow)
   pf heights <project> [--source auto|plateau|file|overture] [--file buildings.geojson] [--reuse] [--force]
                                             measured building heights for the footprints the map has none for (PLATEAU in Japan,
                                             any GeoJSON of buildings elsewhere) -> map/heights.json, written into map/osm.json
@@ -36,6 +38,10 @@
   pf film encode <project> [--music FILE --music-start S] [--out NAME]
   pf web <project>                          Blender -> Three.js: web/index.html (one file)
   pf shot <project> [view] [out.png] [--t SUN]     screenshot of the viewer (headless Chrome)
+  pf bench <project> [<project> ...]        speed of the page in headless Chrome: load steps, memory, frame time and draw calls
+                                            per view (--ablate, --phone, --still, --cold, --http MBPS: references/performance.md)
+  pf test <project>                         use the finished page as a visitor would (seasons, weather, night, a tab left open, a lost
+                                            graphics context) and report what breaks; about a minute, exit 1 on a fault
   pf loop <project> [--view V | --cam x,y,z,tx,ty,tz] [--style diorama] [--aspect 9:16|16:9|1:1] [--seconds 8] [--fps 30] [--out f.mp4]
                     [--season S] [--t SUN] [--motion orbit|dolly|still] [--watermark [logo.png]] [--gif]
                                             "living postcard": seamless looping H.264 MP4 of the viewer (deterministic frames, orbit + crossfade)
@@ -145,7 +151,7 @@ def cmd_doctor(args):
     print("ffmpeg    :", shutil.which("ffmpeg") or "not found (needed for films)")
     chrome = next((p for p in ("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", shutil.which("google-chrome") or "", shutil.which("chromium") or "") if p and os.path.exists(p)), None)
     print("Chrome    :", chrome or "not found (only needed for `pf shot`)")
-    for mod, why in (("PIL", "pillow: photo tools, compare"), ("websocket", "websocket-client: pf shot")):
+    for mod, why in (("PIL", "pillow: photo tools, compare"), ("websocket", "websocket-client: pf shot"), ("shapely", "shapely: islands in rivers and lakes")):
         try:
             __import__(mod)
             print("%-10s: ok" % mod)
@@ -401,10 +407,18 @@ def stage(proj):
     os.makedirs(os.path.join(dst, "map"))
     for f in glob.glob(os.path.join(proj, "*.json")) + glob.glob(os.path.join(proj, "*.py")):
         shutil.copy2(f, dst)
-    for rel in ("map/osm.json", "map/terrain.json", "map/osm_raw.json", "film/shots.json", "assets/assets.json"):
+    for rel in ("map/osm.json", "map/terrain.json", "map/relief.npz", "map/relief_colour.jpg", "map/relief_normal.jpg", "map/osm_raw.json", "film/shots.json", "assets/assets.json"):
         if os.path.exists(os.path.join(proj, rel)):
             os.makedirs(os.path.dirname(os.path.join(dst, rel)), exist_ok=True)
             shutil.copy2(os.path.join(proj, rel), os.path.join(dst, rel))
+    for sub in ("data", "assets/flags"):              # what the project's own scripts read: survey cuts, flag pictures
+        for f in glob.glob(os.path.join(proj, sub, "*")):
+            if os.path.isfile(f) and os.path.splitext(f)[1].lower() in (".json", ".gz", ".npz", ".npy", ".csv", ".txt", ".png", ".jpg", ".jpeg", ".webp"):
+                if os.path.getsize(f) > 25e6:
+                    print("pf: not sent to the render machine (over 25 MB):", os.path.relpath(f, proj))
+                    continue
+                os.makedirs(os.path.join(dst, sub), exist_ok=True)
+                shutil.copy2(f, os.path.join(dst, sub))
     return st
 
 
@@ -1001,6 +1015,20 @@ def cmd_shot(args):
     print("screenshot:", out)
 
 
+def cmd_test(args):
+    if len(args) != 1:
+        die("pf test <project>")
+    needs("websocket")
+    sys.exit(subprocess.run([sys.executable, os.path.join(TOOLS, "test_page.py")] + args).returncode)
+
+
+def cmd_bench(args):
+    if not args:
+        die("pf bench <project> [<project> ...] [--looks photo,diorama] [--ablate] ...")
+    needs("websocket")
+    sys.exit(subprocess.run([sys.executable, os.path.join(TOOLS, "bench.py")] + args).returncode)
+
+
 def cmd_loop(args):
     proj = project(args)
     sys.exit(subprocess.run([sys.executable, os.path.join(TOOLS, "loop.py"), proj] + args).returncode)
@@ -1124,18 +1152,40 @@ def cmd_terrain(args):
     sys.exit(subprocess.run([sys.executable, os.path.join(TOOLS, "terrain_fetch.py"), proj] + args).returncode)
 
 
+def needs(*mods):
+    """Stop with the pip line instead of a traceback when a tool's Python packages are missing."""
+    import importlib.util
+    gone = [m for m in mods if importlib.util.find_spec(m) is None]
+    if gone:
+        die("this needs: pip install %s" % " ".join({"PIL": "pillow", "websocket": "websocket-client"}.get(m, m) for m in gone))
+
+
+def cmd_relief(args):
+    proj = project(args)
+    needs("numpy", "scipy", "PIL")
+    sys.exit(subprocess.run([sys.executable, os.path.join(TOOLS, "relief.py"), proj] + args).returncode)
+
+
 def cmd_heights(args):
     proj = project(args)
     sys.exit(subprocess.run([sys.executable, os.path.join(TOOLS, "heights.py"), proj] + args).returncode)
 
 
-CMDS = {"terrain": cmd_terrain, "heights": cmd_heights, "neighbours": cmd_neighbours, "photos": cmd_photos, "doctor": cmd_doctor, "locate": cmd_locate, "init": cmd_init, "map": cmd_map, "refs": cmd_refs, "sun": cmd_sun,
+CMDS = {"terrain": cmd_terrain, "relief": cmd_relief, "heights": cmd_heights, "neighbours": cmd_neighbours, "photos": cmd_photos, "doctor": cmd_doctor, "locate": cmd_locate, "init": cmd_init, "map": cmd_map, "test": cmd_test, "refs": cmd_refs, "sun": cmd_sun,
         "camera": cmd_camera, "assets": cmd_assets, "build": cmd_build, "render": cmd_render, "compare": cmd_compare, "verify": cmd_verify, "outline": cmd_outline, "facade": cmd_facade,
-        "log": cmd_log, "film": cmd_film, "web": cmd_web, "shot": cmd_shot, "bake": cmd_bake, "inspect": cmd_inspect, "loop": cmd_loop, "gpu": cmd_gpu}
+        "log": cmd_log, "film": cmd_film, "web": cmd_web, "shot": cmd_shot, "bake": cmd_bake, "inspect": cmd_inspect, "bench": cmd_bench, "loop": cmd_loop, "gpu": cmd_gpu}
 
 if __name__ == "__main__":
     a = sys.argv[1:]
     if not a or a[0] in ("-h", "--help", "help") or a[0] not in CMDS:
         print(__doc__)
         sys.exit(0 if a and a[0] in ("-h", "--help", "help") else 1)
+    if "--help" in a[1:] or "-h" in a[1:]:      # the lines of the list above that belong to this command, and its notes
+        out, on = [], False
+        for ln in __doc__.splitlines():
+            on = ln.startswith("  pf %s " % a[0]) or (on and ln.startswith("      "))
+            if on:
+                out.append(ln)
+        print("\n".join(out) or __doc__)
+        sys.exit(0)
     CMDS[a[0]](a[1:])

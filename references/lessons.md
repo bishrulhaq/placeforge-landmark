@@ -175,3 +175,173 @@ improves from one use to the next.
 - A bridge over water is drawn flat on the map. For a high one, take its roads out of `map/osm.json`, model the bridge
   in `neighbours.py` and repeat that after every `pf map`.
 - Material names containing "sea" are drawn as water.
+
+## Neuschwanstein (December 2026)
+
+- Against a low sun, forest and meadow turned grey-white. The renderer gives every rough surface a mirror sheen at
+  grazing angles; leaves, soil and rock have almost none. They are matte now. Always look at one view toward the sun.
+- A cliff coloured triangle by triangle shows its triangles, however good the survey under it is. Use one `pf.rock_mat`
+  on a smooth-shaded mesh and let the material carry the moss, stains and joints.
+- Falling leaves need a tree. They used to fill a box as tall as the view was wide, at up to 3 m each, so Tokyo's sky was full
+  of leaves at 150 m. Now each one lets go of a real crown, is 10 cm wide and lands under it. From the air you see none,
+  which is right. The same test fits anything that fills the air: where does it start, how big is it, where does it end.
+- Big flat leaves read as crumpled paper from 100 m. Crowns in leaf are lumpy soft balls with a fringe of small leaves;
+  the open leaf clusters are kept for winter, where they are cut to twigs.
+- The map file holds the radius and the far ring, and the ring repeats roads, streams and ponds. A project that removes a
+  thing from the map to model it must remove it from both, or the old one shows through the new.
+- A lake draped on terrain tilts by metres. Set its cells to one level before anything floats on it.
+- `check moving` compares boats with the water height. A warning there found a lake that looked fine from the castle.
+- Two of the ready-made view buttons were useless: one camera stood inside a tree, the other saw only sky. Nobody had
+  pressed them. The export now runs `check views`; press each button yourself as well.
+- Walk the courts at eye level. A house had no wall above the lower roof that leans on it, so its chimney hung in the
+  open. From the air and in `pf inspect` it looked complete, because nothing floated or crossed.
+- On a phone the open panel covered the castle. On narrow screens the panel now starts closed and the lens is wider.
+- Flat ice on the lake looked like paper. The pieces need an edge you can see and a slightly different tone each.
+
+## Trees that fit the place (December 2026)
+
+- Spruces stood round the Colosseum because `conifer` was the only evergreen. `pine` (umbrella pine) and `cypress` did more
+  for "this is Rome" than any work on the building.
+- Green crowns in Washington in December gave the page away as a model. `region.seasons` now has `bare`.
+- A bare tree cut out of its leaf clusters looks like shredded metal from ten steps away. Close trees need real branches.
+
+## Night on the page (December 2026)
+
+- Bright lamp globes over black snow look wrong at once: light has to land on something. `pf.glow` gives every lamp a pool
+  of light that also reaches walls, trunks and people.
+- Not every window is lit. A facade with all its windows white reads as cardboard; light about a third, unevenly.
+
+## Big Ben, moving parts (December 2026)
+
+- The dials were painted at 10:10 for every hour of the day. Anything that moves in the real place is a separate
+  object, registered (`pf.clock`, `pf.flag`, `pf.spin`, `pf.fall`), or the place looks dead.
+- The numerals had been mirrored on all four faces (III on the left) and no render comparison caught it: zoom a dial
+  to full size and read it. Take hand lengths from the photo's dial, not from the published overall length (which
+  includes the tail).
+
+## Speed of the page (December 2026)
+
+- `logarithmicDepthBuffer` writes depth per fragment, so the GPU shades every hidden tree. Writing the same value in the
+  vertex shader for small-triangle things (`vertexDepth`) halved the frame time of a 78,000-tree forest.
+- One canvas gradient per tree cost 2.4 s of load. A loop over a typed array does the same spots in milliseconds.
+- Measure before adding levels of detail: what was expensive was not what looked expensive (ambient occlusion and bloom
+  cost almost nothing here, depth writes and a ground disk hidden under the terrain cost a lot).
+
+## Paths that stay on the ground, and a soft horizon
+
+- A thinned lawn hides the paths drawn on it. On the National Mall 20 % of the path area was under grass, by up to 4 m: merging flat
+  neighbours keeps the height of every remaining point, but a face 200 m long runs straight through hollows and humps. The exporter now
+  splits such faces again (`web.refine`), and the page tests ground and lawns for depth as if they lay 0.4 m lower. The second half needs no
+  new export: `python3 viewer/build.py P` is enough.
+- Triangles without width cost as much as real ones. A few slivers in a lawn outline, cut to the terrain grid, became 182,000 of that page's
+  193,000 lawn triangles and 58 seconds of every export. `pf.drop_slivers` removes them before the cut. When a layer has many more triangles
+  than twice its points, look for slivers.
+- Lawns are built on the terrain grid's own points from the start (`pf.fill_ground`, a constrained triangulation). The old fill used the
+  outline only: long thin faces from edge to edge, cut afterwards into 1.8 million pieces on the National Mall. Now it is 355,000, built in
+  1.3 seconds. Cutting only the edges that leave the ground was tried too and was slower (146 seconds for the lawns against 19).
+- The ground is lowered under streets when the scene is built. Anything that adds ground points later has to use that lowered height
+  (`pf.gz_arr(x, y, "low")`): the first version of the exporter's refinement put its points back at full height, and on Neuschwanstein's
+  slopes 8 % of the path area sank into the hill (1.3 % after the fix). It also spends its triangles under paths first now.
+- Never raise a ground layer to win a depth fight. Paving lifted by 0.1 m covered the whole green of the Piazza dei Miracoli, which the
+  project lays 0.2 m over the ground, and every automatic check still passed. Compare each new page with the last good one, view by view.
+- Rock painted in one tone reads as bare soil, worst of all in the snow. Beds, joints, cracks, a little scrub and snow on the ledges fix it.
+  Season tints are for lawns: keep them off rock.
+- Do not invent planting. The generator put clipped hedges round every lawn of every city because the first city with lawns was Dubai. They
+  are off now unless `region.hedges` asks for them. Before you switch it on, find a photo that shows them.
+- Sun glints on glass towers are about a hundred times brighter than the sky. In the blurred water mirror they smear into white columns, so
+  the mirror's brightness is capped by day and left alone at night, when lamps should shine in the water.
+- Land and sea fade to the colour of the sky just above the horizon. With one fixed haze colour a hard line showed where the world ends.
+- After an export, look at the paths from 100 to 300 m away, not only at the landmark: broken paths show there first.
+
+## Water that lies flat (December 2026)
+
+- A survey is rough over water: spray, piers, bridges and the seabed are in it. Draped on that, the Golden Gate's sea
+  tilted over 190 square kilometres and rose to 34 m, and nobody had noticed because every view looked down on it.
+  Look across the water from 3 m up, once, at every place that has any.
+- One height per polygon, set on the water's own points. Reading it back from the terrain grid lets the shore points climb
+  the bank.
+- Ships take their height from the water near the centre. Taking it from the last lake in the file put them on a hill.
+- A 5 m terrain grid cannot make a quay: the ground slopes from the bank to the bed over a whole cell and cuts through
+  the wall in a row of teeth. The points beside the wall have to move to it, and the page's mesh thinning must leave them alone.
+- Not every steep shore is a quay. Where the land keeps climbing behind the waterline it is a natural bank, and a wall there
+  looks like a dam.
+
+## A town of streets without houses (December 2026)
+
+- In much of the world the map has every street and almost no house. Giza stood in empty sand with a street grid drawn on it,
+  when the real plateau ends at a wall of brick flats. The build log gave it away: 511 buildings for 1,430 roads. Look at that
+  ratio at every place; under one building per road the town is missing, and `infill` and `far.fill` put it back.
+- Keep generated houses off the monument's own ground. Its roads are tour roads, and no map tag says so.
+- A generated town takes the page's wide modern windows unless `web.windows` says otherwise. Old Agra looked like a business park
+  until it had small windows and shutters.
+
+## Night, looked at from far and near (December 2026)
+
+- Look at night views through a long lens and from far away too. Stars drawn as cells of a grid were fine at 24 mm and white squares
+  at 200 mm. They are points now, and a big city shows only the bright ones.
+- Block, brick and sheet patterns on a curved surface (a statue, a rounded wall) far from the pin once smeared into noise, because the
+  distance along the wall changed with every pixel's direction. The viewer now measures along the nearer map axis there. Look at one curved
+  wall up close in the page before you add joints as geometry.
+- Stone does not glow. A wall with lit rooms behind it needs `glow=0.1` in `pf.viewer_facade`; the default lights the whole wall, which
+  is right for a tower with lit fins and turned Paris into beige slabs.
+- What a pattern becomes when it is smaller than a pixel must be its own average, or a town changes brightness as you fly away.
+
+## Shores, boats and mapped shapes (December 2026)
+
+- Surf belongs to the sea. A pond, a canal or a slow river with a white foam line reads as wrong at once; the engine now decides by the
+  kind of water (`region.shore_foam`).
+- Boats follow the water too. A cargo ship on a city river gives the place away. Float each model at its own painted waterline, or red
+  bottoms and propellers hang in the air.
+- Look for the islands. Rome's Tiber Island, the Ile de la Cite and Roosevelt Island were all drawn as river, because those maps were
+  fetched before the fetcher cut islands out of the water. `pf map P --water` makes the water shapes again from the saved download, offline,
+  and touches nothing else in the map.
+- Never thin narrow strips (pavements, kerbs, road paint) with a collapse decimation: they turn into diamonds.
+- A map area that laps over a river must be cut at the waterline, or the lawn climbs the river wall as a green ramp.
+- Cars in a car park stand in bays with empty ones between them. An even row along the edge looks like a fence.
+- A change that draws one more random number moves every boat after it. If a boat then lands ashore, its lane was wrong before: move the
+  lane, never the check.
+
+## Floodlights, bridges and the first night switch (December 2026)
+
+- A floodlight close to its wall burns a white hole in it. The page now flattens the fall-off near the lamp and all lamps together stop at
+  a soft ceiling; choose `power` so that power divided by the throw is about 2.
+- A river or lake cut into pieces round its islands is still one sheet of water. The engine gives pieces that meet along a cut the same
+  level; before that, a strip of land ran across the Tiber at each seam.
+- Cars drive on the deck of a modelled high bridge only when `decks` says where it is. Read the export's `check decks` line.
+- Switching the floodlights on once froze the page for up to 2.7 seconds, because every material was compiled again in one frame. The page
+  now prepares the night set in the background after loading. When you add a light, never change the number of lights in the frame loop
+  (`visible`, `castShadow`): change its intensity.
+
+## Windows on low ground
+The generated town at Nazlet el-Semman, 40 m below the pyramids, had blank walls: the building shader started the first row of windows at
+2.8 m above the pin, not above the street. Whatever a shader measures upward on a wall (ground floor, splash dirt, first windows) is
+measured from the ground at that wall: `gz` on the city mesh in Blender, `aGz` on the page. Check one street well below the pin and one
+well above it.
+
+## Rain, litter and what a season may show
+Umbrellas stood at the ground's height while their owners walked on a deck: whatever is attached to a walker takes the walker's own height
+(`P.z` on the page). Look at every raised path in the rain. A real umbrella is 1.1 m across and mostly dark. Litter made from noise turns
+into blotches at eye level; draw single leaves, one per cell, and fade to their mean colour past 30 m. A season that never comes to a place
+is not offered there: `web.seasons`.
+
+A shader that does not compile throws no exception. The page runs on and the objects that use it are missing: a helper with `fwidth` in the
+noise code, which vertex shaders share, took all the trees away. `pf shot`, `pf inspect` print console errors; read them.
+
+## Nights without floodlights
+Machu Picchu and the Taj Mahal were black, or lit like a stadium. Look up whether a place is floodlit at all. If not, give it the moon
+(`web.moon`) and only the lamps it has. The night sky follows the size of the mapped city by itself: warm at the horizon over Paris, deep blue
+with more stars over the Andes.
+
+## What only a visitor finds
+Pictures of single views never showed these: coming back to the tab lowered the quality each time until the page was at its worst, a slider
+could not be moved with the arrow keys, and after the browser took the graphics memory away the sky's light was gone. Run
+`python3 tools/test_page.py P` on a finished page; it does what a visitor does and takes under a minute.
+
+## Fountains
+
+- A jet drawn as a tube reads as a mast from across the water and as a chess pawn from close by. What the photos show is a thin core that
+  breaks into drops at a pointed tip, a skirt of falling water that is widest low down, and a veil of mist that joins one nozzle to the next.
+  After dark the light comes from the nozzles, so the foot is bright and the tip is dim.
+- A fountain has opening hours like anything else. Look them up, put them in `life.fountain_hours`, and check three pictures: before the first
+  show, during it, and after dark.
+- A page held still for a picture (`#freeze`) must jump to the state it would reach, or a test shows a fountain that never starts.

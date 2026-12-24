@@ -31,6 +31,47 @@ def photo_pose(name=None):
     return loc, c.get("bearing_deg", 0.0), 36.0 * F / W, (float(c.get("horizon_row", H / 2)) - H / 2) / W, W / H
 
 
+FIXED = {}               # name -> view: see pf_checks.views
+
+
+def view_fault(d, mp, trees, H):
+    """What is wrong with a camera, or None: under the ground, inside a tree or a wall, a tree right before the lens, or
+    nothing but sky in the frame. Rays through the frame against the built scene; trees from the list the page draws."""
+    a, b = Vector(d["from"]), Vector(d["to"])
+    if a.z < pf.gz(a.x, a.y, "z") + 1.0:      # over water the "dry" field is carried across from the shores: a boat's view would count as buried
+        return "the camera is under the ground"
+    f = (b - a).normalized()
+    for t in trees:
+        if abs(t[0] - a.x) > 45 or abs(t[1] - a.y) > 45:
+            continue
+        s, kind = t[3], t[4]
+        r, c = {3: (3.0, 12.0), 4: (2.2, 7.0), 5: (1.4, 6.5), 6: (5.0, 11.5)}.get(int(kind), (4.0, 7.0))
+        q = Vector((t[0], t[1], pf.gz(t[0], t[1]) + c * s)) - a
+        flat = math.hypot(q.x, q.y)
+        if flat < r * s * 1.1 and -6.5 * s < q.z < 5.0 * s:
+            return "the camera is inside a tree"
+        along = q.dot(f)
+        if 0 < along < 22 and (q - f * along).length < 0.55 * r * s:
+            return "a tree stands right in front of the lens"
+    side = f.cross(Vector((0, 0, 1)))
+    side = side.normalized() if side.length > 1e-4 else Vector((1, 0, 0))
+    up = side.cross(f)
+    w = 18.0 / float(d.get("lens") or 35)
+    dg, n, near, sky = bpy.context.evaluated_depsgraph_get(), 0, 0, 0
+    for i in range(9):
+        for j in range(6):
+            q = (f + side * w * (i / 4.0 - 1.0) * 0.96 + up * w * 0.625 * (j / 2.5 - 1.0) * 0.96).normalized()
+            hit, loc, _, _, o, _ = bpy.context.scene.ray_cast(dg, a, q, distance=60000.0)
+            n += 1
+            sky += not hit
+            near += bool(hit) and (loc - a).length < 3.0 and not o.name.startswith(("tree", "haze", "clouds"))      # (trees: measured above)
+    if near > 0.4 * n:
+        return "a wall or the ground fills the frame"
+    if sky > 0.93 * n:
+        return "the frame shows nothing but sky"
+    return None
+
+
 def views(mp, H):
     """Named cameras as {"from", "to", "lens"}; place.json "views" override or add to the automatic ones."""
     H = max(H, 12.0)
@@ -48,6 +89,7 @@ def views(mp, H):
         _, x, y, w = best
         k = (w / 2 + 1.2) / max(math.hypot(x, y), 1.0)
         v["street"] = {"from": [x * (1 + k), y * (1 + k), 1.7], "to": [0, 0, 0.45 * H], "lens": 22, "ground": True}
+    v.update(FIXED)                               # automatic cameras that pf_checks.views had to move
     for name, d in (cfg("views") or {}).items():
         v[name] = d
     if pf.TERRAIN:          # "ground": true = the from point's z is above the ground there (an eye on a hill)

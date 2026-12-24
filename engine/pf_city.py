@@ -4,7 +4,7 @@ turned into geometry. Mapped things are drawn as mapped; the generator only fill
 
 Data (c) OpenStreetMap contributors, ODbL.
 """
-import bpy, bmesh, json, math, os, random
+import bpy, bmesh, itertools, json, math, os, random
 import numpy as np
 from mathutils import Vector, Matrix, noise
 from mathutils.geometry import tessellate_polygon
@@ -97,6 +97,22 @@ def walk(p, s):
     return p[-1][0], p[-1][1], 0.0
 
 
+def fillet(p, r):
+    """A polyline with its corners rounded over r metres: what a ship follows, since it cannot turn on the spot."""
+    out = [p[0]]
+    for a, b, c in zip(p, p[1:], p[2:]):
+        la, lc = math.dist(a, b), math.dist(b, c)
+        d = min(r, la * 0.45, lc * 0.45)
+        if d < 1.0:
+            out.append(b)
+            continue
+        s, e = [tuple(b[k] + (q[k] - b[k]) * d / l for k in (0, 1)) for q, l in ((a, la), (c, lc))]
+        for i in range(7):
+            t = i / 6
+            out.append(tuple((1 - t) ** 2 * s[k] + 2 * t * (1 - t) * b[k] + t * t * e[k] for k in (0, 1)))
+    return out + [p[-1]] if len(p) > 1 else out
+
+
 def thin(p, step):
     out = [p[0]]
     for q in p[1:-1]:
@@ -104,6 +120,15 @@ def thin(p, step):
             out.append(q)
     if len(p) > 1:
         out.append(p[-1])
+    return out
+
+
+def dense(p, step):
+    """Points along a line, none further apart than step."""
+    out = [tuple(p[0][:2])]
+    for a, b in zip(p, p[1:]):
+        k = max(1, int(math.ceil(math.hypot(b[0] - a[0], b[1] - a[1]) / step)))
+        out += [(a[0] + (b[0] - a[0]) * i / k, a[1] + (b[1] - a[1]) * i / k) for i in range(1, k + 1)]
     return out
 
 
@@ -152,6 +177,30 @@ class Grid:
                 yield from self.d.get((a, b), ())
 
 
+class Lots:
+    """The footprints taken so far, as turned rectangles: a new house may touch one, not run into it."""
+
+    def __init__(self):
+        self.g, self.big = Grid(80.0), []
+
+    def add(self, x, y, w, d, rot):
+        it = (x, y, w / 2, d / 2, math.cos(rot), math.sin(rot))
+        (self.big.append(it) if w * w + d * d > 78.0 ** 2 else self.g.add(x, y, it))
+
+    def hits(self, x, y, w, d, rot, slack=0.15):
+        """True when the rectangle overlaps one already there by more than `slack` metres (separating axes)."""
+        a, b, c, s = w / 2 - slack, d / 2 - slack, math.cos(rot), math.sin(rot)
+        for qx, qy, qa, qb, qc, qs in itertools.chain(self.g.near(x, y), self.big):
+            dx, dy = qx - x, qy - y
+            if dx * dx + dy * dy > (math.hypot(a, b) + math.hypot(qa, qb)) ** 2:
+                continue
+            m, n = abs(c * qc + s * qs), abs(c * qs - s * qc)
+            if abs(dx * c + dy * s) < a + qa * m + qb * n and abs(dy * c - dx * s) < b + qa * n + qb * m and \
+                    abs(dx * qc + dy * qs) < qa + a * m + b * n and abs(dy * qc - dx * qs) < qb + a * n + b * m:
+                return True
+        return False
+
+
 class Mask:
     """A raster of yes / no over a square (thousands of wet / dry questions while the city is generated)."""
 
@@ -196,7 +245,7 @@ class Mask:
         return 0 <= i < self.n and 0 <= j < self.n and self.rows[j][i]
 
     def covers(self, x, y):
-        return abs(x) < self.h and abs(y) < self.h
+        return abs(x) <= self.h and abs(y) <= self.h        # the edge counts: the fine ground grid ends exactly on it
 
 
 def clip_circle(p, R):
@@ -350,17 +399,20 @@ class Map:
             for i in range(int(bb[0] // 200), int(bb[2] // 200) + 1):
                 for j in range(int(bb[1] // 200), int(bb[3] // 200) + 1):
                     self.garea.d.setdefault((i, j), []).append(a)
+        self.ferries = [tp(f["p"]) for f in d.get("ferries", [])]      # mapped ferry routes: where ferries sail
         self.trees = [tuple(t) for t in d["trees"]]
         self.points = d.get("points", [])
         # water: polygons (lakes, river banks), centre lines (rivers, canals), the sea from the coastline
-        seen, self.water = set(), []
+        seen, self.water, self.water_tags = set(), [], []
         for w in d["water"] + far.get("water", []):
             p = thin(tp(w["p"]), 3.0)
             k = (round(p[0][0]), round(p[0][1]), len(p))
             if len(p) >= 3 and k not in seen and abs(area(p)) > 30:
                 seen.add(k)
                 self.water.append(p)
+                self.water_tags.append((w.get("k") or "water", w.get("name") or ""))
         self.waterways = [{"p": tp(w["p"]), "w": float(w["w"])} for w in (far.get("waterways") or d["waterways"]) if not w.get("tunnel")]
+        self.narrow_rivers()
         coast = far.get("coast") or d["coast"]
         self.sea, self.islands = sea_polygons([{"p": thin(tp(c["p"]), 6.0)} for c in coast], self.FR * 1.6 if coast else 1.0) if coast else ([], [])
         E = self.R * 1.15
@@ -410,6 +462,122 @@ class Map:
         cr = float(cfg("landmark.clear_radius_m", 0) or 0)
         if cr > 0:
             self.keep_out.append((0.0, 0.0, cr))
+        self.load_decks()
+
+    # ---- modelled bridge decks (place.json "decks"): what the map has on them goes up there -------------------------
+    def load_decks(self):
+        self.decks, self.deck_grid, self.deck_lamp_z = [], Grid(30.0), {}
+        for k, d in enumerate(cfg("decks", []) or []):
+            name = str(d.get("name") or "").lower()
+            named = [r for r in self.roads if name and name in str(r["key"][0]).lower()]
+            line = [tuple(map(float, q)) for q in (d.get("line") or [])]
+            if name and not named:
+                pf.check(False, "decks: no mapped way is named %r" % d.get("name"))
+            if len(line) >= 2:
+                lines, z = [line], None
+            elif named and d.get("z") is not None:
+                lines, z = [r["p"] for r in named], float(d["z"])
+            else:
+                pf.check(False, "decks[%d]: give \"line\": [[x, y, z], ...], or \"name\" and \"z\"" % k)
+                continue
+            self.decks.append({"lines": lines, "z": z, "hw": float(d.get("half_width", 25)), "draw": bool(d.get("draw", False)),
+                               "traffic": bool(d.get("traffic", True)), "lamps": bool(d.get("lamps", True))})
+        if not self.decks:
+            return
+        for r in self.roads:
+            if r["bridge"]:
+                for x, y, *_ in dense(r["p"], 4.0):
+                    self.deck_grid.add(x, y, (x, y))
+
+    def deck_under(self, x, y):
+        """(deck, its height) where (x, y) lies in a modelled deck's corridor, else None. The corridor does not reach past
+        the ends of its line."""
+        for d in self.decks:
+            best = None
+            for line in d["lines"]:
+                for i, (a, b) in enumerate(zip(line, line[1:])):
+                    dx, dy = b[0] - a[0], b[1] - a[1]
+                    u = ((x - a[0]) * dx + (y - a[1]) * dy) / max(dx * dx + dy * dy, 1e-9)
+                    if d["z"] is None and ((i == 0 and u < 0) or (i == len(line) - 2 and u > 1)):
+                        continue
+                    u = max(0.0, min(1.0, u))
+                    off = math.hypot(a[0] + u * dx - x, a[1] + u * dy - y)
+                    if off <= d["hw"] and (best is None or off < best[0]):
+                        best = (off, d["z"] if d["z"] is not None else a[2] + (b[2] - a[2]) * u)
+            if best:
+                return d, best[1]
+        return None
+
+    def deck_at(self, x, y):
+        """As deck_under, but only for what belongs up there: a mapped bridge way, or anything over water. A street on
+        land that crosses under the deck stays on the ground."""
+        if not self.decks:
+            return None
+        u = self.deck_under(x, y)
+        if u and (self.in_water(x, y) or any(math.hypot(x - qx, y - qy) < 4.0 for qx, qy in self.deck_grid.near(x, y))):
+            return u
+        return None
+
+    def on_deck(self, p, step=6.0):
+        """A way cut where it goes on and off the modelled decks: [(deck or None, points, deck heights or None)]. The
+        points are the way's own plus more every `step` metres, so heights follow the deck. Short breaks are bridged."""
+        pts = [tuple(p[0][:2])]
+        for a, b in zip(p, p[1:]):
+            n = max(1, int(math.ceil(math.dist(a[:2], b[:2]) / step)))
+            pts += [(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) for i in range(1, n + 1)]
+        hit = [self.deck_at(*q) for q in pts]
+        last = None
+        for i, h in enumerate(hit):
+            if h:
+                if last is not None and 1 < i - last <= int(40 / step) + 1:
+                    for j in range(last + 1, i):
+                        hit[j] = self.deck_under(*pts[j])
+                last = i
+        out, i = [], 0
+        while i < len(pts):
+            d = hit[i][0] if hit[i] else None
+            j = i
+            while j + 1 < len(pts) and (hit[j + 1][0] if hit[j + 1] else None) is d:
+                j += 1
+            a, b = (i, min(j + 1, len(pts) - 1)) if d is None else (i, j)
+            if d is None and i > 0:
+                a = i - 1
+            if b > a:
+                out.append((d, pts[a:b + 1], None if d is None else [h[1] for h in hit[a:b + 1]]))
+            i = j + 1
+        return out
+
+    def off_deck(self, p):
+        """The parts of a way that are not on a modelled deck (the whole way, untouched, when none is)."""
+        if not self.decks:
+            return [p]
+        cut = self.on_deck(p)
+        return [p] if all(d is None for d, _, _ in cut) else [q for d, q, _ in cut if d is None]
+
+    def narrow_rivers(self):
+        """A river or canal with no mapped width gets a default one (30 m, 10 m), which floods the quays of a city creek.
+        Where streets run beside it, it is as wide as they leave it."""
+        import numpy as np
+        pts = [(x, y, r["w"] / 2) for r in self.roads if not r["foot"] and not r["bridge"] for x, y, *_ in dense(r["p"], 12.0)]
+        if not pts or not cfg("region.fit_rivers", True):
+            return
+        P, n = np.array(pts, float), 0
+        for w in self.waterways:
+            if w["w"] not in (30.0, 10.0):
+                continue
+            q = np.array([(x, y) for x, y, *_ in dense(w["p"], 15.0)], float)
+            q = q[np.hypot(q[:, 0], q[:, 1]) < self.R * 1.3]
+            if len(q) < 4:
+                continue
+            gap = np.array([(np.hypot(P[:, 0] - x, P[:, 1] - y) - P[:, 2]).min() for x, y in q])
+            beside = gap[(gap > 2.5) & (gap < 40)]              # (nearer: a street crossing it)
+            if len(beside) < 0.35 * len(q):
+                continue
+            fit = max(4.0, 2.0 * (float(np.percentile(beside, 20)) - 2.5))
+            if fit < w["w"]:
+                w["w"], n = fit, n + 1
+        if n:
+            pf.log("map: %d river(s) and canal(s) with no mapped width narrowed to fit between their streets" % n)
 
     def in_water(self, x, y):
         return bool(self.wet.get(x, y) if self.wet.covers(x, y) else self.wet_far.get(x, y))
@@ -435,7 +603,13 @@ class Map:
     def rail_dist(self, x, y):
         return min((math.hypot(x - qx, y - qy) for qx, qy in self.grail.near(x, y)), default=1e9)
 
-    def bld_dist(self, x, y):
+    def bld_dist(self, x, y, reach=25.0):
+        """Metres to the nearest mapped building's points. Sure up to 25 m; pass a longer reach to look farther."""
+        if reach > 25.0:
+            k, c = int(math.ceil(reach / 25.0)), self.gbld.c
+            i, j = int(x // c), int(y // c)
+            return min((math.hypot(x - qx, y - qy) for a in range(i - k, i + k + 1) for b in range(j - k, j + k + 1)
+                        for qx, qy in self.gbld.d.get((a, b), ())), default=1e9)
         return min((math.hypot(x - qx, y - qy) for qx, qy in self.gbld.near(x, y)), default=1e9)
 
     def in_area(self, x, y):
@@ -461,9 +635,11 @@ class Blocks:
         self.v, self.f, self.col, self.roof, self.glass, self.rnd = [], [], [], [], [], []
         self.params = []          # one row per box, for the web viewer
         self.polys = []           # extruded footprints, for the web viewer
+        self.extra = []           # other roof shapes (domes, hall roofs), triangles ready for the web viewer: 9 numbers a corner as its footprints
         self.tops = []            # (x, y, reach, top z) of every building: what a flight path must clear
         self.rider = False        # True while roof equipment, parapets and crowns are added: they are checked to stand on something
         self.sup, self.rid = {}, []
+        self.hold = False
         self.dz, self.dz_box = 0.0, None   # terrain: the ground under the current building, and its bounds
 
     def _ground(self, P, z0):
@@ -472,6 +648,8 @@ class Blocks:
         the building it belongs to, unless it is outside that building's bounds (a part of another building)."""
         if not pf.TERRAIN:
             return 0.0
+        if self.hold:                   # parts of one building drawn piece by piece: all on the same ground
+            return self.dz
         cx, cy = sum(q[0] for q in P) / len(P), sum(q[1] for q in P) / len(P)
         bb = self.dz_box
         inb = bb and bb[0] - 1 <= cx <= bb[2] + 1 and bb[1] - 1 <= cy <= bb[3] + 1
@@ -573,6 +751,28 @@ class Blocks:
                 t = t[::-1]
             self.face(tuple(b + n + k for k in t), roofc, 1.0, 0.0, rnd)
 
+    def shell(self, pts, col, rnd=0.5):
+        """One flat face of a shaped roof, for Cycles and for the page. pts: (x, y, z) anticlockwise seen from outside,
+        z from the building's own ground (self.dz)."""
+        P = [(x, y, z + self.dz) for x, y, z in pts]
+        b = len(self.v)
+        self.v += P
+        self.face(tuple(range(b, b + len(P))), col, 1.0, 0.0, rnd)
+        for i in range(1, len(P) - 1):
+            for q in (P[0], P[i], P[i + 1]):
+                self.extra += [*q, *col, 1.0, 0.0, rnd]
+
+    def round_roof(self, ring, cx, cy, profile, col, rnd=0.5):
+        """A roof of revolution over a ring of footprint points (anticlockwise). profile: [(share of the ring's radius, height)]
+        from the bottom up; a last share of 0 closes it."""
+        rows = [[(cx + (x - cx) * s, cy + (y - cy) * s, z) for x, y in ring] for s, z in profile]
+        n = len(ring)
+        for lo, hi, (s, _) in zip(rows, rows[1:], profile[1:]):
+            for i in range(n):
+                j = (i + 1) % n
+                self.shell([lo[i], lo[j], hi[j], hi[i]] if s > 0 else [lo[i], lo[j], hi[i]], col, rnd)
+        self.tops.append((cx, cy, max(math.hypot(x - cx, y - cy) for x, y in ring) * max(s for s, _ in profile), profile[-1][1] + self.dz))
+
     def build(self, name, mat):
         me = bpy.data.meshes.new(name)
         me.from_pydata(self.v, [], self.f)
@@ -580,6 +780,8 @@ class Blocks:
         me.attributes.new("col", "FLOAT_COLOR", "FACE").data.foreach_set("color", [x for c in self.col for x in (*c, 1.0)])
         for nm, vals in (("roof", self.roof), ("glass", self.glass), ("rnd", self.rnd)):
             me.attributes.new(nm, "FLOAT", "FACE").data.foreach_set("value", vals)
+        if pf.TERRAIN and self.v:                       # the ground under each wall: windows and dirt count from it
+            me.attributes.new("gz", "FLOAT", "POINT").data.foreach_set("value", pf.gz_arr([v[0] for v in self.v], [v[1] for v in self.v]))
         me.materials.append(mat)
         return pf.link_obj(bpy.data.objects.new(name, me))
 
@@ -954,6 +1156,157 @@ def neighbour_rule(b, cx, cy, rules):
     return None
 
 
+ROUND = ("dome", "onion")
+HALL = ("hipped-and-gabled", "pagoda")        # the East Asian hall roof (irimoya): deep eaves, upturned corners, a gable over a hipped skirt
+TILE = (0.085, 0.09, 0.10)                    # grey roof tile, where the map gives no colour
+ONION = ((0.86, 0.0), (1.08, 0.16), (1.12, 0.30), (0.98, 0.46), (0.68, 0.62), (0.34, 0.76), (0.12, 0.88), (0.0, 1.0))
+
+
+def domed(B, b, p, h, z0, known, wall, col, rnd):
+    """roof:shape dome or onion on a round or many-sided footprint: walls up to the dome's foot, then the dome. A part
+    that starts on the ground with no height at all is a globe (30 m wide or more) or a half ball; one whose height
+    equals its width is a globe. False: the outline is not round enough, draw it as before."""
+    ar, per = abs(area(p)), sum(math.dist(a, c) for a, c in zip(p, p[1:] + p[:1]))
+    if ar < 3.0 or 4 * math.pi * ar / max(per * per, 1e-9) < 0.72:
+        return False
+    cx, cy = centroid(p)
+    R = math.sqrt(ar / math.pi)
+    ring = p if 8 <= len(p) <= 32 else [(cx + R * math.cos(2 * math.pi * k / 24), cy + R * math.sin(2 * math.pi * k / 24)) for k in range(24)]
+    FL = float(cfg("region.floor_m", 3.2))
+    rise = float(b.get("roofh") or (float(b["rooflv"]) * FL * 0.8 if b.get("rooflv") else R))
+    globe = False
+    if not known:                       # nothing says how high: a ball on the ground, or a dome of half its width where the part starts in the air
+        globe = z0 < 0.5 and 2 * R >= 30 and not b.get("roofh")
+        top = z0 + (1.9 * R if globe else rise)
+    else:
+        top = h if b.get("h") or not b.get("lv") else h + rise      # building:height holds the roof, building:levels does not
+        globe = abs((top - z0) - 2 * R) < 0.3 * R
+    if globe:
+        zc = top - R
+        lat0 = math.asin(max(-1.0, min(1.0, (z0 - zc) / R)))
+        prof = [(math.cos(a), zc + R * math.sin(a)) for a in (lat0 + (math.pi / 2 - lat0) * k / 14 for k in range(15))]
+        prof[-1] = (0.0, top)
+        B._ground(ring, z0)
+    else:
+        rise = min(rise, top - z0)
+        foot = top - rise
+        if foot - z0 > 0.3:
+            B.poly(p, foot - z0, wall, col, 0.0, rnd, z0=z0)
+        else:
+            B._ground(ring, z0)
+        if b.get("roof") == "onion":
+            prof = [(s, foot + rise * t) for s, t in ONION]
+        else:
+            prof = [(math.cos(math.pi / 2 * k / 8), foot + rise * math.sin(math.pi / 2 * k / 8)) for k in range(9)]
+        prof[-1] = (0.0, top)
+    B.round_roof(ring, cx, cy, prof, col, rnd)
+    return True
+
+
+def hall(B, b, p, h, z0, known, wall, col):
+    """A temple or palace hall: plain walls with timber posts, under one hip-and-gable roof (pagoda: one more skirt of
+    eaves for every further mapped level). Sizes are shares of the footprint, the proportions of the halls in photographs."""
+    ox, oy, w, d, rot = obb(p)
+    if d > w:
+        w, d, rot = d, w, rot + math.pi / 2
+    if d < 4.0 or abs(area(p)) < 0.5 * w * d:
+        return False
+    FL = float(cfg("region.floor_m", 3.2))
+    rise = float(b.get("roofh") or (float(b["rooflv"]) * FL * 0.8 if b.get("rooflv") else 0.34 * d))
+    if known:
+        rise = min(rise, 0.55 * (h - z0))
+        eaves = max(z0 + 2.2, h - rise)
+    else:
+        eaves = max(z0 + 3.5, min(z0 + 0.3 * d, h))
+    c, s = math.cos(rot), math.sin(rot)
+    P = lambda u, v, z: (ox + u * c - v * s, oy + u * s + v * c, z)
+    dark = tuple(x * 0.35 for x in wall)
+    tiers = max(1, min(int(b.get("lv") or 1), 5)) if b.get("roof") == "pagoda" else 1
+    step = (eaves - z0) / tiers
+    for t in range(tiers):
+        f = 0.84 ** t
+        L, D, base, top = w * f, d * f, z0 + step * t, z0 + step * (t + 1)
+        B.box(ox, oy, L, D, top - base, rot, wall, dark, 0.0, 0.02, z0=base, top=False)
+        B.hold = True
+        if t == 0 and D >= 8:                     # posts round the hall, one bay every 4 m or so
+            for n_, half, along in ((max(3, int(L / 4.2)), D / 2, True), (max(3, int(D / 4.2)), L / 2, False)):
+                for i in range(n_ + 1):
+                    a = -(L if along else D) / 2 + (L if along else D) * i / n_
+                    for side in (-1, 1):
+                        u, v = (a, side * (half + 0.12)) if along else (side * (half + 0.12), a)
+                        x, y, _ = P(u, v, 0)
+                        B.box(x, y, 0.45, 0.45, top - base, rot, dark, dark, 0.0, 0.02, z0=base, top=False)
+        over = min(3.2, max(0.6, 0.11 * D))
+        A, H = L / 2 + over, D / 2 + over          # half sizes at the eaves
+        lift = min(1.6, 0.6 * over)                # the corners swing up
+        last = t == tiers - 1
+        a = 0.45 * H                               # how far in the lower, hipped part reaches
+        z1 = top + 0.32 * rise
+        if not last:
+            a, z1 = H - 0.84 * D / 2, top + min(0.45 * step, 0.3 * rise)
+        eave = [P(u, v, top + (lift if u and v else 0.0) - 0.15) for u, v in ((-A, -H), (0, -H), (A, -H), (A, 0), (A, H), (0, H), (-A, H), (-A, 0))]
+        inner = [P(u, v, z1) for u, v in ((-(A - a), -(H - a)), (0, -(H - a)), (A - a, -(H - a)), (A - a, 0), (A - a, H - a), (0, H - a), (-(A - a), H - a), (-(A - a), 0))]
+        under = [P(u, v, top - 0.2) for u, v in ((-L / 2, -D / 2), (0, -D / 2), (L / 2, -D / 2), (L / 2, 0), (L / 2, D / 2), (0, D / 2), (-L / 2, D / 2), (-L / 2, 0))]
+        for i in range(8):
+            j = (i + 1) % 8
+            B.shell([eave[i], eave[j], inner[j]], col, 0.3)
+            B.shell([eave[i], inner[j], inner[i]], col, 0.3)
+            B.shell([eave[j], eave[i], under[i], under[j]], dark, 0.02)
+        if not last:
+            continue
+        G, V = A - a, H - a                        # the gable stands on the inner rectangle
+        zr, vm = top + rise, 0.45 * V
+        zm = z1 + 0.40 * (zr - z1)
+        for sd in (-1, 1):
+            v0, v1 = P(-G, sd * V, z1), P(G, sd * V, z1)
+            m0, m1 = P(-G, sd * vm, zm), P(G, sd * vm, zm)
+            r0, r1 = P(-G, 0, zr), P(G, 0, zr)
+            for q in ((v0, v1, m1, m0), (m0, m1, r1, r0)):
+                B.shell(list(q) if sd < 0 else list(q[::-1]), col, 0.3)
+        for sd in (-1, 1):
+            q = [P(sd * G, -V, z1), P(sd * G, V, z1), P(sd * G, vm, zm), P(sd * G, 0, zr), P(sd * G, -vm, zm)]
+            B.shell(q if sd > 0 else q[::-1], tuple(x * 0.8 for x in wall), 0.02)
+        rw, rh = min(1.4, 0.045 * D), min(1.6, 0.07 * rise + 0.3)          # the heavy ridge
+        x, y, _ = P(0, 0, 0)
+        B.box(x, y, 2 * G + rw, rw, rh, rot, tuple(q * 0.7 for q in col), tuple(q * 0.7 for q in col), 0.0, 0.02, z0=zr - 0.2)
+    B.hold = False
+    return True
+
+
+def columns(mp, B, b, p, z0, h, dz):
+    """A raised walkway or link the map draws in the air (min_height 3 to 25 m, long and thin) with nothing mapped under it
+    stands on plain columns about 14 m apart: never on a road, a railway, water or a building; a column with no free place
+    within a few metres is left out."""
+    ox, oy, w, d, rot = obb(p)
+    if d > w:
+        w, d, rot = d, w, rot + math.pi / 2
+    if not 3.0 <= z0 <= 25.0 or h - z0 > 9.0 or w < 10.0 or w < 2.2 * d or abs(area(p)) > 3000.0:
+        return 0
+    c, s = math.cos(rot), math.sin(rot)
+    under = [o["p"] for o in mp.buildings if o is not b and float(o.get("minh", 0.0)) < z0 - 0.5
+             and math.hypot(o["p"][0][0] - ox, o["p"][0][1] - oy) < w + 150.0]
+    pts = [(ox + u * c, oy + u * s) for u in (w * (k / 12 - 0.5) for k in range(1, 12))]
+    if sum(any(inside(q, x, y) for q in under) for x, y in pts) > 0.3 * len(pts):
+        return 0                        # it rests on what is below it
+    spans = max(1, round((w - 2.0) / 14.0))
+    n = 0
+    for i in range(spans + 1):
+        u0 = -(w / 2 - 1.0) + (w - 2.0) * i / spans
+        for v0 in ((-(d / 2 - 0.6), d / 2 - 0.6) if d > 8.0 else (0.0,)):
+            for du, dv in [(0, 0)] + [(a * k, 0) for k in (1.5, 3.0, 4.5) for a in (1, -1)] + [(a * k, e) for k in (0, 3.0) for a in (1,) for e in (-d / 3, d / 3)]:
+                u, v = u0 + du, v0 + dv
+                x, y = ox + u * c - v * s, oy + u * s + v * c
+                road = mp.road_near(x, y, drive_only=True)
+                if abs(u) <= w / 2 and (inside(p, x, y) or edge_gap(p, x, y) < 0.5) and not mp.in_water(x, y) and (road is None or road[0] > 0.6) \
+                        and mp.rail_dist(x, y) > 2.5 and not any(inside(q, x, y) for q in under):
+                    ht = dz + z0 - (pf.gz(x, y) if pf.TERRAIN else 0.0)
+                    if ht > 1.0:
+                        B.box(x, y, 0.6, 0.6, ht, rot, (0.40, 0.39, 0.37), (0.40, 0.39, 0.37), 0.0, 0.02, top=False)
+                        n += 1
+                    break
+    return n
+
+
 def osm_buildings(mp, B, rng):
     """Every mapped footprint, at its mapped height where the map knows it, in the region's colours otherwise.
     place.json "neighbours" overrides single buildings: height_m, walls, roof (linear RGB), glass (0 or 1), or
@@ -998,6 +1351,16 @@ def osm_buildings(mp, B, rng):
                 b = dict(b, roofcol=None, _roof=tuple(nb["roof"]))
         ox, oy, w, d, rot = obb(p)
         shape = b.get("roof")
+        known = bool(b.get("h") or b.get("lv") or (nb and nb.get("height_m")))
+        if shape in ROUND:
+            col = b.get("_roof") or colour(b.get("roofcol")) or colour(b.get("col")) or (0.45, 0.50, 0.56)
+            if domed(B, b, p, h, z0, known, wall, col, rnd):
+                n += 1
+                continue
+        elif shape in HALL and b["k"] not in SHED:
+            if hall(B, b, p, h, max(0.0, z0), known, wall, b.get("_roof") or colour(b.get("roofcol")) or TILE):
+                n += 1
+                continue
         mapped_pitch = shape in ("gabled", "hipped", "pyramidal", "half-hipped", "gambrel", "mansard", "saltbox", "hipped-and-gabled")
         # a roof the map states is pitched is drawn pitched on a rougher outline too; a guessed one only on a clean rectangle
         boxy = ar / max(w * d, 1e-6) > (0.72 if mapped_pitch else 0.84) and len(p) <= (12 if mapped_pitch else 8)
@@ -1016,7 +1379,7 @@ def osm_buildings(mp, B, rng):
                 # the median of the survey's points on the roof) the roof's middle. The walls stop below it.
                 rise = min(rise, 0.6 * h)
                 eaves = max(2.2, h - rise * (0.5 if b.get("hsrc") else 1.0))
-            B.box(ox, oy, w, d, eaves, rot, wall, colour(b.get("roofcol")) or jitter(r, pick(r, pitched)), 0.0, rnd, pitch=rise / D)
+            B.box(ox, oy, w, d, eaves, rot, wall, b.get("_roof") or colour(b.get("roofcol")) or jitter(r, pick(r, pitched)), 0.0, rnd, pitch=rise / D)
         else:
             roofc = b.get("_roof") or colour(b.get("roofcol")) or jitter(r, pick(r, flat))
             if b["k"] in SHED:
@@ -1029,6 +1392,8 @@ def osm_buildings(mp, B, rng):
                 towered = tower(B, r, p, h, wall, roofc, glass, rnd, z0=z0, mast=not mapped_h)
             if not towered:
                 B.poly(p, h - z0, wall, roofc, glass, rnd, z0=z0)
+                if z0 >= 3.0:
+                    columns(mp, B, b, p, z0, h, B.dz)
                 if not (b.get("part") or (nb and nb.get("plain")) or b["k"] == "ruins"):
                     if not (b["k"] in SHED and ar < 120):
                         parapet(B, p, h, wall, hgt=1.2 if h > 12 else 0.9)
@@ -1053,25 +1418,33 @@ def infill(mp, B, trees, rng):
     dens = 0.75 if dens == "auto" else float(dens)
     lo, hi = cfg("infill.lot_m", [9, 16])
     flo, fhi = cfg("infill.floors", [1, 3])
+    kinds, (g0, g1), (b0, b1) = cfg("infill.roads", None), cfg("infill.gap_m", [1.0, 5.0]), cfg("infill.setback_m", [2.5, 5.0])
+    drops = [tuple(map(float, q)) for q in (cfg("infill.drop", []) or [])]      # [x, y, r]: no generated house here
+    near = float(cfg("infill.clear_m", 30.0))      # this close to a mapped building nothing is invented
+    reach = near if near > 30.0 else 25.0          # (the default keeps its old reach, so finished places do not change)
+    tight, taken = g0 < 1.0, Lots()                # a gap under a metre: houses wall to wall, as in an old town
+    mp.lots = taken
     FL = float(cfg("region.floor_m", 3.2))
     walls, flat, pitched = cfg("region.walls"), cfg("region.roofs_flat"), cfg("region.roofs_pitched")
     share = float(cfg("region.pitched_share", 0.35))
     placed = Grid(20.0)
     n = 0
     for r in mp.roads:
-        if r["foot"] or r["k"] in ("motorway", "motorway_link", "trunk_link", "track"):
+        if (r["k"] not in kinds) if kinds else (r["foot"] or r["k"] in ("motorway", "motorway_link", "trunk_link", "track")):
             continue
         L, s = length(r["p"]), rng.uniform(4, 10)
         while s < L - 4:
             w, d = rng.uniform(lo, hi), rng.uniform(lo, hi)
-            x, y, a = walk(r["p"], s)
-            s += w + rng.uniform(1.0, 5.0)
+            x, y, a = walk(r["p"], s + w / 2 if tight else s)
+            s += max(w + rng.uniform(g0, g1), 1.0)
             for side in (1, -1):
                 if rng.random() > dens:
                     continue
-                off = r["w"] / 2 + rng.uniform(2.5, 5.0) + d / 2
+                off = r["w"] / 2 + rng.uniform(b0, b1) + d / 2
                 px, py = x - math.sin(a) * off * side, y + math.cos(a) * off * side
-                if px * px + py * py > mp.R ** 2 or mp.bld_dist(px, py) < 30.0 or not mp.free(px, py, 2.0):
+                if any(math.hypot(px - qx, py - qy) < qr for qx, qy, qr in drops):
+                    continue
+                if px * px + py * py > mp.R ** 2 or mp.bld_dist(px, py, reach) < near or not mp.free(px, py, 2.0):
                     continue
                 if mp.in_area(px, py) in ("park", "grass", "forest", "pitch", "parking", "railyard", "sand", "scrub", "plaza", "farm", "pool", "wetland", "construction"):
                     continue
@@ -1079,9 +1452,10 @@ def infill(mp, B, trees, rng):
                            for cx, cy in ((-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2))]
                 if any(not mp.free(cx, cy, 0.5) for cx, cy in corners):
                     continue
-                if any(math.hypot(px - qx, py - qy) < (max(w, d) + qs) * 0.62 for qx, qy, qs in placed.near(px, py)):
+                if taken.hits(px, py, w, d, a) if tight else any(math.hypot(px - qx, py - qy) < (max(w, d) + qs) * 0.62 for qx, qy, qs in placed.near(px, py)):
                     continue
                 placed.add(px, py, (px, py, max(w, d)))
+                taken.add(px, py, w, d, a)
                 tile = rng.random() < share
                 lot(B, rng, px, py, w, d, FL * rng.randint(flo, fhi) + 0.3, a, jitter(rng, pick(rng, walls)),
                     jitter(rng, pick(rng, pitched if tile else flat)), rng.uniform(0.06, 1.0), flat=not tile)
@@ -1090,6 +1464,53 @@ def infill(mp, B, trees, rng):
                     tx, ty = px - math.sin(a) * (d / 2 + 3) * side, py + math.cos(a) * (d / 2 + 3) * side
                     if mp.free(tx, ty, 1.0):
                         trees.append(tree_at(rng, tx, ty))
+    return n
+
+
+def far_fill(mp, B, FL, walls, flat):
+    """`far.fill`: plain houses in rows on the far ring's mapped residential land, where the map has the quarter but not its houses.
+    `far.fill.areas` adds outlines of built-up land the map leaves blank. Nothing is put on other land, on a mapped building, in a `far.drop` disc or on water."""
+    F = cfg("far.fill", None)
+    if not F:
+        return 0
+    F = F if isinstance(F, dict) else {}
+    lo, hi = F.get("floors", cfg("region.default_floors", [1, 4]))
+    polys = [a["p"] for a in mp.areas if a["far"] and a["k"] == "residential"] + [[tuple(map(float, q)) for q in p] for p in F.get("areas", [])]
+    taken, cap, n = getattr(mp, "lots", None) or Lots(), int(F.get("max", 14000)), 0
+    drops = [tuple(map(float, q)) for q in (cfg("far.drop", []) or [])]
+    for fb in mp.far_buildings:
+        taken.add(fb[0], fb[1], fb[2] + 3.0, fb[3] + 3.0, fb[4])                   # a mapped building and a little air
+    BL, todo = 260.0, []                                                           # quarters: one street direction each
+    for p in polys:
+        x0, x1, y0, y1 = min(q[0] for q in p), max(q[0] for q in p), min(q[1] for q in p), max(q[1] for q in p)
+        for i in range(int(x0 // BL), int(x1 // BL) + 1):
+            for j in range(int(y0 // BL), int(y1 // BL) + 1):
+                todo.append((math.hypot((i + 0.5) * BL, (j + 0.5) * BL), i, j, p))
+    for r0, i, j, p in sorted(todo, key=lambda t: t[:3]):
+        if r0 > mp.FR or n >= cap:
+            break
+        q = random.Random(i * 7919 + j * 104729)
+        ang = q.uniform(-0.25, 0.25) + q.choice((0.0, 0.5))
+        c, s_, k = math.cos(ang), math.sin(ang), 1.0 + 1.6 * max(0.0, r0 - mp.R) / max(mp.FR - mp.R, 1.0)      # coarser houses with distance
+        v, row = -BL * 0.72, 0
+        while v < BL * 0.72:
+            u = -BL * 0.72
+            while u < BL * 0.72 and n < cap:
+                w, d = k * q.uniform(11, 18), k * q.uniform(11, 14)
+                x, y = (i + 0.5) * BL + (u + w / 2) * c - v * s_, (j + 0.5) * BL + (u + w / 2) * s_ + v * c
+                u += w + (0.0 if q.random() < 0.8 else k * q.uniform(4, 9))
+                if int(x // BL) != i or int(y // BL) != j or math.hypot(x, y) > mp.FR or math.hypot(x, y) < mp.R * 1.01 or not inside(p, x, y):
+                    continue
+                if mp.in_area(x, y) not in (None, "residential", "commercial") or not mp.free(x, y, 6.0 * k) or q.random() < 0.06:
+                    continue
+                if any((x - a) ** 2 + (y - b) ** 2 < e * e for a, b, e in drops) or taken.hits(x, y, w, d, ang):
+                    continue
+                taken.add(x, y, w, d, ang)
+                B.box(x, y, w, d, FL * q.randint(lo, hi) + 0.3, ang, jitter(q, pick(q, walls)), jitter(q, pick(q, flat)), 0.0, q.uniform(0.06, 1.0))
+                n += 1
+            v += k * (14.5 if row % 2 == 0 else 22.0)                              # back to back, then a street
+            row += 1
+    pf.log("far fill: %d plain houses on mapped residential land%s" % (n, " (capped by far.fill.max)" if n >= cap else ""))
     return n
 
 
@@ -1124,6 +1545,7 @@ def far_city(mp, B, trees, rng):
         gshare = float(cfg("region.glass_share", 0.5))
         lim = mp.FR ** 2
         drops = [tuple(map(float, q)) for q in (cfg("far.drop", []) or [])]     # [x, y, r]: modelled in neighbours.py
+        tiled = float(cfg("far.pitched_share", share if share >= 0.8 else 0.0))      # a region of tiled roofs: its far towns have them too
         for fb in mp.far_buildings:
             if drops and any((fb[0] - a) ** 2 + (fb[1] - b_) ** 2 < r_ * r_ for a, b_, r_ in drops):
                 continue
@@ -1146,6 +1568,10 @@ def far_city(mp, B, trees, rng):
             else:
                 if ar > 1500 and h < 12 and r.random() < 0.5:
                     rnd = 0.02                                   # a big low block: a shed, a hall
+                if ar < 900 and h < 16 and r.random() < tiled:
+                    B.box(x, y, w, d, max(2.6, h * 0.72), rot, wallc, jitter(r, pick(r, pitched)), 0.0, rnd, pitch=0.38)
+                    n += 1
+                    continue
                 B.box(x, y, w, d, h, rot, wallc, roofc, glass, rnd)
                 c_, s_ = math.cos(rot), math.sin(rot)
                 far_roof(B, r, [(x + u * c_ - v * s_, y + u * s_ + v * c_) for u, v in ((-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2))],
@@ -1153,9 +1579,13 @@ def far_city(mp, B, trees, rng):
             n += 1
             if ar < 700 and r.random() < 0.35 * tk:
                 trees.append(tree_at(r, x + r.uniform(-1, 1) * (w / 2 + 3), y + r.uniform(-1, 1) * (d / 2 + 3), 1.1))
+        n += far_fill(mp, B, FL, walls, flat)
         pf.log("far city: %d mapped buildings placed (no generated ring); roof pass: %d boxes in all, %d of them in the far ring" % (
             n, ROOF_BOXES[0], int(cfg("far.roof_boxes", 48000)) - budget[0]))
         return n
+    if cfg("far.fill", None):
+        pf.log("far fill: not used, the ring is generated here (only %d mapped far buildings, far.mapped_min %d)" % (
+            len(mp.far_buildings), int(cfg("far.mapped_min", 400))))
     ring = mp.R
     while ring < mp.FR:
         cell = 26.0 + 60.0 * (ring - mp.R) / max(mp.FR - mp.R, 1.0)
@@ -1195,7 +1625,7 @@ def far_city(mp, B, trees, rng):
 
 
 # ---------------------------------------------------------------- trees and lamps
-KINDS = ["broad", "round", "tall", "palm", "conifer"]
+KINDS = ["broad", "round", "tall", "palm", "conifer", "cypress", "pine"]      # cypress: the slim Mediterranean one; pine: the umbrella pine of Rome
 
 
 def tree_at(rng, x, y, k=1.0):
@@ -1331,12 +1761,15 @@ def medians(mp):
 
 
 def greenery(mp, trees, rng):
-    """What Dubai irrigates: clipped hedges and shrub beds along the edges of parks and lawns, grass-and-palm medians,
-    rows of date palms along the boulevards and round the lake. All of it as real geometry (materials named "grass"
-    so the web page shades them green too)."""
+    """Green medians and rows of street trees along the boulevards and round the lake. Clipped hedges and shrub beds
+    along the edges of parks and lawns only where the place has them (`region.hedges`, the share of lawns that get them:
+    1 in Dubai, 0 on the National Mall): the map does not carry them, so they are an invention anywhere else. All of it
+    as real geometry (materials named "grass" so the web page shades them green too)."""
+    share = float(cfg("region.hedges", 0.0))
     tk = float(cfg("region.tree_density", 1.0))
     hedge_mat, lawn_mat = look.mat_shrub(), look.mat_lawn("grass_median")
     bm = bmesh.new()
+    spare = bmesh.new()                                                # hedges of lawns that get none: built all the same, so the trees stay where they are
     nh = nm = nb = 0
     ok = lambda x, y, m=0.9: x * x + y * y < (mp.R * 1.02) ** 2 and mp.free(x, y, m)
     # park and lawn edges: a hedge on the pavement side, shrub beds just inside
@@ -1344,6 +1777,8 @@ def greenery(mp, trees, rng):
         if a["k"] not in ("park", "grass") or a["far"] or abs(area(a["p"])) < 500:
             continue
         p, n = a["p"], len(a["p"])
+        has = int(abs(p[0][0] * 7.0 + p[0][1] * 13.0)) % 100 < share * 100
+        to = bm if has else spare
         for i in range(n):
             (x0, y0), (x1, y1) = p[i], p[(i + 1) % n]
             L = math.hypot(x1 - x0, y1 - y0)
@@ -1357,8 +1792,8 @@ def greenery(mp, trees, rng):
                 if good:
                     run.append((x, y))
                 if (not good or s + 3.0 > L) and len(run) >= 2:
-                    hedge(bm, run, 0.38, rng.uniform(0.7, 1.1), 0, rng)
-                    nh += len(run) - 1
+                    hedge(to, run, 0.38, rng.uniform(0.7, 1.1), 0, rng)
+                    nh += (len(run) - 1) * has
                     run = []
                 elif not good:
                     run = []
@@ -1372,8 +1807,8 @@ def greenery(mp, trees, rng):
                     for _ in range(rng.randint(4, 8)):
                         px, py = bx + rng.gauss(0, 1.4), by + rng.gauss(0, 1.4)
                         if inside(p, px, py) and ok(px, py, 0.3):
-                            mound(bm, px, py, rng.uniform(0.55, 1.1), rng.uniform(0.5, 0.95), rng, 0)
-                            nb += 1
+                            mound(to, px, py, rng.uniform(0.55, 1.1), rng.uniform(0.5, 0.95), rng, 0)
+                            nb += has
     # medians: grass strip, a clipped hedge down the middle, palms
     for pts, gap in medians(mp):
         pts = thin(pts, 3.0)
@@ -1381,7 +1816,7 @@ def greenery(mp, trees, rng):
             continue
         pf.ribbon(bm, pts, max(0.5, gap / 2 - 0.35), 0.10, 1)
         if gap > 2.4:
-            hedge(bm, pts, 0.32, 0.75, 0, rng)
+            hedge(bm if share > 0 else spare, pts, 0.32, 0.75, 0, rng)
         L, s = length(pts), rng.uniform(2, 6)
         while s < L - 3:
             x, y, _ = walk(pts, s)
@@ -1426,6 +1861,7 @@ def greenery(mp, trees, rng):
                 if ok(x, y, 1.2) and not mp.in_water(x + nx * 2, y + ny * 2) and rng.random() < 0.8:
                     trees.append(street_tree(rng, x, y, 1.05))
                     nl += 1
+    spare.free()
     if len(bm.faces):
         pf.mesh_obj("grass_hedges", bm, [hedge_mat, lawn_mat], smooth=False)
     else:
@@ -1439,6 +1875,8 @@ def greenery(mp, trees, rng):
 BROAD = dict(trunk=3.0, r=0.34, h=12.5, w=11.0, crown=0.62, angle=48, depth=4, kids=4, limbs=5, droop=0.10)   # plane, chestnut
 ROUND = dict(trunk=2.2, r=0.24, h=8.5, w=7.0, crown=0.70, angle=42, depth=4, kids=3, limbs=4, droop=0.06)    # lime, maple, small street trees
 TALL = dict(trunk=1.4, r=0.22, h=13.0, w=4.2, crown=0.88, angle=18, depth=3, kids=4, limbs=7, droop=0.02)    # poplar, cypress-like columns
+CYPRESS = dict(trunk=0.6, r=0.20, h=12.6, w=2.6, crown=0.95, angle=9, depth=3, kids=5, limbs=9, droop=0.0)   # Mediterranean cypress
+PINE = dict(trunk=8.6, r=0.36, h=13.4, w=10.4, crown=0.36, angle=62, depth=4, kids=4, limbs=6, droop=0.02)    # umbrella pine
 
 
 def puff_tree(name, sp, mats, coll):
@@ -1578,8 +2016,9 @@ def branch_tree(name, sp, mats, coll):
     pf.mesh_obj(name, bm, mats, coll=coll, smooth=True)
 
 
-def tree_protos():
-    """Tree shapes in a collection left out of the view layer; the scatter instances them. Names sort in KINDS order."""
+def tree_protos(kinds=range(5)):
+    """Tree shapes in a collection left out of the view layer; the scatter instances them. Names sort in KINDS order.
+    The Mediterranean two are grown only where the place plants them."""
     coll = pf.collection("tree_protos")
     leaves, cards, bark = look.mat_leaves(), look.mat_leaf_cards(), pf.simple_mat("bark", (0.10, 0.08, 0.06), 0.9)
     dark = look.mat_leaves("needles", [(0.0, (0.020, 0.055, 0.025)), (0.5, (0.030, 0.075, 0.030)), (1.0, (0.045, 0.095, 0.035))])
@@ -1626,6 +2065,12 @@ def tree_protos():
         for k in range(seg):
             bm.faces.new((ring0[k], ring0[(k + 1) % seg], top))
     pf.mesh_obj("p4_conifer", bm, [dark, bark], coll=coll)
+    if max(kinds, default=0) > 4:
+        for name, sp in (("p5_cypress", CYPRESS), ("p6_pine", PINE)):
+            if puff:
+                puff_tree(name, sp, [dark, bark], coll)
+            else:
+                branch_tree(name, sp, [dark, bark, look.mat_leaf_cards()], coll)
     bpy.context.view_layer.layer_collection.children[coll.name].exclude = True
     return coll
 
@@ -1687,10 +2132,20 @@ def street_lamps(mp, rng):
                 x, y, a = walk(r["p"], s)
                 off = r["w"] / 2 + 0.7
                 lx, ly = x - math.sin(a) * off * side, y + math.cos(a) * off * side
-                if lx * lx + ly * ly < mp.R ** 2 and not mp.in_water(lx, ly) and not mp.in_building(lx, ly):
+                if lx * lx + ly * ly < mp.R ** 2 and (mp.deck_at(x, y) or not mp.in_water(lx, ly) and not mp.in_building(lx, ly)):
                     pts.append((lx, ly, 0.0, 1.0, 0, a - math.pi / 2 * side))
                 s += gap
                 side = -side
+    if mp.decks:                           # lamps on a modelled deck stand on it (z is kept relative to the ground: drape adds it back)
+        kept = []
+        for q in pts:
+            u = mp.deck_at(q[0], q[1])
+            if u is None:
+                kept.append(q)
+            elif u[0]["lamps"] and u[0]["traffic"]:
+                mp.deck_lamp_z[len(kept)] = u[1]
+                kept.append((q[0], q[1], u[1] - (pf.gz(q[0], q[1]) if pf.TERRAIN else 0.0), *q[3:]))
+        pts = kept
     if not pts:
         return []
     night = pf.tod() == "night"
@@ -1708,28 +2163,141 @@ def street_lamps(mp, rng):
         lc = pf.collection("lamp_lights")
         ld = bpy.data.lights.new("lamp_light", "POINT")
         ld.energy, ld.color, ld.shadow_soft_size = 900.0, (1.0, 0.76, 0.48), 0.25
-        for x, y, _, _, _, a in near:
+        for x, y, z0, _, _, a in near:
             o = bpy.data.objects.new("ll", ld)
-            o.location = (x + math.cos(a) * 1.7, y + math.sin(a) * 1.7, 8.0)
+            o.location = (x + math.cos(a) * 1.7, y + math.sin(a) * 1.7, 8.0 + z0)
             lc.objects.link(o)
     return pts
 
 
 # ---------------------------------------------------------------- ground, water, roads, railways
-def terrain_ground(mp, mat, R):
+def quay_walls(mp):
+    """The stretches of shore that get a quay wall (region.shore: "wall"): [(a, b, unit vector to the land, top at a, top at b,
+    water level)]. Neighbouring pieces share their height, so the coping runs through. A bank that keeps climbing
+    behind the shore (a cliff, a wooded slope) is a natural one and stays bare."""
+    out = []
+    if cfg("region.shore", "soft") != "wall" or not pf.TERRAIN:
+        return out
+    for p in mp.water + mp.sea:
+        n, seg = len(p), {}
+        for i in range(n):
+            (x0, y0), (x1, y1) = p[i], p[(i + 1) % n]
+            L = math.hypot(x1 - x0, y1 - y0)
+            if max(x0 * x0 + y0 * y0, x1 * x1 + y1 * y1) > (mp.R * 1.1) ** 2 or L < 0.3:
+                continue
+            nx, ny, mx, my = -(y1 - y0) / L, (x1 - x0) / L, (x0 + x1) / 2, (y0 + y1) / 2
+            if mp.in_water(mx + nx * 5, my + ny * 5) and mp.in_water(mx - nx * 5, my - ny * 5):
+                continue
+            if mp.in_water(mx + nx * 2.5, my + ny * 2.5):
+                nx, ny = -nx, -ny
+            zw = pf.gz(mx - nx * 3.0, my - ny * 3.0, "z")
+            zb = max(pf.gz(mx + nx * d, my + ny * d) for d in (3.0, 6.0))
+            if zb - zw > 0.8 and zb - zw < float(cfg("region.quay_max", 9.0)) and pf.gz(mx + nx * 16.0, my + ny * 16.0) - zb < float(cfg("region.quay_slope", 3.0)):
+                seg[i] = (nx, ny, zw, zb)
+        for i in [i for i in seg if (i - 1) % n not in seg]:       # a stray piece in a natural bank is no quay
+            run, m = 0.0, i
+            while m in seg and run < 15.0:
+                run, m = run + math.dist(p[m], p[(m + 1) % n]), (m + 1) % n
+            while run < 15.0 and i != m:
+                del seg[i]
+                i = (i + 1) % n
+        for i, (nx, ny, zw, zb) in seg.items():
+            q = [seg[k][3] if k in seg and abs(seg[k][3] - zb) < 1.5 else zb for k in ((i - 1) % n, (i + 1) % n)]
+            out.append((p[i], p[(i + 1) % n], (nx, ny), (zb + q[0]) / 2, (zb + q[1]) / 2, zw))
+    return out
+
+
+def quay_snap(g, quays, front):
+    """The ground's points on both sides of a quay wall, moved to it: {(j, i): (x, y)}. The survey's grid drops from the
+    bank to the bed over a whole cell, which stands out in front of the wall as a row of earth wedges."""
+    nx, ny, st, x0, y0, wet = g["nx"], g["ny"], g["step"], g["x0"], g["y0"], g["wet"]
+    w = np.pad(wet, 1, mode="edge")
+    near = np.zeros_like(w)
+    for dj in (-1, 0, 1):
+        for di in (-1, 0, 1):
+            near |= np.roll(np.roll(w, dj, 0), di, 1) != w
+    near, best, to = near[1:-1, 1:-1], {}, {}
+    for (ax, ay), (bx, by), (ux, uy), _, _, _ in quays:
+        L2, pad = (bx - ax) ** 2 + (by - ay) ** 2, 1.5 * st
+        for j in range(max(0, int((min(ay, by) - pad - y0) / st)), min(ny, int((max(ay, by) + pad - y0) / st) + 2)):
+            for i in range(max(0, int((min(ax, bx) - pad - x0) / st)), min(nx, int((max(ax, bx) + pad - x0) / st) + 2)):
+                if near[j, i]:
+                    x, y = x0 + i * st, y0 + j * st
+                    t = min(1.0, max(0.0, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / L2))
+                    px, py = ax + t * (bx - ax), ay + t * (by - ay)
+                    d = math.hypot(x - px, y - py)
+                    if d < pad and d < best.get((j, i), 1e9):
+                        k = 0.06 if wet[j, i] else 0.46
+                        best[(j, i)], to[(j, i)] = d, (px + ux * k, py + uy * k)
+    for c, (x, y) in to.items():                      # the shore turns within a cell: behind its other walls too
+        for _ in range(4):
+            h, px, py, ux, uy = front(x, y)
+            if wet[c] or h > 0.2 or abs(h) > 9:
+                break
+            x, y = px + ux * 0.46, py + uy * 0.46
+        to[c] = (x, y)
+    return to
+
+
+def quay_front(quays, cell=12.0):
+    """front(x, y): how far a point lies behind (+) or in front of (-) the nearest quay wall, that wall's nearest point
+    and its unit vector to the land."""
+    box, ends = {}, {}
+    for q in quays:
+        (ax, ay), (bx, by) = q[0], q[1]
+        for e in ((round(ax, 1), round(ay, 1)), (round(bx, 1), round(by, 1))):
+            ends[e] = ends.get(e, 0) + 1
+        for i in range(int((min(ax, bx) - 9) // cell), int((max(ax, bx) + 9) // cell) + 1):
+            for j in range(int((min(ay, by) - 9) // cell), int((max(ay, by) + 9) // cell) + 1):
+                box.setdefault((i, j), []).append((ax, ay, bx - ax, by - ay, q[2][0], q[2][1]))
+
+    def front(x, y):
+        best, side, w = 1e9, 0.0, (x, y, 0.0, 0.0)
+        for ax, ay, dx, dy, ux, uy in box.get((int(x // cell), int(y // cell)), ()):
+            t = min(1.0, max(0.0, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)))
+            ex, ey = x - ax - t * dx, y - ay - t * dy
+            d, h = math.hypot(ex, ey), ex * ux + ey * uy
+            if d < best - 0.02 or d < best + 0.02 and abs(h) > abs(side):      # at a corner the wall the point faces decides
+                best, side, w = min(d, best), h, (x - ex, y - ey, ux, uy)
+        if ends.get((round(w[0], 1), round(w[1], 1))) == 1:      # past the end of a wall the natural bank goes on: nothing is lowered there
+            side = 0.0
+        return (side, *w)
+    return front
+
+
+def hold_ground(walls):
+    """For quay walls a project builds itself (neighbours.py): the ground's slope from the bank to the bed moves behind them,
+    or it stands out in front as a row of earth wedges. walls: [((x, y), (x, y), (ux, uy))], the wall's foot line and its unit
+    vector to the land. Call it once with every piece, after pf_city.build. Returns how many ground points moved."""
+    g, o = (pf.TERRAIN or {}).get("fine"), bpy.data.objects.get("ground")
+    walls = [(tuple(a), tuple(b), tuple(u), 0.0, 0.0, 0.0) for a, b, u in walls if math.dist(a, b) > 0.05]
+    if not g or o is None or "wet" not in g or not walls:
+        return 0
+    to, nx, vs = quay_snap(g, walls, quay_front(walls)), g["nx"], o.data.vertices      # the fine grid's points come first in the mesh
+    for (j, i), (x, y) in to.items():
+        vs[j * nx + i].co.x, vs[j * nx + i].co.y = x, y
+    pf.KEEP.update((round(x * 10), round(y * 10)) for x, y in to.values())
+    o.data.update()
+    pf.log("terrain: %d ground points moved behind %d piece(s) of the project's own quay wall" % (len(to), len(walls)))
+    return len(to)
+
+
+def terrain_ground(mp, mat, R, quays=()):
     """The ground as the terrain: the fine grid over the radius, the coarse one round it (its cells under the fine
     grid left out) and the world beyond at the coarse grid's edge height. Under water the bed is a little below the
     surface."""
     T = pf.TERRAIN
     bm = bmesh.new()
-    fine = T.get("fine")
+    fine, step, low, front = T.get("fine"), [], 0, quay_front(quays)
     for key in ("fine", "coarse"):
         g = T.get(key)
         if not g:
             continue
         nx, ny, st, x0, y0 = g["nx"], g["ny"], g["step"], g["x0"], g["y0"]
         sc = T["scale"]
-        vs = [[bm.verts.new((x0 + i * st, y0 + j * st, float(g["bed"][j, i]) * sc)) for i in range(nx)] for j in range(ny)]
+        to = quay_snap(g, quays, front) if quays and key == "fine" and "wet" in g else {}
+        pf.KEEP.update((round(x * 10), round(y * 10)) for x, y in to.values())
+        vs = [[bm.verts.new((*to.get((j, i), (x0 + i * st, y0 + j * st)), float(g["bed"][j, i]) * sc)) for i in range(nx)] for j in range(ny)]
         for j in range(ny - 1):
             for i in range(nx - 1):
                 if key == "coarse" and fine:
@@ -1738,10 +2306,37 @@ def terrain_ground(mp, mat, R):
                     ax, ay = x0 + i * st, y0 + j * st
                     if ax >= fx0 and ay >= fy0 and ax + st <= fx1 and ay + st <= fy1:
                         continue
-                bm.faces.new((vs[j][i], vs[j][i + 1], vs[j + 1][i + 1]))      # split on the diagonal pf.gz samples
-                bm.faces.new((vs[j][i], vs[j + 1][i + 1], vs[j + 1][i]))
+                for q in (((j, i), (j, i + 1), (j + 1, i + 1)), ((j, i), (j + 1, i + 1), (j + 1, i))):      # split on the diagonal pf.gz samples
+                    v = [vs[b][a] for b, a in q]
+                    if to and any(c in to for c in q) and not all(g["wet"][c] for c in q):
+                        c = [k.co for k in v]
+                        m = [((c[k].x + c[k - 1].x) / 2, (c[k].y + c[k - 1].y) / 2) for k in range(3)]
+                        if any(front(*k)[0] < -0.2 for k in m) and all(c in to or g["wet"][max(0, c[0] - 1):c[0] + 2, max(0, c[1] - 1):c[1] + 2].all() for c in q):         # it cuts across a corner of the water: down to the bed with it,
+                            top, cap = max(k.z for k, o in zip(c, q) if not g["wet"][o]), []        # and the bank's part of it stays up
+                            for k in range(3):
+                                for (x, y), wet, z in ((m[k], True, top), ((c[k].x, c[k].y), g["wet"][q[k]], c[k].z)):
+                                    h, px, py, ux, uy = front(x, y)
+                                    if (x, y) == m[k] and h > -0.2:
+                                        continue
+                                    if h < 0.0:
+                                        x, y = px + ux * 0.06, py + uy * 0.06
+                                    cap.append((x, y, top if wet else z))
+                            pf.KEEP.update((round(x * 10), round(y * 10)) for x, y, _ in cap)
+                            lo = min(k.z for k in c)
+                            v = [bm.verts.new((k.x, k.y, min(k.z, lo))) for k in c]
+                            cv = [bm.verts.new(k) for k in cap]
+                            for k in range(1, len(cv) - 1):
+                                step.append(len(bm.faces))
+                                bm.faces.new((cv[0], cv[k], cv[k + 1]))
+                            low += 1
+                        step.append(len(bm.faces))          # the drop behind a quay wall: flat, or it would darken the bank's edge
+                    bm.faces.new(v)
     g = T.get("coarse") or fine
     edge = float(np.median(np.concatenate([g["z"][0], g["z"][-1], g["z"][:, 0], g["z"][:, -1]]))) * T["scale"] - 0.3
+    if "wet" in g:                                        # a coast: past the grid the world is mostly sea, not the median hillside
+        zb, wb = (np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]]) for a in (g["z"], g["wet"]))
+        if wb.mean() > 0.3:
+            edge = min(edge, float(np.median(zb[wb])) * T["scale"] - 1.5)
     e0, e1 = g["x0"], g["x0"] + (g["nx"] - 1) * g["step"]
     f0, f1 = g["y0"], g["y0"] + (g["ny"] - 1) * g["step"]
     ring = [(-R, -R), (R, -R), (R, R), (-R, R)]
@@ -1751,14 +2346,22 @@ def terrain_ground(mp, mat, R):
     for k in range(4):
         bm.faces.new((ov[k], ov[(k + 1) % 4], iv[(k + 1) % 4], iv[k]))
     nf = len(bm.faces)
-    pf.mesh_obj("ground", bm, [mat], smooth=True)
+    o = pf.mesh_obj("ground", bm, [mat], smooth=True)
+    for k in step:
+        f = o.data.polygons[k]
+        f.use_smooth = False
+        if f.normal.z < -0.001:                           # moved past each other, the points turned it upside down
+            f.flip()
+    if quays:
+        pf.log("terrain: %d piece(s) of quay wall, %d ground faces beside them, %d laid on the bed" % (len(quays), len(step), low))
     pf.log("terrain: ground mesh %d faces, world beyond at %.1f m" % (nf, edge))
 
 
 def ground(mp):
     R = max(mp.FR * 6.0, 200000.0)          # past the horizon of a camera 2 km up: no edge of the world in the frame
+    quays = quay_walls(mp)
     if pf.TERRAIN:
-        terrain_ground(mp, look.mat_ground(mp.R, mp.FR), R)
+        terrain_ground(mp, look.mat_ground(mp.R, mp.FR), R, quays)
     else:
         bm = bmesh.new()
         bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=R)
@@ -1767,11 +2370,19 @@ def ground(mp):
     sea = look.mat_water("sea", tuple(cfg("region.sea")), 0.12, 0.6)
     if mp.water or mp.waterways:
         bm = bmesh.new()
-        for p in mp.water:
+        pf.SPANS.clear()
+        levels = [foam_level(kd, nm, kd == "river" and k in pf.TIDAL) for k, (kd, nm) in enumerate(mp.water_tags)]
+        steps = sorted(set(levels) | {0})
+        for k, p in enumerate(mp.water):
+            n0, f0 = len(bm.verts), len(bm.faces)
             pf.fill(bm, p, 0.10)
+            pf.SPANS.append((n0, len(bm.verts), k))
+            bm.faces.ensure_lookup_table()
+            for i in range(f0, len(bm.faces)):
+                bm.faces[i].material_index = steps.index(levels[k])
         for w in mp.waterways:
             pf.ribbon(bm, thin(w["p"], 4.0), w["w"] / 2, 0.09)
-        pf.mesh_obj("water", bm, [lake])
+        pf.mesh_obj("water", bm, [lake if not s else look.mat_water("water_foam%d" % s, tuple(cfg("region.water")), float(cfg("region.water_rough", 0.05)), float(cfg("region.water_wave", 2.0))) for s in steps])
     if mp.sea:
         bm = bmesh.new()
         for p in mp.sea:
@@ -1793,19 +2404,8 @@ def ground(mp):
             ex, ey = (y0 - y1) / math.hypot(x1 - x0, y1 - y0) * 5.0, (x1 - x0) / math.hypot(x1 - x0, y1 - y0) * 5.0
             if mp.in_water((x0 + x1) / 2 + ex, (y0 + y1) / 2 + ey) and mp.in_water((x0 + x1) / 2 - ex, (y0 + y1) / 2 - ey):
                 continue                                        # a seam between two pieces of one river, not a shore
-            if shore == "wall" and pf.TERRAIN:                 # a quay wall from the water up to the bank
-                L = math.hypot(x1 - x0, y1 - y0)
-                nx, ny = -(y1 - y0) / L, (x1 - x0) / L
-                mx, my = (x0 + x1) / 2, (y0 + y1) / 2
-                if mp.in_water(mx + nx * 2.5, my + ny * 2.5):
-                    nx, ny = -nx, -ny
-                zw = pf.gz(mx - nx * 3.0, my - ny * 3.0, "z")
-                zb = max(pf.gz(mx + nx * 3.0, my + ny * 3.0, "z"), pf.gz(mx + nx * 6.0, my + ny * 6.0, "z"))
-                if zb - zw > 0.8:
-                    pf.wall(bm, [(x0, y0), (x1, y1)], 0.0, zw - 0.6, zb + 0.4)
-                    pf.wall(bm, [(x0 + nx * 0.5, y0 + ny * 0.5), (x1 + nx * 0.5, y1 + ny * 0.5)], 0.0, zb - 0.2, zb + 0.4)
-                else:
-                    pf.wall(bm, [(x0, y0), (x1, y1)], 0.0, zw, zw + 1.0)
+            if shore == "wall" and pf.TERRAIN:                 # built from quay_walls below
+                continue
             elif shore == "wall":
                 pf.wall(bm, [(x0, y0), (x1, y1)], 0.0, 0.0, 1.0)
             else:                                               # a damp margin just outside the waterline
@@ -1814,8 +2414,15 @@ def ground(mp):
                 if mp.in_water((x0 + x1) / 2 + nx * 2.5, (y0 + y1) / 2 + ny * 2.5):
                     nx, ny = -nx, -ny
                 pf.ribbon(bm, [(x0 + nx * 1.4, y0 + ny * 1.4), (x1 + nx * 1.4, y1 + ny * 1.4)], 1.6, 0.02, ext=True)
+    for (x0, y0), (x1, y1), (nx, ny), h0, h1, zw in quays:     # a wall from under the water up to the bank, and its coping
+        w = float(cfg("region.quay_top", 0.5))
+        q = [(x0, y0, zw - 0.6), (x1, y1, zw - 0.6), (x1, y1, h1 + 0.4), (x0, y0, h0 + 0.4),
+             (x1 + nx * w, y1 + ny * w, h1 + 0.4), (x0 + nx * w, y0 + ny * w, h0 + 0.4), (x1 + nx * w, y1 + ny * w, h1 - 0.3), (x0 + nx * w, y0 + ny * w, h0 - 0.3)]
+        v = [bm.verts.new(c) for c in q]
+        for f in ((0, 1, 2, 3), (3, 2, 4, 5), (5, 4, 6, 7)):
+            bm.faces.new([v[k] for k in (f if (x1 - x0) * ny - (y1 - y0) * nx > 0 else f[::-1])])
     if len(bm.faces):
-        pf.mesh_obj("shore", bm, [look.mat_embankment() if shore == "wall" else pf.simple_mat("shore_mud", (0.11, 0.10, 0.075), 0.55, bump=0.2)])
+        pf.mesh_obj("shore", bm, [look.mat_embankment(sorted(q[5] for q in quays)[len(quays) // 2] if quays else 0.0) if shore == "wall" else pf.simple_mat("shore_mud", (0.11, 0.10, 0.075), 0.55, bump=0.2)])
     else:
         bm.free()
 
@@ -1901,6 +2508,166 @@ def slab_decks(bm, bridges):
             pf.fill(bm, h, 0.02, 0)         # well under the ribbons (0.15 and up): asphalt and paving stay on top
 
 
+OPEN_SEA = ("harbour", "bay", "sea", "strait", "ocean", "fjord", "sound")
+
+
+def foam_level(kind, name, tidal=False):
+    """Shore foam of one water body on the page, 0 to 100: the open sea breaks on its shore, a tidal river laps faintly at
+    its walls, a lake, a canal, a pool and every other river lie calm. place.json region.shore_foam overrides: one number
+    (0 to 1) for all water, or a table by the body's mapped name or kind ("sea", "harbour", "river", "lake"...)."""
+    o = cfg("region.shore_foam")
+    if isinstance(o, dict):
+        o = o.get(name, o.get(kind))
+    if o is None:
+        o = 1.0 if kind in OPEN_SEA else 0.35 if tidal else 0.0
+    return int(round(100 * min(max(float(o), 0.0), 1.0)))
+
+
+def straighten(pts, tol=0.06):
+    """The polyline without the points that lie within tol of the line through their neighbours."""
+    if len(pts) < 3:
+        return pts
+    keep, stack = {0, len(pts) - 1}, [(0, len(pts) - 1)]
+    while stack:
+        i, j = stack.pop()
+        (ax, ay), (bx, by) = pts[i], pts[j]
+        L = math.hypot(bx - ax, by - ay)
+        far, at = tol, None
+        for k in range(i + 1, j):
+            x, y = pts[k]
+            d = abs((bx - ax) * (y - ay) - (by - ay) * (x - ax)) / L if L > 1e-6 else math.hypot(x - ax, y - ay)
+            if d > far:
+                far, at = d, k
+        if at is not None:
+            keep.add(at)
+            stack += [(i, at), (at, j)]
+    return [pts[k] for k in sorted(keep)]
+
+
+def pavement(bm, run, off, side):
+    """One unbroken pavement along a stretch of street: the paving and its kerb as one strip each, the pieces sharing their
+    corners (mitred). Loose 4 m quads were thinned by the page's exporter into diamonds and slivers on the grass."""
+    run = straighten(run)
+    if len(run) < 2:
+        return
+    nrm = []
+    for (x0, y0), (x1, y1) in zip(run, run[1:]):
+        L = math.hypot(x1 - x0, y1 - y0) or 1.0
+        nrm.append((-(y1 - y0) / L, (x1 - x0) / L))
+    mit = []
+    for i in range(len(run)):
+        a, b = nrm[max(i - 1, 0)], nrm[min(i, len(nrm) - 1)]
+        mx, my = a[0] + b[0], a[1] + b[1]
+        d = max(mx * a[0] + my * a[1], 0.6)          # 0.6: a hairpin does not shoot a corner far off
+        mit.append((mx / d, my / d))
+    at = lambda o, z: [bm.verts.new((x + mx * o, y + my * o, z)) for (x, y), (mx, my) in zip(run, mit)]
+    rows = [(at(off - 1.0, 0.15), at(off + 1.0, 0.15), 2), (at(off - side * 1.0, 0.05), at(off - side * 1.0, 0.15), 3)]
+    for lo, hi, mat in rows:
+        for i in range(len(run) - 1):
+            bm.faces.new((lo[i], lo[i + 1], hi[i + 1], hi[i])).material_index = mat
+
+
+def over_water(mp, a):
+    """A mapped pier or landing stage that stands in the water (not a paved quay, and not the outline of a road bridge)."""
+    p = a["p"]
+    if min(math.hypot(*q) for q in p) > mp.R * 1.05:
+        return False
+    bb = a["bb"]
+    S = [(bb[0] + (bb[2] - bb[0]) * (i + 0.5) / 12, bb[1] + (bb[3] - bb[1]) * (j + 0.5) / 12) for i in range(12) for j in range(12)]
+    S = [q for q in S if inside(p, *q)] or [(q[0], q[1]) for q in p]
+    if sum(mp.in_water(*q) for q in S) < 0.6 * len(S):
+        return False
+    return not any(r["bridge"] and not r["foot"] and any(inside(p, x, y) for x, y, *_ in dense(r["p"], 8.0)) for r in mp.roads)
+
+
+def nearest_land(mp, pts, reach=45.0):
+    """(metres, point on the outline, point on land) of the shortest way ashore from an outline, or None."""
+    best = None
+    for x, y, *_ in dense(pts + pts[:1], 3.0):
+        for k in range(24):
+            c, s = math.cos(math.tau * k / 24), math.sin(math.tau * k / 24)
+            d = 1.0
+            while d < (best[0] if best else reach):
+                if not mp.in_water(x + c * d, y + s * d):
+                    best = (d, (x, y), (x + c * (d + 2.0), y + s * (d + 2.0)))
+                    break
+                d += 1.0
+    return best
+
+
+def piers(mp):
+    """A pier that touches the bank stands on piles. One that does not is a pontoon: a hull floating at the water with a
+    gangway to the nearest bank and the dolphins (posts) that hold it."""
+    if not mp.piers:
+        return
+    bm = bmesh.new()
+    n_pier = n_pont = 0
+    for p in mp.piers:
+        cx, cy = centroid(p)
+        wz = (pf.gz(cx, cy, "z") if pf.TERRAIN else 0.0) + 0.10
+        ashore = any(not mp.in_water(x, y) for x, y, *_ in dense(p + p[:1], 3.0))
+        top, bot = wz + (1.3 if ashore else 0.9), wz + (0.9 if ashore else -0.4)
+
+        def post(x, y, r, z0, z1, mat):
+            c = [(x - r, y - r), (x + r, y - r), (x + r, y + r), (x - r, y + r)]
+            pf.wall(bm, c + c[:1], 0.0, z0, z1, mat)
+            pf.fill(bm, c, z1, mat)
+        pf.fill(bm, p, top, 0)
+        pf.wall(bm, p + p[:1], 0.0, bot, top, 1)
+        if ashore:
+            n_pier += 1
+            for x, y, *_ in (dense(p + p[:1], 9.0) if math.hypot(cx, cy) < mp.R * 0.6 else ()):
+                post(x, y, 0.2, wz - 0.8, top - 0.05, 2)
+        else:
+            n_pont += 1
+            for x, y in p[::max(1, len(p) // 4)]:
+                post(x + (cx - x) * 0.05, y + (cy - y) * 0.05, 0.3, wz - 0.8, wz + 2.6, 2)
+            way = nearest_land(mp, p)
+            if way:
+                _, (ax, ay), (bx, by) = way
+                zb = (pf.gz(bx, by) if pf.TERRAIN else 0.0) + 0.2
+                L = math.hypot(bx - ax, by - ay)
+                nx, ny = -(by - ay) / L, (bx - ax) / L
+                v = [bm.verts.new((x + nx * o, y + ny * o, z)) for x, y, z, o in ((ax, ay, top + 0.02, -1.1), (bx, by, zb, -1.1), (bx, by, zb, 1.1), (ax, ay, top + 0.02, 1.1))]
+                bm.faces.new(v).material_index = 0
+                for o in (-1.1, 1.1):                   # hand rails
+                    v = [bm.verts.new((x + nx * o, y + ny * o, z)) for x, y, z in ((ax, ay, top + 0.9), (bx, by, zb + 0.9), (bx, by, zb + 1.02), (ax, ay, top + 1.02))]
+                    bm.faces.new(v).material_index = 2
+    pf.mesh_obj("piers", bm, [pf.simple_mat("pier_deck", (0.26, 0.23, 0.19), 0.85), pf.simple_mat("pontoon_hull", (0.07, 0.08, 0.09), 0.55, 0.3),
+                              pf.simple_mat("pier_pile", (0.08, 0.065, 0.05), 0.9)])
+    pf.log("piers: %d on piles, %d floating pontoon(s)" % (n_pier, n_pont))
+
+
+def car_parks(mp):
+    return sorted((a for a in mp.areas if a["k"] == "parking" and not a["far"]), key=lambda a: min(x * x + y * y for x, y in a["p"]))
+
+
+def parking_bays(mp, a):
+    """Where cars stand on a mapped car park: [(x, y, heading across the row, row number)], rows along the long side,
+    back to back between driving aisles, 2.6 by 5 m a bay; none on a building, a mapped road or outside the outline."""
+    cx, cy, w, d, rot = obb(a["p"])
+    if d > w:
+        w, d, rot = d, w, rot + math.pi / 2
+    c, s = math.cos(rot), math.sin(rot)
+    rows, v = [], -d / 2 + 2.6
+    if d < 12.0:
+        rows = [0.0]
+    while d >= 12.0 and v <= d / 2 - 2.4:
+        rows.append(v)
+        v += 11.0 if len(rows) % 2 else 5.0          # one row, the aisle, then two back to back, the aisle
+    out = []
+    for j, v in enumerate(rows):
+        u = -w / 2 + 2.0
+        while u < w / 2 - 1.3:
+            x, y = cx + u * c - v * s, cy + u * s + v * c
+            ends = [(x - e * s, y + e * c) for e in (-2.2, 0.0, 2.2)]
+            road = mp.road_near(x, y, drive_only=True)
+            if all(inside(a["p"], *q) and not mp.in_building(*q) and not mp.in_water(*q) for q in ends) and (road is None or road[0] > 1.0):
+                out.append((x, y, rot + math.pi / 2, j))
+            u += 2.6
+    return out
+
+
 def surfaces(mp):
     """Streets, footpaths, pavements, lane lines, bridges over water, railways, parks, pitches, car parks, plazas."""
     asphalt = pf.tex_mat("asphalt", "asphalt_02", 5.0, (0.62, 0.62, 0.64), (0.05, 0.05, 0.055))
@@ -1908,7 +2675,8 @@ def surfaces(mp):
     paver = pf.tex_mat("paver", "interlocking_concrete_pavers", 2.4, (0.95, 0.92, 0.88), (0.34, 0.31, 0.27))
     concrete = pf.simple_mat("bridge_concrete", (0.48, 0.47, 0.44), 0.85, bump=0.15)
     bm, bridges = bmesh.new(), []
-    for r in mp.roads:
+    up = bmesh.new()                       # streets and tracks the engine draws on a modelled deck (decks "draw": true)
+    for r in (dict(r, p=q) for r in mp.roads for q in mp.off_deck(r["p"])):
         zr, kr = 0.045 if r["foot"] else 0.06 + 0.002 * (r["id"] % 5), 2 if r["foot"] else 0
         runs = wet_runs(mp, r["p"]) if (r["w"] >= 3.0 or r["foot"]) else []
         if not runs:
@@ -1921,36 +2689,62 @@ def surfaces(mp):
             pos = b
         for a, b in runs:
             bridges.append((1 if r["foot"] else 0, r["w"], sub(r["p"], a, b)))
+    if mp.decks:
+        for r in mp.roads:
+            for d, q, _ in mp.on_deck(r["p"]):
+                if d and d["draw"]:
+                    pf.ribbon(up, q, r["w"] / 2, 0.06, 2 if r["foot"] else 0, ext=False)
+                    if not r["foot"] and r["w"] >= 6.5:
+                        for i in range(0, len(q) - 1, 2):
+                            pf.ribbon(up, q[i:i + 2], 0.08, 0.08, 1, ext=False)
     for r in mp.drive:
         L = length(r["p"])
         if r["w"] >= 6.5:                                       # dashed centre line
             k = 2.0
             while k < L - 4:
                 x0, y0, a = walk(r["p"], k)
-                pf.ribbon(bm, [(x0, y0), (x0 + 3 * math.cos(a), y0 + 3 * math.sin(a))], 0.08, 0.08, 1, ext=False)
+                if not mp.deck_at(x0, y0):
+                    pf.ribbon(bm, [(x0, y0), (x0 + 3 * math.cos(a), y0 + 3 * math.sin(a))], 0.08, 0.08, 1, ext=False)
                 k += 10.0
         if r["k"] in ("motorway", "motorway_link", "trunk"):
             continue
         for side in (1, -1):                                    # pavements, broken where another street joins
-            off, k = side * (r["w"] / 2 + 1.05), 0.0
+            off, k, run = side * (r["w"] / 2 + 1.05), 0.0, []
             while k < L:
                 x0, y0, a = walk(r["p"], k)
                 x1, y1, _ = walk(r["p"], min(k + 4.0, L))
                 mx, my = (x0 + x1) / 2 - math.sin(a) * off, (y0 + y1) / 2 + math.cos(a) * off
                 k += 4.0
-                if mx * mx + my * my > (mp.R * 1.05) ** 2 or mp.in_water(mx, my) or mp.in_building(mx, my):
+                if mx * mx + my * my > (mp.R * 1.05) ** 2 or mp.in_water(mx, my) or mp.in_building(mx, my) or mp.deck_at((x0 + x1) / 2, (y0 + y1) / 2) or \
+                        any(math.hypot(mx - qx, my - qy) < hw + 1.2 and not foot and mp.roads[rid]["key"] != r["key"]
+                            for qx, qy, hw, _, foot, rid in mp.groad.near(mx, my)):
+                    pavement(bm, run, off, side)
+                    run = []
                     continue
-                if any(math.hypot(mx - qx, my - qy) < hw + 1.2 and not foot and mp.roads[rid]["key"] != r["key"]
-                       for qx, qy, hw, _, foot, rid in mp.groad.near(mx, my)):
-                    continue
-                pf.ribbon(bm, [(x0, y0), (x1, y1)], 1.0, 0.15, 2, off=off, ext=False)
-                pf.wall(bm, [(x0, y0), (x1, y1)], off - side * 1.0, 0.05, 0.15, 3)
+                if run and math.dist(run[-1], (x0, y0)) > 0.05:      # a bend inside the last step
+                    run.append((x0, y0))
+                run = run or [(x0, y0)]
+                run.append((x1, y1))
+            pavement(bm, run, off, side)
+    lines = 0
+    for a in car_parks(mp):                                     # painted bays on the car parks
+        for x, y, h, _ in parking_bays(mp, a):
+            if lines >= 2500:
+                break
+            px, py = x + 1.3 * math.sin(h), y - 1.3 * math.cos(h)
+            pf.ribbon(bm, [(px - 2.3 * math.cos(h), py - 2.3 * math.sin(h)), (px + 2.3 * math.cos(h), py + 2.3 * math.sin(h))], 0.05, 0.08, 1, ext=False)
+            lines += 1
     pf.mesh_obj("roads", bm, [asphalt, paint, paver, pf.simple_mat("kerb", (0.5, 0.5, 0.47), 0.8)])
     if mp.rails:
         ballast = pf.tex_mat("ballast", "gravel_stones", 2.0, (0.80, 0.72, 0.64), (0.23, 0.20, 0.17), bump=0.6)
         bm = bmesh.new()
         total = sum(length(r["p"]) for r in mp.rails)
-        for r in mp.rails:
+        for r in mp.rails if mp.decks else ():
+            for d, q, _ in mp.on_deck(r["p"]):
+                if d and d["draw"]:
+                    for sd in (-0.7175, 0.7175):
+                        pf.ribbon(up, q, 0.075, 0.19, 3, off=sd, ext=False)
+        for r in (dict(r, p=q) for r in mp.rails for q in mp.off_deck(r["p"])):
             tram = r["k"] in ("tram", "light_rail")
             g = 0.7175 if not tram else 0.7175
             if not tram:
@@ -1989,6 +2783,13 @@ def surfaces(mp):
                     pf.ribbon(bm, run, 0.1, 1.05, 0, off=sd * (hw + 0.4))
         pf.mesh_obj("bridges", bm, [concrete, asphalt, paver, pf.simple_mat("girder", (0.10, 0.11, 0.12), 0.6, 0.5)])
     mp.bridges = bridges
+    if len(up.faces):                      # not draped: it takes the deck's height, not the ground's
+        for v in up.verts:
+            u = mp.deck_under(v.co.x, v.co.y)
+            v.co.z += u[1] if u else 0.0
+        pf.mesh_obj("deck_ways", up, [asphalt, paint, paver, pf.simple_mat("rail", (0.10, 0.08, 0.07), 0.5, 0.6)])
+    else:
+        up.free()
     grass = look.mat_lawn()
     mats = [grass, paver, pf.simple_mat("court", (0.04, 0.17, 0.26), 0.6), look.mat_water("pool", (0.04, 0.22, 0.30), 0.05, 0.3),
             pf.tex_mat("sand", "sand_01", 3.0, (1.0, 0.95, 0.85), (0.55, 0.47, 0.33), bump=0.3), asphalt,
@@ -1999,18 +2800,23 @@ def surfaces(mp):
     # mountainside (Machu Picchu) the forest and scrub polygons cover whole slopes, and cutting them to the terrain grid
     # made 16 million faces; their trees are planted either way.
     skip = set(cfg("areas.skip", []) or [])
-    bm = bmesh.new()
+    bm, mp.piers = bmesh.new(), []
     for a in mp.areas:
         if a["k"] not in idx or a["k"] in skip:
+            continue
+        if a["k"] == "pier" and over_water(mp, a):
+            mp.piers.append(a["p"])          # built by piers(): a slab draped on the river lay on the water like a white bar
             continue
         mat = idx[a["k"]]
         if a["k"] == "pitch" and a.get("sport") in ("tennis", "basketball", "multi", "netball", "volleyball"):
             mat = 2
-        pf.fill(bm, thin(a["p"], 8.0) if a["far"] else a["p"], (0.1 if mat == 3 else 0.035 if mat != 6 else 0.02) - (0.012 if a["far"] else 0.0), mat)
+        pf.fill_ground(bm, thin(a["p"], 8.0) if a["far"] else a["p"], (0.1 if mat == 3 else 0.035 if mat != 6 else 0.02) - (0.012 if a["far"] else 0.0), mat,
+                       dry=a["k"] not in ("pool", "pier"))
     if len(bm.faces):
         pf.mesh_obj("areas", bm, mats)
     else:
         bm.free()
+    piers(mp)
 
 
 def build(seed=1, keep_out=()):
@@ -2021,6 +2827,8 @@ def build(seed=1, keep_out=()):
     rng = random.Random(seed)
     mp = Map(path)
     mp.keep_out += [tuple(k) for k in keep_out]
+    pf.LAKES[:] = [[tuple(q[:2]) for q in p] for p in mp.water]
+    pf.SEAS[:], pf.ISLES[:] = [[tuple(q[:2]) for q in p] for p in mp.sea], [[tuple(q[:2]) for q in p] for p in mp.islands]
     pf.terrain_dry(mp.in_water)
     pf.log("map: %d buildings, %d roads, %d rails, %d water, sea %d, radius %.0f m, far %.0f m (%s)" % (
         len(mp.buildings), len(mp.roads), len(mp.rails), len(mp.water), len(mp.sea), mp.R, mp.FR, "mapped" if mp.has_far else "procedural"))
@@ -2093,24 +2901,29 @@ def deck_drape(mp, obj):
 
 
 def plaza_lawn(mp, obj):
-    """A plaza mapped inside a park (the Parvis in the Trocadero gardens) has the park's lawn under it: drop the lawn faces whose centre lies in a plaza."""
+    """A plaza mapped inside a park (the Parvis in the Trocadero gardens) has the park's lawn under it, and a park mapped
+    round a lake has it over the water wherever a bank stands higher: drop the lawn, wood and field faces whose centre
+    lies in a plaza or in water (islands stay)."""
     if obj is None:
         return 0
     import numpy as np
     polys = [np.array(a["p"], float) for a in mp.areas if a["k"] in ("plaza", "pier") and len(a["p"]) >= 3]
-    if not polys:
+    lakes = [np.array([q[:2] for q in p], float) for p in mp.water if len(p) >= 3]
+    if not polys and not lakes:
         return 0
     bm = bmesh.new()
     bm.from_mesh(obj.data)
-    gi = [i for i, m in enumerate(obj.data.materials) if m and m.name == "grass"]
+    gi = [i for i, m in enumerate(obj.data.materials) if m and m.name in ("grass", "woodland_floor", "farmland")]
+    lawn = [i for i, m in enumerate(obj.data.materials) if m and m.name == "grass"]
     fs = [f for f in bm.faces if f.material_index in gi]
     if not fs:
         bm.free()
         return 0
     C = np.array([(f.calc_center_median().x, f.calc_center_median().y) for f in fs])
     inside = np.zeros(len(fs), bool)
-    for P in polys:
-        m = (C[:, 0] > P[:, 0].min()) & (C[:, 0] < P[:, 0].max()) & (C[:, 1] > P[:, 1].min()) & (C[:, 1] < P[:, 1].max())
+    grass = np.array([f.material_index in lawn for f in fs])
+    for n, P in enumerate(polys + lakes):
+        m = (grass if n < len(polys) else True) & (C[:, 0] > P[:, 0].min()) & (C[:, 0] < P[:, 0].max()) & (C[:, 1] > P[:, 1].min()) & (C[:, 1] < P[:, 1].max())
         if not m.any():
             continue
         x, y = C[m, 0], C[m, 1]
@@ -2120,7 +2933,8 @@ def plaza_lawn(mp, obj):
             cross = ((y0 > y) != (y1 > y)) & (x < (x1 - x0) * (y - y0) / ((y1 - y0) or 1e-12) + x0)
             ins ^= cross
             x0, y0 = x1, y1
-        inside[np.where(m)[0][ins]] = True
+        hit = np.where(m)[0][ins]
+        inside[hit if n < len(polys) else [h for h in hit if mp.in_water(C[h, 0], C[h, 1])]] = True
     dead = [f for f, k in zip(fs, inside) if k]
     if dead:
         bmesh.ops.delete(bm, geom=dead, context="FACES")
@@ -2133,7 +2947,9 @@ def plaza_lawn(mp, obj):
 def finish(mp, B, trees, rng):
     """After the landmark has claimed its ground: drop trees it displaced, then make the big meshes."""
     n0 = len(trees)
-    trees = [t for t in trees if not mp.kept_out(t[0], t[1], 2.0) and not mp.in_water(t[0], t[1]) and not mp.in_building(t[0], t[1])]
+    pools = [(a["bb"], a["p"]) for a in mp.areas if a["k"] == "pool"]      # a pool lies in a park, and the park's trees stood in it
+    trees = [t for t in trees if not mp.kept_out(t[0], t[1], 2.0) and not mp.in_water(t[0], t[1]) and not mp.in_building(t[0], t[1])
+             and not any(b[0] <= t[0] <= b[2] and b[1] <= t[1] <= b[3] and inside(q, t[0], t[1]) for b, q in pools)]
     pf.log("self-check: %d tree(s) dropped (landmark ground, water or a building)" % (n0 - len(trees)))
     extra = list(getattr(mp, "extra_trees", None) or [])     # planted by landmark.py on its own ground: (x, y, z, scale, kind, rot)
     if extra:
@@ -2148,7 +2964,7 @@ def finish(mp, B, trees, rng):
     if pf.TERRAIN:
         trees = [(t[0], t[1], t[2] + pf.gz(t[0], t[1]), *t[3:]) for t in trees]
     if trees:
-        scatter("trees", trees, tree_protos())
+        scatter("trees", trees, tree_protos({int(t[4]) for t in trees}))
     mp.lamps = street_lamps(mp, rng)
     if pf.TERRAIN:                      # everything laid flat on the ground follows it: streets on the dry field
         for name, field in (("roads", "dry"), ("areas", "dry"), ("rails", "dry"), ("grass_hedges", "dry"),
@@ -2157,10 +2973,22 @@ def finish(mp, B, trees, rng):
         for o in bpy.data.objects:
             if o.name.startswith("ll") and o.type == "LIGHT":
                 pf.drape(o, keep_shape=True)
+        lv, o = pf.sea_level(), bpy.data.objects.get("sea")
+        if lv is not None and o is not None:                    # one height to the horizon, past the terrain's grids as well
+            for v in o.data.vertices:
+                v.co.z = lv * pf.TERRAIN["scale"] + 0.10
+            o.data.update()
+        o = bpy.data.objects.get("water")
+        if o is not None:                                       # a point on the shore sits between water and bank: draped, it would climb the bank
+            for a, b, k in pf.SPANS:
+                if k in pf.LEVELS:
+                    for n in range(a, b):
+                        o.data.vertices[n].co.z = pf.LEVELS[k] * pf.TERRAIN["scale"] + 0.10
+            o.data.update()
         deck_drape(mp, bpy.data.objects.get("bridges"))
         nlawn = plaza_lawn(mp, bpy.data.objects.get("areas"))
         if nlawn:
-            pf.log("terrain: %d lawn faces under plazas removed" % nlawn)
+            pf.log("terrain: %d lawn faces under plazas and over water removed" % nlawn)
         nm = pf.sink_ground(bpy.data.objects.get("ground"), [bpy.data.objects.get(n) for n in ("roads", "areas", "rails", "islands")])
         pf.log("terrain: streets, water, trees and lamps laid on the ground; %d ground points lowered under them" % nm)
     return trees
