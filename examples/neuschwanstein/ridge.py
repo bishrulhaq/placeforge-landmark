@@ -6,9 +6,11 @@ Numbers: levels and edges are read off the survey (upper court 0.0, lower court 
 
 How it sits in the engine's ground: the engine's 5 m ground mesh is pushed below this patch (only its drawn bed; the field that
 trees and people stand on keeps the real level), and the patch's own rim meets the 5 m facets exactly."""
-import json, math, os, random
+import collections, json, math, os, random
 import numpy as np
 import bmesh
+from mathutils import Vector
+from mathutils.geometry import delaunay_2d_cdt
 import pf_core as pf
 import pf_city as city
 from kit import *
@@ -33,7 +35,7 @@ RAMP = [(51.6, 19.3), (55.0, 20.4), (57.4, 21.7), (59.2, 24.2), (59.9, 27.0), (5
 TRACK = [(10.0, 36.8), (3.0, 35.0), (-3.0, 31.8), (-10.0, 28.0), (-16.0, 24.4), (-29.0, 17.3), (-33.0, 14.3), (-45.0, 6.4), (-58.0, -2.0), (-74.0, -10.4), (-90.0, -18.4), (-99.0, -27.0), (-102.0, -31.0),
          (-104.0, -37.0), (-102.0, -47.0), (-101.0, -57.0), (-103.0, -72.0), (-105.6, -91.0)]
 GORGE_PATH = [(27.0, -83.0), (57.0, -70.5), (70.0, -72.0), (86.0, -73.2)]
-STAIRS = [((26.8, -1.5, 0.0), (29.0, -6.5, -1.75)), ((29.75, -8.2, -1.75), (31.3, -11.7, -3.4)), ((33.6, -12.6, -3.4), (37.0, -11.0, -5.3)), ((38.2, -10.4, -5.3), (42.2, -8.6, LOW))]
+STAIRS = [((26.815, -1.535, 0.0), (29.0, -6.5, -1.75)), ((29.75, -8.2, -1.75), (31.3, -11.7, -3.4)), ((33.6, -12.6, -3.4), (37.0, -11.0, -5.3)), ((38.2, -10.4, -5.3), (42.2, -8.6, LOW))]
 RF = frame((-15.3, 1.2), 21.9)                  # the Knights' House front: the great stair runs along it
 STAIR_TOP = 5.3                                 # the Palas portal's sill
 S_ = {}
@@ -150,7 +152,7 @@ def prepare():
     k = (db < 2.6) & (GX > 38) & (ter | (raw < zr - 1.2))
     Z[k] = np.minimum(Z, foot)[k]
     dw, _ = line_dist(UPPER[13:22])
-    k = (dw < 2.6) & (up | lo) & (GY > -2.5)
+    k = (dw < 2.6) & (GY > -2.5)                     # with the nodes between the two outlines, or the bank they hold shows through the wall
     Z[k] = LOW - 0.7
     ds, _ = line_dist(LOWER[2:9])
     k = lo & (ds < 1.3)
@@ -234,6 +236,9 @@ def materials():
     material("step", (222, 200, 158), 0.85, name="nsw_step", glow=((1.0, 0.8, 0.54), 0.12))
     material("wood", (128, 92, 58), 0.85, name="nsw_wood")
     material("lamp", (250, 226, 180), 0.5, name="nsw_lantern", glow=((1.0, 0.78, 0.45), 4.0))
+    if "gorge_cliff" not in MATS:        # the crag and the gorge are one rock: gorge.py takes this material, so they meet unseen
+        MATS["gorge_cliff"] = len(ORDER)
+        ORDER.append(pf.rock_mat("nsw_gorge_cliff", (0.47, 0.45, 0.395), (0.17, 0.172, 0.158), moss=(0.075, 0.105, 0.030), moss_at=(0.44, 0.68)))
 
 
 def patch():
@@ -251,37 +256,29 @@ def patch():
     for _ in range(2):
         sm = sum(np.roll(np.roll(sm, u, 0), v, 1) for u in (-1, 0, 1) for v in (-1, 0, 1)) / 9.0
     sm = sm + 0.34 * n1 + 0.16 * n2
-    ids = {m: MATS[m] for m in ("rock", "rock_d", "rock_o", "moss", "floor", "floor_l", "lawn", "track")}
+    ids = {m: MATS[m] for m in ("lawn", "track")}
+    ids["cliff"] = MATS["gorge_cliff"]               # rock, moss and forest floor are all the one material
     for j in range(H - 1):
         for i in range(W - 1):
             q = (V[j][i], V[j][i + 1], V[j + 1][i + 1], V[j + 1][i])
             x, y = X0 + i + .5, Y0 + j + .5
             zz = [v.co.z for v in q]
             tris = ((0, 1, 2), (0, 2, 3)) if abs(zz[0] - zz[2]) < abs(zz[1] - zz[3]) else ((0, 1, 3), (1, 2, 3))
-            a, c = n1[j, i], n2[j, i]
             for t in tris:
                 f = bm.faces.new([q[u] for u in t])
-                p = [v.co for v in f.verts]
-                nz = abs((p[1] - p[0]).cross(p[2] - p[0]).normalized().z)
-                s = math.tan(math.acos(min(1.0, max(nz, 1e-3))))
-                steep = sm[j, i]
                 if S_["dt"][j, i] < 0.9 or S_["dg"][j, i] < 0.4:
                     m = "track"
-                elif steep > 1.32:
-                    m = "rock_o" if a > 0.62 else "rock_d" if c < -0.25 else "rock"
-                elif steep > 0.9:
-                    m = "moss" if c > -0.2 else "floor"
-                elif S_["ter"][j, i] or foot[j, i]:
+                elif sm[j, i] <= 0.9 and (S_["ter"][j, i] or foot[j, i]):
                     m = "lawn"
                 else:
-                    m = "floor_l" if a > 0.15 else "floor"
+                    m = "cliff"
                 f.material_index = ids[m]
-                f.smooth = m not in ("rock", "rock_d", "rock_o")
+                f.smooth = True
     rim = [V[0][i] for i in range(W)] + [V[j][W - 1] for j in range(1, H)] + [V[H - 1][i] for i in range(W - 2, -1, -1)] + [V[j][0] for j in range(H - 2, 0, -1)]
     dn = [bm.verts.new((v.co.x, v.co.y, v.co.z - 3.0)) for v in rim]
     for i in range(len(rim)):
         o = (i + 1) % len(rim)
-        bm.faces.new((dn[i], dn[o], rim[o], rim[i])).material_index = ids["floor"]
+        bm.faces.new((dn[i], dn[o], rim[o], rim[i])).material_index = ids["cliff"]
     o = b.done()
     o["pf_ground"] = 1
     return o
@@ -299,7 +296,24 @@ def slab(b, pts, z, mat, h=0.35):
     b.poly_prism([p[:2] for p in pts], z - h, z, mat)
 
 
-def ribbon(b, p, s, z, hw, mat, lift=0.0, crown=0.0):
+def kept_in(q, wall, gap):
+    """A point near a wall line moved to at least `gap` on its inner (left) side."""
+    best = None
+    for a, c in zip(wall, wall[1:]):
+        dx, dy = c[0] - a[0], c[1] - a[1]
+        L = math.hypot(dx, dy)
+        t = min(1.0, max(0.0, ((q[0] - a[0]) * dx + (q[1] - a[1]) * dy) / (L * L)))
+        d = math.hypot(q[0] - a[0] - t * dx, q[1] - a[1] - t * dy)
+        if best is None or d < best[0]:
+            best = (d, a[0] + t * dx, a[1] + t * dy, -dy / L, dx / L)
+    d, x, y, nx, ny = best
+    side = (q[0] - x) * nx + (q[1] - y) * ny
+    if d < 3.0 and side < gap:
+        return (x + nx * gap, y + ny * gap) + tuple(q[2:])
+    return q
+
+
+def ribbon(b, p, s, z, hw, mat, lift=0.0, crown=0.0, wall=None):
     """A way as a strip of quads across its centre line, level across."""
     L, R = [], []
     n = len(p)
@@ -310,14 +324,21 @@ def ribbon(b, p, s, z, hw, mat, lift=0.0, crown=0.0):
         nx, ny = -dy / q, dx / q
         L.append((p[i][0] + nx * hw, p[i][1] + ny * hw, z[i] + lift))
         R.append((p[i][0] - nx * hw, p[i][1] - ny * hw, z[i] + lift))
+    if wall:
+        L, R = [kept_in(q, wall, .7) for q in L], [kept_in(q, wall, .7) for q in R]
     for i in range(n - 1):
-        b.f([R[i], R[i + 1], L[i + 1], L[i]], mat)
+        q = [R[i], R[i + 1], L[i + 1], L[i]]
+        q = [v for k, v in enumerate(q) if math.dist(v[:2], q[k - 1][:2]) > .03]   # pulled in at a wall, two can meet
+        if len(q) > 2 and abs(pf.signed_area([v[:2] for v in q])) > .002:
+            b.f(q, mat)
         for E in (L, R):
-            b.f([E[i], E[i + 1], (*E[i + 1][:2], E[i + 1][2] - .4), (*E[i][:2], E[i][2] - .4)], mat)
+            deep = .2 if wall else .4
+            if math.dist(E[i][:2], E[i + 1][:2]) > .03:
+                b.f([E[i], E[i + 1], (*E[i + 1][:2], E[i + 1][2] - deep), (*E[i][:2], E[i][2] - deep)], mat)
     return L, R
 
 
-def wall_strip(b, line, top, bot, th, mat, cope="lime_l", batter=0.0, side=1, cope_h=0.16):
+def wall_strip(b, line, top, bot, th, mat, cope="lime_l", batter=0.0, side=1, cope_h=0.16, back=True):
     """A free wall along a line (its outer face on the line's left when side is 1). top, bot: numbers or functions of (x, y, k)."""
     n = len(line)
     T = [top(x, y, k) if callable(top) else top for k, (x, y) in enumerate(q[:2] for q in line)]
@@ -333,10 +354,11 @@ def wall_strip(b, line, top, bot, th, mat, cope="lime_l", batter=0.0, side=1, co
         j = i + 1
         ha, hb = T[i] - Bt[i], T[j] - Bt[j]
         b.f([P(i, batter * ha, Bt[i]), P(j, batter * hb, Bt[j]), P(j, 0, T[j]), P(i, 0, T[i])], mat)
-        b.f([P(i, -th, Bt[i]), P(j, -th, Bt[j]), P(j, -th, T[j]), P(i, -th, T[i])], mat)
-        o, e = .09, cope_h
+        if back:                                         # a retaining wall has no seen back: the fill is against it
+            b.f([P(i, -th, Bt[i]), P(j, -th, Bt[j]), P(j, -th, T[j]), P(i, -th, T[i])], mat)
+        o, e = .09, cope_h - SEAT
         for d0, z0, d1, z1 in ((o, 0, o, e), (o, e, -th - o, e), (-th - o, e, -th - o, 0), (-th - o, 0, o, 0)):
-            b.f([P(i, d0, T[i] + z0), P(j, d0, T[j] + z0), P(j, d1, T[j] + z1), P(i, d1, T[i] + z1)], cope)
+            b.f([P(i, d0, T[i] + SEAT + z0), P(j, d0, T[j] + SEAT + z0), P(j, d1, T[j] + SEAT + z1), P(i, d1, T[i] + SEAT + z1)], cope)
     for i in (0, n - 1):
         b.f([P(i, batter * (T[i] - Bt[i]), Bt[i]), P(i, 0, T[i]), P(i, -th, T[i]), P(i, -th, Bt[i])], mat)
         b.f([P(i, .09, T[i]), P(i, .09, T[i] + cope_h), P(i, -th - .09, T[i] + cope_h), P(i, -th - .09, T[i])], cope)
@@ -373,20 +395,86 @@ def flight(b, a, c, w, mat="step", side=None):
         b.f([P(s0, w / 2, zt), P(s0, -w / 2, zt), P(s1, -w / 2, zt), P(s1, w / 2, zt)], mat)
         b.f([P(s0, -w / 2, zt), P(s0, w / 2, zt), P(s0, w / 2, zt + dz / n), P(s0, -w / 2, zt + dz / n)], mat)
         for t in (w / 2, -w / 2):
-            b.f([P(s0, t, c[2] - .6), P(s1, t, c[2] - .6), P(s1, t, zt), P(s0, t, zt)], side or mat)
+            b.f([P(s0, t, c[2] - .45), P(s1, t, c[2] - .45), P(s1, t, zt), P(s0, t, zt)], side or mat)
     return P, L
 
 
 def lantern(b, x, y, z, h=3.6):
     b.lathe((x, y), [(.2, z - .1), (.2, z + .25), (.09, z + .4), (.07, z + h - .7), (.16, z + h - .6)], "iron", 8)
     b.lathe((x, y), [(.15, z + h - .6), (.24, z + h - .15)], "lamp", 6)
+    pf.glow(x, y, z + h - .4, height=h - .4, k=.7)
     b.lathe((x, y), [(.32, z + h - .15), (.04, z + h + .2)], "iron", 6, cap_bot=True)
+
+
+def built_on():
+    """Outlines of the buildings that stand on the upper court (castle.py's frames), 2 cm clear of their wall faces."""
+    KF, FE = frame((8.45, -14.1), 22.1), frame((-49.6, -20.8), 22.3)
+    T = 4.96
+    F = [[RF(18, 0), RF(22.6, -3.4), RF(22.6, -8.9), RF(10, -8.9), RF(10, -14.1), RF(-.5, -13.4), RF(0, 0)],
+         [RF(18, 0), RF(36.0, 0), RF(36.0, -5.4), RF(18, -5.4)],
+         [KF(-8.2, T), KF(0, T), KF(0, -T), KF(-22.3, -T), KF(-22.3, 2.6), KF(-8.2, 2.6)],
+         [(-13.6, -27.2), (-8.3, -26.0), (-9.2, -20.8), (-14.4, -22.0)],
+         [(-18.8, -24.5), (-14.1, -22.8), (-14.0, -18.0), (-20.0, -20.4)],
+         [FE(10, 7.75), FE(32.1, 7.75), FE(32.1, -7.35), FE(10, -7.35)]]
+    # and the retaining wall toward the lower court, its full thickness
+    ln = [(22.6, 16.3), (24.3, 13.9), (27.9, 11.2), (29.4, 8.0), (29.0, 4.0), (28.9, 1.0), (29.3, -1.0), (30.9, -4.6), (32.7, -8.0), (33.5, -10.9)]
+    for a, c in zip(ln, ln[1:]):
+        L = math.dist(a, c)
+        t = ((c[0] - a[0]) / L, (c[1] - a[1]) / L)
+        P = lambda s, w: (a[0] + t[0] * s - t[1] * w, a[1] + t[1] * s + t[0] * w)
+        F.append([P(-.3, -1.1), P(L + .3, -1.1), P(L + .3, 1.1), P(-.3, 1.1)])
+    out = []
+    for p in F:
+        if pf.signed_area(p) < 0:
+            p = p[::-1]
+        q = []
+        for i in range(len(p)):
+            a, b, c = p[i - 1], p[i], p[(i + 1) % len(p)]
+            n = [((y[1] - x[1]) / math.dist(x, y), -(y[0] - x[0]) / math.dist(x, y)) for x, y in ((a, b), (b, c))]
+            k = .02 / max(.35, 1 + n[0][0] * n[1][0] + n[0][1] * n[1][1])
+            q.append((b[0] + (n[0][0] + n[1][0]) * k, b[1] + (n[0][1] + n[1][1]) * k))
+        out.append(q)
+    return out
+
+
+def paving(b, outline, z, h, mat, holes):
+    """A slab of the outline that ends at the walls standing on it: nothing of it runs under or through them."""
+    pts, edges = [], []
+    for poly in [outline] + holes:
+        k = len(pts)
+        pts += [Vector(p[:2]) for p in poly]
+        edges += [(k + i, k + (i + 1) % len(poly)) for i in range(len(poly))]
+    V, _, T, *_ = delaunay_2d_cdt(pts, edges, [], 0, 1e-4)
+
+    def inside(p, poly):
+        c = False
+        for i in range(len(poly)):
+            (xa, ya), (xb, yb) = poly[i - 1][:2], poly[i][:2]
+            if (ya > p[1]) != (yb > p[1]) and p[0] < xa + (xb - xa) * (p[1] - ya) / (yb - ya):
+                c = not c
+        return c
+
+    use = collections.Counter()
+    for t in T:
+        m = (sum(V[i].x for i in t) / 3, sum(V[i].y for i in t) / 3)
+        if not inside(m, outline) or any(inside(m, q) for q in holes):
+            continue
+        (xa, ya), (xb, yb), (xc, yc) = (V[i] for i in t)
+        if (xb - xa) * (yc - ya) - (xc - xa) * (yb - ya) < 0:
+            t = t[::-1]
+        b.f([(V[i].x, V[i].y, z) for i in t], mat)
+        b.f([(V[i].x, V[i].y, z - h) for i in t[::-1]], mat)
+        for i in range(3):
+            use[(t[i], t[(i + 1) % 3])] += 1
+    for i, j in use:
+        if (j, i) not in use:
+            b.f([(V[i].x, V[i].y, z - h), (V[j].x, V[j].y, z - h), (V[j].x, V[j].y, z), (V[i].x, V[i].y, z)], mat)
 
 
 def courts():
     b = B("Neuschwanstein courts")
     SZ = pf.SITE_Z
-    slab(b, UPPER, 0.0, "pave")
+    paving(b, UPPER, 0.0, .2, "pave", built_on())
     slab(b, LOWER, LOW, "pave")
     # the ground plan of the keep and chapel that were never built, marked in pale stone in the upper court
     ca, sa = math.cos(math.radians(21.9)), math.sin(math.radians(21.9))
@@ -437,7 +525,7 @@ def courts():
         flight(b, a, c, 2.2, "lime_d", "found")
     slab(b, [(28.0, -7.0), (30.1, -6.0), (30.9, -7.8), (28.7, -8.75)], -1.75, "pave", .5)
     slab(b, [(30.3, -11.3), (32.3, -12.2), (33.2, -11.5), (34.2, -13.4), (32.6, -14.6), (30.6, -13.4)], -3.4, "pave", .6)
-    slab(b, [(36.55, -10.0), (37.75, -9.4), (38.65, -11.4), (37.45, -12.0)], -5.3, "pave", .6)
+    slab(b, [(36.69, -9.93), (37.61, -9.47), (38.51, -11.47), (37.59, -11.93)], -5.3, "pave", .6)
     wall_strip(b, [(34.3, -11.0), (36.6, -9.9), (37.8, -9.3), (41.3, -7.7)], lambda x, y, k: (-2.5, -4.1, -4.4, -6.2)[k], LOW - .6, .35, "found", side=1)
     ln = [(33.0, -14.9), (37.7, -12.3), (39.0, -11.7), (42.9, -9.9)]
     wall_strip(b, ln, lambda x, y, k: (-2.4, -4.2, -4.5, -6.15)[k], lambda x, y, k: min(SZ(x + .6, y - 1.0), -5.0 - k * .8) - 1.5, .4, "found", side=-1, batter=.03)
@@ -470,7 +558,7 @@ def terrace():
     rp, rs, rz = S_["ramp"]
     zat = lambda x, y: float(np.interp(line_dist(rp, np.array([[x]]), np.array([[y]]))[1][0, 0], rs, rz))
     n = next(i for i, q in enumerate(rp) if q[1] > 49.6)
-    ribbon(b, rp[:n + 1], rs, rz, 3.05, "ramp", lift=.02)
+    ribbon(b, rp[:n + 1], rs, rz, 3.05, "ramp", lift=.02, wall=rounded(BASTION, 1))
     tp, ts, tz = S_["track"]
     ribbon(b, tp, ts, tz, 1.7, "track", lift=.02)
     gp, gs, gz = S_["path"]
@@ -511,8 +599,8 @@ def terrace():
     for i in range(2, len(tops) - 2):
         tops[i] = sum(tops[i - 2:i + 3]) / 5
     foot = [min(SZ(x + dx, y + dy) for dx, dy in ((0, 0), (1.5, 0), (-1.5, 0), (0, 1.5), (0, -1.5), (2.5, 2.5), (2.5, -2.5))) for x, y in ln]
-    wall_strip(b, ln, lambda x, y, k: tops[k] + .95, lambda x, y, k: tops[k] - .55, .55, "lime", side=-1)
-    wall_strip(b, ln, lambda x, y, k: tops[k] - .5, lambda x, y, k: min(foot[k], tops[k] - 1.5) - 2.0, 1.2, "found", side=-1, batter=.055, cope_h=.22)
+    wall_strip(b, ln, lambda x, y, k: tops[k] + .95, lambda x, y, k: tops[k] - .27, .55, "lime", side=-1)
+    wall_strip(b, ln, lambda x, y, k: tops[k] - .5, lambda x, y, k: min(foot[k], tops[k] - 1.5) - 2.0, 1.2, "found", side=-1, batter=.055, cope_h=.22, back=False)
     s, last = 0.0, -2.0
     for i in range(1, len(ln) - 1):
         s += math.dist(ln[i - 1], ln[i])

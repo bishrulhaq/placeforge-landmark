@@ -1,6 +1,6 @@
 # Reference photo credits
 
-Licensed photos (may be shown with this credit):
+Licensed photos (show each only as its licence allows):
 
 - `cc_01_wikidata.jpg`: "Neuschwanstein Castle 2024-02.jpg" by Wilfredo Rodríguez (Wilfredor), CC0. https://commons.wikimedia.org/wiki/File:Neuschwanstein_Castle_2024-02.jpg
 - `cc_02_commons.jpg`: "Schwangau - Schloss Neuschwanstein (b).JPG" by C.Stadler/Bwag (talk / email), CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Schwangau_-_Schloss_Neuschwanstein_(b).JPG
@@ -33,7 +33,17 @@ Licensed photos (may be shown with this credit):
 - `cc_29_openverse.jpg`: "Neuschwanstein castle" by Marcus Ramberg, CC BY-NC 2.0. https://www.flickr.com/photos/40021607@N00/316687461
 - `cc_30_commons.jpg`: "Neuschwanstein Castle 07.jpg" by Llez, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Neuschwanstein_Castle_07.jpg
 
+- "Neuschwanstein unterer Schlosshof.JPG" by Bbb, taken 2007-04-01, CC BY-SA 1.0. Used for the clock in the lower court (looked at, not shown). https://commons.wikimedia.org/wiki/File:Neuschwanstein_unterer_Schlosshof.JPG
+
+## The gorge and what moves
+
+- Pöllat fall: OpenStreetMap node 518609364 gives a height of 30 m; the 1 m ground survey shows about 47 m from the lip to the pool, which is what the model uses.
+- Tegelberg cable car: https://en.wikipedia.org/wiki/Tegelberg_Cable_Car (length 2146 m, support 38 m) and https://lift-world.info/en/lifts/760/datas.htm (10 m/s).
+- Cabin colours: "Neue Kabine (2021) der Tegelbergbahn.jpg" by Woiakl, CC BY-SA 4.0, Wikimedia Commons (looked at, not shown).
+- Boat hire on the Alpsee: https://www.hohenschwangau.de/natur-umgebung/bootsverleih-am-alpsee
+- Paragliding from the Tegelberg: https://www.tegelbergbahn.de/en/summer/activities/paragliding-an-hang-gliding
+
 ## Data in this folder
 
-- `data/dem1.npz`, `data/lod2.json`: from DGM1 and LoD2, Bayerische Vermessungsverwaltung, www.geodaten.bayern.de, CC BY 4.0. Changed: cut out, moved to local metres, rounded.
+- `data/dem1.npz`, `data/lod2.json`, `data/gorge.npz`: from DGM1 and LoD2, Bayerische Vermessungsverwaltung, www.geodaten.bayern.de, CC BY 4.0. Changed: cut out, moved to local metres, rounded, thinned to a mesh. The paths and the stream in `gorge.npz` also use OpenStreetMap, ODbL.
 - `data/murals.json`: colours of the two wall paintings on the east gable, sampled from `cc_07_commons.jpg` by Diego Delso, CC BY-SA 4.0. The file is under the same licence.

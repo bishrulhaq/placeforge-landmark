@@ -7,6 +7,7 @@ from mathutils.geometry import tessellate_polygon
 import pf_core as pf
 
 PI = math.pi
+SEAT = 0.025        # clear of the checker's 2 cm weld, too small to see
 MATS = {}
 ORDER = []
 
@@ -71,8 +72,23 @@ class B:
         q = [(c[0] + x * ca - y * sa, c[1] + x * sa + y * ca) for x, y in ((-w, -d), (w, -d), (w, d), (-w, d))]
         self.poly_prism(q, c[2], c[2] + h, mat, bottom=True)
 
-    def lathe(self, c, prof, mat, seg=32, ph=0.0, cap_top=False, cap_bot=False):
-        """prof [(r, z) ...] bottom to top; mat one key or one per band."""
+    def lathe(self, c, prof, mat, seg=32, ph=0.0, cap_top=False, cap_bot=False, cut=None, front=None):
+        """prof [(r, z) ...] bottom to top; mat one key or one per band.
+        cut = (q, radius(z)): leave open whatever lies inside a second round body standing at q (its corbelled turret)."""
+        if cut:
+            q, rq = cut
+            d = math.hypot(q[0] - c[0], q[1] - c[1])
+            a0 = math.atan2(q[1] - c[1], q[0] - c[0])
+            R = []
+            for r, z in prof:
+                r2 = rq(z)
+                k = (r * r + d * d - r2 * r2) / (2 * r * d)
+                h = math.acos(max(-1.0, min(1.0, k)))
+                R.append([self.bm.verts.new((c[0] + r * math.cos(a0 + h + (2 * PI - 2 * h) * i / seg), c[1] + r * math.sin(a0 + h + (2 * PI - 2 * h) * i / seg), z)) for i in range(seg + 1)])
+            for j, (a, b) in enumerate(zip(R, R[1:])):
+                for i in range(seg):
+                    self.bm.faces.new((a[i], a[i + 1], b[i + 1], b[i])).material_index = MATS[mat if isinstance(mat, str) else mat[j]]
+            return
         R = []
         for r, z in prof:
             if r < 1e-3:
@@ -90,6 +106,17 @@ class B:
                         u.append(v)
                 if len(u) > 2:
                     self.bm.faces.new(u).material_index = mi
+        if front:                                       # front = (a point on the wall, its outward normal)
+            (ox, oy), (nx, ny) = front
+            flat = []
+            for v in (v for ring in R for v in ring):
+                d = (v.co.x - ox) * nx + (v.co.y - oy) * ny
+                if d < 0.02:
+                    v.co.x += (0.02 - d) * nx
+                    v.co.y += (0.02 - d) * ny
+                    flat.append(v)
+            flat = set(flat)
+            bmesh.ops.delete(self.bm, geom=[f for f in {f for v in flat for f in v.link_faces} if all(v in flat for v in f.verts)], context="FACES_ONLY")
         if cap_top and len(R[-1]) > 2:
             self.bm.faces.new(R[-1]).material_index = MATS[mat if isinstance(mat, str) else mat[-1]]
         if cap_bot and len(R[0]) > 2:
@@ -192,6 +219,9 @@ def clip(poly, z, keep_above):
 class Wall:
     """A wall plane from a to b (seen from outside, a is on the left, b on the right). u runs a to b, d outward."""
 
+    seat = -0.05           # back face of string courses and corbel tables; SEAT lays them on the wall instead of into it
+    frames = None          # a material key: glazed openings get a mullion and a transom (six triangles each)
+
     def __init__(self, b, a, c):
         self.b = b
         self.a = a
@@ -215,6 +245,8 @@ class Wall:
             (x0, y0), (x1, y1), (x2, y2) = (poly[k] for k in t)
             if (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0) < 0:
                 t = t[::-1]
+            if abs((x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0)) < 3e-4:       # a sliver along a straight run of points
+                continue
             self.b.f([self.p(*poly[k], d1) for k in t], mat)
         for i in range(n):
             q, r = poly[i], poly[(i + 1) % n]
@@ -225,7 +257,8 @@ class Wall:
         self.prism([(u0, z0), (u1, z0), (u1, z1), (u0, z1)], d0, d1, mat)
 
     def band(self, z0, z1, d, mat, u0=None, u1=None):
-        self.rect(-d if u0 is None else u0, self.L + d if u1 is None else u1, z0, z1, -0.05, d, mat)
+        # a string course lies on its wall: keyed into it, the wall's own faces would run through the thin stone
+        self.rect(-d if u0 is None else u0, self.L + d if u1 is None else u1, z0, z1, self.seat, d, mat)
 
     def archivolt(self, u, zs, r0, r1, d, mat, n=8):
         """A half ring over a window: inner radius r0, outer r1, springing at zs."""
@@ -253,7 +286,7 @@ class Wall:
                 c = a + (k + 0.5) * w
                 P += [(c - r, zb), (c - r, zs)] + [(c + r * math.cos(PI - PI * i / 4), zs + r * math.sin(PI * i / 4)) for i in range(1, 4)] + [(c + r, zs), (c + r, zb)]
             P.append((a + m * w, zb))
-            self.prism(P, -0.05, d, mat)
+            self.prism(P, self.seat, d, mat)
 
     def merlons(self, z0, z1, w, gap, d0, d1, mat, u0=0.0, u1=None):
         u1 = self.L if u1 is None else u1
@@ -347,6 +380,13 @@ class Wall:
                 self.b.f([self.p(*a, 0), self.p(*a, -dp), self.p(*b, -dp), self.p(*b, 0)], jamb)
             if pane is None:                             # open to the wall behind
                 continue
+            if Wall.frames and pane in ("glass", "glasslit"):
+                u0, u1 = min(p[0] for p in poly), max(p[0] for p in poly)
+                z0, z1 = min(p[1] for p in poly), max(p[1] for p in poly)
+                if .5 <= u1 - u0 <= 1.7 and z1 - z0 >= 1.2:
+                    m, zt, d = (u0 + u1) / 2, z1 - (u1 - u0) / 2, -dp + .03
+                    for a0, a1, b0, b1 in ((m - .03, m + .03, z0, z1 - .02), (u0, m - .03, zt, zt + .07), (m + .03, u1, zt, zt + .07)):
+                        self.b.f([self.p(a0, b0, d), self.p(a1, b0, d), self.p(a1, b1, d), self.p(a0, b1, d)], Wall.frames)
             for t in tessellate_polygon([[Vector((*p, 0)) for p in poly]]):
                 A, C, D = (poly[k] for k in t)
                 if (C[0] - A[0]) * (D[1] - A[1]) - (D[0] - A[0]) * (C[1] - A[1]) < 0:
@@ -380,6 +420,27 @@ def slope(b, e0, e1, r1, r0, mat="slate", thick=0.22, rib=0.8):
             if (hi - lo).length < 0.5:
                 continue
             pf.beam(b.bm, lo + n * 0.02, hi + n * 0.02, 0.07, mat=MATS[mat + "_d"])
+
+
+def slope_poly(b, pts, mat="slate", thick=0.22, ribs=()):
+    """A roof slope of any outline (3D points in one plane), a slab; ribs: seam lines [(low, high), ...] the caller has clipped."""
+    P = [Vector(p) for p in pts]
+    n = sum((P[i - 1].cross(P[i]) for i in range(len(P))), Vector()).normalized()
+    if n.z < 0:
+        n, P = -n, P[::-1]
+    tris = tessellate_polygon([[Vector((p.x, p.y, 0)) for p in P]])
+    for t in tris:
+        a, c, d = (P[k] for k in t)
+        if (c - a).cross(d - a).dot(n) < 0:
+            c, d = d, c
+        b.f([tuple(a), tuple(c), tuple(d)], mat)
+        b.f([tuple(q - n * thick) for q in (a, d, c)], mat)
+    for i in range(len(P)):
+        p, q = P[i - 1], P[i]
+        b.f([tuple(p - n * thick), tuple(q - n * thick), tuple(q), tuple(p)], mat)
+    for lo, hi in ribs:
+        if (Vector(hi) - Vector(lo)).length > 0.4:
+            pf.beam(b.bm, Vector(lo) + n * 0.02, Vector(hi) + n * 0.02, 0.07, mat=MATS[mat + "_d"])
 
 
 def frame(o, deg):

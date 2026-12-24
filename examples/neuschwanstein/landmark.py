@@ -1,5 +1,5 @@
-"""Neuschwanstein Castle, Bavaria. The castle is in castle.py, the rock, courts and bastion in ridge.py, the surveyed
-houses in lodtown.py (called by neighbours.py). This file wires them into the engine and plants the forest.
+"""Neuschwanstein Castle, Bavaria. The castle is in castle.py, the rock, courts and bastion in ridge.py; neighbours.py adds the
+houses, Marienbruecke, Hohenschwangau Castle and the mountains. This file wires them into the engine and plants the forest.
 
 Axes: metres, +X east, +Y north, +Z up; the pin is the middle of the upper court, whose paving is z = 0 (968.9 m above sea level)."""
 import json, math, os, random, sys, collections
@@ -49,6 +49,8 @@ def _map_init(self, path):
     d = json.load(open(path))
     roads = []
     for r in d["roads"]:
+        if r.get("bridge") and all(math.dist(q[:2], (-22, -287)) < 25 for q in r["p"]):
+            continue                                 # Marienbruecke is modelled in marienbruecke.py
         for p in _cut([tuple(q) for q in r["p"]], ridge.RECT):
             roads.append(dict(r, p=[list(q) for q in p]))
     d["roads"] = roads
@@ -65,6 +67,9 @@ def _map_init(self, path):
 
 
 city.Map.__init__ = _map_init
+
+import gorge                                     # the Poellat gorge from the 1 m survey, over the engine's ground
+gorge.install()
 
 
 

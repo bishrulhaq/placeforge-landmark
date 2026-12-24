@@ -1,387 +1,449 @@
 {
- "name": "Neuschwanstein Castle",
- "lat": 47.5575522,
- "lon": 10.7496959,
- "radius_m": 1200.0,
- "far_radius_m": 8500,
- "landmark": {
-  "height_m": 71.8,
-  "clear_radius_m": 0,
-  "clear_rects": [
-   [
-    -115,
-    -90,
-    85,
-    50
-   ]
-  ],
-  "foot_m": -93.0
- },
- "refs": {
-  "target": "refs/cc_02_commons.jpg",
-  "since": 2015
- },
- "camera": {},
- "views": {
-  "hero": {
-   "label": "From the gorge",
-   "from": [
-    175,
-    -20,
-    62
-   ],
-   "to": [
-    -6,
-    2,
-    14
-   ],
-   "lens": 36
-  },
-  "bridge": {
-   "label": "From Marienbrücke",
-   "from": [
-    -32.4,
-    -302.1,
-    24.4
-   ],
-   "to": [
-    -23.0,
-    -157.0,
-    21.4
-   ],
-   "lens": 44
-  },
-  "west": {
-   "label": "West front",
-   "from": [
-    -250,
-    -95,
-    18
-   ],
-   "to": [
-    -58,
-    -22,
-    20
-   ],
-   "lens": 50
-  },
-  "gate": {
-   "label": "Gatehouse",
-   "from": [
-    96,
-    54,
-    6
-   ],
-   "to": [
-    47,
-    16,
-    0
-   ],
-   "lens": 32
-  },
-  "court": {
-   "label": "Upper court",
-   "from": [
-    24,
-    -3,
-    2.2
-   ],
-   "to": [
-    -14,
-    -4,
-    13
-   ],
-   "lens": 22
-  },
-  "village": {
-   "label": "Hohenschwangau",
-   "from": [
-    -640,
-    -520,
-    95
-   ],
-   "to": [
-    -950,
-    -215,
-    -60
-   ],
-   "lens": 32
-  },
-  "alpsee": {
-   "label": "Alpsee",
-   "from": [
-    230,
-    120,
-    150
-   ],
-   "to": [
-    -900,
-    -420,
-    -60
-   ],
-   "lens": 34
-  },
-  "gorge": {
-   "label": "Pöllat gorge",
-   "from": [
-    70,
-    -250,
-    -20
-   ],
-   "to": [
-    -10,
-    -20,
-    0
-   ],
-   "lens": 30
-  },
-  "diorama": {
-   "label": "Diorama",
-   "from": [
-    250,
-    -120,
-    210
-   ],
-   "to": [
-    -8,
-    -2,
-    0
-   ],
-   "lens": 36
-  }
- },
- "time": {
-  "tod": "day",
-  "day": {
-   "sun_elevation": 38,
-   "sun_bearing": 140
-  },
-  "sunset": {
-   "sun_elevation": 5,
-   "sun_bearing": 245
-  }
- },
- "look": {},
- "region": {
-  "drive": "right",
-  "pitched_share": 1.0,
-  "glass_share": 0.0,
-  "roof_tanks": 0.0,
-  "weathering": 0.35,
-  "trees": {
-   "broad": 3,
-   "round": 2,
-   "tall": 2,
-   "palm": 0,
-   "conifer": 5
-  },
-  "street_tree": "broad",
-  "tree_accent": 0.0,
-  "ground": [
-   [
-    0.045,
-    0.075,
-    0.022
-   ],
-   [
-    0.085,
-    0.14,
-    0.04
-   ]
-  ],
-  "water": [
-   0.02,
-   0.1,
-   0.11
-  ],
-  "water_rough": 0.08,
-  "shore": "soft"
- },
- "areas": {
-  "skip": [
-   "forest",
-   "scrub",
-   "wetland"
-  ]
- },
- "infill": {
-  "density": 0
- },
- "life": {
-  "vehicles": 0.15,
-  "people": 0.8,
-  "helicopter": 0,
-  "street_lamps": false
- },
- "web": {
-  "credit": "Elevation and building survey: Bayerische Vermessungsverwaltung (CC BY 4.0). Far relief: AWS Terrain Tiles (Mapzen / Tilezen). Murals sampled from a photo by Diego Delso (CC BY-SA)",
-  "links": {
-   "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
-   "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
-  },
-  "far_mosaic": false,
-  "forest_ground": true,
-  "tree_full_r": 420,
-  "rock": {
-   "color": [
-    0.3,
-    0.29,
-    0.26
-   ],
-   "from": 0.62,
-   "to": 0.44
-  },
-  "diorama_trees": {
-   "accent": 0.0,
-   "greens": [
-    [
-     0.05,
-     0.17,
-     0.035
+  "name": "Neuschwanstein Castle",
+  "lat": 47.5575522,
+  "lon": 10.7496959,
+  "radius_m": 1200.0,
+  "far_radius_m": 8500,
+  "landmark": {
+    "height_m": 71.8,
+    "clear_radius_m": 0,
+    "clear_rects": [
+      [
+        -115,
+        -90,
+        85,
+        50
+      ]
     ],
-    [
-     0.035,
-     0.13,
-     0.03
+    "foot_m": -93.0
+  },
+  "refs": {
+    "target": "refs/cc_02_commons.jpg",
+    "since": 2015
+  },
+  "camera": {},
+  "views": {
+    "hero": {
+      "label": "From the gorge",
+      "from": [
+        175,
+        -20,
+        62
+      ],
+      "to": [
+        -6,
+        2,
+        14
+      ],
+      "lens": 36
+    },
+    "close": {
+      "label": "Palas",
+      "from": [
+        34,
+        -34,
+        34
+      ],
+      "to": [
+        -22,
+        -6,
+        26
+      ],
+      "lens": 45
+    },
+    "street": {
+      "label": "Lower court",
+      "from": [
+        44,
+        -6,
+        -5.5
+      ],
+      "to": [
+        30,
+        24,
+        10
+      ],
+      "lens": 18
+    },
+    "bridge": {
+      "label": "From Marienbrücke",
+      "from": [
+        -29.6,
+        -284.3,
+        27.0
+      ],
+      "to": [
+        -24,
+        -150,
+        22.5
+      ],
+      "lens": 38
+    },
+    "west": {
+      "label": "West front",
+      "from": [
+        -250,
+        -95,
+        18
+      ],
+      "to": [
+        -58,
+        -22,
+        20
+      ],
+      "lens": 50
+    },
+    "gate": {
+      "label": "Gatehouse",
+      "from": [
+        96,
+        54,
+        6
+      ],
+      "to": [
+        47,
+        16,
+        0
+      ],
+      "lens": 32
+    },
+    "court": {
+      "label": "Upper court",
+      "from": [
+        24,
+        2,
+        2.2
+      ],
+      "to": [
+        -14,
+        -5,
+        12
+      ],
+      "lens": 22
+    },
+    "village": {
+      "label": "Hohenschwangau",
+      "from": [
+        -850,
+        -330,
+        -60
+      ],
+      "to": [
+        -1035,
+        -215,
+        -105
+      ],
+      "lens": 36
+    },
+    "alpsee": {
+      "label": "Alpsee",
+      "from": [
+        230,
+        120,
+        150
+      ],
+      "to": [
+        -900,
+        -420,
+        -60
+      ],
+      "lens": 34
+    },
+    "gorge": {
+      "label": "Over the gorge",
+      "from": [
+        30,
+        -470,
+        75
+      ],
+      "to": [
+        -10,
+        -60,
+        8
+      ],
+      "lens": 38
+    },
+    "diorama": {
+      "label": "Diorama",
+      "from": [
+        250,
+        -120,
+        210
+      ],
+      "to": [
+        -8,
+        -2,
+        0
+      ],
+      "lens": 36
+    },
+    "marienbruecke": {
+      "label": "Marienbrücke",
+      "from": [
+        20,
+        -190,
+        22
+      ],
+      "to": [
+        -25,
+        -286,
+        17
+      ],
+      "lens": 40
+    }
+  },
+  "time": {
+    "tod": "day",
+    "day": {
+      "sun_elevation": 38,
+      "sun_bearing": 140
+    },
+    "sunset": {
+      "sun_elevation": 5,
+      "sun_bearing": 245
+    }
+  },
+  "look": {
+    "weather": "fair"
+  },
+  "region": {
+    "drive": "right",
+    "pitched_share": 1.0,
+    "glass_share": 0.0,
+    "roof_tanks": 0.0,
+    "weathering": 0.35,
+    "trees": {
+      "broad": 3,
+      "round": 2,
+      "tall": 2,
+      "palm": 0,
+      "conifer": 5
+    },
+    "street_tree": "broad",
+    "tree_accent": 0.0,
+    "ground": [
+      [
+        0.045,
+        0.075,
+        0.022
+      ],
+      [
+        0.085,
+        0.14,
+        0.04
+      ]
     ],
-    [
-     0.08,
-     0.21,
-     0.04
+    "water": [
+      0.02,
+      0.1,
+      0.11
     ],
-    [
-     0.06,
-     0.16,
-     0.03
-    ],
-    [
-     0.1,
-     0.23,
-     0.05
+    "water_rough": 0.08,
+    "shore": "soft",
+    "seasons": {
+      "winter": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "autumn": [
+        10,
+        11
+      ]
+    },
+    "ice": "full"
+  },
+  "areas": {
+    "skip": [
+      "forest",
+      "scrub",
+      "wetland"
     ]
-   ]
   },
-  "masonry": [
-   "nsw_rough_masonry"
+  "infill": {
+    "density": 0
+  },
+  "life": {
+    "vehicles": 0.15,
+    "people": 0.8,
+    "helicopter": 0,
+    "street_lamps": false
+  },
+  "web": {
+    "credit": "Elevation and building survey: Bayerische Vermessungsverwaltung, www.geodaten.bayern.de (CC BY 4.0), changed. Far relief: AWS Terrain Tiles (Mapzen / Tilezen). Land cover: ESA WorldCover 2021 (CC BY 4.0, contains modified Copernicus Sentinel data). Murals sampled from a photo by Diego Delso (CC BY-SA)",
+    "links": {
+      "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+      "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+    },
+    "far_mosaic": false,
+    "forest_ground": true,
+    "tree_full_r": 420,
+    "rock": {
+      "color": [0.225, 0.23, 0.225],
+      "from": 0.62,
+      "to": 0.44
+    },
+    "diorama_trees": {
+      "accent": 0.0,
+      "greens": [
+        [
+          0.05,
+          0.17,
+          0.035
+        ],
+        [
+          0.035,
+          0.13,
+          0.03
+        ],
+        [
+          0.08,
+          0.21,
+          0.04
+        ],
+        [
+          0.06,
+          0.16,
+          0.03
+        ],
+        [
+          0.1,
+          0.23,
+          0.05
+        ]
+      ]
+    },
+    "masonry": [
+      "nsw_rough_masonry"
+    ],
+    "water": {
+      "deep": [
+        0.02,
+        0.14,
+        0.17
+      ],
+      "shallow": [
+        0.022,
+        0.15,
+        0.18
+      ]
+    },
+    "floodlights": [
+      {
+        "from": [
+          96,
+          -52,
+          4
+        ],
+        "to": [
+          -14,
+          -4,
+          26
+        ],
+        "power": 95,
+        "angle": 20
+      },
+      {
+        "from": [
+          92,
+          34,
+          -2
+        ],
+        "to": [
+          42,
+          18,
+          3
+        ],
+        "power": 78,
+        "angle": 34
+      },
+      {
+        "from": [
+          74,
+          70,
+          -4
+        ],
+        "to": [
+          22,
+          22,
+          26
+        ],
+        "power": 85,
+        "angle": 26
+      },
+      {
+        "from": [
+          -60,
+          -120,
+          -20
+        ],
+        "to": [
+          -45,
+          -25,
+          18
+        ],
+        "power": 190,
+        "angle": 30
+      },
+      {
+        "from": [
+          -150,
+          -30,
+          -10
+        ],
+        "to": [
+          -62,
+          -26,
+          20
+        ],
+        "power": 160,
+        "angle": 28
+      },
+      {
+        "from": [
+          0,
+          80,
+          -10
+        ],
+        "to": [
+          -10,
+          8,
+          18
+        ],
+        "power": 150,
+        "angle": 36
+      }
+    ],
+    "loader": {
+      "place": "Schwangau, Bavaria, Germany",
+      "status": "Building the castle, the forest and the Alps…"
+    }
+  },
+  "facts": [
+    {
+      "what": "North tower, cone tip above the upper court",
+      "value": 65,
+      "measure": "north_tower_cone",
+      "tol": 0.04,
+      "source": "https://en.wikipedia.org/wiki/Neuschwanstein_Castle"
+    },
+    {
+      "what": "Rectangular tower",
+      "value": 45,
+      "measure": "square_tower_top",
+      "tol": 0.05,
+      "source": "https://en.wikipedia.org/wiki/Neuschwanstein_Castle"
+    }
   ],
-  "water": {
-   "deep": [
-    0.02,
-    0.14,
-    0.17
-   ],
-   "shallow": [
-    0.022,
-    0.15,
-    0.18
-   ]
+  "checks": {
+    "skip": [
+      "named"
+    ]
   },
-  "floodlights": [
-   {
-    "from": [
-     96,
-     -52,
-     4
-    ],
-    "to": [
-     -14,
-     -4,
-     26
-    ],
-    "power": 95,
-    "angle": 20
-   },
-   {
-    "from": [
-     92,
-     34,
-     -2
-    ],
-    "to": [
-     42,
-     18,
-     3
-    ],
-    "power": 78,
-    "angle": 34
-   },
-   {
-    "from": [
-     74,
-     70,
-     -4
-    ],
-    "to": [
-     22,
-     22,
-     26
-    ],
-    "power": 85,
-    "angle": 26
-   },
-   {
-    "from": [
-     -60,
-     -120,
-     -20
-    ],
-    "to": [
-     -45,
-     -25,
-     18
-    ],
-    "power": 190,
-    "angle": 30
-   },
-   {
-    "from": [
-     -150,
-     -30,
-     -10
-    ],
-    "to": [
-     -62,
-     -26,
-     20
-    ],
-    "power": 160,
-    "angle": 28
-   },
-   {
-    "from": [
-     0,
-     80,
-     -10
-    ],
-    "to": [
-     -10,
-     8,
-     18
-    ],
-    "power": 150,
-    "angle": 36
-   }
-  ]
- },
- "facts": [
-  {
-   "what": "North tower, cone tip above the upper court",
-   "value": 65,
-   "measure": "north_tower_cone",
-   "tol": 0.04,
-   "source": "https://en.wikipedia.org/wiki/Neuschwanstein_Castle"
-  },
-  {
-   "what": "Rectangular tower",
-   "value": 45,
-   "measure": "square_tower_top",
-   "tol": 0.05,
-   "source": "https://en.wikipedia.org/wiki/Neuschwanstein_Castle"
+  "timezone": "Europe/Berlin",
+  "relief": {
+    "from_m": 1650,
+    "to_m": 2050
   }
- ],
- "checks": {
-  "skip": [
-   "named"
-  ]
- }
 }

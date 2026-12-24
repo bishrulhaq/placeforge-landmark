@@ -60,8 +60,8 @@ loop: render, compare with the photo by numbers and by eye, fix the worst gap, r
 <a id="examples"></a>
 ## Examples
 
-Sixteen places, all built with the same commands. Each folder has the scene files and the steps to run them, and every
-place except Neuschwanstein has a live 3D page you can open in your browser. Lotus Tower, Burj Khalifa, Oriental Pearl and Eiffel Tower also
+Seventeen places, all built with the same commands. Each folder has the scene files and the steps to run them, and every
+place has a live 3D page you can open in your browser. Lotus Tower, Burj Khalifa, Oriental Pearl and Eiffel Tower also
 have stills and a film.
 
 <div align="center">
@@ -159,11 +159,15 @@ have stills and a film.
   </tr>
   <tr>
     <td width="50%" valign="top" align="center">
-      <a href="examples/neuschwanstein"><img width="100%" src="docs/cards/neuschwanstein.webp" alt="Neuschwanstein Castle as a miniature: the red gatehouse, the white towers, forest all round and the Alpsee behind"></a><br>
+      <a href="examples/neuschwanstein"><img width="100%" src="docs/cards/neuschwanstein.webp" alt="Neuschwanstein Castle in snow: the red gatehouse, the white towers and the forest all round"></a><br>
       <b>Neuschwanstein Castle</b>, Bavaria · 65 m north tower, on 1 m survey ground<br>
-      <sub><a href="examples/neuschwanstein">Folder</a></sub>
+      <sub><a href="https://bishrulhaq.com/demos/neuschwanstein-3d.html">Live page</a> · <a href="examples/neuschwanstein">Folder</a></sub>
     </td>
-    <td width="50%"></td>
+    <td width="50%" valign="top" align="center">
+      <a href="examples/chateau-frontenac"><img width="100%" src="docs/cards/chateau-frontenac.webp" alt="Château Frontenac in snow: the copper roofs, the central tower and the terrace over the St Lawrence"></a><br>
+      <b>Château Frontenac</b>, Québec City · 79.9 m, roofs measured from laser survey points<br>
+      <sub><a href="https://bishrulhaq.com/demos/chateau-frontenac-3d.html">Live page</a> · <a href="examples/chateau-frontenac">Folder</a></sub>
+    </td>
   </tr>
 </table>
 </div>
@@ -199,13 +203,17 @@ in the watercolour. The images above are from the web page (`#view&style=diorama
 
 ### Weather, seasons and life on the page
 
-The web page has a Weather menu (with rain), a Season menu (summer, autumn, winter, blossom), a Sun height slider
+The web page has a Weather menu (with rain), a Season menu (summer, autumn, winter, winter with no snow, blossom), a Sun height slider
 and a Wind slider. Trees and palms sway in passing gusts. As the sun goes down, the windows, street lamps and car lights
-switch on one at a time. Winter brings snow and frozen-looking water, autumn falling leaves, blossom pink crowns and
-petals, rain streaks, puddles and rings on the water. Boats leave wakes, foam laps the shore, birds circle over parks
+switch on one at a time. Winter brings snow and frozen-looking water, autumn leaves that fall from the trees near you, blossom pink crowns and
+petals, rain streaks, puddles and rings on the water. Boats leave wakes, foam laps the sea shore, birds circle over parks
 and water, a few chimneys smoke and hot-air balloons drift over the city by day. Each of these has a tick box under
 Extras. A sound button, off by default, plays city hum, wind, birds, rain and water, all synthesised in the browser.
 The same settings work in the address: `#season=winter&weather=rain&wind=1.5`.
+
+Things that move in the real place move here too. Clock faces show the local time, flags follow the wind, and fountains
+play during their real opening hours when you give them. After dark, fewer people are out, and buses, trains and boats
+have their cabins lit.
 
 ### Postcard loops
 
@@ -295,6 +303,8 @@ What you need:
 
 - [Claude Code](https://claude.com/claude-code), [Codex](https://developers.openai.com/codex/skills/) or [Gemini CLI](https://geminicli.com/docs/cli/skills/)
 - [Blender](https://www.blender.org/download/) 4.2 or newer (tested with 5.2), Python 3.9+, `pip install pillow`
+- For `pf relief` (hills and mountains): `pip install numpy scipy`
+- For islands in rivers and lakes: `pip install shapely`
 - For films: `ffmpeg`. For page screenshots: Chrome and `pip install websocket-client`
 - Somewhere to render: your own GPU or CPU, a rented GPU on [Vast.ai](https://vast.ai) (about $0.30 to $0.50 an
   hour for an RTX 4090), or any Linux machine you can reach over SSH
@@ -347,6 +357,7 @@ the steps below.
 | No photos? | `pf photos P` | Licensed photos by name and near the pin (Wikimedia Commons, Wikidata, Openverse), with credits. Opt-in `--browser` adds a web image search for references |
 | Real map | `pf map P` | Streets, footprints, heights, water, coast, railways, parks, trees inside the radius |
 | Ground heights | `pf terrain P` | A 5 m grid of real ground heights (IGN in France, GSI in Japan, USGS 3DEP in the US, open terrain tiles elsewhere) |
+| Far hills | `pf relief P` | Real hills and mountains out to 28 km, for inland places |
 | Building heights | `pf heights P` | Surveyed heights for footprints the map has none for (Project PLATEAU in Japan, any city GeoJSON elsewhere) |
 | Read the photos | `pf refs P` | Contact sheet and a pixel grid on the target photo |
 | Match the camera | `pf camera P --horizon .. --base-row .. --top-row ..` | Camera distance, height, lens and compass from one photo |
@@ -373,11 +384,13 @@ Your key never leaves `.env`. A rented machine is destroyed once the frames are 
 
 ## Quick start with an example
 
+Run these from the placeforge-landmark folder.
+
 ```bash
-pf init lotus --name "Lotus Tower" --lat 6.92703 --lon 79.85828 --radius 1500 --height 351.5
+python3 bin/pf init lotus --name "Lotus Tower" --lat 6.92703 --lon 79.85828 --radius 1500 --height 351.5
 cp examples/lotus-tower/place.json examples/lotus-tower/landmark.py lotus/
-pf map lotus && pf assets lotus
-pf web lotus            # open lotus/web/index.html, then try Look: diorama
+python3 bin/pf map lotus && python3 bin/pf assets lotus
+python3 bin/pf web lotus            # open lotus/web/index.html, then try Look: diorama
 ```
 
 The Burj Khalifa works the same way with `place.json`, `landmark.py` and `neighbours.py` from
@@ -391,7 +404,7 @@ The Burj Khalifa works the same way with `place.json`, `landmark.py` and `neighb
 - Beyond the detailed radius the city is the mapped far ring (every mapped building out to `far_radius_m`, drawn as simple boxes). The engine generates buildings there only when fewer than 400 are mapped.
 - The agent models the landmark from your photos. Its quality depends on the photos (close-ups matter most) and on
   how many loops you let it run.
-- Traffic follows lanes without junction rules; people only walk.
+- Traffic follows lanes without junction rules. People walk or stand. They do not sit or cross a street.
 - The diorama and watercolour looks are filters and material changes on the same 3D models. The watercolour
   page is heavier to draw than the others.
 
@@ -402,6 +415,8 @@ The Burj Khalifa works the same way with `place.json`, `landmark.py` and `neighb
   show a result.
 - Default models (cars, van, bus, people, train, helicopter): Quaternius (via Poly Pizza) and Grab3D, CC0. Ground
   textures: Poly Haven, CC0. The list and every licence: `assets.default.json`.
+- The Neuschwanstein and Château Frontenac examples use government survey data and other open data. Each folder
+  lists the credit lines to show with a result.
 - Your reference photos stay yours (or their photographers'). They are references, never published by this tool.
 - Photos found by `pf photos`: the licensed ones come with author and licence in `refs/CREDITS.md`. The opt-in web
   image search (`--browser`) reads a public results page with [CloakBrowser](https://github.com/CloakHQ/CloakBrowser)

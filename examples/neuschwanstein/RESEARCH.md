@@ -19,3 +19,5 @@ Both survey sets are published under CC BY 4.0 on [geodaten.bayern.de](https://g
 - Depths of mouldings and reveals, the shape of the statues, and the parts of the north side that no photo shows.
 - Tree positions and heights. The woods follow the map; single trees do not.
 - House colours. The survey has shapes only.
+
+The gorge, the bridge, Hohenschwangau and the moving things are sourced in [CREDITS.md](CREDITS.md) and at the top of each file.

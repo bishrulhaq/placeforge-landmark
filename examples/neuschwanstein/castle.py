@@ -1,6 +1,7 @@
 """Neuschwanstein, wing by wing. Plan and roof heights: Bavarian LoD2 survey (data/lod2.json); window rows, friezes and
 tower stages: read off two photos whose cameras were solved against that survey (RESEARCH.md). z = 0 is the upper court."""
 import json, math, os, random
+import numpy as np
 import bmesh
 import pf_core as pf
 from kit import *
@@ -38,6 +39,9 @@ def materials():
     material("bronze", (66, 88, 80), 0.5, 0.4)
     material("ochre", (216, 146, 62), 0.7)
     material("door", (150, 82, 40), 0.7)
+    material("frame", (128, 100, 72), 0.7)
+    material("dial", (236, 236, 228), 0.6, glow=(warm, 0.12))
+    material("dial_blue", (44, 80, 140), 0.6)
     material("iron", (38, 38, 42), 0.6, 0.4)
     material("glass", (40, 44, 54), 0.25, name="nsw_window")
     material("glasslit", (52, 50, 54), 0.25, glow=((1.0, 0.70, 0.34), 1.15), name="nsw_window_lit")
@@ -112,6 +116,8 @@ def corner_turret(b, c, rot, zc, z0, z1, ztip, r=1.35, mat="cream", roof="copper
             W = Wall(b, o, (o[0] + t[0] * 2 * r, o[1] + t[1] * 2 * r))
             W.prism(arch_poly(r, z0 + 0.9, 0.7, min(2.0, z1 - z0 - 1.5)), 0.0, 0.05, "glass")
             W.archivolt(r, z0 + 0.9 + min(2.0, z1 - z0 - 1.5) - 0.35, 0.36, 0.52, 0.1, "lime_l", 6)
+            W.prism([(r - .6, z1), (r + .6, z1), (r, z1 + 1.15)], -.5, .3, mat)
+            W.prism([(r - .17, z1 + .15), (r + .17, z1 + .15), (r, z1 + .6)], .3, .33, "lime_d")
     R = (r + 0.25) * math.sqrt(2)
     b.lathe(c, [(R, z1), (R * 0.12, ztip)], roof, 4, ph=rot + PI / 4, cap_bot=True, cap_top=True)
     b.finial(c, ztip - 0.1, 1.3, r=0.13)
@@ -129,11 +135,40 @@ def oct_turret(b, c, zc, z0, z1, ztip, r=1.6, mat="cream"):
             b.ring_window(c, r * math.cos(PI / 8) + 0.01, a, z, 0.55, 2.0, frame="lime_l", pane="glass", wide=0.14)
         for q in (-0.30, 0.30):
             b.arc_block(c, a + q * 0.8, 0.13, r + 0.05, r + 0.42, z1, z1 + 0.75, mat)
+    for k in range(8):
+        a0, a1 = ph + k * PI / 4, ph + (k + 1) * PI / 4
+        W = Wall(b, (c[0] + r * math.cos(a0), c[1] + r * math.sin(a0)), (c[0] + r * math.cos(a1), c[1] + r * math.sin(a1)))
+        W.frieze(z1 - .75, .55, .1, "lime_l", .4)
     b.lathe(c, [(r + 0.12, z1 + 0.05), (r * 0.62, z1 + 2.2), (0.09, ztip)], "copper", 8, ph=ph)
     for k in range(8):
         a = ph + k * PI / 4
         pf.beam(b.bm, (c[0] + r * 0.62 * math.cos(a), c[1] + r * 0.62 * math.sin(a), z1 + 2.2), (c[0] + 0.1 * math.cos(a), c[1] + 0.1 * math.sin(a), ztip), 0.08, mat=MATS["copper_d"])
     b.finial(c, ztip - 0.1, 2.0, r=0.17)
+
+
+def arcade(b, c, r0, r1, zt, n, mat, frac, ph=0.0, keep=None):
+    """Round arches between the corbels of a ring (same n, frac, ph as its corbel_ring): the spandrels up to zt."""
+    g = PI / n * (1 - frac)
+    for k in range(n):
+        a = ph + 2 * PI * k / n
+        if keep and not keep(a, r1):
+            continue
+        w = r1 * g
+        P = []
+        for i in range(7):
+            q = -math.cos(PI * i / 6)
+            P.append((a + q * g, zt - .08 - w + w * math.sin(PI * i / 6)))
+        at = lambda r, an, z: (c[0] + r * math.cos(an), c[1] + r * math.sin(an), z)
+        for (a0, z0), (a1, z1) in zip(P, P[1:]):
+            b.f([at(r1 - .03, a0, z0), at(r1 - .03, a1, z1), at(r1 - .03, a1, zt), at(r1 - .03, a0, zt)], mat)
+            b.f([at(r0, a0, z0), at(r0, a1, z1), at(r1 - .03, a1, z1), at(r1 - .03, a0, z0)], mat)
+
+
+def rods(b, F, ss, z):
+    """Lightning rods on a ridge."""
+    for s in ss:
+        x, y = F(s, 0)
+        pf.beam(b.bm, (x, y, z), (x, y, z + 2.3), .06, mat=MATS["iron"])
 
 
 def rake(W, u0, z0, u1, z1, w, d0, d1, mat):
@@ -167,7 +202,7 @@ def palas():
     sw.cut(zg, EW, "lime")
     for u in (8.6, 14.0):                                # sloping buttresses
         if u < 10:
-            P = [sw.p(u, zg, 0), sw.p(u + 1.6, zg, 0), sw.p(u + 1.3, 10.6, 0), sw.p(u + .1, 10.6, 0), sw.p(u, zg, 1.7), sw.p(u + 1.6, zg, 1.7), sw.p(u + 1.3, 10.3, .35), sw.p(u + .1, 10.3, .35)]
+            P = [sw.p(u, zg, SEAT), sw.p(u + 1.6, zg, SEAT), sw.p(u + 1.3, 10.25, SEAT), sw.p(u + .1, 10.25, SEAT), sw.p(u, zg, 1.7), sw.p(u + 1.6, zg, 1.7), sw.p(u + 1.3, 9.95, .35), sw.p(u + .1, 9.95, .35)]
             for q in ((4, 5, 6, 7), (5, 1, 2, 6), (0, 4, 7, 3), (7, 6, 2, 3)):
                 b.f([P[i] for i in q], "lime_l")
     sw.rect(13.65, 13.8, zg, 25, 0, .14, "pipe")
@@ -258,21 +293,24 @@ def palas():
         we.rect(u - .5, u + .5, 8.3, 8.55, -.05, D * .97, "cream")
         if k < 5:
             r_ = .70
-            P_ = [(u + 2.4, 9.35), (u, 9.35), (u, 8.5)] + [(u + 1.2 + r_ * math.cos(PI - PI * i / 8), 8.5 + r_ * math.sin(PI - PI * i / 8)) for i in range(9)] + [(u + 2.4, 8.5)]
-            we.prism(P_, -.05, D * .93, "cream")
+            P_ = [(u + 2.4, 9.29), (u, 9.29), (u, 8.5)] + [(u + 1.2 + r_ * math.cos(PI - PI * i / 8), 8.5 + r_ * math.sin(PI - PI * i / 8)) for i in range(9)] + [(u + 2.4, 8.5)]
+            we.prism(P_, SEAT, D * .93, "cream")
     # --- north wall of the west block, and the step between the two blocks
-    nw = Wall(b, FW(N1, -HW), FW(0, -HW))
-    for u in (18.3, 22.6):
+    a_ = 4.7 * math.cos(PI / 8)                            # the north tower's octagon, its faces square to this block
+    ts, tt = 21.2, -12.3
+    s0, s1 = ts - a_ - .02, ts + a_ + .02                # the wall ends on the tower's two side faces
+    stub = Wall(b, FW(N1, -HW), FW(s1, -HW))
+    nw = Wall(b, FW(s0, -HW), FW(0, -HW))
+    cut_u = N1 - s0
+    for u in (18.3 - cut_u, 22.6 - cut_u):
         nw.lights(u, 20.95, 3, .62, 2.3, relief=False, pane=pane())
         nw.lights(u, 15.65, 2, .62, 2.2, pane=pane(), rz=17.2)
         nw.lights(u, 10.5, 2, .62, 2.2, pane=pane(), rz=12.0)
         nw.slot(u, 5.7, .7, 1.9)
         nw.slot(u, 0.5, .7, 1.9)
-    for u in (2.2, 5.0):
-        nw.lights(u, 20.95, 2, .62, 2.3, relief=False, pane=pane())
-        nw.slot(u, 15.65, .7, 2.0)
     zg = ground([FW(s, -HW) for s in range(0, 27, 3)]) - 2.0
     nw.cut(zg, EW, "lime")
+    stub.cut(zg, EW, "lime")
     st = Wall(b, FW(S1, HW), FW(N1, -HW))                # the part of the west block's end wall seen above the lower roof
     st.cut(20, EW, "slate_d", outline=[(0, 20), (st.L, 20), (st.L, EW), (st.L / 2, RW - .12), (0, EW)])
     # --- roof of the west block
@@ -281,7 +319,26 @@ def palas():
     J = FE(0, 0)
     e = lambda t: S1 + (HW - t) / (2 * HW) * (N1 - S1) + .02
     slope(b, (*FW(.25, HW + o), EW - o * k), (*FW(e(HW + o), HW + o), EW - o * k), (*FW(e(0), 0), RW), (*FW(.25, 0), RW), rib=.85)
-    slope(b, (*FW(e(-HW - o), -HW - o), EW - o * k), (*FW(.25, -HW - o), EW - o * k), (*FW(.25, 0), RW), (*FW(e(0), 0), RW), rib=.85)
+    zr_ = lambda s, t: (*FW(s, t), RW - k * abs(t))       # the north slope, notched round the tower
+    w_ = math.sqrt(2) - 1
+    notch = [(s0, -HW - o), (s0, tt + a_ * w_), (ts - a_ * w_, tt + a_ + .02), (ts + a_ * w_, tt + a_ + .02), (s1, tt + a_ * w_), (s1, -HW - o)]
+    pts = [(.25, -HW - o)] + notch + [(e(-HW - o), -HW - o), (e(0), 0), (.25, 0)]
+
+    def edge(s):
+        if not s0 < s < s1:
+            return -HW - o
+        for (sa, ta), (sb, tb) in zip(notch[1:], notch[2:-1]):
+            if sa <= s <= sb:
+                return ta + (tb - ta) * (s - sa) / (sb - sa)
+        return -HW - o
+    m_ = int((e(-HW - o) - .25) / .85)
+    ribs = []
+    for i in range(1, m_):
+        q = i / m_
+        sa, sb = .25 + (e(-HW - o) - .25) * q, .25 + (e(0) - .25) * q
+        t_ = edge(sa)
+        ribs.append((zr_(sa + (sb - sa) * (t_ + HW + o) / (HW + o), t_), zr_(sb, 0)))
+    slope_poly(b, [zr_(s, t) for s, t in pts], ribs=ribs)
     pf.beam(b.bm, (*FW(.2, 0), RW + .05), (*FW(e(0), 0), RW + .05), .3, mat=MATS["slate_d"])
     for W, L in ((sw, sw.L), (nw, nw.L)):
         W.band(25.0, 25.75, .32, "cream", 0, L)
@@ -303,6 +360,8 @@ def palas():
     pf.beam(b.bm, (x - .2, y + .62, z), (x - .2, y + .62, z + 3.9), .09, mat=MATS["bronze"])
     pf.beam(b.bm, (x, y + .3, z + 2.0), (x - .2, y + .62, z + 2.3), .2, mat=MATS["bronze"])
     b.box((x + .1, y - .55, z + .3), (.9, .16, 1.3), math.radians(-57), "bronze")
+    rods(b, FW, (4.5, 11.0, 17.5), RW)
+    rods(b, FE, (9.0, 16.0, 23.0), RE)
     for s, t in ((3.0, 4.2), (7.2, 4.2), (16.0, 4.2)):
         dormer(b, FW, s, t, RW - k * t - .2, 1, k, big=False)
         dormer(b, FW, s + 1.5, -t, RW - k * t - .2, -1, k, big=False)
@@ -334,7 +393,7 @@ def palas():
     es.cut(zg, EE, "lime")
     es.rect(U(15.9), U(16.05), 0, 25, 0, .14, "pipe")
     # the bay with the swan-corner oriel
-    P = [FE(16.4, HE), FE(16.4, 11.65), FE(27.3, 11.65), FE(27.3, HE)]
+    P = [FE(16.4, HE + .01), FE(16.4, 11.65), FE(27.3, 11.65), FE(27.3, HE + .01)]
     zb = ground(P + [FE(22, 13)]) - 2
     bw, bs, be = (Wall(b, P[i], P[i + 1]) for i in range(3))
     bs.lights(2.3, 15.65, 2, .8, 2.6, pane=pane(), rz=17.4)
@@ -351,25 +410,28 @@ def palas():
         W.cut(zb, 20.3, "lime", low=(-.4, "found"))
         W.band(20.0, 20.4, .3, "cream")
         W.frieze(20.0, .5, .15, "cream", .7)
-        W.band(15.05, 15.35, .16, "cream")
-        W.band(4.7, 5.0, .2, "lime_l")
+        ends = (0 if W is bw else None, W.L if W is be else None)
+        W.band(15.05, 15.35, .16, "cream", *ends)
+        W.band(4.7, 5.0, .2, "lime_l", *ends)
     top = [FE(16.0, HE), FE(16.0, 12.1), FE(27.7, 12.1), FE(27.7, HE)]
     r0, r1 = (*FE(18.5, HE), 21.9), (*FE(25.2, HE), 21.9)
     slope(b, (*top[1], 20.35), (*top[2], 20.35), r1, r0, "slate")
     slope(b, (*top[0], 20.35), (*top[1], 20.35), r0, r0, "slate")
     slope(b, (*top[2], 20.35), (*top[3], 20.35), r1, r1, "slate")
     oc = FE(22.2, 12.1)
-    b.lathe(oc, [(.2, 12.9), (.9, 13.6), (1.35, 14.3), (1.6, 14.7), (1.6, 15.1), (1.42, 15.1), (1.42, 19.9), (1.65, 20.0), (1.65, 20.3)], ["lime_l"] * 8, 8, ph=math.radians(22.3 + 22.5), cap_bot=True, cap_top=True)
+    on = (bs.p(0, 0)[:2], bs.n)
+    b.lathe(oc, [(.2, 12.9), (.9, 13.6), (1.35, 14.3), (1.6, 14.7), (1.6, 15.1), (1.42, 15.1), (1.42, 19.9), (1.65, 20.0), (1.65, 20.3)], ["lime_l"] * 8, 8, ph=math.radians(22.3 + 22.5), front=on)
     for k in range(-1, 4):
         b.ring_window(oc, 1.42 * math.cos(PI / 8) + .01, math.radians(22.3 - 90) + (k - 1) * PI / 4, 15.7, .72, 3.0, wide=.12, pane=pane())
-    b.lathe(oc, [(1.85, 20.3), (.1, 22.6)], "slate", 8, ph=math.radians(44.8), cap_bot=True)
+    b.lathe(oc, [(1.85, 20.3), (.1, 22.6)], "slate", 8, ph=math.radians(44.8), front=on)
     b.finial(oc, 22.5, 1.4, r=.12)
     bs.rect(.9, 3.7, 14.7, 15.0, 0, 1.0, "cream")        # its little balcony
     bs.rect(.9, 3.7, 15.0, 15.8, .85, 1.0, "cream")
     for u in (1.1, 2.3, 3.5):
         bs.rect(u - .12, u + .12, 14.1, 14.7, 0, .8, "cream")
     # terrace along the foot of the south wall, on its corbels
-    T = [FE(6.0, HE), FE(6.0, 10.4), FE(15.2, 10.4), FE(15.2, 13.6), FE(28.4, 13.6), FE(28.4, HE)]
+    T = [FE(6.0, HE + .02), FE(6.0, 10.4), FE(15.2, 10.4), FE(15.2, 13.6), FE(28.4, 13.6), FE(28.4, HE + .02),
+         FE(27.32, HE + .02), FE(27.32, 11.67), FE(16.38, 11.67), FE(16.38, HE + .02)]
     b.poly_prism(T, -.45, 0, "lime_l", top="pave", bottom=True)
     for i in range(1, 4):
         W = Wall(b, T[i], T[i + 1])
@@ -406,7 +468,7 @@ def palas():
             eg.archivolt(c + sg * du, z, .3, .45, .09, "lime_l", 6)
         for du, z0, z1 in ((1.0, 31.9, 34.5), (3.0, 29.0, 31.9), (4.85, 21.8, 29.0)):
             eg.rect(c + sg * du - .06, c + sg * du + .06, z0, z1, -.05, .09, "lime_l")
-        for du, z in ((0.0, 36.6), (2.0, 33.4), (3.9, 30.6)):
+        for du, z in ((0.0, 36.6), (2.0, 33.4), (3.9, 30.6))[0 if sg > 0 else 1:]:
             eg.prism([(c + sg * du + .26 * math.cos(i * PI / 5), z + .26 * math.sin(i * PI / 5)) for i in range(10)], -.05, .05, "lime_d")
     eg.prism([(c + .75 * math.cos(i * PI / 7), 30.9 + .75 * math.sin(i * PI / 7)) for i in range(15)] + [(c + .45 * math.cos(i * PI / 7), 30.9 + .45 * math.sin(i * PI / 7)) for i in range(14, -1, -1)], -.05, .1, "lime_l")
     for z, h, m in ((21.2, .3, "cream"), (15.95, .25, "lime_l"), (10.3, .22, "lime_l"), (4.9, .25, "lime_l"), (26.5, .16, "lime_l")):
@@ -420,6 +482,8 @@ def palas():
         eg.rect(u, u + .15, 20.6, 21.55, 0, 1.25, "lime_l")
     for u in (c - 2.1, c - .75, c + .75, c + 2.1):
         eg.rect(u - .16, u + .16, 19.5, 20.3, 0, .9, "lime_l")
+    for k in range(6):
+        eg.prism(arch_poly(c - 1.9 + k * .76, 20.72, .46, .68, n=4), 1.25, 1.28, "lime_d")
     for u0, z0, u1, z1 in ((0, EE - .6, HE, RE), (hw, EE - 1.1, HE, RE)):
         rake(eg, u0 + (-.2 if u0 == 0 else .2), z0, u1, z1 + .05, .55, -.6, .28, "cream")
     M = json.load(open(os.path.join(pf.PROJECT, "data", "murals.json")))
@@ -466,11 +530,12 @@ def palas():
         en.lights(32.1 - s, 13.5, 2, .62, 2.2, pane=pane(), rz=15.1)
     zg = ground([FE(s, -HE - 1) for s in range(0, 33, 3)]) - 2.0
     en.cut(zg, EE, "lime")
-    for W in (es, en):
+    for W, gap in ((es, (U(16.38), U(27.32))), (en, (32.1 - 22.02, 32.1 - 15.78))):    # the bay and the cross wing
         W.band(25.0, 25.8, .32, "cream", 0, W.L)
         W.frieze(25.0, .75, .2, "cream", .85)
-        W.band(15.05, 15.35, .16, "cream", 0, W.L)
-        W.band(4.7, 5.0, .2, "lime_l", 0, W.L)
+        for u0, u1 in ((0, gap[0]), (gap[1], W.L)):
+            W.band(15.05, 15.35, .16, "cream", u0, u1)
+            W.band(4.7, 5.0, .2, "lime_l", u0, u1)
     k = (RE - EE) / HE
     slope(b, (*FE(-.3, HE + o), EE - o * k), (*FE(31.9, HE + o), EE - o * k), (*FE(31.9, 0), RE), (*FE(-.3, 0), RE), rib=.85)
     slope(b, (*FE(31.9, -HE - o + .4), EE - o * k), (*FE(-.3, -HE - o + .4), EE - o * k), (*FE(-.3, 0), RE), (*FE(31.9, 0), RE), rib=.85)
@@ -489,7 +554,7 @@ def palas():
     for z, w, h in ((26.0, 1.25, 12.2), (38.2, 1.65, .35), (38.55, 1.25, 4.0), (42.5, 1.6, .35), (42.85, .85, 3.0), (45.8, 1.15, .3), (46.1, .7, .5)):
         b.box((x, y, z), (w, w, h), a, "cream_d")
     # --- cross wing on the north, and the winter garden between it and the Knights' House
-    X = [FE(15.8, -7.2), FE(22.0, -7.2), FE(22.0, -13.0), FE(15.8, -13.4)]
+    X = [FE(15.8, -HE + .39), FE(22.0, -HE + .39), FE(22.0, -13.0), FE(15.8, -13.4)]
     zb = ground(X) - 2
     for i in (1, 2, 3):
         W = Wall(b, X[i], X[(i + 1) % 4])
@@ -497,9 +562,10 @@ def palas():
             W.lights(W.L / 2, z, 2, .7, 2.1, pane=pane(), rz=z + 1.6)
         ol = [(0, zb), (W.L, zb), (W.L, 25), (W.L / 2, 32.6), (0, 25)] if i == 2 else None
         W.cut(zb, 25, "lime", outline=ol)
-        W.band(24.5, 25.0, .25, "cream")
+        ends = (0 if i == 1 else None, W.L if i == 3 else None)      # flush where they meet the Palas
+        W.band(24.5, 25.0, .25, "cream", *ends)
         W.frieze(24.5, .5, .15, "cream", .7)
-        W.band(15.05, 15.35, .16, "cream")
+        W.band(15.05, 15.35, .16, "cream", *ends)
         if i == 2:
             rake(W, -.3, 24.7, W.L / 2, 32.7, .5, -.5, .25, "cream")
             rake(W, W.L + .3, 24.7, W.L / 2, 32.7, .5, -.5, .25, "cream")
@@ -532,6 +598,7 @@ def towers():
     ph = math.radians(33.1 + 22.5)
     b.lathe(c, [(5.3, zg), (5.1, -4), (4.7, -3.8), (4.7, 15.05), (4.86, 15.1), (4.86, 15.35), (4.7, 15.4), (4.7, 25.0), (4.95, 25.1), (4.95, 25.8), (4.7, 25.85), (4.7, 38.0)], "lime", 8, ph=ph, cap_top=True)
     b.corbel_ring(c, 4.5, 5.35, 36.6, 38.6, 24, "cream", .42)
+    arcade(b, c, 4.5, 5.35, 38.6, 24, "cream", .42)
     b.lathe(c, [(4.4, 37.6), (4.4, 38.6), (5.4, 38.6), (5.4, 39.4), (5.55, 39.5), (5.55, 39.8), (5.4, 39.85), (5.4, 41.2), (5.05, 41.2), (5.05, 40.0), (3.4, 40.0)], ["cream"] * 9 + ["pave"], 8, ph=ph)
     for k in range(8):
         a = ph + PI / 8 + k * PI / 4
@@ -544,9 +611,20 @@ def towers():
             b.ring_window(c, 4.7 * math.cos(PI / 8) + .02, a, z, .6, 1.7, pane=pane())
     r = 3.55
     b.lathe(c, [(r, 39.9), (r, 47.2), (r + .1, 47.3), (r + .1, 47.6), (r, 47.65), (r, 49.8)], "lime", 40)
-    b.corbel_ring(c, r, 4.45, 47.4, 49.8, 26, "cream", .40)
-    b.lathe(c, [(r, 49.0), (r + .3, 49.7), (4.5, 49.7), (4.5, 50.3), (4.68, 50.4), (4.68, 50.7), (4.5, 50.75), (4.5, 51.6), (4.15, 51.6), (4.15, 50.8), (2.9, 50.8)], ["cream"] * 9 + ["pave"], 40)
-    b.merlons(c, 4.15, 4.5, 51.6, 52.5, 24, "cream", .62)
+    ta = math.radians(-118)                              # the small stair turret on its corbel
+    tq = (c[0] + 3.35 * math.cos(ta), c[1] + 3.35 * math.sin(ta))
+    tr = lambda z: float(np.interp(z, (48.9, 49.75, 50.42, 50.5), (1.36, 1.67, 1.67, 1.55)))
+    clear = lambda a, rr: math.hypot(c[0] + rr * math.cos(a) - tq[0], c[1] + rr * math.sin(a) - tq[1]) > 1.9
+    for i in range(26):
+        a = 2 * PI * (i + .5) / 26
+        if clear(a, 4.3):
+            b.arc_block(c, a, PI / 26 * .40, r - .05, 4.45, 47.4 + 2.4 * .55, 49.82, "cream", z0in=47.4)
+    arcade(b, c, r, 4.45, 49.8, 26, "cream", .40, keep=clear)
+    b.lathe(c, [(r, 49.0), (r + .3, 49.7), (4.5, 49.7), (4.5, 50.3), (4.68, 50.4), (4.68, 50.7), (4.5, 50.75), (4.5, 51.6), (4.15, 51.6), (4.15, 50.8), (2.9, 50.8)], ["cream"] * 9 + ["pave"], 40, cut=(tq, tr))
+    for i in range(24):
+        a = 2 * PI * (i + .5) / 24
+        if clear(a, 4.32):
+            b.arc_block(c, a, PI / 24 * .62, 4.15, 4.5, 51.6, 52.5, "cream")
     for k in range(5):
         a = math.radians(-120 + 72 * k)
         b.ring_window(c, r + .01, a, 41.3, .7, 1.5)
@@ -558,21 +636,31 @@ def towers():
     b.lathe(c, [(2.95, 50.8), (2.95, 54.3), (3.15, 54.4), (3.15, 54.7)], "lime", 36, cap_top=True)
     for k in range(8):
         b.ring_window(c, 2.96, k * PI / 4 + .3, 52.3, .55, 1.3, pane=pane())
-    b.lathe(c, [(3.4, 54.6), (3.42, 54.75), (2.15, 59.6), (2.2, 59.65), (.12, 67.0)], "copper", 20, cap_bot=True)
+    b.lathe(c, [(3.4, 54.6), (3.42, 54.75), (2.15, 59.0), (2.2, 59.05), (.12, 65.8)], "copper", 20, cap_bot=True)
     for k in range(20):
         a = k * PI / 10
         P = lambda r_, z: (c[0] + r_ * math.cos(a), c[1] + r_ * math.sin(a), z)
-        pf.beam(b.bm, P(3.42, 54.8), P(2.17, 59.6), .07, mat=MATS["copper_d"])
-        pf.beam(b.bm, P(2.2, 59.65), P(.13, 67.0), .07, mat=MATS["copper_d"])
+        pf.beam(b.bm, P(3.42, 54.8), P(2.17, 59.0), .07, mat=MATS["copper_d"])
+        pf.beam(b.bm, P(2.2, 59.05), P(.13, 65.8), .07, mat=MATS["copper_d"])
     for k in range(4):                                   # lucarnes in the spire
         a = math.radians(20 + 90 * k)
         t, n = (-math.sin(a), math.cos(a)), (math.cos(a), math.sin(a))
         W = Wall(b, (c[0] + n[0] * 2.75 - t[0] * .45, c[1] + n[1] * 2.75 - t[1] * .45), (c[0] + n[0] * 2.75 + t[0] * .45, c[1] + n[1] * 2.75 + t[1] * .45))
-        W.prism([(0, 57.6), (.9, 57.6), (.9, 58.8), (.45, 59.4), (0, 58.8)], -.9, 0, "door")
-        W.prism([(.45 + .27 * math.cos(i * PI / 5), 58.4 + .27 * math.sin(i * PI / 5)) for i in range(10)], 0, .04, "glass")
-    b.finial(c, 66.8, 5.0, r=.24, vane=True)
-    a = math.radians(-118)                               # the small stair turret on its corbel
-    q = (c[0] + 3.35 * math.cos(a), c[1] + 3.35 * math.sin(a))
+        W.prism([(0, 57.0), (.9, 57.0), (.9, 58.2), (.45, 58.8), (0, 58.2)], -.9, 0, "door")
+        W.prism([(.45 + .27 * math.cos(i * PI / 5), 57.8 + .27 * math.sin(i * PI / 5)) for i in range(10)], 0, .04, "glass")
+    b.finial(c, 65.6, 5.85, r=.24)
+    for a_ in (0.0, PI / 2):
+        b.box((c[0], c[1], 69.6), (1.3, .07, .08), a_, "bronze")
+    vb = B("Neuschwanstein weather vane")                 # the pennant on the spire, its point to +Y, turned by the wind
+    W = Wall(vb, (c[0], c[1] - 1.0), (c[0], c[1] + 1.0))
+    for poly in ([(.2, 70.78), (.75, 70.82), (.75, 70.98), (.2, 71.22), (.4, 70.98)], [(.7, 70.86), (1.55, 70.86), (1.55, 70.93), (.7, 70.93)],
+                 [(1.5, 70.72), (1.95, 70.9), (1.5, 71.08)]):
+        W.prism(poly, -.025, .025, "bronze")
+        vb.f([W.p(u, z, -.025) for u, z in poly[::-1]], "bronze")
+    vane = vb.done()
+    if hasattr(pf, "spin"):
+        pf.spin(vane, (c[0], c[1], 70.9), (0, 0, 1), wind=True)
+    a, q = ta, tq
     b.lathe(q, [(.12, 46.0), (.4, 46.5), (.45, 47.0), (.8, 47.6), (.9, 48.2), (1.3, 48.9), (1.62, 49.8), (1.62, 50.4), (1.5, 50.45), (1.5, 56.6), (1.7, 56.7), (1.7, 57.0)], ["cream"] * 8 + ["lime"] * 3, 20, cap_bot=True, cap_top=True)
     for k in range(3):
         b.ring_window(q, 1.51, a + (k - 1) * 1.1, 53.3, .5, 1.3)
@@ -651,6 +739,13 @@ def towers():
                 P.append((a0 + aw + pw, 24.0))
         P.append((L, 24.0))
         V.prism(P, -d, 0, "lime_l")
+        for j in range(3):
+            a0 = pw + j * (aw + pw)
+            zs = 24.6
+            H_ = [(a0 + aw - aw * math.cos(t), zs + aw * math.sin(t)) for t in (0, .35, .7, PI / 3)] + [(a0 + aw * math.cos(t), zs + aw * math.sin(t)) for t in (.7, .35, 0)]
+            O_ = [(u_ + (u_ - a0 - aw / 2) * .14, z_ + (z_ - zs) * .14 + .03) for u_, z_ in H_]
+            for i_ in range(len(H_) - 1):
+                V.prism([H_[i_], H_[i_ + 1], O_[i_ + 1], O_[i_]], 0, .09, "lime")
         for j in range(4):                               # flared piers
             u0 = j * (aw + pw)
             u1 = u0 + pw
@@ -661,11 +756,12 @@ def towers():
             b.f([A_, B_, B1, A1], "lime_d")
             b.f([A_, A1, Ai], "lime_d")
             b.f([B_, Bi, B1], "lime_d")
-        V.band(28.0, 28.35, .22, "lime_l")
+        V.rect(-.22, V.L + .22, 28.0, 28.35, -.1, .22, "lime_l")
     b.poly_prism(CO, 27.9, 28.34, "lime_l", top="pave", bottom=True)
     r = 3.5
     b.lathe(c, [(r, 28.3), (r, 33.4)], "lime", 36)
     b.corbel_ring(c, r, 4.25, 33.0, 34.8, 20, "lime_l", .42)
+    arcade(b, c, r, 4.25, 34.7, 20, "lime_l", .42)
     b.lathe(c, [(r, 33.4), (r, 34.4), (4.3, 34.7), (4.3, 35.3), (4.42, 35.35), (4.42, 35.6), (4.3, 35.65), (4.3, 36.6), (3.9, 36.6), (3.9, 35.9), (2.5, 35.9)], ["lime_l"] * 9 + ["pave"], 36)
     b.merlons(c, 3.9, 4.3, 36.6, 37.9, 18, "lime_l", .72)
     b.lathe(c, [(3.7, 35.9), (3.7, 37.9)], "iron", 24)
@@ -795,6 +891,21 @@ def kemenate():
     return b.done()
 
 
+def half_plane(P, o, n, gap=.04):
+    """The part of an outline that lies at least `gap` in front of a wall (a point o on it, its outward normal n)."""
+    d = lambda p: (p[0] - o[0]) * n[0] + (p[1] - o[1]) * n[1] - gap
+    out = []
+    for i in range(len(P)):
+        a, c = P[i - 1], P[i]
+        da, dc = d(a), d(c)
+        if (da >= 0) != (dc >= 0):
+            k = da / (da - dc)
+            out.append((a[0] + (c[0] - a[0]) * k, a[1] + (c[1] - a[1]) * k))
+        if dc >= 0:
+            out.append(c)
+    return out
+
+
 # ------------------------------------------------------------------ Knights' House, connecting gallery, north ranges
 def north_range():
     b = B("Neuschwanstein Knights House")
@@ -816,9 +927,12 @@ def north_range():
     g.frieze(12.9, .5, .1, "lime_l", .75)
     A = [RF(18, 0), RF(22.6, -3.4), RF(22.6, -8.9), RF(10, -8.9), RF(10, -14.1), RF(-.5, -13.4), RF(0, 0)]
     for i in range(6):
-        if i == 0:
-            continue
         W = Wall(b, A[i], A[i + 1])
+        if i == 0:                                       # over the gallery's roof, which leans against it
+            W.cut(9.0, ze, "lime")
+            W.band(ze - .5, ze, .22, "lime_l", 0, W.L)
+            W.frieze(ze - .5, .5, .1, "lime_l", .75)
+            continue
         zb = ground([A[i], A[i + 1]]) - 2
         nn = max(1, int(W.L / 3.6))
         gable = i == 4
@@ -853,6 +967,7 @@ def north_range():
     zg = ground([(c[0] + 3 * math.cos(x), c[1] + 3 * math.sin(x)) for x in range(6)]) - 2
     b.lathe(c, [(2.75, zg), (2.6, -6), (2.55, -.6), (2.7, -.55), (2.7, -.3), (2.55, -.25), (2.4, 0), (2.4, 20.6)], "lime", 28)
     b.corbel_ring(c, 2.4, 2.75, 20.0, 21.2, 18, "lime_l", .45)
+    arcade(b, c, 2.4, 2.75, 21.2, 18, "lime_l", .45)
     b.lathe(c, [(2.4, 20.6), (2.75, 21.2), (2.75, 22.4), (2.45, 22.4), (2.45, 21.7), (1.5, 21.7)], ["lime_l"] * 4 + ["pave"], 28)
     b.merlons(c, 2.45, 2.75, 22.4, 23.3, 14, "lime_l", .68)
     b.lathe(c, [(2.3, 21.7), (2.3, 23.4)], "iron", 20)
@@ -871,23 +986,31 @@ def north_range():
     w.cut(-2, 9.7, "lime")
     for k in range(8):                                   # wall strips with round-capped heads above the eaves
         u = .3 + k * 2.5
-        w.rect(u - .22, u + .22, -1, 9.2, 0, .16, "lime_l")
+        w.rect(u - .22, u + .22, .02, 9.2, SEAT, .16, "lime_l")
         w.rect(u - .3, u + .3, 9.7, 10.3, -.4, .2, "lime_l")
         w.prism([(u + .34 * math.cos(i * PI / 6), 10.3 + .34 * math.sin(i * PI / 6)) for i in range(7)], -.4, .22, "lime_l")
     w.band(4.4, 4.68, .14, "lime_l", 0, w.L)
     w.band(9.2, 9.7, .22, "lime_l", 0, w.L)
-    nn = Wall(b, RF(36.0, -Gd), RF(18, -Gd))
+    nn = Wall(b, RF(36.0, -Gd), RF(22.62, -Gd))
     zb = ground([RF(34, -Gd - 1), RF(30, -Gd - 1), RF(24, -Gd - 1), RF(19, -Gd - 1)]) - 2
-    for u in (2, 5, 8, 11, 14):
+    for u in (2, 5, 8, 11):
         for z in (5.3, .8, -4.5):
             nn.slot(u, z, .65, 1.8)
     nn.cut(zb, 9.4, "lime")
     nn.band(8.9, 9.4, .2, "lime_l", 0, nn.L)
     nn.band(-.6, -.3, .16, "lime_l", 0, nn.L)
-    slope(b, (*RF(18, .4), 9.6), (*RF(36.2, .4), 9.6), (*RF(36.2, -2.7), 12.1), (*RF(18, -2.7), 12.1))
-    slope(b, (*RF(36.2, -Gd - .4), 9.3), (*RF(18, -Gd - .4), 9.3), (*RF(18, -2.7), 12.1), (*RF(36.2, -2.7), 12.1))
+    slope(b, (*RF(18.2, .4), 9.6), (*RF(36.2, .4), 9.6), (*RF(36.2, -2.7), 12.1), (*RF(22.45, -2.7), 12.1))
+    slope(b, (*RF(36.2, -Gd - .4), 9.3), (*RF(22.62, -Gd - .4), 9.3), (*RF(22.62, -2.7), 12.1), (*RF(36.2, -2.7), 12.1))
     # ---- link to the Palas (behind the great stair)
-    P = [(-25.2, -3.4), (-15.2, 1.2), (-17.4, 6.4), (-27.2, 1.9)]
+    def stop(a, c_):                                     # where the line a-c_ meets the west wall (0, 0)-(-.5, -13.4), 3 cm short
+        p0, p1 = RF(0, 0), RF(-.5, -13.4)
+        d, e_ = (c_[0] - a[0], c_[1] - a[1]), (p1[0] - p0[0], p1[1] - p0[1])
+        k_ = ((p0[0] - a[0]) * e_[1] - (p0[1] - a[1]) * e_[0]) / (d[0] * e_[1] - d[1] * e_[0])
+        k_ -= .2 / math.hypot(*d)
+        return (a[0] + d[0] * k_, a[1] + d[1] * k_)
+    P = [(-25.2, -3.4), stop((-25.2, -3.4), (-15.2, 1.2)), stop((-27.2, 1.9), (-17.4, 6.4)), (-27.2, 1.9)]
+    u_ = (P[3][0] - P[2][0], P[3][1] - P[2][1])
+    RF_LINK = (P[2], (u_[1] / math.hypot(*u_), -u_[0] / math.hypot(*u_)))        # the link's north face, outward
     zb = ground(P) - 2
     for i in (0, 2):
         W = Wall(b, P[i], P[i + 1])
@@ -900,17 +1023,19 @@ def north_range():
     b.poly_prism(P, 10.8, 11.05, "slate", bottom=True)
     # low annexes on the north slope
     for P, zt in (([(-28.4, 5.6), (-26.9, 1.2), (-21.7, 3.0), (-23.6, 7.9)], .3), ([(8.4, 20.4), (10.0, 16.4), (15.2, 18.6), (13.6, 22.5)], 2.8)):
+        P = half_plane(P, *((RF_LINK) if zt < 1 else (nn.p(0, 0)[:2], nn.n)))
         if pf.signed_area(P) < 0:
             P = P[::-1]
         zb = ground(P) - 2
-        for i in range(4):
-            W = Wall(b, P[i], P[(i + 1) % 4])
-            W.slot(W.L / 2, zt - 3.6, .6, 1.6)
+        for i in range(len(P)):
+            W = Wall(b, P[i], P[(i + 1) % len(P)])
+            if W.L > 1.2:
+                W.slot(W.L / 2, zt - 3.6, .6, 1.6)
             W.cut(zb, zt, "lime")
             W.band(zt - .35, zt, .18, "lime_l", 0, W.L)
-        m = [sum(p[j] for p in P) / 4 for j in (0, 1)]
-        for i in range(4):
-            slope(b, (*P[i], zt), (*P[(i + 1) % 4], zt), (*m, zt + 1.8), (*m, zt + 1.8), rib=0)
+        m = [sum(p[j] for p in P) / len(P) for j in (0, 1)]
+        for i in range(len(P)):
+            slope(b, (*P[i], zt), (*P[(i + 1) % len(P)], zt), (*m, zt + 1.8), (*m, zt + 1.8), rib=0)
     b.done()
     # ---- lower north range, from the square tower to the gatehouse
     b = B("Neuschwanstein lower range")
@@ -944,6 +1069,52 @@ def north_range():
 # ------------------------------------------------------------------ the gatehouse
 GO, GT, GN = (58.5, .3), (-.3768, .9263), (.9263, .3768)      # u runs from the south tower to the north tower; d outward (east)
 G = lambda u, d: (GO[0] + GT[0] * u + GN[0] * d, GO[1] + GT[1] * u + GN[1] * d)
+
+
+def loggia(b, K, m):
+    """Three arches on columns over a corbelled balcony, under its own little roof (Commons photo of the lower court)."""
+    w, D = 2.5, 1.15
+    for u in (m - 2.0, m - .7, m + .7, m + 2.0):
+        for i, (z0, z1) in enumerate(((3.1, 3.65), (3.65, 4.15), (4.15, 4.55))):
+            K.rect(u - .18, u + .18, z0, z1, -.05, D * (.4 + .3 * i), "gate")
+    K.rect(m - w - .15, m + w + .15, 4.55, 4.9, -.05, D + .12, "gate")
+    F = Wall(b, K.p(m - w, 0, D)[:2], K.p(m + w, 0, D)[:2])
+    for k in range(3):
+        F.hole(arch_poly(w + (k - 1) * 1.55, 5.95, 1.3, 2.05), .28, None, "lime_l")
+        F.archivolt(w + (k - 1) * 1.55, 7.35, .66, .84, .07, "gate", 8)
+    for k in range(4):
+        F.col(w + (k - 1.5) * 1.55, 5.95, 7.35, -.14, .1, "lime_l", 8)
+    F.cut(4.9, 8.35, "gate")
+    for e0, e1 in ((K.p(m - w, 0, 0)[:2], F.p(0, 0)[:2]), (F.p(F.L, 0)[:2], K.p(m + w, 0, 0)[:2])):
+        S = Wall(b, e0, e1)
+        S.cut(4.9, 8.35, "gate")
+    slope(b, (*K.p(m - w - .35, 0, D + .35)[:2], 8.35), (*K.p(m + w + .35, 0, D + .35)[:2], 8.35), (*K.p(m + w + .1, 0, 0)[:2], 8.95), (*K.p(m - w - .1, 0, 0)[:2], 8.95), "slate", thick=.12, rib=.6)
+
+
+def court_clock(b, K, u, z):
+    """The clock in the court gable: white dial, blue chapter ring (Commons photo, about 1.2 m across). The hands are
+    their own objects pointing to 12 and run at the place's time; an engine without pf.clock gets them fixed."""
+    ring = lambda r: [(u + r * math.cos(i * PI / 12), z + r * math.sin(i * PI / 12)) for i in range(24)]
+    K.prism(ring(.8), .03, .12, "gate")
+    K.prism(ring(.64), .12, .15, "dial")
+    at = lambda r, a: (u + r * math.sin(a), z + r * math.cos(a))
+    for k in range(24):
+        K.prism([at(.46, k * PI / 12), at(.57, k * PI / 12), at(.57, (k + 1) * PI / 12), at(.46, (k + 1) * PI / 12)], .15, .16, "dial_blue")
+    for k in range(12):
+        a = k * PI / 6
+        K.prism([at(.48, a - .03), at(.55, a - .03), at(.55, a + .03), at(.48, a + .03)], .16, .165, "dial")
+    hand = lambda ln, hw: [(u - hw, z - .1), (u + hw, z - .1), (u + hw * .4, z + ln), (u - hw * .4, z + ln)]
+    if hasattr(pf, "clock"):
+        made = []
+        for nm, ln, hw, d in (("hour", .36, .055, .18), ("minute", .54, .035, .2)):
+            hb = B("Neuschwanstein clock " + nm)
+            W = Wall(hb, K.a, K.p(K.L, 0)[:2])
+            W.prism(hand(ln, hw), d, d + .012, "iron")
+            made.append(hb.done())
+        pf.clock(made[0], made[1], K.p(u, z, .19), (K.n[0], K.n[1], 0.0))
+    else:
+        K.rect(u - .04, u + .04, z - .08, z + .5, .17, .19, "iron")
+        K.rect(u, u + .36, z - .045, z + .045, .19, .2, "iron")
 
 
 def bartizan(b, c):
@@ -982,12 +1153,15 @@ def gatehouse():
             C.lights(u1 - x, -6.0, 2, .8, 2.4, trim="gate", pane=pane(), rz=-4.2)
         C.cut(-9.0, 3.2, "yellow")
         C.band(2.8, 3.2, .2, "gate", 0, C.L)
+        C.frieze(2.8, .5, .1, "gate", .62)
+        for x in wins:                                   # the round stones over each pair
+            C.prism([(u1 - x + .27 * math.cos(i * PI / 6), 2.0 + .27 * math.sin(i * PI / 6)) for i in range(12)], -.05, .06, "lime_l")
         C.band(-2.5, -2.25, .12, "gate", 0, C.L)
         for e0, e1 in ((G(u0, -D), G(u0, 0)), (G(u1, 0), G(u1, -D))):
             E_ = Wall(b, e0, e1)
             E_.cut(zb, 3.3, "yellow")
         if u0 < 10:
-            b.poly_prism([G(u0, -D), G(u1, -D), G(u1, 0), G(u0, 0)], 3.0, 3.32, "gate", top="slate")
+            b.poly_prism([G(u0 + .05, .05 - D), G(u1 - .05, .05 - D), G(u1 - .05, -.05), G(u0 + .05, -.05)], 3.0, 3.32, "gate", top="slate")
             slope(b, (*G(u1, -.4), 3.4), (*G(u0, -.4), 3.4), (*G(u0, -D / 2), 4.2), (*G(u1, -D / 2), 4.2), "copper_l", rib=1.0)
             slope(b, (*G(u0, -D + .1), 3.4), (*G(u1, -D + .1), 3.4), (*G(u1, -D / 2), 4.2), (*G(u0, -D / 2), 4.2), "copper_l", rib=1.0)
         else:
@@ -1045,17 +1219,24 @@ def gatehouse():
     for u in (3.0, 11.0):
         for z in (4.6, -.5):
             K.lights(u, z, 2, .7, 1.8, trim="gate", pane=pane(), rz=z + 1.2)
-    K.lights(7.0, 4.6, 3, .7, 2.0, trim="gate", pane="glasslit", rz=6.1)
+    K.lights(7.0, 5.0, 3, .7, 2.3, trim="gate", pane="glasslit", rz=6.9)
+    K.lights(7.0, -.4, 3, .7, 1.9, trim="gate", pane="glasslit", rz=1.0)
     K.hole(arch_poly(7.0, -7.4, 4.0, 5.2), 1.2, "door", "gate")
     K.archivolt(7.0, -4.2, 2.05, 2.55, .2, "gate", 12)
     K.cut(-9.0, 8.0, "yellow")
     for z0, z1, hw in ((8.0, 9.45, 3.95), (9.45, 10.4, 3.2), (10.4, 11.35, 2.45), (11.35, 12.3, 1.7), (12.3, 13.25, 1.0), (13.25, 14.4, .5)):
         K.rect(7.0 - hw, 7.0 + hw, z0, z1, -.5, .05, "yellow")
-        K.rect(7.0 - hw - .1, 7.0 + hw + .1, z1 - .02, z1 + .2, -.55, .16, "gate")
-    K.prism([(7.0 + .75 * math.cos(i * PI / 8), 9.9 + .75 * math.sin(i * PI / 8)) for i in range(16)], .05, .14, "lime_l")       # the court clock
-    K.rect(6.96, 7.04, 9.9, 10.45, .14, .18, "iron")
-    K.rect(6.99, 7.4, 9.86, 9.94, .14, .18, "iron")
-    b.poly_prism([G(U0, -D), G(U1, -D), G(U1, f), G(U0, f)], 7.7, 8.0, "gate", top="slate")
+        inner = hw - .9 if hw > .9 else 0.0               # copings on the steps only, a small blind arch under each
+        for u0, u1 in (((7.0 - hw - .1, 7.0 - inner), (7.0 + inner, 7.0 + hw + .1)) if inner else ((7.0 - hw - .1, 7.0 + hw + .1),)):
+            K.rect(u0, u1, z1 - .02, z1 + .2, -.55, .16, "gate")
+        if hw > .9:
+            for sg in (-1, 1):
+                K.archivolt(7.0 + sg * (hw - .45), z1 - .5, .2, .34, .1, "gate", 6)
+    loggia(b, K, 7.0)
+    court_clock(b, K, 7.0, 10.05)
+    K.frieze(7.8, .55, .12, "gate", .6, 0, 3.9)
+    K.frieze(7.8, .55, .12, "gate", .6, 10.1, K.L)
+    b.poly_prism([G(U0 + .05, .05 - D), G(U1 - .05, .05 - D), G(U1 - .05, f - .05), G(U0 + .05, f - .05)], 7.7, 8.0, "gate", top="slate")   # inside the walls: its edge fought the brick
     slope(b, (*G(15.6, -.1), 8.6), (*G(15.6, -D + .3), 8.6), (*G(19.5, -D + .3), 13.4), (*G(19.5, -.1), 13.4), "copper_l")
     slope(b, (*G(23.4, -D + .3), 8.6), (*G(23.4, -.1), 8.6), (*G(19.5, -.1), 13.4), (*G(19.5, -D + .3), 13.4), "copper_l")
     # --- portal front
@@ -1068,7 +1249,8 @@ def gatehouse():
             V.slot(u, z, .35, .8, arch=False, trim="gate")
     zb = ground([G(16, 3), G(24, 3), G(20, 3)]) - 2
     V.cut(zb, 3.6, "gate")
-    V.archivolt(c, -4.5, 2.05, 2.75, .16, "gate_d", 14)
+    ring = lambda r_: [(c + r_ * math.cos(PI * i / 14), -4.5 + r_ * math.sin(PI * i / 14)) for i in range(15)]
+    V.prism(ring(2.75) + ring(2.05)[::-1], SEAT, .16, "gate_d")
     V.rect(c - 1.3, c + 1.3, -1.6, 1.5, 0, .14, "gate_d")          # the arms of Bavaria
     V.rect(c - 1.1, c + 1.1, -1.4, .7, .14, .26, "gate")
     V.prism([(c - .5, .4), (c - .5, -.5), (c, -1.2), (c + .5, -.5), (c + .5, .4)], .2, .42, "gate_d")
@@ -1099,6 +1281,7 @@ def gatehouse():
         zg = ground([(c[0] + 3.4 * math.cos(x), c[1] + 3.4 * math.sin(x)) for x in range(6)]) - 2
         b.lathe(c, [(3.1, zg), (2.85, -8.3), (2.6, -8.0), (2.5, -7.8), (2.45, 8.3)], ["lime", "lime_l", "gate", "gate"], 32)
         b.corbel_ring(c, 2.45, 2.92, 8.0, 9.5, 14, "gate", .40)
+        arcade(b, c, 2.45, 2.92, 9.4, 14, "gate", .40)
         b.lathe(c, [(2.45, 8.3), (2.45, 8.9), (2.95, 9.4), (2.95, 10.9), (2.6, 10.9), (2.6, 10.2), (1.4, 10.2)], ["gate"] * 5 + ["pave"], 32)
         b.merlons(c, 2.6, 2.95, 10.9, 11.95, 11, "gate", .62)
         b.lathe(c, [(1.9, 10.2), (1.9, 11.3)], "gate_d", 16)
@@ -1111,8 +1294,10 @@ def gatehouse():
 
 def build_all():
     materials()
+    Wall.frames, Wall.seat = "frame", SEAT
     palas()
     towers()
     kemenate()
     north_range()
     gatehouse()
+    Wall.frames, Wall.seat = None, -.05                  # the kit is shared: the neighbours stay as they were

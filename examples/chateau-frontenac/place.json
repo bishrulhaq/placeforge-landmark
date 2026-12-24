@@ -1,0 +1,463 @@
+{
+  "name": "Château Frontenac",
+  "lat": 46.8118175,
+  "lon": -71.2051438,
+  "timezone": "America/Toronto",
+  "radius_m": 1000.0,
+  "far_radius_m": 8000,
+  "landmark": {
+    "height_m": 88.6,
+    "clear_radius_m": 0,
+    "clear_rects": [
+      [
+        -60,
+        -42,
+        40,
+        46
+      ]
+    ],
+    "foot_m": -2.0
+  },
+  "refs": {
+    "target": "refs/cc_24_commons.jpg",
+    "since": 2013
+  },
+  "camera": {},
+  "views": {
+    "hero": {
+      "label": "From the river side",
+      "from": [
+        168,
+        109,
+        66
+      ],
+      "to": [
+        0,
+        8,
+        27
+      ],
+      "lens": 30
+    },
+    "terrace": {
+      "label": "Dufferin Terrace",
+      "from": [
+        62,
+        -104,
+        2.2
+      ],
+      "to": [
+        22,
+        0,
+        30
+      ],
+      "lens": 24,
+      "ground": true
+    },
+    "place_darmes": {
+      "label": "Place d'Armes",
+      "from": [
+        33,
+        114,
+        3
+      ],
+      "to": [
+        12,
+        59,
+        19
+      ],
+      "lens": 20,
+      "ground": true
+    },
+    "saint_louis": {
+      "label": "Rue Saint-Louis",
+      "from": [
+        -72,
+        60,
+        4
+      ],
+      "to": [
+        -38,
+        36,
+        17
+      ],
+      "lens": 20,
+      "ground": true
+    },
+    "mont_carmel": {
+      "label": "Rue Mont-Carmel",
+      "from": [
+        -18,
+        -92,
+        9.5
+      ],
+      "to": [
+        -30,
+        -30,
+        28
+      ],
+      "lens": 26,
+      "ground": true
+    },
+    "court": {
+      "label": "The courtyard",
+      "from": [
+        -36,
+        1,
+        5.4
+      ],
+      "to": [
+        -12,
+        11.5,
+        9.5
+      ],
+      "lens": 20
+    },
+    "river": {
+      "label": "From the river",
+      "from": [
+        520,
+        -150,
+        -51.5
+      ],
+      "to": [
+        10,
+        0,
+        14
+      ],
+      "lens": 50,
+      "level": true
+    },
+    "tower": {
+      "label": "The copper roof",
+      "from": [
+        95,
+        75,
+        92
+      ],
+      "to": [
+        -4,
+        10,
+        62
+      ],
+      "lens": 50
+    },
+    "diorama": {
+      "label": "Diorama",
+      "from": [
+        230,
+        -170,
+        190
+      ],
+      "to": [
+        -8,
+        0,
+        6
+      ],
+      "lens": 36
+    }
+  },
+  "time": {
+    "tod": "day",
+    "day": {
+      "sun_elevation": 36,
+      "sun_bearing": 104
+    },
+    "sunset": {
+      "sun_elevation": 5,
+      "sun_bearing": 250
+    }
+  },
+  "look": {},
+  "region": {
+    "drive": "right",
+    "pitched_share": 0.85,
+    "glass_share": 0.02,
+    "roof_tanks": 0.0,
+    "weathering": 0.3,
+    "trees": {
+      "broad": 5,
+      "round": 4,
+      "tall": 2,
+      "palm": 0,
+      "conifer": 1
+    },
+    "street_tree": "broad",
+    "tree_accent": 0.06,
+    "ground": [
+      [
+        0.05,
+        0.085,
+        0.025
+      ],
+      [
+        0.09,
+        0.145,
+        0.045
+      ]
+    ],
+    "water": [
+      0.03,
+      0.09,
+      0.12
+    ],
+    "water_rough": 0.12,
+    "shore": "hard",
+    "seasons": {
+      "winter": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "autumn": [
+        10
+      ]
+    },
+    "ice": "floes",
+    "ice_drift": [
+      0.45,
+      1.22
+    ]
+  },
+  "infill": {
+    "density": 0
+  },
+  "life": {
+    "no_cars": [
+      [
+        178,
+        140,
+        30
+      ],
+      [
+        121,
+        50,
+        7
+      ],
+      [
+        121,
+        12,
+        7
+      ],
+      [
+        123,
+        -20,
+        7
+      ],
+      [
+        124,
+        -48,
+        7
+      ],
+      [
+        125,
+        -75,
+        7
+      ],
+      [
+        126,
+        -97,
+        7
+      ],
+      [
+        129,
+        -125,
+        7
+      ],
+      [
+        134,
+        -148,
+        7
+      ]
+    ],
+    "vehicles": 0.5,
+    "people": 1.0,
+    "helicopter": 0,
+    "night_people": 0.8
+  },
+  "web": {
+    "credit": "Ground and building survey: Natural Resources Canada, changed. Contains information licensed under the Open Government Licence - Canada. Far relief: AWS Terrain Tiles (Mapzen / Tilezen)",
+    "links": {
+      "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+      "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+    },
+    "far_mosaic": false,
+    "tree_full_r": 420,
+    "masonry": [
+      "cf_rubble_masonry",
+      "tw_field",
+      "tw_field_d",
+      "tw_field_lit",
+      "tw_wall",
+      "tw_wall_d"
+    ],
+    "water": {
+      "deep": [
+        0.02,
+        0.08,
+        0.12
+      ],
+      "shallow": [
+        0.03,
+        0.11,
+        0.15
+      ]
+    },
+    "floodlights": [
+      {
+        "from": [
+          70,
+          30,
+          1
+        ],
+        "to": [
+          10,
+          16,
+          42
+        ],
+        "power": 170,
+        "angle": 30
+      },
+      {
+        "from": [
+          66,
+          -20,
+          1
+        ],
+        "to": [
+          20,
+          -8,
+          24
+        ],
+        "power": 120,
+        "angle": 34
+      },
+      {
+        "from": [
+          36,
+          72,
+          2
+        ],
+        "to": [
+          4,
+          44,
+          30
+        ],
+        "power": 120,
+        "angle": 32
+      },
+      {
+        "from": [
+          -10,
+          -78,
+          8
+        ],
+        "to": [
+          -20,
+          -34,
+          34
+        ],
+        "power": 150,
+        "angle": 34
+      },
+      {
+        "from": [
+          -60,
+          62,
+          2
+        ],
+        "to": [
+          -24,
+          42,
+          34
+        ],
+        "power": 120,
+        "angle": 30
+      },
+      {
+        "from": [
+          2,
+          -6,
+          18
+        ],
+        "to": [
+          -3,
+          0,
+          62
+        ],
+        "power": 90,
+        "angle": 40
+      },
+      {
+        "from": [
+          34,
+          40,
+          40
+        ],
+        "to": [
+          2,
+          14,
+          74
+        ],
+        "power": 130,
+        "angle": 26
+      }
+    ],
+    "mesh_tris_max": 90000,
+    "refine_max": 20000,
+    "patterns": {
+      "cf_brick*": "brick",
+      "cf_tower*": "brick",
+      "cf_granite_setts": {
+        "kind": "setts",
+        "angle": 26.41
+      },
+      "cf_cop*": "copper",
+      "cf_dark*": "metal",
+      "cf_shed*": "metal"
+    },
+    "masonry_size": {
+      "tw_field": [
+        0.36,
+        0.22
+      ],
+      "tw_field_d": [
+        0.36,
+        0.22
+      ],
+      "tw_field_lit": [
+        0.36,
+        0.22
+      ],
+      "tw_wall": [
+        0.7,
+        0.34
+      ],
+      "tw_wall_d": [
+        0.7,
+        0.34
+      ]
+    }
+  },
+  "facts": [
+    {
+      "what": "Ridge of the central tower above the terrace deck (lidar 135.3 m less 56.0 m)",
+      "value": 79.3,
+      "measure": "tower_ridge",
+      "tol_m": 0.5,
+      "source": "https://open.canada.ca/data/en/dataset/7069387e-9986-4297-9f55-0288e9676947"
+    },
+    {
+      "what": "Height of the hotel",
+      "value": 79.9,
+      "measure": "tower_ridge",
+      "tol": 0.02,
+      "source": "https://en.wikipedia.org/wiki/Ch%C3%A2teau_Frontenac"
+    }
+  ],
+  "checks": {
+    "skip": [
+      "named"
+    ]
+  }
+}

@@ -4,6 +4,7 @@ import json, math, os
 import pf_core as pf
 from kit import B, material
 from ridge import RECT
+from hohenschwangau import SOLIDS
 
 
 def _load():
@@ -53,6 +54,8 @@ def build(mp=None):
     b = B("Schwangau houses")
     n = w = 0
     for q in _load():
+        if any(k in SOLIDS for k in q["name"]):          # Hohenschwangau Castle has its own file
+            continue
         cx, cy = q["c"]
         d = math.hypot(cx, cy)
         h = int(abs(cx * 13.7 + cy * 7.3)) 
