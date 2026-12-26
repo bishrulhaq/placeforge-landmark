@@ -98,7 +98,7 @@ from the boxes and footprints, and flocks, balloons and chimneys are placed agai
 | `foam=0` | white lapping foam along shores (from the water mask edge, ragged and animated) and V-shaped fading wakes behind moving boats |
 | `birds=0` | up to 4 loose V flocks (7 to 11 birds, flapping in the vertex shader) circling over parks and water; day and dry weather only |
 | `smoke=0` | faceted grey puffs from a few low flat roofs (chimney stack on top), drifting along the shared wind, more in winter |
-| `balloon=0` | 1 hot-air balloon (2 in diorama), striped faceted, drifting with the wind at 300 to 500 m and always above the tallest roof or tower; day and dry only |
+| `balloon=0` | 1 hot-air balloon (2 in diorama), a sewn 24-gore envelope with skirt, burner, basket and crew, drifting with the wind at 300 to 500 m and always above the tallest roof or tower; day and dry only |
 | `umbrella=0` | bright umbrellas over walkers when the weather is rain; rain also adds puddle ripples on wet ground and dark slate clouds |
 | `sound=0` | removes the speaker button. Sound is OFF until the button is pressed; synthesised (no files): city hum louder near the ground, wind following the wind strength and gusts, birdsong by day, rain hiss, water lap near the lake |
 

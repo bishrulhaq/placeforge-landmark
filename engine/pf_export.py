@@ -626,6 +626,8 @@ def export(mp, B, trees, H, life=None):
             "ambient": {"balloon": bool(cfg("life.balloon", False)), "birds": bool(cfg("life.birds", True)),
                         "smoke": bool(cfg("life.smoke", abs(float(cfg("lat", 0) or 0)) >= 35.0))},      # chimney smoke: not in hot countries
             "far_mosaic": cfg("web.far_mosaic", True),
+            "facades": cfg("region.facade_styles") or None,      # shares of window layouts on ordinary buildings (viewer: buildCity)
+            "balance": cfg("web.balance") or None,
             "tree_full_r": cfg("web.tree_full_r", None),
             "masonry": cfg("web.masonry") or None, "masonry_size": cfg("web.masonry_size") or None, "patterns": {**pf.PATTERNS, **(cfg("web.patterns") or {})} or None,
             "forest_ground": cfg("web.forest_ground", False),

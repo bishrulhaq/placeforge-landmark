@@ -1307,6 +1307,46 @@ def columns(mp, B, b, p, z0, h, dz):
     return n
 
 
+def covered(blds):
+    """Mapped buildings that need no drawing because another one stands on the same walls: the same outline mapped twice, or a
+    part wholly inside a bigger one from foot to top. Drawn, their walls coincide and flicker between two colours
+    (region.hide_covered). Returns the ids of the ones to leave out; a named building wins over its nameless copy."""
+    FL = float(cfg("region.floor_m", 3.2))
+    top = [float(b["h"]) if b.get("h") else (float(b["lv"]) * FL + 0.4 if b.get("lv") else None) for b in blds]
+    foot = [float(b.get("minh") or 0.0) for b in blds]
+    box = [(min(q[0] for q in b["p"]), min(q[1] for q in b["p"]), max(q[0] for q in b["p"]), max(q[1] for q in b["p"])) for b in blds]
+    ar, out = [abs(area(b["p"])) for b in blds], set()
+
+    def hidden(a, b):
+        if a in out or b in out or ar[a] > ar[b] * 1.02 or any(box[a][k] < box[b][k] - 0.3 for k in (0, 1)) or any(box[a][k] > box[b][k] + 0.3 for k in (2, 3)):
+            return False
+        same = ar[a] > ar[b] * 0.98
+        if top[b] is None and not (same and top[a] is None):
+            return False
+        if top[a] is None:
+            if foot[b] > 0.1 or (blds[a].get("name") and not blds[b].get("name")) or (same and top[b] is None and foot[a] != foot[b]):
+                return False
+        else:
+            flat = (blds[b].get("roof") or "flat") == "flat"
+            if foot[a] < foot[b] - 0.1 or top[a] > top[b] - (0.0 if flat else float(blds[b].get("roofh") or 0.3 * (top[b] - foot[b]))) + 0.1:
+                return False
+        p = blds[b]["p"]
+        return all(inside(p, q[0], q[1]) or edge_gap(p, q[0], q[1]) < 0.3 for q in blds[a]["p"])
+
+    order = sorted(range(len(blds)), key=lambda i: box[i][0])
+    for n, i in enumerate(order):
+        for j in order[n + 1:]:
+            if box[j][0] > box[i][2]:
+                break
+            if box[j][1] > box[i][3] or box[j][3] < box[i][1]:
+                continue
+            if hidden(i, j):
+                out.add(i)
+            elif hidden(j, i):
+                out.add(j)
+    return {id(blds[i]) for i in out}
+
+
 def osm_buildings(mp, B, rng):
     """Every mapped footprint, at its mapped height where the map knows it, in the region's colours otherwise.
     place.json "neighbours" overrides single buildings: height_m, walls, roof (linear RGB), glass (0 or 1), or
@@ -1315,9 +1355,16 @@ def osm_buildings(mp, B, rng):
     used = set()
     walls, flat, pitched = cfg("region.walls"), cfg("region.roofs_flat"), cfg("region.roofs_pitched")
     share, gshare = float(cfg("region.pitched_share", 0.35)), float(cfg("region.glass_share", 0.5))
+    tall_walls, big_walls, plain = cfg("region.walls_tall", None), cfg("region.walls_big", None), set(cfg("region.plain_kinds", None) or ())
     names = [n.lower() for n in cfg("landmark.remove_names", [])]
+    skip = set()
+    if cfg("region.hide_covered", False):
+        skip = covered([b for b in mp.buildings if not mp.kept_out(*centroid(b["p"])) and not (rules and (neighbour_rule(b, *centroid(b["p"]), rules) or {}).get("drop"))])
+        pf.log("buildings: %d left out, they stand on the walls of another" % len(skip))
     n = 0
     for b in mp.buildings:
+        if id(b) in skip:
+            continue
         p = b["p"]
         cx, cy = centroid(p)
         if mp.kept_out(cx, cy) or (mp.keep_out and inside(p, 0.0, 0.0)) or (b.get("name", "").lower() in names and names):
@@ -1333,11 +1380,14 @@ def osm_buildings(mp, B, rng):
         if nb and nb.get("height_m") and not b.get("part"):
             h = float(nb["height_m"])
         z0 = min(float(b.get("minh", 0.0)), h - 1.0)
-        wall = colour(b.get("col")) or jitter(r, pick(r, walls))
+        by_mat = (cfg("region.mat_walls", None) or {}).get(str(b.get("mat") or "").lower())      # brick, stone ... as tagged, when no colour is
+        wall = colour(b.get("col")) or jitter(r, pick(r, by_mat or (tall_walls if tall_walls and h > 28.0 else big_walls if big_walls and ar > 700.0 else walls)))
         rnd = r.uniform(0.06, 1.0)
         if b["k"] in SHED:
             rnd = 0.02
             wall = jitter(r, r.choice(((0.45, 0.47, 0.48), (0.36, 0.40, 0.44), (0.50, 0.46, 0.38), (0.30, 0.36, 0.40))))
+        elif b["k"] in plain or (b.get("col") and str(b["col"]).lower() in plain):                  # castle and city walls: bare masonry, no rows of windows
+            rnd = 0.04
         elif b["k"] == "ruins":                # no windows; old brick, tufa and travertine
             rnd = 0.02
             wall = jitter(r, r.choice(((0.40, 0.20, 0.12), (0.46, 0.33, 0.22), (0.55, 0.46, 0.34))))
@@ -1556,7 +1606,7 @@ def far_city(mp, B, trees, rng):
             ar = w * d
             if not h:
                 h = lv * FL + 0.4 if lv else (FL * r.choice((1, 1, 2)) + 0.3 if ar < 500 else FL * r.randint(max(1, lo), max(2, hi - 2)) + 0.3)
-            wallc, roofc, rnd = jitter(r, pick(r, walls)), jitter(r, pick(r, flat)), r.uniform(0.06, 1.0)
+            wallc, roofc, rnd = jitter(r, pick(r, (cfg("region.walls_tall", None) or walls) if h > 28.0 else walls)), jitter(r, pick(r, flat)), r.uniform(0.06, 1.0)
             glass = 1.0 if h > 38 and r.random() < gshare else 0.0
             if len(fb) > 7:
                 p = [(fb[7][i], fb[7][i + 1]) for i in range(0, len(fb[7]), 2)]

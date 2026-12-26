@@ -844,18 +844,55 @@ function buildCity(D) {
   g.setAttribute('aAtt', new THREE.Float32BufferAttribute(att, 3));
   g.computeVertexNormals();
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 });
+  // region.facade_styles: every building gets one window layout, picked by weight: punched (small windows in a solid wall), ribbon (bands of
+  // glass), piers (tall windows between upright ribs), balcony, grid (the plain default). Brick walls always get punched windows. shops =
+  // share of buildings with shopfronts at street level. Without the key every building has the plain grid.
+  const FC = META.facades, fcSum = FC ? ['punched', 'ribbon', 'piers', 'balcony', 'grid'].map(k => +FC[k] || 0) : [], fcTot = fcSum.reduce((a, b) => a + b, 0) || 1;
+  const fcAt = i => (fcSum.slice(0, i + 1).reduce((a, b) => a + b, 0) / fcTot).toFixed(4);
+  const fcPick = !FC ? '' : `
+        float kq = fract(rnd * 41.7), q1 = fract(rnd * 17.3), q2 = fract(rnd * 29.9), warm = step(1.9 * vColor.b, vColor.r) * step(vColor.r, 0.5);
+        float fk = kq < ${fcAt(0)} ? 0.0 : kq < ${fcAt(1)} ? 1.0 : kq < ${fcAt(2)} ? 2.0 : kq < ${fcAt(3)} ? 3.0 : 4.0;
+        fk = mix(fk, 0.0, warm);
+        if (fk < 0.5) { bay = mix(2.3, 3.2, q1); ww = mix(0.24, 0.32, q2); wsill = 0.28; wtop = 0.80; }
+        else if (fk < 1.5) { bay = 1.7; ww = 0.03; wsill = mix(0.32, 0.42, q1); wtop = 0.86; }
+        else if (fk < 2.5) { bay = mix(1.9, 2.8, q1); ww = mix(0.18, 0.27, q2); wsill = 0.13; wtop = 0.93; }
+        else if (fk < 3.5) { bay = mix(3.2, 4.2, q1); ww = mix(0.10, 0.18, q2); wsill = 0.20; wtop = 0.84; }
+        xo = rnd * 13.7; zo = rnd * 0.7 * (1.0 - glass);
+        fh = fract(hc / bay + xo);`;
+  const fcWall = !FC ? '' : `
+        { float near = 1.0 - smoothstep(250.0, 1100.0, dist), row = floor(P.z / mix(0.55, 0.30, warm)), solid = wall * (1.0 - roof) * (1.0 - glass) * step(0.03, rnd);
+          float blk = hash3(vec3(floor(hc / mix(1.15, 0.65, warm) + 0.5 * mod(row, 2.0)), row, rnd * 53.0));
+          diffuseColor.rgb *= 1.0 + (blk - 0.5) * mix(0.14, 0.30, warm) * near * solid;                                  // stones, panels and brick patches
+          float ring = step(wsill - 0.05, fz) * step(fz, wtop + 0.07) * step(ww - 0.045, fh) * step(fh, 1.045 - ww) * step(2.8, zg) * solid * step(0.05, rnd) * (1.0 - win);
+          vec3 trimc = mix(vec3(0.62, 0.59, 0.53), diffuseColor.rgb * 1.35, step(0.5, q2) * (1.0 - warm));
+          diffuseColor.rgb = mix(diffuseColor.rgb, trimc, ring * lod * step(fk, 0.5) * 0.65);                            // sills, lintels and frames
+          float slab = step(fk, 3.5) * step(2.5, fk) * step(fz, 0.17) * step(0.06, fh) * step(fh, 0.94) * step(2.8, zg) * solid * step(0.05, rnd);
+          diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(0.60, 0.59, 0.56), vec3(0.22, 0.27, 0.30), step(0.6, q2)), slab * lod * 0.8); }`;
+  const fcGlass = !FC ? '' : `
+        gc *= mix(0.55, 1.0, smoothstep(0.0, 0.16, wtop - fz)) * mix(1.0, 0.62, step(abs(fh - 0.5), 0.022) * step(fk, 0.5));      // shade under the lintel, the middle bar`;
+  const fcShop = !FC ? '' : `
+        float shopOn = step(fract(rnd * 61.3), ${(+FC.shops || 0).toFixed(3)}) * wall * (1.0 - roof) * (1.0 - glass) * step(0.05, rnd);
+        float su = hc / 4.4 + rnd * 9.0, sh0 = fract(su), sid = hash3(vec3(floor(su), rnd * 71.0, 3.0));
+        pfShop = shopOn * step(0.35, zg) * step(zg, 2.5) * step(0.05, sh0) * step(sh0, 0.95);
+        float sign = shopOn * step(2.5, zg) * step(zg, 3.15) * step(0.03, sh0) * step(sh0, 0.97);
+        vec3 signc = sid < 0.25 ? vec3(0.30, 0.07, 0.05) : sid < 0.45 ? vec3(0.05, 0.13, 0.22) : sid < 0.6 ? vec3(0.06, 0.18, 0.11) : sid < 0.8 ? vec3(0.50, 0.46, 0.38) : vec3(0.08, 0.08, 0.09);
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.07, 0.09, 0.11) * mix(0.7, 1.5, sid), pfShop * lod);
+        diffuseColor.rgb = mix(diffuseColor.rgb, signc, sign * lod);
+        win *= 1.0 - max(pfShop, sign);`;
   m.onBeforeCompile = sh => { sh.uniforms.uNight = nightU; sh.uniforms.uDusk = duskU;
-    worldVaryings(sh, 'attribute vec3 aAtt; attribute float aGz; varying vec3 vAtt; varying float vGz;', 'varying vec3 vAtt; varying float vGz; uniform float uNight, uDusk; float pfWin, pfCw, pfMetal, pfRough; vec3 pfLit;\n' + TINT_GLSL);
+    worldVaryings(sh, 'attribute vec3 aAtt; attribute float aGz; varying vec3 vAtt; varying float vGz;', 'varying vec3 vAtt; varying float vGz; uniform float uNight, uDusk; float pfWin, pfCw, pfMetal, pfRough, pfShop; vec3 pfLit;\n' + TINT_GLSL);
     sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvAtt = aAtt; vGz = aGz;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       { vec3 P = vec3(vW.x, -vW.z, vW.y), N = normalize(vec3(vNw.x, -vNw.z, vNw.y));
-        float roof = vAtt.x, glass = vAtt.y, rnd = vAtt.z, FLh = ${FL.toFixed(2)}, zg = P.z - vGz;
+        float roof = vAtt.x, glass = vAtt.y, rnd = ${META.facades ? 'floor(vAtt.z * 4096.0 + 0.5) / 4096.0' : 'vAtt.z'}, FLh = ${FL.toFixed(2)}, zg = P.z - vGz;
         float wall = 1.0 - smoothstep(0.3, 0.6, abs(N.z));
         vec3 tg = normalize(cross(N, vec3(0.0, 0.0, 1.0)) + vec3(1e-5));
         float hc = dot(P, tg);
+        float bay = 3.4, xo = 0.0, zo = 0.0; pfShop = 0.0;
         float fz = fract(P.z / FLh + rnd * 0.7), fh = fract(hc / 3.4 + rnd * 13.7);
         float ww = 0.035 + fract(rnd * 7.3) * 0.07, wtop = 0.88 + fract(rnd * 3.1) * 0.07, wsill = 0.24;
         ${META.windows ? `ww = ${(+META.windows.side).toFixed(3)} + fract(rnd * 7.3) * 0.04; wsill = ${(+META.windows.sill).toFixed(3)}; wtop = ${(+META.windows.head).toFixed(3)} + fract(rnd * 3.1) * 0.04;` : ''}
+        ${fcPick}
         float win = step(wsill, fz) * step(fz, wtop) * step(ww, fh) * step(fh, 1.0 - ww) * step(2.8, zg);
         float gu = hc / 1.5 + rnd * 3.3, gh = fract(gu), gz = fract(P.z / FLh), style = fract(rnd * 11.13);
         float sp = step(gz, 0.18 + 0.2 * fract(rnd * 2.9)), mv = step(gh, 0.035 + 0.05 * step(0.7, style)), ribbon = step(style, 0.35);
@@ -863,17 +900,20 @@ function buildCity(D) {
         win = mix(win, (1.0 - sp) * (1.0 - mv), glass) * wall * step(0.05, rnd) * (1.0 - roof);
         float dist = distance(vW, cameraPosition);
         float lod = 1.0 - smoothstep(700.0, 2600.0, dist);
-        vec3 cellv = vec3(floor(hc / 3.4), floor(P.z / FLh), rnd * 97.0);
+        vec3 cellv = vec3(floor(hc / bay + xo), floor(P.z / FLh + zo), rnd * 97.0);
         float cr = hash3(cellv);
         float streak = fbm(vec3(P.xy * 0.25, P.z * 0.035));
         float shade = mix(1.0, 0.72, smoothstep(0.45, 0.75, streak)) * mix(0.7, 1.0, smoothstep(0.0, 2.5, zg)) + step(fz, 0.07) * 0.14 * wall;
         diffuseColor.rgb *= shade * (1.0 - roof) + roof;
         if (roof > 0.5) diffuseColor.rgb = pfRoof(P.xy, diffuseColor.rgb, rnd, smoothstep(0.80, 0.95, N.z));
         float shed = 1.0 - step(0.05, rnd);
-        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.68, shed * step(fract(hc / 0.9), 0.1) * wall * lod);
+        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 0.68, shed * ${FC ? 'step(rnd, 0.03) * ' : ''}step(fract(hc / 0.9), 0.1) * wall * lod);
+        ${fcWall}
         vec3 gc = mix(vec3(0.07, 0.10, 0.14), vec3(0.20, 0.27, 0.34), cr) * mix(0.9, 1.15, fract(cr * 7.0));
         ${META.windows && META.windows.shutter ? `gc = mix(gc, vec3(${META.windows.shutter.map(v => (+v).toFixed(3)).join(', ')}) * mix(0.7, 1.3, fract(rnd * 9.7)), step(0.5, fract(cr * 13.0)));` : ''}
+        ${fcGlass}
         diffuseColor.rgb = mix(diffuseColor.rgb, mix(diffuseColor.rgb * 0.8, gc, lod), win);
+        ${fcShop}
         // curtain walls: a tinted mirror, one tint per tower; spandrel bands, mullions, a few blinds (as pf_look.mat_buildings)
         float tq = fract(rnd * 5.71) * 5.0;
         vec3 tint = mix(pfTint(int(tq)), pfTint(int(tq) + 1), fract(tq));
@@ -893,7 +933,7 @@ function buildCity(D) {
         float cool = step(${DIO ? '0.97' : '0.9'}, hash3(cellv + 5.0));
         vec3 lc = mix(${DIO ? 'mix(vec3(1.0, 0.50, 0.16), vec3(1.0, 0.72, 0.30), hash3(cellv + 7.0))' : 'vec3(1.0, 0.60, 0.28)'}, vec3(0.75, 0.86, 1.0), cool);
         float floorOn = glass * step(0.91, hash3(vec3(7.0, floor(P.z / FLh), rnd * 53.0))) * (1.0 - lit);
-        pfLit = (lc * lit * on * mix(0.18, 1.0, hash3(cellv + 9.0)) * ${DIO ? '1.7' : '1.2'} + vec3(0.80, 0.90, 1.0) * floorOn * 0.22 * uNight) * win * mix(0.4, 1.2, lod); }`)
+        pfLit = (lc * lit * on * mix(0.18, 1.0, hash3(cellv + 9.0)) * ${DIO ? '1.7' : '1.2'} + vec3(0.80, 0.90, 1.0) * floorOn * 0.22 * uNight) * win * mix(0.4, 1.2, lod)${FC ? ' + vec3(1.0, 0.72, 0.40) * pfShop * smoothstep(0.25, 0.7, uDusk) * mix(0.25, 1.0, sid) * step(0.25, sid) * lod' : ''}; }`)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(mix(roughnessFactor, 0.06, pfWin), pfRough, pfCw);')
       .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor = mix(mix(metalnessFactor, 0.45, pfWin), pfMetal, pfCw);')
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += pfLit;'); };
@@ -1517,6 +1557,39 @@ vec3 pfMasonry(vec3 P, vec3 N, vec3 base) {
 // patterns (place.json web.patterns {material name, or its start with *: "brick" | "copper" | "metal" | "setts" | {kind, angle} | {kind: "steps", rise, foot}}): what a wall, a roof or a
 // yard is made of, at its real size; each fades to its mean tone where a piece is under a pixel
 const PF_PATTERN = {
+plaster: `
+// plaster: old painted lime plaster. Broad patches where the paint has gone and the coat below shows (under), rain streaks, a faint darker rim round a patch
+vec3 pfPlaster(vec3 W3, vec3 nW, vec3 base, vec3 under, float worn) {
+  float up = smoothstep(0.55, 0.85, abs(nW.y));
+  vec2 p = up > 0.5 ? W3.xz : vec2(pfAlong(W3, nW), W3.y);
+  float side = dot(floor(nW * 1.4 + 0.5), vec3(3.1, 5.3, 7.7)), fw = length(fwidth(p));
+  float m = 0.62 * fbm(vec3(p * 0.17, 3.0 + side)) + 0.38 * fbm(vec3(p * 0.62, 8.0 + side)), e = 0.60 - 0.22 * worn;
+  float gone = smoothstep(e - 0.03, e + 0.05, m), rim = gone * (1.0 - gone) * 4.0;
+  vec3 c = mix(base * (0.90 + 0.22 * fbm(vec3(p * 0.4, 5.0))), under * (0.88 + 0.24 * fbm(vec3(p * 0.9, 2.0))), gone * 0.88);
+  c *= 1.0 - 0.10 * rim;
+  float run = smoothstep(0.50, 0.80, fbm(vec3(p.x * 1.3, p.y * 0.08, 6.0 + side))) * (1.0 - up);
+  c = mix(c, c * vec3(0.72, 0.66, 0.64), run * 0.6);
+  return c * (1.0 + (vnoise(vec3(p * 5.0, 4.0)) - 0.5) * 0.14 * (1.0 - smoothstep(0.1, 0.6, fw)));
+}
+`,
+courses: `
+// courses: old cut stone in level rows (sz = length, height of a block), a tone per block, dark rain stains running down, grey crust on ledges
+vec3 pfCourses(vec3 W3, vec3 nW, vec3 base, vec2 sz, float age) {
+  float up = smoothstep(0.55, 0.85, abs(nW.y));
+  vec2 p = up > 0.5 ? W3.xz : vec2(pfAlong(W3, nW), W3.y);
+  float fw = length(fwidth(p)), row = floor(p.y / sz.y), bw = sz.x * mix(0.8, 1.25, hash3(vec3(row, 2.0, 5.0))), bu = p.x / bw + hash3(vec3(row, 7.0, 1.0)), id = floor(bu);
+  vec2 f = vec2(fract(bu) * bw, fract(p.y / sz.y) * sz.y);
+  float fine = 1.0 - smoothstep(0.25, 0.9, fw / sz.y);
+  vec3 c = base * (0.80 + 0.40 * fbm(vec3(p * 0.22, 3.0)));
+  c *= 1.0 + (hash3(vec3(id, row, 4.0)) - 0.5) * 0.42 * fine;
+  float jl = pfLine(min(f.x, bw - f.x), 0.035, fw) + pfLine(min(f.y, sz.y - f.y), 0.04, fw);
+  c *= 1.0 - 0.45 * clamp(jl, 0.0, 1.0) * fine * (1.0 - 0.5 * up);
+  float stain = smoothstep(0.46, 0.74, fbm(vec3(p.x * 0.75, p.y * 0.09, 6.0))) * (1.0 - up);
+  c = mix(c, c * vec3(0.50, 0.50, 0.52), stain * 0.75);
+  c = mix(c, c * vec3(0.46, 0.46, 0.45), age * smoothstep(0.47, 0.62, 0.6 * fbm(vec3(p * vec2(0.30, 0.55), 12.0)) + 0.4 * fbm(vec3(p * 1.5, 14.0))));      // age: dark lichen in ragged patches
+  return mix(c, c * 1.12, up);
+}
+`,
 brick: `
 // brick: 76 mm courses, 225 mm bricks in running bond, tone per brick, a few dark headers, pale joints
 vec3 pfBrick(vec3 W3, vec3 nW, vec3 base) {
@@ -1592,7 +1665,7 @@ function material(info) {
     if (kind < 2 && ww.deep) deep.setRGB(...ww.deep);
     if (kind < 2 && ww.shallow) shal.setRGB(...ww.shallow);
     if (WC && kind < 2) { deep.lerp(new THREE.Color().setRGB(0.045, 0.110, 0.150), 0.55); shal.lerp(new THREE.Color().setRGB(0.10, 0.30, 0.34), 0.55); }
-    if (DIO && kind < 2) { deep.lerp(new THREE.Color().setRGB(0.020, 0.095, 0.100), 0.7); shal.lerp(new THREE.Color().setRGB(0.06, 0.34, 0.34), 0.7); }
+    if (DIO && kind < 2 && !ww.real) { deep.lerp(new THREE.Color().setRGB(0.020, 0.095, 0.100), 0.7); shal.lerp(new THREE.Color().setRGB(0.06, 0.34, 0.34), 0.7); }      // web.water.real: keep the river's own colour in the toy look too
     const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.10, metalness: 0.0, normalMap: waterNormals(), normalScale: new THREE.Vector2(0.22, 0.22) });
     const U = { uFoam: { value: SW('foam') ? surf : 0 }, uDeep: { value: deep }, uShal: { value: shal }, uKind: { value: kind }, uNight: nightU, uT: timeU, ...maskU, uRefl: reflU.tex, uReflM: reflU.mat, uReflOn: reflU.on, uWy: reflU.wy, uMurk: skyU.uHaze, uRain: seasonU.uRain, uIce: META.ice === 'full' || (kind === 2 && META.ice !== false) ? seasonU.uWin : { value: 0 }, uFloe: META.ice === 'floes' ? seasonU.uWin : { value: 0 }, uDrift: { value: new THREE.Vector2(...(META.ice_drift || [0.35, 0.12])) } };
     m.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
@@ -1725,7 +1798,7 @@ function material(info) {
       sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = pfStone(vW, normalize(vNw), diffuseColor.rgb);'); }; }
   const pat = !info.facade && info.kind === 'solid' && patternOf(info.name);
   if (pat) { const a = (pat.angle || 0) * Math.PI / 180, W = 'vW, normalize(vNw), diffuseColor.rgb';
-    const call = { brick: `pfBrick(${W})`, copper: `pfCopper(${W}, 1.0)`, metal: `pfCopper(${W}, 0.0)`, setts: `pfSetts(vW, diffuseColor.rgb, vec2(${Math.cos(a).toFixed(4)}, ${Math.sin(a).toFixed(4)}))`,
+    const call = { courses: `pfCourses(${W}, vec2(${(+(pat.size || [])[0] || 0.9).toFixed(3)}, ${(+(pat.size || [])[1] || 0.45).toFixed(3)}), ${(+(pat.age || 0)).toFixed(3)})`, brick: `pfBrick(${W})`, copper: `pfCopper(${W}, 1.0)`, metal: `pfCopper(${W}, 0.0)`, plaster: `pfPlaster(${W}, vec3(${(pat.under || [0.6, 0.52, 0.4]).map(v => (+v).toFixed(4)).join(', ')}), ${(+(pat.worn ?? 0.5)).toFixed(3)})`, setts: `pfSetts(vW, diffuseColor.rgb, vec2(${Math.cos(a).toFixed(4)}, ${Math.sin(a).toFixed(4)}))`,
       steps: `pfSteps(${W}, ${(+pat.rise || 0.16).toFixed(4)}, ${(+pat.foot || 0).toFixed(4)})` }[pat.kind];
     if (pat.kind === 'brick') m.roughness = Math.max(m.roughness, 0.9);
     if (call) { m.onBeforeCompile = sh => { worldVaryings(sh, '', PF_PATTERN[pat.kind === 'metal' ? 'copper' : pat.kind]);
@@ -2916,20 +2989,50 @@ function buildAmbient(D) {
     }
   }
 
-  // ---- hot-air balloons: faceted striped envelopes drifting with the wind, by day, above the tallest roof and tower
+  // ---- hot-air balloons: sewn envelopes (24 bulging gores, closed crown, open mouth with a skirt), burner, wicker basket and crew,
+  // drifting with the wind by day, above the tallest roof and tower. About 17 m across, as a real four-person balloon is.
   if (SW('balloon')) {
-    const S = DIO ? 1.7 : 1.25, prof = [[1.3, 0], [3.2, 3], [6.2, 7], [8.6, 12], [9.0, 15], [7.4, 19.5], [4.2, 23], [0, 25.2]].map(([x, y]) => new THREE.Vector2(x, y));
-    const pals = [[[0.86, 0.14, 0.12], [0.97, 0.93, 0.85]], [[0.95, 0.75, 0.12], [0.12, 0.55, 0.62]], [[0.22, 0.4, 0.85], [0.97, 0.6, 0.15]]];
-    const mk = pal => { const env = new THREE.LatheGeometry(prof, 12).rotateX(Math.PI / 2).toNonIndexed(), P = env.attributes.position, cl = new Float32Array(P.count * 3);
-      for (let i = 0; i < P.count; i += 3) { const ax = (P.getX(i) + P.getX(i + 1) + P.getX(i + 2)) / 3, ay = (P.getY(i) + P.getY(i + 1) + P.getY(i + 2)) / 3, sg = Math.floor((Math.atan2(ay, ax) + Math.PI) / 6.2832 * 12 + 0.01) % 12, c = pal[sg & 1];
-        for (let k = 0; k < 3; k++) cl.set(c, (i + k) * 3); }
-      env.setAttribute('color', new THREE.BufferAttribute(cl, 3));
-      const bk = new THREE.BoxGeometry(1.7, 1.7, 1.2).translate(0, 0, -4.2).toNonIndexed(), bc = new Float32Array(bk.attributes.position.count * 3); for (let i = 0; i < bc.length; i += 3) { bc[i] = 0.42; bc[i + 1] = 0.28; bc[i + 2] = 0.16; } bk.setAttribute('color', new THREE.BufferAttribute(bc, 3));
-      const ln = []; for (const [a, b] of [[0.7, 0.7], [-0.7, 0.7], [0.7, -0.7], [-0.7, -0.7]]) { const g = new THREE.CylinderGeometry(0.04, 0.04, 4.2, 3).rotateX(Math.PI / 2).translate(a * 1.4, b * 1.4, -2.1 + 0.5).toNonIndexed(), c2 = new Float32Array(g.attributes.position.count * 3).fill(0.15); g.setAttribute('color', new THREE.BufferAttribute(c2, 3)); ln.push(g); }
-      return mergeGeometries([env, bk, ...ln].map(g => { if (g.attributes.uv) g.deleteAttribute('uv'); return g; })); };
-    const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, flatShading: true, side: THREE.DoubleSide }), bl = [];
+    const S = DIO ? 1.7 : 1.25, NG = 24, NU = 6, R0 = 8.6, ZC = 13.4, PH = 0.66, TL = 7.92;
+    const NAVY = [0.035, 0.07, 0.24], RED = [0.62, 0.035, 0.03], ORANGE = [0.86, 0.26, 0.03], YELLOW = [0.90, 0.60, 0.05], WHITE = [0.84, 0.81, 0.74], TEAL = [0.02, 0.30, 0.34], GREEN = [0.05, 0.30, 0.09], PURPLE = [0.20, 0.05, 0.30];
+    // colour of one sewn panel: g = gore 0..23, r = row 0 (crown) .. 15 (mouth)
+    const looks = [
+      (g, r) => { const k = r - (g % 6 < 3 ? g % 6 : 6 - g % 6); return k < 3 ? RED : k < 5 ? ORANGE : k < 7 ? YELLOW : k < 8 ? WHITE : NAVY; },      // sunburst zigzag over navy
+      (g, r) => [RED, RED, WHITE, WHITE, NAVY, NAVY][(g + r) % 6],                                                              // a spiral
+      (g, r) => r > 5 && r < 9 ? ((g + r) % 2 ? YELLOW : ORANGE) : g % 4 < 2 ? TEAL : WHITE,                                // wide gores and a chequered belt
+      (g, r) => [RED, ORANGE, YELLOW, GREEN, TEAL, PURPLE][Math.floor(g / 2) % 6]];                                             // rainbow gores
+    const seed = [...(META.name || '')].reduce((a, c) => a + c.charCodeAt(0), 0);
+    // the profile from the crown (t = 0) to the mouth (t = 1): a flattened sphere that runs into a straight cone
+    const LS = R0 * (Math.PI / 2 + PH), LT = LS + TL;
+    const prof = t => { const s = t * LT; if (s < LS) { const f = Math.PI / 2 - s / R0; return [R0 * Math.cos(f), ZC + R0 * Math.sin(f) * (f > 0 ? 0.90 : 1)]; }
+      const q = s - LS; return [R0 * Math.cos(PH) - q * Math.sin(PH), ZC - R0 * Math.sin(PH) - q * Math.cos(PH)]; };
+    const paint = (g, c) => { const n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set(c, i * 3); g.setAttribute('color', new THREE.BufferAttribute(a, 3)); if (g.attributes.uv) g.deleteAttribute('uv'); return g.index ? g.toNonIndexed() : g; };
+    const mk = look => { const ps = [], ns = [], cs = [], NV = 48, V3 = THREE.Vector3;
+      const at = (g, u, t) => { const [r, z] = prof(t), bulge = 0.055 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.04)), 0.7), a = (g + u) / NG * 6.28318, k = r * (1 + bulge * (4 * u * (1 - u) - 0.6)); return new V3(k * Math.cos(a), k * Math.sin(a), z); };
+      const nor = (g, u, t) => { const e = 0.004, tt = Math.min(Math.max(t, 0.006), 0.994), u0 = Math.max(u - 0.05, 0), u1 = Math.min(u + 0.05, 1); return at(g, u1, tt).sub(at(g, u0, tt)).cross(at(g, u, tt - e).sub(at(g, u, tt + e))).normalize(); };
+      for (let g = 0; g < NG; g++) for (let v = 0; v < NV; v++) { const c0 = look(g, Math.floor(v / 3)), t0 = v / NV, t1 = (v + 1) / NV;
+        for (let u = 0; u < NU; u++) { const u0 = u / NU, u1 = (u + 1) / NU, c = c0.map(x => x * (u === 0 ? 0.72 : 1) * (v % 3 === 0 ? 0.93 : 1));      // load tapes on the seams, a stitched row between panels
+          for (const [a, b] of [[u0, t0], [u0, t1], [u1, t1], [u0, t0], [u1, t1], [u1, t0]]) { const p = at(g, a, b), n = nor(g, a, b); ps.push(p.x, p.y, p.z); ns.push(n.x, n.y, n.z); cs.push(...c); } } }
+      const env = new THREE.BufferGeometry(); for (const [k, a] of [['position', ps], ['normal', ns], ['color', cs]]) env.setAttribute(k, new THREE.Float32BufferAttribute(a, 3));
+      const [rm, zm] = prof(1), out = [env], zf = -1.9, zb = -4.1;                 // mouth, burner frame, basket floor
+      const rod = (a, b, r, c) => { const d = new V3().subVectors(b, a), g = new THREE.CylinderGeometry(r, r, d.length(), 5); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new V3(0, 1, 0), d.clone().normalize())); g.translate((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2); out.push(paint(g, c)); };
+      const box = (x, y, z, w, d, h, c) => out.push(paint(new THREE.BoxGeometry(w, d, h).translate(x, y, z), c));
+      out.push(paint(new THREE.CylinderGeometry(rm, rm * 0.86, 1.5, 24, 1, true).rotateX(Math.PI / 2).translate(0, 0, zm - 0.72), [0.05, 0.05, 0.06]));      // the fireproof skirt
+      const cor = [[0.78, 0.62], [-0.78, 0.62], [-0.78, -0.62], [0.78, -0.62]];
+      for (let i = 0; i < 12; i++) { const a = (i + 0.5) / 12 * 6.28318, q = cor[Math.floor(i / 3)]; rod(new V3(Math.cos(a) * rm * 0.86, Math.sin(a) * rm * 0.86, zm - 1.45), new V3(q[0], q[1], zf), 0.022, [0.12, 0.12, 0.13]); }
+      for (let i = 0; i < 4; i++) { const p = cor[i], q = cor[(i + 1) % 4]; rod(new V3(p[0], p[1], zf), new V3(q[0], q[1], zf), 0.05, [0.30, 0.31, 0.33]); rod(new V3(p[0], p[1], zf), new V3(p[0] * 1.02, p[1] * 1.02, zb + 1.1), 0.055, [0.10, 0.05, 0.03]); }
+      for (const x of [-0.24, 0.24]) out.push(paint(new THREE.CylinderGeometry(0.17, 0.14, 0.55, 10).rotateX(Math.PI / 2).translate(x, 0, zf + 0.25), [0.42, 0.43, 0.45]));
+      out.push(paint(new THREE.ConeGeometry(0.20, 1.9, 8).rotateX(Math.PI / 2).translate(0, 0, zf + 1.45), [3.2, 1.3, 0.25]));             // the flame
+      for (let k = 0; k < 7; k++) { const f = 1 + 0.012 * k, c = k % 2 ? [0.33, 0.19, 0.085] : [0.25, 0.135, 0.06]; box(0, 0, zb + 0.08 + k * 0.155, 1.62 * f, 1.30 * f, 0.155, c); }      // woven courses
+      box(0, 0, zb - 0.03, 1.72, 1.40, 0.10, [0.10, 0.05, 0.03]);
+      for (const s of [-1, 1]) { box(0, s * 0.70, zb + 1.13, 1.90, 0.15, 0.15, [0.12, 0.055, 0.03]); box(s * 0.88, 0, zb + 1.13, 0.15, 1.50, 0.15, [0.12, 0.055, 0.03]); }                                       // the padded rim
+      for (const [x, y, c] of [[-0.42, 0.2, [0.45, 0.06, 0.05]], [0.38, 0.24, [0.05, 0.12, 0.30]], [0.05, -0.28, [0.55, 0.42, 0.12]]]) { out.push(paint(new THREE.CapsuleGeometry(0.21, 0.42, 3, 8).rotateX(Math.PI / 2).translate(x, y, zb + 1.35), c)); out.push(paint(new THREE.SphereGeometry(0.125, 8, 6).translate(x, y, zb + 1.90), [0.50, 0.30, 0.20])); }
+      return mergeGeometries(out); };
+    const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.62, side: THREE.DoubleSide }), bl = [];
+    // thin nylon lets the sun through: the shaded side glows in its own colour instead of going grey
+    mat.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vColor.rgb * 0.16 + max(vColor.rgb - 1.0, 0.0);'); };
+    mat.customProgramCacheKey = () => 'balloon';
     const nB = DIO ? 2 : 1;
-    for (let k = 0; k < nB; k++) { const m = new THREE.Mesh(mk(pals[k % pals.length]), mat); m.castShadow = true; m.frustumCulled = false; ZUP.add(m);
+    for (let k = 0; k < nB; k++) { const m = new THREE.Mesh(mk(looks[(seed + k) % looks.length]), mat); m.castShadow = true; m.frustumCulled = false; ZUP.add(m);
       const a = rr(k, 31) * 6.283, d = RG * (0.1 + 0.5 * rr(k, 32)); bl.push({ m, s0: Math.cos(a) * d * windDir.x + Math.sin(a) * d * windDir.y, c0: -Math.cos(a) * d * windDir.y + Math.sin(a) * d * windDir.x,
         alt: Math.max(300 + 200 * rr(k, 33), maxTop + 55), ph: rr(k, 34) * 6.283 }); }
     const RW = RG * 1.1, st = { d: 0, t: null };
@@ -3302,6 +3405,10 @@ let tiltH = null, tiltV = null;
 if (DIO) {                                   // diorama finish: more colour, a touch less contrast, tilt-shift blur above and below a sharp band
   const hsP = new ShaderPass(HueSaturationShader); hsP.uniforms.saturation.value = 0.32; composer.addPass(hsP);
   const bcP = new ShaderPass(BrightnessContrastShader); bcP.uniforms.brightness.value = 0.02; bcP.uniforms.contrast.value = -0.04; composer.addPass(bcP);
+  if (META.balance) {                        // web.balance [r, g, b]: takes the sky's blue off pale stone and white paint by day; none at night
+    const wb = new ShaderPass({ uniforms: { tDiffuse: { value: null }, k: { value: new THREE.Vector3(1, 1, 1) } }, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: 'uniform sampler2D tDiffuse; uniform vec3 k; varying vec2 vUv; void main(){ vec4 c = texture2D(tDiffuse, vUv); gl_FragColor = vec4(min(c.rgb * k, 1.0), c.a); }' });
+    composer.addPass(wb); const set = nf => { wb.uniforms.k.value.set(...META.balance.map(v => 1 + (v - 1) * (1 - nf))); }; nightHooks.push(set); set(nightU.value); }
   const tb = +(new URLSearchParams(location.search).get('tilt') ?? 2.2), focus = 0.5;
   tiltH = new ShaderPass(HorizontalTiltShiftShader); tiltV = new ShaderPass(VerticalTiltShiftShader);
   for (const t of [tiltH, tiltV]) t.uniforms.r.value = focus;
