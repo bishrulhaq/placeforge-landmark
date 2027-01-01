@@ -1,0 +1,578 @@
+{
+ "name": "Empire State Building",
+ "lat": 40.748433,
+ "lon": -73.985656,
+ "radius_m": 800.0,
+ "far_radius_m": 3500,
+ "landmark": {
+  "height_m": 443.2,
+  "clear_radius_m": 0,
+  "clear_rects": [
+   [
+    -6,
+    -6,
+    4,
+    4
+   ]
+  ],
+  "bearing": 29,
+  "centre": [
+   -1.31,
+   -1.33
+  ]
+ },
+ "refs": {
+  "target": ""
+ },
+ "camera": {},
+ "views": {
+  "hero": {
+   "from": [
+    448.3,
+    454.9,
+    300
+   ],
+   "to": [
+    -1.3,
+    -1.3,
+    262
+   ],
+   "lens": 35
+  },
+  "wide": {
+   "from": [
+    191.9,
+    -931.6,
+    380
+   ],
+   "to": [
+    -1.3,
+    -1.3,
+    205
+   ],
+   "lens": 38
+  },
+  "close": {
+   "from": [
+    147.2,
+    122.2,
+    372
+   ],
+   "to": [
+    -1.3,
+    -1.3,
+    356
+   ],
+   "lens": 48
+  },
+  "street": {
+   "from": [
+    56.9,
+    -83.9,
+    1.6
+   ],
+   "to": [
+    46.8,
+    -28.0,
+    33
+   ],
+   "lens": 17,
+   "level": true
+  },
+  "top": {
+   "from": [
+    -60.3,
+    -231.6,
+    820
+   ],
+   "to": [
+    -1.3,
+    -1.3,
+    200
+   ],
+   "lens": 45
+  },
+  "diorama": {
+   "from": [
+    187.9,
+    -815.1,
+    640
+   ],
+   "to": [
+    -1.3,
+    -1.3,
+    190
+   ],
+   "lens": 44
+  }
+ },
+ "time": {
+  "tod": "day"
+ },
+ "look": {},
+ "region": {
+  "drive": "right",
+  "pitched_share": 0.0,
+  "glass_share": 0.22,
+  "roof_tanks": 0.55,
+  "weathering": 0.35,
+  "trees": {
+   "broad": 5,
+   "round": 4,
+   "tall": 1,
+   "palm": 0,
+   "conifer": 0
+  },
+  "street_tree": "broad",
+  "tree_accent": 0.08,
+  "walls": [
+   [
+    [
+     0.2521,
+     0.0722,
+     0.043
+    ],
+    3.0
+   ],
+   [
+    [
+     0.1778,
+     0.0592,
+     0.0346
+    ],
+    2.0
+   ],
+   [
+    [
+     0.5332,
+     0.4183,
+     0.2599
+    ],
+    4.0
+   ],
+   [
+    [
+     0.6247,
+     0.5749,
+     0.4657
+    ],
+    3.0
+   ],
+   [
+    [
+     0.3594,
+     0.2968,
+     0.2149
+    ],
+    2.0
+   ],
+   [
+    [
+     0.2444,
+     0.2331,
+     0.2114
+    ],
+    2.0
+   ],
+   [
+    [
+     0.7036,
+     0.6767,
+     0.612
+    ],
+    1.0
+   ]
+  ],
+  "walls_tall": [
+   [
+    [
+     0.5216,
+     0.4234,
+     0.276
+    ],
+    4.0
+   ],
+   [
+    [
+     0.2968,
+     0.1305,
+     0.0742
+    ],
+    2.0
+   ],
+   [
+    [
+     0.612,
+     0.5688,
+     0.4766
+    ],
+    3.0
+   ],
+   [
+    [
+     0.2369,
+     0.2444,
+     0.2482
+    ],
+    2.0
+   ],
+   [
+    [
+     0.0803,
+     0.1049,
+     0.1305
+    ],
+    2.0
+   ],
+   [
+    [
+     0.0415,
+     0.0476,
+     0.054
+    ],
+    1.0
+   ]
+  ],
+  "roofs_flat": [
+   [
+    [
+     0.2331,
+     0.2221,
+     0.1976
+    ],
+    3.0
+   ],
+   [
+    [
+     0.4443,
+     0.4286,
+     0.3833
+    ],
+    2.0
+   ],
+   [
+    [
+     0.0978,
+     0.091,
+     0.0803
+    ],
+    3.0
+   ],
+   [
+    [
+     0.6247,
+     0.612,
+     0.5749
+    ],
+    1.0
+   ],
+   [
+    [
+     0.1778,
+     0.0592,
+     0.0346
+    ],
+    1.0
+   ]
+  ],
+  "facade_styles": {
+   "punched": 0.6,
+   "piers": 0.25,
+   "ribbon": 0.08,
+   "grid": 0.07,
+   "shops": 0.8
+  },
+  "mat_walls": {
+   "brick": [
+    [
+     [
+      0.2801,
+      0.0722,
+      0.0373
+     ],
+     3.0
+    ],
+    [
+     [
+      0.1942,
+      0.0507,
+      0.0272
+     ],
+     2.0
+    ],
+    [
+     [
+      0.3981,
+      0.2331,
+      0.1049
+     ],
+     1.0
+    ]
+   ],
+   "stone": [
+    [
+     [
+      0.5933,
+      0.5274,
+      0.3981
+     ],
+     3.0
+    ],
+    [
+     [
+      0.4932,
+      0.4234,
+      0.301
+     ],
+     2.0
+    ]
+   ],
+   "limestone": [
+    [
+     [
+      0.6247,
+      0.5568,
+      0.4183
+     ],
+     1.0
+    ]
+   ],
+   "sandstone": [
+    [
+     [
+      0.5568,
+      0.4183,
+      0.2331
+     ],
+     1.0
+    ]
+   ],
+   "granite": [
+    [
+     [
+      0.2521,
+      0.2149,
+      0.1976
+     ],
+     1.0
+    ]
+   ],
+   "concrete": [
+    [
+     [
+      0.4657,
+      0.439,
+      0.3785
+     ],
+     3.0
+    ],
+    [
+     [
+      0.3641,
+      0.3454,
+      0.301
+     ],
+     2.0
+    ]
+   ],
+   "wood": [
+    [
+     [
+      0.2444,
+      0.1305,
+      0.0592
+     ],
+     1.0
+    ]
+   ],
+   "timber_framed": [
+    [
+     [
+      0.6311,
+      0.5688,
+      0.4496
+     ],
+     1.0
+    ]
+   ]
+  },
+  "plain_kinds": [
+   "wall",
+   "monument"
+  ],
+  "hide_covered": true,
+  "seasons": {
+   "bare": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "blossom": [
+    4
+   ],
+   "autumn": [
+    10,
+    11
+   ]
+  }
+ },
+ "timezone": "America/New_York",
+ "infill": {
+  "density": 0
+ },
+ "life": {
+  "helicopter": 1,
+  "smoke": false,
+  "vehicles": 1.0,
+  "people": 1.0,
+  "bus_share": 0.08,
+  "night_people": 0.8
+ },
+ "checks": {
+  "skip": [
+   "named"
+  ]
+ },
+ "web": {
+  "balance": [
+   1.045,
+   1.0,
+   0.915
+  ],
+  "patterns": {
+   "es_stone": {
+    "kind": "courses",
+    "size": [
+     1.5,
+     0.9
+    ]
+   },
+   "es_crown": {
+    "kind": "courses",
+    "size": [
+     1.5,
+     0.9
+    ]
+   }
+  },
+  "links": {
+   "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+   "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+  },
+  "loader": {
+   "place": "New York, USA",
+   "status": "Building the Empire State Building…"
+  },
+  "floodlights": [
+   {
+    "from": [
+     15.2,
+     28.4,
+     76
+    ],
+    "to": [
+     6.1,
+     12.1,
+     190
+    ],
+    "power": 1.6,
+    "angle": 34,
+    "color": [
+     1,
+     0.9,
+     0.72
+    ]
+   },
+   {
+    "from": [
+     -17.8,
+     -31.1,
+     76
+    ],
+    "to": [
+     -8.7,
+     -14.7,
+     190
+    ],
+    "power": 1.6,
+    "angle": 34,
+    "color": [
+     1,
+     0.9,
+     0.72
+    ]
+   },
+   {
+    "from": [
+     38.9,
+     -23.6,
+     76
+    ],
+    "to": [
+     20.8,
+     -13.6,
+     190
+    ],
+    "power": 1.6,
+    "angle": 34,
+    "color": [
+     1,
+     0.9,
+     0.72
+    ]
+   },
+   {
+    "from": [
+     -41.5,
+     21.0,
+     76
+    ],
+    "to": [
+     -23.4,
+     10.9,
+     190
+    ],
+    "power": 1.6,
+    "angle": 34,
+    "color": [
+     1,
+     0.9,
+     0.72
+    ]
+   }
+  ]
+ },
+ "facts": [
+  {
+   "what": "Height to the antenna tip",
+   "value": 443.2,
+   "measure": "height",
+   "source": "https://en.wikipedia.org/wiki/Empire_State_Building"
+  },
+  {
+   "what": "Roof height",
+   "value": 381.0,
+   "measure": "roof_height",
+   "source": "https://en.wikipedia.org/wiki/Empire_State_Building"
+  },
+  {
+   "what": "86th floor observatory",
+   "value": 320.0,
+   "measure": "deck_height",
+   "source": "https://www.skyscrapercenter.com/building/id/261"
+  },
+  {
+   "what": "Lot, east to west",
+   "value": 129.2,
+   "measure": "lot_long",
+   "source": "https://en.wikipedia.org/wiki/Empire_State_Building"
+  },
+  {
+   "what": "Lot, north to south",
+   "value": 57.0,
+   "measure": "lot_short",
+   "source": "https://en.wikipedia.org/wiki/Empire_State_Building"
+  }
+ ]
+}

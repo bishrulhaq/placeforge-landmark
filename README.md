@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://bishrulhaq.com/world"><b>Open the world</b></a> &nbsp;·&nbsp;
-  <a href="#places"><b>45 places</b></a> &nbsp;·&nbsp;
+  <a href="#places"><b>51 places</b></a> &nbsp;·&nbsp;
   <a href="#install"><b>Install</b></a> &nbsp;·&nbsp;
   <a href="https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d"><b>How it was made</b></a>
 </p>
@@ -40,10 +40,10 @@ It renders the scene, compares it with a photo, fixes the biggest difference and
 </table>
 
 <a id="places"></a><a id="examples"></a>
-## 45 places
+## 51 places
 
-The first 30 were built for a challenge [on X](https://x.com/bishrulhaq): 30 landmarks in 30 days. Fifteen more came after it.
-You can walk into 44 of them from [one globe](https://bishrulhaq.com/world): pick a place and it opens in 3D in your browser.
+The first 30 were built for a challenge [on X](https://x.com/bishrulhaq): 30 landmarks in 30 days. Twenty-one more came after it.
+You can walk into 50 of them from [one globe](https://bishrulhaq.com/world): pick a place and it opens in 3D in your browser.
 Their code is in [`examples`](examples), so you can build them yourself.
 
 <table>
@@ -288,6 +288,33 @@ Their code is in [`examples`](examples), so you can build them yourself.
       <a href="https://bishrulhaq.com/world?place=brandenburg-gate"><img width="100%" src="docs/wall/brandenburg-gate.webp" alt="Brandenburg Gate, Berlin, as a miniature"></a><br>
       <b>Brandenburg Gate</b><br><sub>Berlin</sub><br>
       <sub><a href="https://bishrulhaq.com/world?place=brandenburg-gate">Open in 3D</a> · <a href="examples/brandenburg-gate">Code</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=golden-temple"><img width="100%" src="docs/wall/golden-temple.webp" alt="Golden Temple, Amritsar, as a miniature"></a><br>
+      <b>Golden Temple</b><br><sub>Amritsar</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=golden-temple">Open in 3D</a> · <a href="examples/golden-temple">Code</a></sub>
+    </td>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=mont-saint-michel"><img width="100%" src="docs/wall/mont-saint-michel.webp" alt="Mont-Saint-Michel, Normandy, as a miniature"></a><br>
+      <b>Mont-Saint-Michel</b><br><sub>Normandy</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=mont-saint-michel">Open in 3D</a> · <a href="examples/mont-saint-michel">Code</a></sub>
+    </td>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=empire-state-building"><img width="100%" src="docs/wall/empire-state-building.webp" alt="Empire State Building, New York, as a miniature"></a><br>
+      <b>Empire State Building</b><br><sub>New York</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=empire-state-building">Open in 3D</a> · <a href="examples/empire-state-building">Code</a></sub>
+    </td>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=florence-cathedral"><img width="100%" src="docs/wall/florence-cathedral.webp" alt="Florence Cathedral, Florence, as a miniature"></a><br>
+      <b>Florence Cathedral</b><br><sub>Florence</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=florence-cathedral">Open in 3D</a> · <a href="examples/florence-cathedral">Code</a></sub>
+    </td>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=st-peters-basilica"><img width="100%" src="docs/wall/st-peters-basilica.webp" alt="St Peter's Basilica, Vatican City, as a miniature"></a><br>
+      <b>St Peter's Basilica</b><br><sub>Vatican City</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=st-peters-basilica">Open in 3D</a> · <a href="examples/st-peters-basilica">Code</a></sub>
     </td>
   </tr>
 </table>

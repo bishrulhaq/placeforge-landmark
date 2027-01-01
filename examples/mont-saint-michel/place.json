@@ -1,0 +1,529 @@
+{
+ "name": "Mont-Saint-Michel",
+ "lat": 48.63602,
+ "lon": -1.51148,
+ "radius_m": 900.0,
+ "far_radius_m": 3500.0,
+ "landmark": {
+  "height_m": 153.1,
+  "clear_radius_m": 0,
+  "clear_rects": [
+   [
+    -150,
+    -128,
+    152,
+    122
+   ]
+  ],
+  "foot_m": -1.4
+ },
+ "refs": {
+  "target": ""
+ },
+ "camera": {},
+ "views": {
+  "hero": {
+   "from": [
+    126,
+    -346,
+    7.6
+   ],
+   "to": [
+    -6,
+    -20,
+    50
+   ],
+   "lens": 40
+  },
+  "wide": {
+   "from": [
+    250,
+    -620,
+    28
+   ],
+   "to": [
+    -10,
+    -40,
+    40
+   ],
+   "lens": 42
+  },
+  "close": {
+   "from": [
+    76,
+    -260,
+    44
+   ],
+   "to": [
+    -2,
+    -10,
+    96
+   ],
+   "lens": 50
+  },
+  "street": {
+   "from": [
+    -16,
+    -176,
+    1.6
+   ],
+   "to": [
+    0,
+    -40,
+    48
+   ],
+   "lens": 26
+  },
+  "top": {
+   "from": [
+    5,
+    -160,
+    420
+   ],
+   "to": [
+    0,
+    0,
+    20
+   ],
+   "lens": 40
+  },
+  "diorama": {
+   "from": [
+    250,
+    -330,
+    280
+   ],
+   "to": [
+    0,
+    -10,
+    40
+   ],
+   "lens": 42
+  },
+  "north": {
+   "from": [
+    110,
+    330,
+    40
+   ],
+   "to": [
+    -5,
+    10,
+    55
+   ],
+   "lens": 45
+  },
+  "spire": {
+   "from": [
+    25,
+    -130,
+    118
+   ],
+   "to": [
+    -7,
+    -1,
+    122
+   ],
+   "lens": 85
+  },
+  "choir": {
+   "from": [
+    120,
+    -35,
+    115
+   ],
+   "to": [
+    8,
+    3,
+    92
+   ],
+   "lens": 75
+  }
+ },
+ "time": {
+  "tod": "day",
+  "day": {
+   "sun_elevation": 38,
+   "sun_bearing": 215
+  },
+  "sunset": {
+   "sun_elevation": 6,
+   "sun_bearing": 285
+  }
+ },
+ "look": {},
+ "region": {
+  "drive": "right",
+  "pitched_share": 0.9,
+  "glass_share": 0.0,
+  "roof_tanks": 0.0,
+  "weathering": 0.25,
+  "ground": [
+   [
+    0.2,
+    0.165,
+    0.11
+   ],
+   [
+    0.33,
+    0.28,
+    0.19
+   ]
+  ],
+  "trees": {
+   "broad": 6,
+   "round": 4,
+   "tall": 0,
+   "palm": 0,
+   "conifer": 1
+  },
+  "street_tree": "broad",
+  "tree_accent": 0.05,
+  "hedges": 0,
+  "shore_foam": 0,
+  "tree_density": 0,
+  "seasons": {
+   "bare": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "autumn": [
+    10,
+    11
+   ]
+  },
+  "water_rough": 0.04
+ },
+ "facts": [
+  {
+   "what": "Top of the archangel above the sand (157.1 m above sea level, sand at 4 m)",
+   "value": 153.1,
+   "measure": "height",
+   "tol_m": 0.4,
+   "source": "https://fr.wikipedia.org/wiki/Mont-Saint-Michel"
+  },
+  {
+   "what": "Top of the crossing tower's masonry (rock 78.6 m + tower 34.7 m, less 4 m)",
+   "value": 109.3,
+   "measure": "top_of",
+   "match": "ms_tower",
+   "tol_m": 0.3,
+   "source": "https://fr.wikipedia.org/wiki/Mont-Saint-Michel"
+  },
+  {
+   "what": "Floor of the abbey church above the sand (rock 78.6 m above sea, less 4 m)",
+   "value": 74.6,
+   "measure": "top_of",
+   "match": "ms_platform",
+   "tol_m": 0.2,
+   "source": "https://fr.wikipedia.org/wiki/Mont-Saint-Michel"
+  }
+ ],
+ "timezone": "Europe/Paris",
+ "infill": {
+  "density": 0
+ },
+ "far": {
+  "mapped_min": 1
+ },
+ "life": {
+  "helicopter": 0,
+  "smoke": false,
+  "balloon": false,
+  "boats": 0,
+  "vehicles": 0.25,
+  "people": 0.25,
+  "street_lamps": false,
+  "no_cars": [
+   [
+    0,
+    0,
+    420
+   ]
+  ],
+  "birds": true,
+  "night_people": 0.12
+ },
+ "decks": [
+  {
+   "line": [
+    [
+     389,
+     -851,
+     0.4
+    ],
+    [
+     388,
+     -830,
+     3.6
+    ],
+    [
+     385,
+     -806,
+     3.6
+    ],
+    [
+     360,
+     -705,
+     3.6
+    ],
+    [
+     314,
+     -601,
+     3.6
+    ],
+    [
+     222,
+     -462,
+     3.6
+    ],
+    [
+     180,
+     -408,
+     3.6
+    ],
+    [
+     149,
+     -369,
+     3.6
+    ],
+    [
+     100,
+     -310,
+     3.6
+    ],
+    [
+     72,
+     -277,
+     3.6
+    ],
+    [
+     21,
+     -215,
+     3.6
+    ],
+    [
+     8,
+     -196,
+     2.0
+    ],
+    [
+     -4,
+     -172,
+     0.25
+    ]
+   ],
+   "half_width": 14,
+   "draw": false,
+   "lamps": false
+  }
+ ],
+ "checks": {
+  "skip": [
+   "named"
+  ]
+ },
+ "web": {
+  "moon": 0.25,
+  "balance": [
+   1.07,
+   1.0,
+   0.88
+  ],
+  "simplify_deg": 0,
+  "floodlights": [
+   {
+    "from": [
+     70,
+     -190,
+     3
+    ],
+    "to": [
+     -2,
+     -22,
+     68
+    ],
+    "power": 230,
+    "angle": 19,
+    "color": [
+     1,
+     0.64,
+     0.32
+    ]
+   },
+   {
+    "from": [
+     -110,
+     -160,
+     3
+    ],
+    "to": [
+     -28,
+     -18,
+     66
+    ],
+    "power": 190,
+    "angle": 19,
+    "color": [
+     1,
+     0.64,
+     0.32
+    ]
+   },
+   {
+    "from": [
+     190,
+     -60,
+     3
+    ],
+    "to": [
+     10,
+     0,
+     84
+    ],
+    "power": 200,
+    "angle": 16,
+    "color": [
+     1,
+     0.64,
+     0.32
+    ]
+   },
+   {
+    "from": [
+     40,
+     210,
+     3
+    ],
+    "to": [
+     0,
+     40,
+     66
+    ],
+    "power": 200,
+    "angle": 20,
+    "color": [
+     1,
+     0.66,
+     0.34
+    ]
+   },
+   {
+    "from": [
+     20,
+     -75,
+     45
+    ],
+    "to": [
+     -7,
+     -1,
+     132
+    ],
+    "power": 110,
+    "angle": 16,
+    "color": [
+     1,
+     0.78,
+     0.5
+    ]
+   }
+  ],
+  "patterns": {
+   "ms_granite": {
+    "kind": "courses",
+    "size": [
+     0.9,
+     0.45
+    ],
+    "age": 0.6
+   },
+   "ms_granite2": {
+    "kind": "courses",
+    "size": [
+     0.9,
+     0.45
+    ],
+    "age": 0.75
+   },
+   "ms_dressed": {
+    "kind": "courses",
+    "size": [
+     1.1,
+     0.5
+    ],
+    "age": 0.2
+   },
+   "ms_ramp": {
+    "kind": "courses",
+    "size": [
+     0.8,
+     0.4
+    ],
+    "age": 0.3
+   },
+   "ms_slate*": {
+    "kind": "courses",
+    "size": [
+     0.35,
+     0.22
+    ]
+   },
+   "bay_wood": {
+    "kind": "courses",
+    "size": [
+     3.0,
+     0.18
+    ]
+   }
+  },
+  "water": {
+   "deep": [
+    0.085,
+    0.105,
+    0.075
+   ],
+   "shallow": [
+    0.2,
+    0.205,
+    0.14
+   ],
+   "real": true
+  },
+  "diorama_trees": {
+   "accent": 0.04,
+   "greens": [
+    [
+     0.05,
+     0.11,
+     0.025
+    ],
+    [
+     0.08,
+     0.14,
+     0.03
+    ],
+    [
+     0.035,
+     0.085,
+     0.028
+    ]
+   ]
+  },
+  "links": {
+   "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+   "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+  },
+  "loader": {
+   "place": "Normandy, France",
+   "status": "Building Mont-Saint-Michel…"
+  },
+  "credit": "Elevation: IGN RGE ALTI (Licence Ouverte / Etalab 2.0)"
+ },
+ "areas": {
+  "skip": [
+   "wetland"
+  ]
+ }
+}
