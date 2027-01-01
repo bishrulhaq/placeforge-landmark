@@ -13,11 +13,12 @@
   "clear_rects": [
    [
     -82,
-    -104,
-    78,
-    109
+    -175,
+    95,
+    135
    ]
-  ]
+  ],
+  "foot_m": -5
  },
  "facts": [
   {
@@ -34,33 +35,117 @@
  },
  "camera": {},
  "views": {
-  "west": {
+  "hero": {
    "from": [
-    -418.8,
-    200.5,
-    2.5
+    -392.0,
+    196.0,
+    5.0
    ],
    "to": [
-    -24.4,
-    15.9,
-    26.0
+    -6.0,
+    4.0,
+    25.0
    ],
-   "lens": 58,
-   "label": "From the west (ferry)"
+   "lens": 64,
+   "label": "From the harbour, west"
   },
-  "northeast": {
+  "wide": {
    "from": [
-    118.7,
-    177.3,
-    2.5
+    -430.0,
+    480.0,
+    70.0
    ],
    "to": [
     -10.0,
-    20.0,
-    24.0
+    10.0,
+    18.0
    ],
-   "lens": 24,
-   "label": "From the north-east"
+   "lens": 52,
+   "label": "Wide"
+  },
+  "close": {
+   "from": [
+    -10.1,
+    223.5,
+    44
+   ],
+   "to": [
+    7.3,
+    47.6,
+    22
+   ],
+   "lens": 52,
+   "label": "Shells and glass"
+  },
+  "street": {
+   "from": [
+    -74.6,
+    -113.7,
+    1.9
+   ],
+   "to": [
+    -21.2,
+    -62.8,
+    18
+   ],
+   "lens": 23,
+   "label": "From the forecourt"
+  },
+  "top": {
+   "from": [
+    -30.0,
+    -60.0,
+    560.0
+   ],
+   "to": [
+    -29.0,
+    10.0,
+    0.0
+   ],
+   "lens": 50,
+   "label": "Top"
+  },
+  "diorama": {
+   "from": [
+    262.0,
+    -318.0,
+    232.0
+   ],
+   "to": [
+    -95.0,
+    118.0,
+    8.0
+   ],
+   "lens": 40,
+   "label": "Diorama"
+  },
+  "chair": {
+   "from": [
+    505.0,
+    -434.0,
+    4.0
+   ],
+   "to": [
+    -190.0,
+    215.0,
+    40.0
+   ],
+   "lens": 58,
+   "label": "From Mrs Macquarie's Chair"
+  },
+  "steps": {
+   "from": [
+    -103.7,
+    -196.2,
+    22
+   ],
+   "to": [
+    -18.9,
+    -57.2,
+    18
+   ],
+   "lens": 40,
+   "label": "The Monumental Steps"
   },
   "northwest": {
    "from": [
@@ -76,20 +161,6 @@
    "lens": 50,
    "label": "From the north-west"
   },
-  "chair": {
-   "from": [
-    470.0,
-    -392.0,
-    5.0
-   ],
-   "to": [
-    -250.0,
-    380.0,
-    35.0
-   ],
-   "lens": 60,
-   "label": "From Mrs Macquarie's Chair"
-  },
   "bridge": {
    "from": [
     -330.0,
@@ -103,45 +174,18 @@
    ],
    "lens": 67,
    "label": "From the bridge"
-  },
-  "steps": {
-   "from": [
-    -62.0,
-    -118.0,
-    1.7
-   ],
-   "to": [
-    -5.0,
-    -25.0,
-    22.0
-   ],
-   "lens": 24,
-   "label": "The Monumental Steps (forecourt)"
-  },
-  "diorama": {
-   "from": [
-    -520.0,
-    -260.0,
-    330.0
-   ],
-   "to": [
-    -140.0,
-    250.0,
-    20.0
-   ],
-   "lens": 32
   }
  },
  "time": {
   "tod": "day",
   "day": {
-   "sun_elevation": 39.1,
-   "sun_bearing": 284.0
+   "sun_elevation": 32.0,
+   "sun_bearing": 268.0
   }
  },
  "look": {
   "night_glow": 2.5,
-  "window_light": 0.7,
+  "window_light": 0.6,
   "weather": "clear"
  },
  "region": {
@@ -156,13 +200,13 @@
   "roof_tanks": 0.0,
   "weathering": 0.15,
   "trees": {
-   "broad": 6,
-   "round": 3,
-   "palm": 1.2,
-   "tall": 0.6,
-   "conifer": 0.2
+   "broad": 0,
+   "round": 6,
+   "tall": 1,
+   "palm": 0,
+   "conifer": 0
   },
-  "street_tree": "broad",
+  "street_tree": "round",
   "walls": [
    [
     [
@@ -206,16 +250,26 @@
    ]
   ],
   "water": [
-   0.02,
-   0.075,
+   0.006,
+   0.038,
    0.1
   ],
   "sea": [
-   0.02,
-   0.075,
+   0.006,
+   0.038,
    0.1
   ],
-  "shore": "wall"
+  "shore": "wall",
+  "quay_color": [
+   0.38,
+   0.25,
+   0.17
+  ],
+  "quay_max": 6.5,
+  "shore_foam": 0,
+  "water_rough": 0.25,
+  "water_wave": 3.0,
+  "tree_density": 1.15
  },
  "neighbours": [
   {
@@ -240,22 +294,27 @@
   }
  ],
  "web": {
+  "seasons": [
+   "summer",
+   "autumn"
+  ],
   "simplify_deg": 0,
+  "mesh_tris_max": 41000,
   "water": {
    "deep": [
-    0.02,
-    0.075,
+    0.006,
+    0.038,
     0.1
    ],
    "shallow": [
-    0.06,
-    0.15,
-    0.17
+    0.016,
+    0.085,
+    0.16
    ]
   },
   "credit": "Elevation: AWS Terrain Tiles (Mapzen / Tilezen; SRTM, GMTED, NED, ETOPO1 and others)",
   "links": {
-   "How this was built": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+   "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
    "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
   },
   "floodlights": [
@@ -270,7 +329,7 @@
      6.4,
      40.0
     ],
-    "power": 284,
+    "power": 210,
     "angle": 44
    },
    {
@@ -284,7 +343,7 @@
      -6.9,
      36.0
     ],
-    "power": 256,
+    "power": 189,
     "angle": 44
    },
    {
@@ -298,7 +357,7 @@
      0.0,
      35.0
     ],
-    "power": 351,
+    "power": 259,
     "angle": 44
    },
    {
@@ -312,9 +371,229 @@
      0.0,
      35.0
     ],
-    "power": 284,
+    "power": 210,
     "angle": 44
+   },
+   {
+    "from": [
+     -33.0,
+     162.2,
+     3
+    ],
+    "to": [
+     -12.2,
+     64.6,
+     30
+    ],
+    "power": 221,
+    "angle": 46
+   },
+   {
+    "from": [
+     -121.4,
+     8.6,
+     3
+    ],
+    "to": [
+     -23.9,
+     16.0,
+     36
+    ],
+    "power": 221,
+    "angle": 46
    }
-  ]
- }
+  ],
+  "loader": {
+   "place": "Sydney, Australia",
+   "status": "Building Sydney Opera House…"
+  },
+  "patterns": {
+   "soh_paving": {
+    "kind": "courses",
+    "size": [
+     1.4,
+     0.9
+    ],
+    "age": 0.0
+   }
+  }
+ },
+ "timezone": "Australia/Sydney",
+ "life": {
+  "boat_lanes": [
+   [
+    [
+     -343,
+     -308
+    ],
+    [
+     -354,
+     -161
+    ],
+    [
+     -308,
+     27
+    ],
+    [
+     -161,
+     228
+    ],
+    [
+     107,
+     335
+    ],
+    [
+     536,
+     375
+    ],
+    [
+     965,
+     402
+    ],
+    [
+     1475,
+     375
+    ],
+    [
+     1850,
+     483
+    ],
+    [
+     1863,
+     416
+    ],
+    [
+     1475,
+     241
+    ],
+    [
+     965,
+     134
+    ],
+    [
+     536,
+     214
+    ],
+    [
+     161,
+     236
+    ],
+    [
+     -54,
+     193
+    ],
+    [
+     -161,
+     94
+    ],
+    [
+     -228,
+     -80
+    ],
+    [
+     -273,
+     -268
+    ],
+    [
+     -308,
+     -316
+    ],
+    [
+     -343,
+     -308
+    ]
+   ],
+   [
+    [
+     -1475,
+     375
+    ],
+    [
+     -1260,
+     456
+    ],
+    [
+     -992,
+     523
+    ],
+    [
+     -751,
+     536
+    ],
+    [
+     -483,
+     483
+    ],
+    [
+     -214,
+     442
+    ],
+    [
+     -94,
+     483
+    ],
+    [
+     -80,
+     563
+    ],
+    [
+     -161,
+     617
+    ],
+    [
+     -375,
+     643
+    ],
+    [
+     -617,
+     657
+    ],
+    [
+     -858,
+     643
+    ],
+    [
+     -1072,
+     630
+    ],
+    [
+     -1287,
+     536
+    ],
+    [
+     -1475,
+     429
+    ],
+    [
+     -1475,
+     375
+    ]
+   ]
+  ],
+  "boats": 0.8,
+  "boat_draft": 1.2,
+  "skip_models": [
+   "cargo_ship"
+  ],
+  "helicopter": 1,
+  "note_boats": "Two closed ferry runs drawn on the mapped water: Circular Quay to the east round Fort Denison and back, and the harbour under the bridge to the west. Ferry models only."
+ },
+ "decks": [
+  {
+   "line": [
+    [
+     -622.3,
+     143.6,
+     52.6
+    ],
+    [
+     -210.1,
+     925.7,
+     52.6
+    ]
+   ],
+   "half_width": 30,
+   "lamps": true
+  }
+ ]
 }

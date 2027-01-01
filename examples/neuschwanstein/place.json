@@ -265,6 +265,7 @@
     "density": 0
   },
   "life": {
+    "smoke_from": [[-16.43, 10.45, 21.1]],
     "vehicles": 0.15,
     "people": 0.8,
     "helicopter": 0,

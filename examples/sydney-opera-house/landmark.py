@@ -15,11 +15,12 @@ to the centre plane". So each half shell here is the patch of one sphere between
 The sphere centres come from measure/solve_shells.py (the west elevation cc_38 fitted: tip, pedestal, every ridge
 point); measure/shells.json holds them. MEASURE.md says what was read off which photo.
 """
-import bmesh, json, math, os
+import bmesh, json, math, os, sys
 from mathutils import Vector
 import pf_core as pf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 R = 75.2                                      # "a sphere of 75.2 metres (246 ft 8.6 in) radius"  [Wikipedia]
 A_DEG = 13.5                                  # building axis, from the OSM outline (rectilinear at 13.5 deg)
 A = math.radians(A_DEG)
@@ -36,7 +37,7 @@ HALLS = {
 }
 PIVOT = 40.0                                  # s about which a smaller hall is scaled
 
-KEEP_OUT = []                                 # place.json landmark.clear_rects holds the plot
+KEEP_OUT = [(970.0, 262.0, 48.0)]             # Fort Denison: neighbours.py builds it, and no trees grow on it. The plot itself: landmark.clear_rects
 
 
 def to_world(u, v, z):
@@ -51,26 +52,40 @@ def outline_uv():
 
 
 # ---- materials ------------------------------------------------------------------------------------------------------
-TILE, MATTE, RIM, UNDER, GRANITE, GLASS, CONC, STEP, DARK, BRONZE, PAVE = range(11)
+TILE, MATTE, RIM, UNDER, GRANITE, GLASS, CONC, STEP, DARK, BRONZE, PAVE, RISER, MULLION, BAND, POST, GLOBE, CANVAS, JOINT, LINE, TOPAZ, GREEN, LIT, SEAWALL, AWNING, RIBS = range(25)
 
 
 def mats():
-    m = [pf.simple_mat("soh_tile_gloss", (0.88, 0.86, 0.79), 0.22),        # glossy white tiles (sRGB about 236, 231, 218)
-         pf.simple_mat("soh_tile_matte", (0.78, 0.74, 0.64), 0.55),        # matte cream tiles: the chevron lines
-         pf.simple_mat("soh_shell_edge", (0.74, 0.71, 0.64), 0.5),         # the edge beams
-         pf.simple_mat("soh_shell_under", (0.50, 0.44, 0.35), 0.8),        # underside: precast concrete ribs
-         pf.simple_mat("soh_granite", (0.52, 0.33, 0.24), 0.75, bump=0.05),  # pink Tarana granite aggregate panels
-         pf.simple_mat("soh_foyer_bronze", (0.040, 0.030, 0.022), 0.22, 0.5),  # bronze-tinted glass walls, in shade under the shells (cc_17, cc_38: near black)
-         pf.simple_mat("soh_concrete", (0.62, 0.57, 0.50), 0.7),           # pedestals
-         pf.simple_mat("soh_steps", (0.55, 0.38, 0.28), 0.8),              # granite steps
-         pf.simple_mat("soh_shadow_band", (0.10, 0.07, 0.05), 0.4, 0.3),   # recessed glazed bands in the podium
-         pf.simple_mat("soh_bronze", (0.22, 0.10, 0.05), 0.45, 0.6),       # bronze-clad canopies at the foot of the north glass walls
-         pf.simple_mat("paver", (0.66, 0.58, 0.50), 0.8)]                  # forecourt granite setts (cc_20: pale pink-grey fans); "paver" gets the page's paving pattern
-    g = m[GLASS]
-    b = next(n for n in g.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
-    b.inputs["Emission Color"].default_value = (1.0, 0.70, 0.38, 1.0)       # warm foyer light after dark
-    b.inputs["Emission Strength"].default_value = 0.0
-    pf.viewer_emission(g, (1.0, 0.55, 0.22), 0.8)                          # lit foyers behind the glass after dark (cc_06)
+    m = [pf.simple_mat("soh_tile_gloss", (0.97, 0.88, 0.69), 0.55),      # cream white; rough, so no white hot spot
+         pf.simple_mat("soh_tile_matte", (0.88, 0.79, 0.60), 0.75),      # the matte lid borders, only a little darker
+         pf.simple_mat("soh_shell_edge", (0.66, 0.58, 0.44), 0.7),         # pale concrete edge beams (cc_20)
+         pf.simple_mat("soh_shell_under", (0.36, 0.28, 0.19), 0.85),       # underside: precast concrete
+         pf.simple_mat("soh_granite", (0.50, 0.305, 0.205), 0.8),          # pink-brown Tarana granite aggregate panels
+         pf.simple_mat("soh_glass_core", (0.030, 0.022, 0.014), 0.3, 0.3),  # the dark inside, well behind the glass walls
+         pf.simple_mat("soh_concrete", (0.60, 0.52, 0.40), 0.75),
+         pf.simple_mat("soh_steps", (0.215, 0.135, 0.100), 0.85),
+         pf.simple_mat("soh_shadow_band", (0.045, 0.035, 0.028), 0.6),     # slits and door openings
+         pf.simple_mat("soh_bronze", (0.24, 0.105, 0.045), 0.45, 0.6),     # bronze-clad canopies
+         pf.simple_mat("soh_paving", (0.56, 0.40, 0.30), 0.85),            # forecourt and broadwalk granite (cc_20, cc_17)
+         pf.simple_mat("soh_risers", (0.36, 0.235, 0.175), 0.85),
+         pf.simple_mat("soh_mullion", (0.40, 0.34, 0.22), 0.4, 0.7),       # the thin steel glazing bars
+         pf.simple_mat("soh_paving_band", (0.38, 0.22, 0.17), 0.85),       # darker pink bands across the paving (cc_20)
+         pf.simple_mat("soh_post", (0.075, 0.050, 0.035), 0.45, 0.6),      # bollards, rails, lamp posts
+         pf.simple_mat("soh_lamp_globe", (0.80, 0.80, 0.76), 0.2),
+         pf.simple_mat("soh_canvas", (0.70, 0.55, 0.33), 0.85),            # terrace umbrellas (cc_17)
+         pf.simple_mat("soh_joint", (0.24, 0.14, 0.095), 0.85),            # open joints between the granite panels
+         pf.simple_mat("soh_tile_line", (0.62, 0.53, 0.36), 0.8),          # chevron lid joints
+         pf.simple_mat("soh_glass_topaz", (0.20, 0.135, 0.055), 0.08, 0.55),   # French topaz glass (cc_20)
+         pf.simple_mat("soh_glass_green", (0.012, 0.026, 0.022), 0.12, 0.35),    # the green-tinted side walls (cc_17, cc_08)
+         pf.simple_mat("soh_glass_window", (0.11, 0.115, 0.12), 0.08, 0.6),   # window bands of the podium, lit at night
+         pf.simple_mat("soh_seawall", (0.38, 0.245, 0.165), 0.85),
+         pf.simple_mat("soh_awning", (0.55, 0.34, 0.17), 0.7),             # the sloped tan canopies over doors (cc_17)
+         pf.simple_mat("soh_rib", (0.46, 0.37, 0.25), 0.8)]                # the fan of precast ribs under the shells
+    pf.viewer_emission(m[GLOBE], (1.0, 0.86, 0.62), 1.6)
+    pf.viewer_emission(m[TOPAZ], (1.0, 0.40, 0.05), 0.75)                 # gold foyers after dark (cc_42, 2026)
+    pf.viewer_emission(m[GREEN], (1.0, 0.42, 0.06), 0.30)
+    pf.viewer_emission(m[LIT], (1.0, 0.48, 0.10), 0.7)
+    pf.viewer_emission(m[GLASS], (1.0, 0.40, 0.08), 0.3)
     return m
 
 
@@ -253,17 +268,32 @@ def side_shells(halves, order):
     return out
 
 
-def shell_mesh(bm, h, hall, clips, rib=math.radians(3.65)):
-    """Outer tiled surface (chevron lids), inner underside, the edge beam along the leading edge, closed at the back edge
-    and at the pedestal. Faces whose centre lies under a shell in `clips` are left out (that shell covers them)."""
+def _strip(bm, a, b, out, w, mat):
+    """A thin flat line from a to b lying on a surface whose outward normal is `out`."""
+    t = (b - a)
+    n = t.cross(out)
+    if n.length < 1e-6:
+        return
+    n = n.normalized() * (w / 2)
+    vs = [bm.verts.new(p) for p in (a - n, b - n, b + n, a + n)]
+    f = bm.faces.new(vs)
+    f.material_index = mat
+    f.normal_update()
+    if f.normal.dot(out) < 0:
+        f.normal_flip()
+
+
+def shell_mesh(bm, rb, h, hall, clips, rib=math.radians(3.65)):
+    """Outer tiled surface, inner concrete, the rims; the chevron lid joints and rib lines as thin strips on top; the
+    concrete ribs fanning from the pedestal underneath and the edge beam along the leading edge. Faces whose centre lies
+    under a shell in `clips` are left out (that shell covers them)."""
     nr = max(2, int(round(h.phiK / rib)))
-    cuts = [0.0, 0.07, 0.3, 0.5, 0.7, 0.93, 1.0]              # across each rib: matte border, glossy body, matte border
+    cuts = [0.0, 0.09, 0.5, 0.91, 1.0]                       # matte border, glossy body, matte border
     phis = [h.phiK * (r + c) / nr for r in range(nr) for c in cuts[:-1]] + [h.phiK]
-    q_of = [c for r in range(nr) for c in range(6)]
+    q_of = [c for r in range(nr) for c in range(4)]
     ths = [h.thmax(ph) for ph in phis]
-    NT = 90
-    t0 = 1.6 / h.R                                            # start 1.6 m from the pole: the pedestal block fills it
-    lid = 2.6                                                 # tile lid length along a rib, m ("13 segments ... 26 tile lids" on the 64 m rib)
+    NT = 44
+    t0 = 1.6 / h.R
     O, I = [], []
     for ph, tm in zip(phis, ths):
         col_o, col_i = [], []
@@ -277,9 +307,8 @@ def shell_mesh(bm, h, hall, clips, rib=math.radians(3.65)):
             col_i.append(pi_)
         O.append(col_o)
         I.append(col_i)
-    W = lambda p: hall(p)
-    vo = [[bm.verts.new(W(p)) for p in col] for col in O]
-    vi = [[bm.verts.new(W(p)) for p in col] for col in I]
+    vo = [[bm.verts.new(hall(p)) for p in col] for col in O]
+    vi = [[bm.verts.new(hall(p)) for p in col] for col in I]
     keep = [[True] * NT for _ in range(len(phis) - 1)]
     for i in range(len(phis) - 1):
         for j in range(NT):
@@ -301,16 +330,8 @@ def shell_mesh(bm, h, hall, clips, rib=math.radians(3.65)):
         for j in range(NT):
             if not keep[i][j]:
                 continue
-            th = t0 + (ths[i] - t0) * (j + 0.5) / NT
-            arc = th * h.R
-            frac = abs(((cuts[q] + cuts[q + 1]) / 2) - 0.5) * 2          # 0 at the rib's centre, 1 at its sides
-            band = (arc - frac * lid * 0.55) % lid                         # chevron: the lid joint bends back at the sides
-            m = MATTE if q in (0, 5) or band < lid * 0.09 else TILE
-            out = (vo[i][j], vo[i + 1][j], vo[i + 1][j + 1], vo[i][j + 1])
-            inn = (vi[i][j], vi[i + 1][j], vi[i + 1][j + 1], vi[i][j + 1])
-            quad(*out, m, rev=flip < 0)
-            quad(*inn, UNDER, rev=flip > 0)
-    # leading edge beam (i = 0) and back edge (i = last), pedestal end (j = 0), where kept
+            quad(vo[i][j], vo[i + 1][j], vo[i + 1][j + 1], vo[i][j + 1], MATTE if q in (0, 3) else TILE, rev=flip < 0)
+            quad(vi[i][j], vi[i + 1][j], vi[i + 1][j + 1], vi[i][j + 1], UNDER, rev=flip > 0)
     last = len(phis) - 1
     for j in range(NT):
         if keep[0][j]:
@@ -320,6 +341,50 @@ def shell_mesh(bm, h, hall, clips, rib=math.radians(3.65)):
     for i in range(last):
         if keep[i][0]:
             quad(vo[i][0], vo[i + 1][0], vi[i + 1][0], vi[i][0], CONC, rev=flip < 0)
+
+    C = hall(h.C)
+    hidden = lambda p: any(s.covers(p) for s in clips)
+
+    def line(p, q, w, mat, lift=0.05):
+        if hidden((p + q) / 2):
+            return
+        a, b = hall(h.C + (p - h.C) * ((h.R + lift) / h.R)), hall(h.C + (q - h.C) * ((h.R + lift) / h.R))
+        _strip(bm, a, b, ((a + b) / 2 - C).normalized(), w, mat)
+    lid = 2.6                                                # "13 segments ... 26 tile lids" on the 64 m rib
+    for r in range(nr):
+        pa, pm, pb = (h.phiK * (r + c) / nr for c in (0.0, 0.5, 1.0))
+        # the chevron: each lid joint points up the shell in the middle of its rib
+        arc = 4.0
+        while True:
+            A, M_, B = arc / h.R, (arc + 1.25) / h.R, arc / h.R
+            if M_ > h.thmax(pm) - 0.004:
+                break
+            if A < h.thmax(pa) and B < h.thmax(pb):
+                line(h.X(A, pa), h.X(M_, pm), 0.10, LINE)
+                line(h.X(M_, pm), h.X(B, pb), 0.10, LINE)
+            arc += lid
+        # the rib's side joint on top, and its precast rib underneath
+        tm = h.thmax(pa)
+        n = 14
+        for k in range(n):
+            ta, tb = t0 + (tm - t0) * k / n, t0 + (tm - t0) * (k + 1) / n
+            if r:
+                line(h.X(ta, pa), h.X(tb, pa), 0.09, LINE, 0.055)
+                a, b = h.X(ta, pa, h.R - TH - 0.18), h.X(tb, pa, h.R - TH - 0.18)
+                if abs(a.y) > 0.5 and abs(b.y) > 0.5 and not (hidden((a + b) / 2) or hidden(a) or hidden(b)):
+                    g = 0.25 + 0.75 * math.sin(ta + (tb - ta) / 2) / max(math.sin(tm), 0.1)
+                    pf.beam(rb, hall(a), hall(b), 0.55 * g, 0.55, RIBS)
+    # the edge beam: a broad pale concrete band along the leading edge, just inside it
+    tm = h.thmax(0.0)
+    n = 24
+    for k in range(n):
+        ta, tb = t0 + (tm - t0) * k / n, t0 + (tm - 0.012 - t0) * (k + 1) / n
+        off = lambda t: min(0.75 / (h.R * max(math.sin(t), 0.05)), h.phiK * 0.2)
+        a, b = h.X(ta, off(ta), h.R - TH - 0.25), h.X(tb, off(tb), h.R - TH - 0.25)
+        if not hidden((a + b) / 2):
+            pf.beam(rb, hall(a), hall(b), 1.25, 0.8, RIM)
+        a, b = h.X(ta, off(ta) * 0.6), h.X(tb, off(tb) * 0.6)
+        line(a, b, 0.9, RIM, 0.08)
     return O
 
 
@@ -328,51 +393,30 @@ def hall_xf(vh):
 
 
 def build(mp):
+    import importlib, types, site_parts as sp, glasswalls as gw
+    sp.L = gw.L = types.SimpleNamespace(**globals())
     M = mats()
     osm_poly = outline_uv()
     bm = bmesh.new()          # podium, steps, pedestals, plinths
     sb = bmesh.new()          # shells
     gb = bmesh.new()          # glass
-    cb = bmesh.new()          # bronze canopies (cantilevers)
+    rb = bmesh.new()          # ribs and edge beams under the shells
+    cb = bmesh.new()          # canopies (cantilevers)
+    walk = bmesh.new()        # broadwalk, forecourt, sea wall
     world = lambda pts: [tuple(to_world(u, v, 0)[:2]) for u, v in pts]
 
-    # ---- podium: the mapped outline, up to the podium top ---------------------------------------------------------
-    pf.extrude(bm, world(osm_poly), -0.3, Z_POD, GRANITE)
-    podium_bands(bm, osm_poly)
+    pf.extrude(bm, world(osm_poly), 0.10, Z_POD, GRANITE)       # it stands on the paving
     north_blocks(bm, osm_poly, world)
 
-    # ---- the Monumental Steps: from the forecourt (u = -91.4) up to the podium (u = -74.6), v -48 .. 38 ---------------
-    # mapped as treads (OSM areas, plaza) between u -91.4 and -75.1; 10 m rise over 16.8 m: 36 steps of 0.278 x 0.467 m
-    n_st = 36
+    # ---- the Monumental Steps: from the forecourt (u = -91.4) up to the podium (u = -74.6), v -48 .. 38
     u0, u1, va, vb = -91.4, -74.6, -48.2, 38.0
-    # one closed solid: the stepped profile in (u, z) pulled across v (separate slabs read as loose parts)
-    prof = [(u0, -0.3)]
-    for k in range(n_st):
-        ua, ub, z1 = u0 + (u1 - u0) * k / n_st, u0 + (u1 - u0) * (k + 1) / n_st, Z_POD * (k + 1) / n_st
-        prof += [(ua, z1), (ub, z1)]
-    prof.append((u1, -0.3))
+    fm = pf.simple_mat("soh_flight", (0.33, 0.20, 0.135), 0.85)
+    p, q = to_world(u0, va, 0), to_world(u0, vb, 0)
     du = to_world(1, 0, 0) - to_world(0, 0, 0)
-    dv = to_world(0, 1, 0) - to_world(0, 0, 0)
-    SA = [bm.verts.new(to_world(u, va, z)) for u, z in prof]
-    SB = [bm.verts.new(to_world(u, vb, z)) for u, z in prof]
-    npf = len(prof)
-    for i in range(npf):
-        j = (i + 1) % npf
-        f = bm.faces.new((SA[i], SA[j], SB[j], SB[i]))
-        f.material_index = STEP
-        f.normal_update()
-        (pu, pz), (qu, qz) = prof[i], prof[j]
-        out = du * (-(qz - pz)) + Vector((0, 0, qu - pu))       # clockwise profile: outward is (-dz, du)
-        if f.normal.dot(out) < 0:
-            f.normal_flip()
-    for vs, o in ((SA, -dv), (SB, dv)):
-        f = bm.faces.new(vs)
-        f.material_index = STEP
-        f.normal_update()
-        if f.normal.dot(o) < 0:
-            f.normal_flip()
+    if (q.y - p.y) * -du.x + (q.x - p.x) * du.y < 0:
+        p, q = q, p
+    pf.flight("soh_flight", (p.x, p.y), (q.x, q.y), 0.08, Z_POD, u1 - u0, 0.152, fm)
 
-    # ---- halls ------------------------------------------------------------------------------------------------------
     tops = []
     for hname, H in HALLS.items():
         xf = hall_xf(H["vh"])
@@ -380,19 +424,17 @@ def build(mp):
         order = list(H["shells"])
         for k, nm in enumerate(order):
             clips = []
-            if hname != "bennelong" and k + 1 < len(order) - 1:       # A1 under A2, A2 under A3: cut where covered
+            if hname != "bennelong" and k + 1 < len(order) - 1:
                 clips = halves[order[k + 1]]
             for h in halves[nm]:
-                shell_mesh(sb, h, xf, clips)
-                # pedestal block: from the podium (or the hall plinth) up to the pole
+                shell_mesh(sb, rb, h, xf, clips)
                 p = h.P
-                for zz in range(1):
-                    c = xf(Vector((p.x, p.y, (Z_POD + p.z + 1.2) / 2)))
-                    pf.cube(bm, c, (2.4, 2.4, p.z + 1.2 - Z_POD + 0.05), A, GRANITE)   # clad like the hall plinth it stands in
+                c = xf(Vector((p.x, p.y, (Z_POD + p.z + 1.2) / 2)))
+                pf.cube(bm, c, (2.4, 2.4, p.z + 1.2 - Z_POD + 0.05), A, GRANITE)
                 tops.append(h.T.z)
-        # hall plinth: the granite walls round each hall, from the podium up to the pedestals (sloped like cc_38)
         ped = sorted(((halves[nm][0].P.x, halves[nm][0].P.z) for nm in order))
-        def zb(s):
+
+        def zb(s, ped=ped):
             if s <= ped[0][0]:
                 return ped[0][1]
             for (s0, z0), (s1, z1) in zip(ped, ped[1:]):
@@ -402,39 +444,23 @@ def build(mp):
         sides = side_shells(halves, order)
         for sdp in sides:
             side_mesh(sb, sdp, xf)
-        # the hall under its shells: glass from the plinth up to the shell undersides, set back from the edge beams
-        ntop = {"concert": 17.1, "joan": Z_POD + 0.9 * (17.1 - Z_POD)}.get(hname)     # north_blocks() tops
-        infill(gb, halves, order, xf, zb, extra=sides, cb=cb, ntop=ntop, vh=H["vh"])
-    forecourt(bm, mp, osm_poly)
+            side_base(bm, gb, sdp, xf, H["vh"])
+        gw.walls(gb, cb, halves, order, xf, zb, H["vh"], sides)
+    sp.podium(bm, cb, osm_poly)
+    sp.broadwalk(walk, mp, osm_poly)
+    sp.steps(bm, u0, u1, va, vb)
+    sp.cliff_wall(walk)
+    sp.furniture(walk, mp, osm_poly)
+    sp.people(mp, u0, u1, va, vb)
     pf.mesh_obj("soh_podium", bm, M, smooth=False)
     pf.mesh_obj("soh_shells", sb, M, smooth=True)
     pf.mesh_obj("soh_glass", gb, M, smooth=False)
-    co = pf.mesh_obj("soh_canopies", cb, M, smooth=False)
-    if co is not None:
-        co["pf_cantilever"] = 1
-    # the model's ground (z = 0) is 3 m above sea level (RESEARCH.md), so the published 67 m above sea is z = 64.0
+    pf.mesh_obj("soh_broadwalk", walk, M, smooth=False)
+    for nm, mesh in (("soh_ribs", rb), ("soh_canopies", cb)):
+        o = pf.mesh_obj(nm, mesh, M, smooth=False)
+        if o is not None:
+            o["pf_cantilever"] = 1
     return {"height": max(tops), "measures": {"height_above_sea": max(tops) + 3.0}}
-
-
-def podium_bands(bm, poly, bands=((3.9, 4.2), (6.6, 7.0))):
-    """The dark recessed lines along the podium walls (cc_38: rows about 800 and 780, z = 4.1 and 6.8 m), 0.06 m proud
-    of the wall. Not on the south face: the Monumental Steps cover it."""
-    n = len(poly)
-    area = sum(poly[i][0] * poly[(i + 1) % n][1] - poly[(i + 1) % n][0] * poly[i][1] for i in range(n)) / 2
-    sg = 1.0 if area > 0 else -1.0
-    for i in range(n):
-        (ua, va), (ub, vb) = poly[i], poly[(i + 1) % n]
-        L = math.hypot(ub - ua, vb - va)
-        if L < 0.5 or max(ua, ub) < -73.5:
-            continue
-        nu, nv = sg * (vb - va) / L * 0.06, -sg * (ub - ua) / L * 0.06      # outward (u, v) normal, 6 cm
-        for z0, z1 in bands:
-            a0, b0 = [bm.verts.new(to_world(u, v, z0)) for u, v in ((ua - nu, va - nv), (ub - nu, vb - nv))]
-            a1, b1 = [bm.verts.new(to_world(u, v, z1)) for u, v in ((ua - nu, va - nv), (ub - nu, vb - nv))]
-            c0, d0 = [bm.verts.new(to_world(u, v, z0)) for u, v in ((ua + nu, va + nv), (ub + nu, vb + nv))]
-            c1, d1 = [bm.verts.new(to_world(u, v, z1)) for u, v in ((ua + nu, va + nv), (ub + nu, vb + nv))]
-            for f in ((c0, d0, d1, c1), (a1, c1, d1, b1), (a0, b0, d0, c0)):     # front, top, bottom: a strip keyed 6 cm into the wall
-                bm.faces.new(f).material_index = DARK
 
 
 def under_z(halves_all, s, v):
@@ -452,197 +478,6 @@ def under_z(halves_all, s, v):
         if h.covers(p, depth=0.5):
             best = z if best is None else min(best, z)
     return best
-
-
-def curtain(gb, bm, halves, order, xf, zb):
-    """Glass under the shells: along the leading edge of the front shell (the mouth), the back shell (the south
-    mouth) and along both sides between the pedestals. Each wall runs from the plinth up to the shell's underside."""
-    allh = [h for nm in order for h in halves[nm]]
-    for sd in (0, 1):
-        f0, b0 = halves[order[0]][sd], halves[order[-1]][sd]
-        path = []
-        for h in (f0,):                       # front mouth: tip -> pedestal along the leading edge, 1.4 m inside
-            n = 24
-            for i in range(n + 1):
-                th = h.thmax(0.0) * (1 - i / n)
-                th = max(th, 2.0 / h.R)
-                p = h.X(th, 0.04)
-                path.append(Vector((p.x - 1.4 * h.face, p.y * 0.97, 0)))
-        for nm in order[1:-1]:
-            P = halves[nm][sd].P
-            path.append(Vector((P.x, P.y * 0.96, 0)))
-        h = b0
-        n = 24
-        for i in range(n + 1):
-            th = h.thmax(0.0) * i / n
-            th = max(th, 2.0 / h.R)
-            p = h.X(th, 0.04)
-            path.append(Vector((p.x - 1.4 * h.face, p.y * 0.97, 0)))
-        # walk the path in 1.5 m steps; top = shell underside (or carried over from the last covered point)
-        pts = []
-        for a, b in zip(path, path[1:]):
-            L = (b - a).length
-            k = max(1, int(L / 1.5))
-            for i in range(k):
-                pts.append(a + (b - a) * (i / k))
-        pts.append(path[-1])
-        tops = [under_z(allh, p.x, p.y) for p in pts]
-        last = None
-        for i, t in enumerate(tops):
-            if t is None:
-                tops[i] = last
-            else:
-                last = t
-        for i in range(len(tops) - 1, -1, -1):
-            if tops[i] is None:
-                tops[i] = tops[i + 1] if i + 1 < len(tops) else zb(pts[i].x) + 3
-        for a, b, ta, tb in zip(pts, pts[1:], tops, tops[1:]):
-            za, zb_ = zb(a.x) - 0.3, zb(b.x) - 0.3
-            ta, tb = max(ta - 0.25, za + 0.5), max(tb - 0.25, zb_ + 0.5)
-            vs = [xf(Vector((a.x, a.y, za))), xf(Vector((b.x, b.y, zb_))), xf(Vector((b.x, b.y, tb))), xf(Vector((a.x, a.y, ta)))]
-            gb.faces.new([gb.verts.new(v) for v in vs]).material_index = GLASS
-        # plinth under the curtain: granite, from the podium top to the pedestal line
-        for a, b in zip(pts, pts[1:]):
-            za, zb_ = zb(a.x), zb(b.x)
-            if max(za, zb_) <= Z_POD + 0.05:
-                continue
-            vs = [xf(Vector((a.x, a.y, Z_POD - 0.05))), xf(Vector((b.x, b.y, Z_POD - 0.05))), xf(Vector((b.x, b.y, zb_))), xf(Vector((a.x, a.y, za)))]
-            bm.faces.new([bm.verts.new(v) for v in vs]).material_index = GRANITE
-
-
-
-def _cover_z(allh, s, v, margin):
-    """Underside height (0.25 m under it) of the lowest shell over (s, v), counting only points at least `margin` m
-    inside a shell's leading and back edges; None where no shell covers."""
-    best = None
-    for h in allh:
-        if v * h.side < -0.01:
-            continue
-        d2 = h.R * h.R - (s - h.C.x) ** 2 - (v - h.C.y) ** 2
-        if d2 <= 0:
-            continue
-        if h.covers(Vector((s, v, h.C.z + math.sqrt(d2))), depth=0.5, margin=margin):
-            ri = h.R - TH
-            z = h.C.z + math.sqrt(max(ri * ri - (s - h.C.x) ** 2 - (v - h.C.y) ** 2, 0.0)) - 0.25
-            best = z if best is None else min(best, z)
-    return best
-
-
-def infill(gb, halves, order, xf, zb, margin=3.0, dang=1.5, extra=(), cb=None, front_deg=38.0, ntop=None, vh=0.0):
-    """The glass walls under a hall's shells. The outline of the area the shells cover (kept `margin` m inside their
-    leading and back edges, so the glass sits back under the edge beams as on cc_17 and cc_38) is traced by rays from
-    the hall's middle; a wall stands on that outline from the podium to the shell underside: granite up to the hall
-    plinth line (zb), bronze glass above it. The two sides are mirror images (Lewis: each shell is "two half-shells
-    symmetrical about the central axis of the hall")."""
-    allh = [h for nm in order for h in halves[nm]]
-    sc = sum(h.P.x for h in allh) / len(allh)
-    ss = [p for h in allh for p in (h.P.x, h.T.x, h.K.x)]
-    W = max(abs(h.P.y) for h in allh) + 2.0
-    allh = allh + list(extra)
-    # the covered area on a 0.5 m grid (one side, mirrored), its outer boundary traced cell by cell, then smoothed
-    g = 0.5
-    s0 = min(ss) - 4.0
-    ns, nv = int((max(ss) + 4.0 - s0) / g) + 1, int(W / g) + 1
-    cov = [[_cover_z(allh, s0 + i * g, j * g, margin) is not None for j in range(nv)] for i in range(ns)]
-    # close small gaps (two cells) so the hall is one region: dilate, then erode
-    def grow(c, val):
-        out = [row[:] for row in c]
-        for i in range(ns):
-            for j in range(nv):
-                if c[i][j] != val:
-                    for di in (-1, 0, 1):
-                        for dj in (-1, 0, 1):
-                            ii, jj = i + di, abs(j + dj)
-                            if 0 <= ii < ns and jj < nv and c[ii][jj] == val:
-                                out[i][j] = val
-        return out
-    for val in (True, True, True, False, False, False):
-        cov = grow(cov, val)
-    M = lambda i, j: 0 <= i < ns and abs(j) < nv and cov[i][abs(j)]
-    start = None
-    for i in range(ns):
-        if M(i, 0):
-            start = (i, 0)
-            break
-    if start is None:
-        return
-    nb = [(-1, 0), (-1, 1), (0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1)]
-    cells, cur, back = [start], start, 0                # Moore neighbour tracing, entering from the -s side
-    for _ in range(20000):
-        for k in range(8):
-            d = (back + 1 + k) % 8
-            q = (cur[0] + nb[d][0], cur[1] + nb[d][1])
-            if M(*q):
-                back = (d + 4) % 8
-                cur = q
-                break
-        else:
-            break
-        if cur == start:
-            break
-        cells.append(cur)
-    raw = [(s0 + i * g, j * g) for i, j in cells]
-    n = len(raw)
-    sm = [(sum(raw[(i + k) % n][0] for k in range(-3, 4)) / 7, sum(raw[(i + k) % n][1] for k in range(-3, 4)) / 7) for i in range(n)]
-    loop, acc = [sm[0]], 0.0                           # resample at 1 m
-    for i in range(1, n + 1):
-        p0, p1 = sm[i - 1], sm[i % n]
-        acc += math.hypot(p1[0] - p0[0], p1[1] - p0[1])
-        if acc >= 1.0:
-            loop.append(p1)
-            acc = 0.0
-    # front (harbour) mouth: the outline's points ahead of the hall's middle, within front_deg of the axis
-    angs = [abs(math.degrees(math.atan2(v, s_ - sc))) for s_, v in loop]
-    tops = []
-    for i, (s_, v) in enumerate(loop):
-        t = None
-        dl = math.hypot(s_ - sc, v) or 1.0
-        for k in range(0, 17):                       # the closed and smoothed outline can lie just outside: move it in
-            r = 0.05 + 0.25 * k
-            q = (s_ - (s_ - sc) / dl * r, v - v / dl * r)
-            t = _cover_z(allh, q[0], q[1], 0.0)
-            if t is not None:
-                loop[i] = q
-                break
-        tops.append(t if t is not None else zb(s_) + 0.5)
-    # 0.25 m steps, each with the top of the shell right above it: a top interpolated across two shells cuts through them
-    fl, ft = [], []
-    for i in range(len(loop)):
-        (sa, va), (sb, vb) = loop[i], loop[(i + 1) % len(loop)]
-        ta, tb = tops[i], tops[(i + 1) % len(loop)]
-        for j in range(4):
-            q = (sa + (sb - sa) * j / 4, va + (vb - va) * j / 4)
-            t = ta if j == 0 else _cover_z(allh, q[0], q[1], 0.0)
-            fl.append(q)
-            ft.append(min(ta, tb) if t is None else t)
-    for i in range(len(fl)):
-        (sa, va), (sb, vb) = fl[i], fl[(i + 1) % len(fl)]
-        if math.hypot(sb - sa, vb - va) < 1e-3:
-            continue
-        ta, tb = ft[i], ft[(i + 1) % len(fl)]
-        ba = max(Z_POD, _block_top(sa, va + vh), _block_top(sb, vb + vh),
-                 _block_top((sa + sb) / 2, (va + vb) / 2 + vh))          # stand on a north block, flat across a tier edge
-        bb = ba
-        za, zb_ = max(min(zb(sa), ta), ba), max(min(zb(sb), tb), bb)                          # granite never above the shell
-        for (z0a, z0b, z1a, z1b, m) in ((ba, bb, za, zb_, GRANITE), (za, zb_, ta, tb, GLASS)):
-            if min(z1a - z0a, z1b - z0b) < 0.05:
-                continue
-            vs = [xf(Vector((sa, va, z0a))), xf(Vector((sb, vb, z0b))), xf(Vector((sb, vb, z1b))), xf(Vector((sa, va, z1a)))]
-            f = gb.faces.new([gb.verts.new(q) for q in vs])
-            f.material_index = m
-    # bronze canopies at the foot of the north (harbour) glass walls: cc_17, cc_38 (sloped, about 3.5 m out)
-    if cb is not None:
-        for i in range(len(loop) - 1):
-            if angs[i] > front_deg or angs[i + 1] > front_deg:
-                continue
-            q = []
-            for k in (i, i + 1):
-                s_, v = loop[k]
-                a = math.radians(angs[k]) * (1 if v >= 0 else -1)      # outward, away from the hall's middle
-                z0 = max(zb(s_) + 0.4, (ntop or 0.0) + 1.65)    # clear of the north podium block under it
-                q.append((Vector((s_, v, z0)), Vector((s_ + 3.5 * math.cos(a), v + 3.5 * math.sin(a), z0 - 1.4))))
-            vs = [xf(q[0][0]), xf(q[0][1]), xf(q[1][1]), xf(q[1][0])]
-            cb.faces.new([cb.verts.new(p) for p in vs]).material_index = BRONZE
 
 
 def _clip(poly, a, b, c):
@@ -742,26 +577,32 @@ def north_blocks(bm, poly, world):
             pf.extrude(bm, world(tier), z0, z1, GRANITE)
 
 
-def forecourt(bm, mp, poly, cell=3.0):
-    """The Opera House forecourt south of the Monumental Steps: paved in granite setts (cc_20). The map has no area
-    for it (a car park loop runs under it), so the ground there would read as lawn. 3 m cells on the ground, 5 cm up,
-    from the foot of the steps (u = -91.4) 55 m south, between the Circular Quay promenade and the garden wall
-    (v -52 to 42); cells over water are left out."""
-    for i in range(int(55 / cell)):
-        u0 = -91.8 - (i + 1) * cell                      # 0.4 m clear of the bottom step (no shared faces)
-        for j in range(int(94 / cell)):
-            v0 = -52.0 + j * cell
-            if any(_inside(poly, u0 + a, v0 + b) for a in (-0.5, 0, cell / 2, cell, cell + 0.5)
-                   for b in (-0.5, 0, cell / 2, cell, cell + 0.5)) or \
-                    any(u0 - 0.5 <= pu <= u0 + cell + 0.5 and v0 - 0.5 <= pv <= v0 + cell + 0.5 for pu, pv in poly):
-                continue                                  # the building's own outline (box office end) stands there
-            c = to_world(u0 + cell / 2, v0 + cell / 2, 0)
-            if mp is not None and hasattr(mp, "in_water") and mp.in_water(c.x, c.y):
-                continue
-            q = [to_world(u, v, 0) for u, v in ((u0, v0), (u0 + cell, v0), (u0 + cell, v0 + cell), (u0, v0 + cell))]
-            vs = [bm.verts.new((p.x, p.y, pf.gz(p.x, p.y) + 0.05)) for p in q]
-            f = bm.faces.new(vs)
-            f.material_index = PAVE
-            f.normal_update()
-            if f.normal.z < 0:
-                f.normal_flip()
+def side_base(bm, gb, sd, xf, vh, n=16):
+    """Under a side shell's lower edge, between its two pedestals: a granite sill and bronze glass up to the shell, so no
+    gap with a ragged back shows under the shell (cc_38: the plinth and its windows meet the shells)."""
+    pts = [sd.X((1 - i / n, i / n, 0.0), sd.R - 0.5 * TH) for i in range(n + 1)]
+    for a, b in zip(pts, pts[1:]):
+        fa = max(Z_POD, _block_top(a.x, a.y + vh)) - 0.05
+        fb = max(Z_POD, _block_top(b.x, b.y + vh)) - 0.05
+        if a.z - fa < 0.15 and b.z - fb < 0.15:
+            continue
+        a_z, b_z = max(a.z, fa), max(b.z, fb)
+        ma, mb = fa + 0.6 * (a_z - fa), fb + 0.6 * (b_z - fb)
+        for z0a, z0b, z1a, z1b, mat, mesh in ((fa, fb, ma, mb, GRANITE, bm), (ma, mb, a_z, b_z, GLASS, gb)):
+            q = [xf(Vector((a.x, a.y, z0a))), xf(Vector((b.x, b.y, z0b))), xf(Vector((b.x, b.y, z1b))), xf(Vector((a.x, a.y, z1a)))]
+            mesh.faces.new([mesh.verts.new(p) for p in q]).material_index = mat
+
+
+def _ball(bm, c, r, mat):
+    """A small octagonal globe."""
+    rings = [(math.cos(a) * r, math.sin(a) * r) for a in (-math.pi / 2 + math.pi * i / 4 for i in range(5))]
+    vs = [[bm.verts.new(c + Vector((w * math.cos(k * math.pi / 4), w * math.sin(k * math.pi / 4), z))) for k in range(8)]
+          if 0 < i < 4 else [bm.verts.new(c + Vector((0, 0, z)))] for i, (w, z) in enumerate(rings)]
+    for i in range(4):
+        for k in range(8):
+            a, b = vs[i], vs[i + 1]
+            q = [a[k % len(a)], a[(k + 1) % len(a)], b[(k + 1) % len(b)], b[k % len(b)]]
+            q = [x for n_, x in enumerate(q) if x not in q[:n_]]
+            bm.faces.new(q).material_index = mat
+
+

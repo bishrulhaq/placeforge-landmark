@@ -52,7 +52,7 @@ def clean(G, open_m, blur_m):
     # Bennelong Point: hold the podium plot flat at the broadwalk level
     U = X * math.sin(A) + Y * math.cos(A)
     V = X * math.cos(A) - Y * math.sin(A)
-    du = np.maximum(np.maximum(-130 - U, U - 120), 0)
+    du = np.maximum(np.maximum(np.where((V > -105) & (V < 70), -180, -130) - U, U - 120), 0)
     dv = np.maximum(np.maximum(-75 - V, V - 75), 0)
     w = np.clip(np.hypot(du, dv) / 40.0, 0, 1)
     zl = zl * w + REF * (1 - w)

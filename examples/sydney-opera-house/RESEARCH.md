@@ -70,3 +70,23 @@ height of each shell, the Joan Sutherland Theatre's shell heights, the restauran
   sea; 0.6 m apart, inside the reading error.
 - 183 x 120 m (W) against the mapped outline 169 x 114 m on the building's own axis: W's numbers include more than
   the mapped building (the broadwalk and the steps). The model uses the mapped outline for the podium.
+
+## Estimates added 24 December 2026 (from the reference photos; no published figure used)
+- Monumental Steps: 24 steps of 0.417 x 0.70 m over the 10 m rise. The real stair has more, smaller steps; drawn that fine
+  they shimmered on the page (a tread was under a pixel).
+- Glazing bars: an upright every 1.5 m, a level bar every 4.5 m (cc_20, cc_17).
+- Under the side shells: a granite sill (60 %) and bronze glass up to the shell (cc_38).
+- Paving: granite bands every 7.5 m (cc_20). Bollard rows, quay rail, globe lamp posts, umbrellas: places and spacings
+  estimated (cc_09, cc_17, cc_20, cc_21). The apron's extent is the mapped water and the podium outline.
+- Covered way: the mouths of the vehicle concourse at both ends of the steps (mapped as a tunnel at u = -67); opening
+  5.3 x 4.2 m and its canopy read off cc_20.
+- Walkers: numbers and routes estimated.
+- Fort Denison: wall outline and tower plan from OSM; wall 5.5 m, tower 12.5 m and the gun ports are estimated.
+- Night light on the podium top: five soft lamps, a look judgement after night photos.
+
+## Redo of 1 January 2027: what the newer photos settle
+- Night: two photos of February 2026 (Gage Skidmore, cc_42 and cc_43 in CREDITS.md) show the ordinary night look: white
+  sails, gold glass in the foyers, small globe lamps along the water and a dim stone podium.
+- Glass: photos of 2019 and 2023 show bronze glass in the end mouths and green-tinted side walls on thin bars.
+- Podium, terraces, sea wall and canopies: read off the photos listed in MEASURE.md. No published figures were used
+  for them; all their sizes are estimates.

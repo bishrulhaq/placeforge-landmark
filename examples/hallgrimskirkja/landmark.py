@@ -45,10 +45,11 @@ def build(mp):
         prism(b, (s * 5.0, 0, 44.2), (s * 5.55, 0, 44.2), 1.75, n=32, mat=0, cap=True)
         prism(b, (0, s * 5.5, 44.2), (0, s * 5.65, 44.2), 1.45, n=32, mat=5, cap=True)
         prism(b, (s * 5.5, 0, 44.2), (s * 5.65, 0, 44.2), 1.45, n=32, mat=5, cap=True)
-        for a, l in ((60, 0.8), (0, 1.2)):
-            q = V((math.sin(math.radians(a)) * l, 0, math.cos(math.radians(a)) * l))
-            pf.beam(b, (0, s * 5.72, 44.2), V((0, s * 5.72, 44.2)) + q, 0.14, mat=4)
-            pf.beam(b, (s * 5.72, 0, 44.2), V((s * 5.72, 0, 44.2)) + V((0, q.x, q.z)), 0.14, mat=4)
+        for k in range(12):                                        # bars for the hours, longer at 12, 3, 6 and 9 (cc_01)
+            u = V((math.sin(math.radians(30 * k)), 0, math.cos(math.radians(30 * k))))
+            r0, wd = (0.85, 0.16) if k % 3 == 0 else (1.05, 0.12)
+            for turn, c in ((lambda v: v, V((0, s * 5.68, 44.2))), (lambda v: V((0, v.x, v.z)), V((s * 5.68, 0, 44.2)))):
+                pf.beam(b, c + turn(u) * r0, c + turn(u) * 1.40, wd, 0.06, mat=4)
     octa = lambda r0, z: [pol(r0, 22.5 + 45 * i, z) for i in range(8)]
     loft(b, [octa(5.1, 48.0), octa(4.9, 54.5)], 0)
     for i in range(16):
@@ -152,4 +153,16 @@ def build(mp):
     hip(b, 0, 46, 3.4, 5.0, 0, 3.4, 1.6, 2.4, 0)
     hip(b, 0, 46, 1.0, 1.0, 3.4, 6.4, 0.5, 0.5, 4)
     done("hk_church", b, [conc, glass, roof, pave, dark, mat("hk_clock", (0.82, 0.82, 0.80), 0.5, 0.0, (1.0, 0.95, 0.85), 1.0), mat("hk_band", (0.56, 0.55, 0.51), 0.9)], BEAR, AT)
+    # the hands of the four dials, modelled at 12; pf.clock turns them to Reykjavik time
+    a = -math.radians(BEAR)
+    world = lambda v: (AT[0] + v[0] * math.cos(a) - v[1] * math.sin(a), AT[1] + v[0] * math.sin(a) + v[1] * math.cos(a), v[2])
+    for i, n in enumerate((V((0, 1, 0)), V((0, -1, 0)), V((1, 0, 0)), V((-1, 0, 0)))):
+        hands = []
+        for name, length, width, off in (("hour", 0.82, 0.20, 5.76), ("minute", 1.22, 0.13, 5.84)):
+            hb = bmesh.new()
+            c = n * off + V((0, 0, 44.2))
+            pf.beam(hb, c - V((0, 0, 0.25)), c + V((0, 0, length)), width, 0.06, mat=0)
+            hands.append(done("hk_%s%d" % (name, i), hb, [dark], BEAR, AT))
+        q = world((n.x, n.y, 0))
+        pf.clock(hands[0], hands[1], world(n * 5.8 + V((0, 0, 44.2))), (q[0] - AT[0], q[1] - AT[1], 0.0))
     return {"height": H}

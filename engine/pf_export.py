@@ -623,6 +623,7 @@ def export(mp, B, trees, H, life=None):
             "season_menu": season_menu(),
             "seasons": cfg("region.seasons") or None,     # months with snow, turning leaves, blossom: the page opens in today's season
             "timezone": cfg("timezone") or None,
+            "smoke_from": [[round(float(v), 2) for v in q] for q in (cfg("life.smoke_from") or [])],      # tops of real chimneys
             "ambient": {"balloon": bool(cfg("life.balloon", False)), "birds": bool(cfg("life.birds", True)),
                         "smoke": bool(cfg("life.smoke", abs(float(cfg("lat", 0) or 0)) >= 35.0))},      # chimney smoke: not in hot countries
             "far_mosaic": cfg("web.far_mosaic", True),

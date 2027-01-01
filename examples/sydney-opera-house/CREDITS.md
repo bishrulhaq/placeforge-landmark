@@ -50,3 +50,11 @@ Extra licensed references (plans and aerials, used for measuring, in `refs/extra
 - `Shells_Sydney_Opera_House_5454015005.jpg`: shell drawing, State Records NSW, CC BY 2.0.
 - `Aerial_view_of_the_Sydney_Opera_House_jp.jpg`: aerial view, James Cridland (2007), CC BY 2.0.
 - `Aerial_view_of_Sydney_landmarks_jpg.jpg`: aerial view of Sydney landmarks, Michael Coghlan (2014), CC BY-SA 2.0.
+
+Added 1 January 2027:
+
+- `cc_41_quay_2026.jpg`: "Circular Quay Feb 2026.jpg" by Gage Skidmore, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Circular_Quay_Feb_2026.jpg
+- `cc_42_night_2026.jpg`: "Sydney Opera House (55134768340).jpg" by Gage Skidmore, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_(55134768340).jpg
+- `cc_43_night_2026.jpg`: "Sydney Opera House (55134610849).jpg" by Gage Skidmore, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_(55134610849).jpg
+- `cc_44_tiles_2023.jpg`: "Sydney Opera House from Circular Quay, 2023, 06.jpg" by Kgbo, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_from_Circular_Quay,_2023,_06.jpg
+- `cc_45_tiles_2023.jpg`: "Sydney Opera House from Circular Quay, 2023, 05.jpg" by Kgbo, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_from_Circular_Quay,_2023,_05.jpg

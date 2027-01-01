@@ -89,3 +89,16 @@ Ends of the span from OSM: south (-543, 294), north (-280, 793). Half span 252 m
 - Harbour Bridge deck. The arch's lower chord passes through the deck level near the pylons. The deck is cut into
   three spans with 3.2 m slots where the chord crosses, and hangers are only built where the chord is more than 6 m
   above the deck, as on cc_14.
+
+## Podium, glass and site (redo, 1 January 2027)
+- West wall (cc_38, 0.1367 m per pixel): slits at 6.2 to 7.0 m, a glazed ground floor 3 m high with columns every 3 m
+  and a canopy from u = -30 to 16 m, doors under small canopies, an outside stair from u = 54 (foot) to 79 (top). The
+  east side repeats the west side, which is an assumption.
+- North ends (cc_17): glazed ground floor, sloped canopy at 3.6 m, a second window band at 7 to 8.3 m.
+- Glass: each wall starts on a curve 0.15 m under the shell and 1.5 m inside its leading edge. The end mouths fold out
+  to a foot about 4.5 m beyond the pedestals; the side walls stop on the shell in front. Bars about every 1.4 m.
+- Tile joints: one chevron per 2.6 m lid on every 3.65 degree rib.
+- Broadwalk: the edge is the mapped harbour shore. Its wall drops vertically to below the water. Paving 3 m above sea.
+- Forecourt: flat to u = -172 m, closed by a 9.5 m sandstone wall (height estimated). `clean_terrain.py` holds the
+  ground flat that far.
+- Steps rails, lamp spacing (11 m), bollards, umbrellas, crowd: estimates from cc_20, cc_41 and cc_17.

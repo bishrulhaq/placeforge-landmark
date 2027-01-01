@@ -89,15 +89,108 @@ def bpy_obj(name):
     return bpy.data.objects.get(name)
 
 
+def crown_flags(steel):
+    """The two flags at the summit, one on each arch: Australian on the eastern, Aboriginal on the western (since July
+    2022 it has the NSW flag's pole). Poles about 20 m, flags about 9 x 4.5 m (NSW Premier's figures, July 2022:
+    https://timeout.com/sydney/news/the-aboriginal-flag-will-permanently-replace-the-nsw-flag-on-the-harbour-bridge-071122).
+    Which side is which: press reports, and cc_14 shows the two poles at mid-span. Images: tools/flags.py."""
+    if not hasattr(pf, "flag"):
+        return
+    bm = bmesh.new()
+    top = Z_TOP_C + 1.2 + 20.0
+    for n, img in ((TRUSS_N, "assets/flag_au.png"), (-TRUSS_N, "assets/flag_aboriginal.png")):
+        member(bm, P(0.0, n, Z_TOP_C + 1.0), P(0.0, n, top), 0.45, 0)
+        pf.flag(P(0.0, n, top - 4.7), P(0.0, n, top - 0.2), 9.0, img, name="nb_bridge_flag")
+    o = pf.mesh_obj("nb_bridge_poles", bm, [steel], smooth=False)
+    o["pf_cantilever"] = True
+
+
+# Fort Denison: the mapped outline of its walls and the round tower (map/osm.json, the two buildings at about (970, 260))
+FORT = [(1003, 275), (1001, 277), (999, 278), (996, 278), (992, 276), (984, 285), (982, 283), (983, 281), (987, 276), (985, 275), (964, 259), (951, 249),
+        (939, 239), (937, 242), (934, 246), (930, 243), (929, 242), (935, 236), (936, 237), (939, 235), (939, 232), (936, 231), (937, 228), (938, 226),
+        (943, 227), (942, 234), (943, 235), (964, 251), (982, 265), (986, 268), (990, 269), (990, 267), (993, 264), (996, 263), (1000, 263), (1003, 266),
+        (1005, 270), (1005, 272)]
+TOWER = ((997.0, 270.5), 7.6)
+
+
+def fort_denison(mp):
+    """The sandstone fort on its rock: walls with a parapet and the round Martello tower with its gun ports. Outline and
+    tower plan are the map's; the heights (wall 5.5 m, tower 12.5 m over the yard) are estimated."""
+    stone = pf.simple_mat("nb_fort_brick_stone", (0.36, 0.27, 0.17), 0.95)
+    cope = pf.simple_mat("nb_fort_coping", (0.48, 0.38, 0.25), 0.9)
+    dark = pf.simple_mat("nb_fort_dark", (0.02, 0.018, 0.015), 0.9)
+    bm = bmesh.new()
+    g = max(pf.gz(*TOWER[0]), SEA + 1.2)
+    poly = FORT if pf.signed_area(FORT) > 0 else FORT[::-1]
+    pf.extrude(bm, poly, SEA - 1.0, g + 4.6, mat=0)
+    for a, b in zip(poly, poly[1:] + poly[:1]):                      # the parapet: a low wall on the edge, cut by embrasures
+        L = math.dist(a, b)
+        if L < 0.5:
+            continue
+        t = Vector((b[0] - a[0], b[1] - a[1])) / L
+        n = Vector((-t.y, t.x))                                      # inward
+        m = max(1, int(L / 3.2))
+        for i in range(m):
+            p, q = Vector(a) + t * (L * i / m + 0.02), Vector(a) + t * (L * (i + 1) / m - (0.7 if L > 4 else 0.02))
+            pf.extrude(bm, [tuple(p + n * 0.05), tuple(q + n * 0.05), tuple(q + n * 1.0), tuple(p + n * 1.0)], g + 4.6, g + 5.6, mat=1)
+    (cx, cy), r = TOWER
+    ring = lambda rr, k=32: [(cx + rr * math.cos(2 * math.pi * i / k), cy + rr * math.sin(2 * math.pi * i / k)) for i in range(k)]
+    pf.extrude(bm, ring(r), g + 4.6, g + 11.0, mat=0)             # it stands on the walled platform
+    pf.extrude(bm, ring(r + 0.35), g + 11.0, g + 11.5, mat=1)
+    pf.extrude(bm, ring(r + 0.1), g + 11.5, g + 12.5, mat=0)
+    pf.extrude(bm, ring(1.6, 12), g + 12.5, g + 14.2, mat=1)         # the stair head on the gun platform
+    for z, k in ((g + 6.0, 8), (g + 8.8, 12)):
+        for i in range(k):
+            a = 2 * math.pi * (i + 0.5) / k
+            c, s_ = math.cos(a), math.sin(a)
+            pf.beam(bm, (cx + (r - 0.3) * c, cy + (r - 0.3) * s_, z), (cx + (r + 0.04) * c, cy + (r + 0.04) * s_, z), 0.8, 0.9, 2)
+    pf.mesh_obj("nb_fort_denison", bm, [stone, cope, dark])
+
+
+def yachts(mp):
+    """Sailing boats beating about the harbour, each with its own short wake (pf.ride moves them; they stay on water)."""
+    hull = pf.simple_mat("nb_yacht_hull", (0.80, 0.81, 0.82), 0.4)
+    sail = pf.simple_mat("nb_yacht_sail", (0.86, 0.84, 0.76), 0.7)
+    foam = pf.simple_mat("nb_yacht_wake", (0.62, 0.70, 0.74), 0.8)
+    dark = pf.simple_mat("nb_yacht_mast", (0.12, 0.10, 0.08), 0.6)
+    courses = [((-330, 60), (60, 30)), ((-230, 330), (70, 45)), ((140, 260), (90, 35)), ((330, -10), (55, 80)),
+               ((-520, 120), (50, 55)), ((420, 330), (110, 50)), ((180, -170), (28, 45)), ((-560, 560), (60, 25))]
+    for i, ((cx, cy), (rx, ry)) in enumerate(courses):
+        path = [(cx + rx * math.cos(a * math.pi / 18), cy + ry * math.sin(a * math.pi / 18), SEA) for a in range(37)]
+        if hasattr(mp, "in_water") and not all(mp.in_water(x, y) for x, y, _ in path):
+            pf.log("neighbours: yacht %d's course touches land, left out" % i)
+            continue
+        bm = bmesh.new()
+
+        def face(pts, m):
+            bm.faces.new([bm.verts.new(p) for p in pts]).material_index = m
+        deck = [(6, 0, 1.1), (2, 1.6, 1.0), (-5, 1.4, 1.0), (-5, -1.4, 1.0), (2, -1.6, 1.0)]
+        keel = [(x * 0.86, y * 0.6, -0.2) for x, y, _ in deck]
+        face(deck, 0)
+        for k in range(5):
+            face([deck[k], keel[k], keel[(k + 1) % 5], deck[(k + 1) % 5]], 0)
+        pf.beam(bm, (0.6, 0, 1.0), (0.6, 0, 16.0), 0.18, 0.18, 3)
+        face([(0.4, 0.05, 15.6), (0.4, 0.05, 2.2), (-4.8, 0.5, 2.4)], 1)
+        face([(1.0, 0.0, 14.0), (5.8, 0.05, 1.5), (0.9, 0.6, 2.0)], 1)
+        for sd in (-1, 1):
+            face([(-4.5, sd * 0.7, 0.07), (-20, sd * 4.6, 0.05), (-19, sd * 3.5, 0.05), (-4.5, sd * 0.1, 0.07)], 2)
+        o = pf.mesh_obj("nb_yacht_%d" % i, bm, [hull, sail, foam, dark], smooth=False)
+        pf.ride(o, path, mode="loop", speed=2.2 + 0.25 * (i % 3), s0=37.0 * i, water=True)
+
+
 def build(mp):
-    steel = pf.simple_mat("nb_bridge_steel", (0.10, 0.12, 0.12), 0.55, 0.6)        # dark grey-green paint ("Bridge Grey")
-    granite = pf.simple_mat("nb_bridge_granite", (0.42, 0.36, 0.28), 0.8, bump=0.08)  # Moruya granite, warm grey
+    fort_denison(mp)
+    yachts(mp)
+    steel = pf.simple_mat("nb_bridge_steel", (0.13, 0.17, 0.17), 0.55, 0.5)        # dark grey-green paint ("Bridge Grey")
+    granite = pf.simple_mat("nb_bridge_granite", (0.52, 0.36, 0.17), 0.85)  # Moruya granite, warm grey
     road = pf.simple_mat("nb_bridge_road", (0.07, 0.07, 0.075), 0.9)
     conc = pf.simple_mat("nb_bridge_concrete", (0.40, 0.39, 0.36), 0.85)
     lamp = pf.simple_mat("nb_bridge_lamp", (0.95, 0.85, 0.65), 0.5)
     b = next(n for n in lamp.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
     b.inputs["Emission Color"].default_value = (1.0, 0.78, 0.45, 1.0)
     b.inputs["Emission Strength"].default_value = 3.0
+    pf.viewer_emission(granite, (1.0, 0.56, 0.14), 0.42)                          # the pylons are floodlit gold (cc_14)
+    pf.viewer_emission(steel, (0.45, 0.62, 0.50), 0.07)                           # the arch is washed faintly
     M = [steel, granite, road, conc, lamp]
     STEEL, GRAN, ROAD, CONC, LAMP = range(5)
     clear_engine_deck(mp)
@@ -134,7 +227,7 @@ def build(mp):
             for n in (-TRUSS_N, TRUSS_N):
                 member(bm, P(t, n, z_bot(t) - 1.6), P(t, n, DECK + 0.02), 0.9, STEEL)     # from the chord's underside to the deck
     # ---- the deck: 48.8 m wide, from the south approach to the north approach ---------------------------------------
-    t0, t1 = -PYL_T - 170, PYL_T + 150
+    t0, t1 = -PYL_T - 420, PYL_T + 150
     cuts = sorted(set([t0, t1] + [tc + d for tc in (-PYL_T, PYL_T) for d in (-14.0, 14.0)] + [t0 + (t1 - t0) * i / 60 for i in range(61)]))
     cuts = [c for c in cuts if not any(abs(c - (tc + d)) < 2.0 and abs(d) != 14.0 for tc in (-PYL_T, PYL_T) for d in (-14.0, 14.0)) or c in (t0, t1)]
     for a, b in zip(cuts, cuts[1:]):
@@ -163,7 +256,7 @@ def build(mp):
             box_tnz(bm, k - 0.4, k + 0.4, n - 0.4, n + 0.4, DECK + 7.0, DECK + 7.6, LAMP)
         k += 24.0
     # approach piers outside the pylons, down to the ground (steel trestles on granite-faced piers)
-    for t in [-PYL_T - 40 - 30 * i for i in range(5)] + [PYL_T + 40 + 30 * i for i in range(4)]:
+    for t in [-PYL_T - 40 - 30 * i for i in range(13)] + [PYL_T + 40 + 30 * i for i in range(4)]:
         for n in (-17.0, 17.0):
             p = P(t, n, 0)
             g = pf.gz(p.x, p.y)
@@ -182,3 +275,4 @@ def build(mp):
             box_tnz(bm, tc - 9.0, tc + 9.0, n0 + 4.0, n1 - 4.0, 87.0, 89.0, GRAN)          # parapet cap: 89 m
     o = pf.mesh_obj("nb_bridge", bm, M, smooth=False)
     o["pf_cantilever"] = True
+    crown_flags(steel)

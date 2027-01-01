@@ -2968,23 +2968,32 @@ function buildAmbient(D) {
     }
   }
 
-  // ---- chimney smoke: faceted puffs rising from a few low flat roofs, drifting along the shared wind; more of them in winter
+  // ---- chimney smoke: from the chimneys named in place.json life.smoke_from, otherwise from a few low flat roofs. Soft, see-through
+  // puffs that thin out as they climb and lean with the wind; faceted toy puffs in the diorama. More of it in winter.
   if (SW('smoke')) {
-    const ch = [];
-    for (let i = 0; i < B.length && ch.length < 9; i += 17) { const h = B[i + 5], w = B[i + 3], d = B[i + 4], cx = B[i], cy = B[i + 1];
+    const ch = (META.smoke_from || []).map(([x, y, z], i) => ({ x, y, top: z, s: rr(i, 22), real: 1 }));
+    if (!ch.length) for (let i = 0; i < B.length && ch.length < 9; i += 17) { const h = B[i + 5], w = B[i + 3], d = B[i + 4], cx = B[i], cy = B[i + 1];
       if (h < 4 || h > 15 || w * d < 120 || w * d > 4000 || B[i + 7] > 0 || Math.hypot(cx, cy) > RG * 0.85 || Math.hypot(cx, cy) < 70 || rr(i, 21) > 0.04) continue;
       const roof = B[i + 2] + h, c = Math.cos(B[i + 6]), sn = Math.sin(B[i + 6]), x = cx + c * w * 0.3 - sn * d * 0.3, y = cy + sn * w * 0.3 + c * d * 0.3;
-      if (topAt(x, y, 36) > roof + 6 || ch.some(k => Math.hypot(k.x - x, k.y - y) < 150)) continue; ch.push({ x, y, roof, s: rr(i, 22) }); }
-    const NP = 14;
+      if (topAt(x, y, 36) > roof + 6 || ch.some(k => Math.hypot(k.x - x, k.y - y) < 150)) continue; ch.push({ x, y, top: roof + 3.4, s: rr(i, 22) }); }
     if (ch.length) {
-      const stacks = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.9, 3.4).translate(0, 0, 1.7), new THREE.MeshStandardMaterial({ color: 0x6b625c, roughness: 0.9 }), ch.length);
-      ch.forEach((k, j) => { m4.makeTranslation(k.x, k.y, k.roof); stacks.setMatrixAt(j, m4); }); stacks.castShadow = true; stacks.frustumCulled = false; ZUP.add(stacks);
-      const pm = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, flatShading: true }), puffs = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), pm, ch.length * NP);
-      puffs.frustumCulled = false; puffs.castShadow = false; ZUP.add(puffs); const sz = DIO ? 1.5 : 1.1;
-      tick.push(t => { const wm = windU.uWindV.value.z, act = cold() ? 1 : (DIO ? 0.62 : 0.45), g = 0.52 * (1 - 0.6 * nightU.value) + 0.08; pm.color.setScalar(g); pm.emissive.setScalar(0.05 * (1 - nightU.value));
-        ch.forEach((k, j) => { for (let p = 0; p < NP; p++) { const age = ((t * 0.14 + p / NP + k.s) % 1 + 1) % 1, on = p < NP * act ? 1 : 0, r = (0.7 + 3.6 * age) * sz * on * (1 - THREE.MathUtils.smoothstep(age, 0.72, 1.0)) * (0.65 + 0.7 * rr(j * 31 + p, 23));
-          const dr = (3 + 11 * wm) * age * 1.6, mn = Math.sin(age * 5 + k.s * 6.3 + t * 0.3) * age * 3; pv.set(k.x + windDir.x * dr - windDir.y * mn + (rr(p, 24 + j) - 0.5) * 2.2, k.y + windDir.y * dr + windDir.x * mn + (rr(p, 25 + j) - 0.5) * 2.2, k.roof + 3.6 + age * 24); sv.setScalar(Math.max(r, 0.0001)); q.identity(); m4.compose(pv, q, sv); puffs.setMatrixAt(j * NP + p, m4); } });
-        puffs.instanceMatrix.needsUpdate = true; });
+      const built = ch.filter(k => !k.real), NP = DIO ? 14 : 30, LIFE = DIO ? 9 : 15;
+      if (built.length) { const stacks = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.9, 3.4).translate(0, 0, -1.7), new THREE.MeshStandardMaterial({ color: 0x6b625c, roughness: 0.9 }), built.length);
+        built.forEach((k, j) => { m4.makeTranslation(k.x, k.y, k.top); stacks.setMatrixAt(j, m4); }); stacks.castShadow = true; stacks.frustumCulled = false; ZUP.add(stacks); }
+      const pm = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, flatShading: DIO, transparent: !DIO, depthWrite: !!DIO });
+      const pg = new THREE.IcosahedronGeometry(1, DIO ? 1 : 3), thin = new THREE.InstancedBufferAttribute(new Float32Array(ch.length * NP), 1).setUsage(THREE.DynamicDrawUsage);
+      if (!DIO) { pg.setAttribute('aThin', thin);
+        pm.onBeforeCompile = s => { s.vertexShader = 'attribute float aThin; varying float vThin;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vThin = aThin;');
+          s.fragmentShader = 'varying float vThin;\n' + s.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n  gl_FragColor.a *= vThin * pow(abs(dot(normalize(vNormal), normalize(vViewPosition))), 2.4);'); };
+        pm.customProgramCacheKey = () => 'soft-smoke'; }
+      const puffs = new THREE.InstancedMesh(pg, pm, ch.length * NP); puffs.name = 'chimney smoke'; puffs.frustumCulled = false; puffs.castShadow = false; if (!DIO) puffs.renderOrder = 5; ZUP.add(puffs);
+      tick.push(t => { const wm = windU.uWindV.value.z, chill = season === 'winter' || season === 'bare', act = chill ? 1 : 0.6, g = DIO ? 0.52 * (1 - 0.6 * nightU.value) + 0.08 : 0.95 - 0.8 * nightU.value; pm.color.setScalar(g); pm.emissive.setScalar((DIO ? 0.05 : 0.22) * (1 - nightU.value));
+        ch.forEach((k, j) => { for (let p = 0; p < NP; p++) { const i = j * NP + p, age = ((t / LIFE + p / NP + k.s) % 1 + 1) % 1, own = 0.75 + 0.5 * rr(i, 23), up = Math.pow(age, 0.8);
+          const r = DIO ? (p < NP * act ? 1 : 0) * (0.7 + 3.6 * age) * 1.5 * own * (1 - THREE.MathUtils.smoothstep(age, 0.72, 1.0)) : (0.35 + 3.4 * up) * own;
+          const dr = (3 + 11 * wm) * age * 1.6, mn = Math.sin(age * 5 + k.s * 6.3 + t * 0.3) * age * (DIO ? 3 : 1.4), sp = DIO ? 2.2 : 2.6 * age;
+          pv.set(k.x + windDir.x * dr - windDir.y * mn + (rr(p, 24 + j) - 0.5) * sp, k.y + windDir.y * dr + windDir.x * mn + (rr(p, 25 + j) - 0.5) * sp, k.top + 0.2 + up * (DIO ? 24 : 17)); sv.setScalar(Math.max(r, 0.0001)); q.identity(); m4.compose(pv, q, sv); puffs.setMatrixAt(i, m4);
+          thin.array[i] = (chill ? 0.85 : 0.55) * THREE.MathUtils.smoothstep(age, 0, 0.06) * Math.pow(1 - age, 1.2); } });
+        puffs.instanceMatrix.needsUpdate = true; thin.needsUpdate = true; });
       out.smoke = ch.length; window.__amb = Object.assign(window.__amb || {}, { chimneys: ch });
     }
   }

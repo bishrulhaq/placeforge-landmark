@@ -37,29 +37,99 @@
     "since": 2000
   },
   "camera": {},
+  "infill": {
+    "density": 0.95,
+    "roads": [
+      "residential",
+      "living_street",
+      "tertiary",
+      "unclassified"
+    ],
+    "lot_m": [
+      6,
+      10
+    ],
+    "floors": [
+      2,
+      3
+    ],
+    "gap_m": [
+      0.0,
+      0.5
+    ],
+    "setback_m": [
+      0.4,
+      1.0
+    ],
+    "clear_m": 6,
+    "drop": [
+      [
+        0,
+        60,
+        230
+      ]
+    ]
+  },
+  "far": {
+    "fill": {
+      "floors": [
+        2,
+        3
+      ],
+      "max": 5500
+    }
+  },
   "views": {
     "hero": {
       "from": [
         -1,
-        -560,
-        70
+        -347,
+        3.9
       ],
       "to": [
         -1,
         0,
-        35
+        11
       ],
-      "lens": 35,
-      "label": "From the gate"
+      "lens": 48,
+      "label": "The reflecting pool"
+    },
+    "close": {
+      "from": [
+        -34,
+        -150,
+        9
+      ],
+      "to": [
+        -1,
+        -28,
+        27
+      ],
+      "lens": 48,
+      "label": "The great arch"
+    },
+    "street": {
+      "from": [
+        -15,
+        -118,
+        2.2
+      ],
+      "to": [
+        -1,
+        0,
+        27
+      ],
+      "lens": 27,
+      "label": "In the gardens"
     },
     "diorama": {
       "from": [
-        -260,
+        -300,
         -760,
         420
       ],
       "to": [
-        -1,
+        -42,
         -150,
         20
       ],
@@ -79,45 +149,32 @@
       "lens": 35,
       "label": "From the Yamuna"
     },
-    "close": {
-      "from": [
-        -90,
-        -170,
-        40
-      ],
-      "to": [
-        -1,
-        0,
-        35
-      ],
-      "lens": 35
-    },
     "mosque": {
       "from": [
-        -40,
-        -80,
-        25
+        -62,
+        -42,
+        11
       ],
       "to": [
         -140,
         0,
-        15
+        14
       ],
-      "lens": 35,
+      "lens": 32,
       "label": "The mosque"
     },
     "gate": {
       "from": [
         -1,
-        -250,
-        30
+        -278,
+        9
       ],
       "to": [
         -1,
         -368,
-        15
+        14
       ],
-      "lens": 35,
+      "lens": 33,
       "label": "The great gate"
     }
   },
@@ -134,7 +191,7 @@
     "floor_m": 3.1,
     "default_floors": [
       2,
-      4
+      3
     ],
     "pitched_share": 0.04,
     "glass_share": 0.0,
@@ -143,59 +200,91 @@
     "walls": [
       [
         [
-          0.62,
-          0.52,
-          0.38
+          0.34,
+          0.14,
+          0.085
         ],
         30
       ],
       [
         [
-          0.7,
-          0.62,
-          0.5
+          0.42,
+          0.2,
+          0.12
         ],
-        20
+        14
+      ],
+      [
+        [
+          0.2,
+          0.3,
+          0.45
+        ],
+        7
+      ],
+      [
+        [
+          0.2,
+          0.36,
+          0.34
+        ],
+        5
       ],
       [
         [
           0.58,
-          0.38,
+          0.32,
           0.3
         ],
-        14
+        7
       ],
       [
         [
-          0.75,
-          0.72,
-          0.66
-        ],
-        14
-      ],
-      [
-        [
-          0.55,
-          0.45,
-          0.3
-        ],
-        10
-      ],
-      [
-        [
-          0.4,
-          0.18,
-          0.12
+          0.62,
+          0.43,
+          0.17
         ],
         8
       ],
       [
         [
-          0.5,
-          0.55,
-          0.5
+          0.56,
+          0.45,
+          0.2
         ],
         4
+      ],
+      [
+        [
+          0.62,
+          0.55,
+          0.41
+        ],
+        13
+      ],
+      [
+        [
+          0.72,
+          0.69,
+          0.62
+        ],
+        12
+      ],
+      [
+        [
+          0.29,
+          0.36,
+          0.2
+        ],
+        2
+      ],
+      [
+        [
+          0.38,
+          0.33,
+          0.28
+        ],
+        8
       ]
     ],
     "roofs_flat": [
@@ -262,16 +351,30 @@
     "tree_accent": 0.0
   },
   "web": {
+    "seasons": [
+      "summer"
+    ],
+    "moon": 1,
+    "windows": {
+      "side": 0.35,
+      "sill": 0.3,
+      "head": 0.76,
+      "shutter": [
+        0.1,
+        0.17,
+        0.19
+      ]
+    },
     "water": {
       "deep": [
+        0.045,
         0.07,
-        0.1,
-        0.115
+        0.065
       ],
       "shallow": [
-        0.16,
-        0.19,
-        0.19
+        0.028,
+        0.045,
+        0.04
       ]
     },
     "links": {
@@ -308,165 +411,27 @@
         ]
       ]
     },
-    "floodlights": [
-      {
-        "from": [
-          -1.0,
-          -79.5,
-          2.0
-        ],
-        "to": [
-          -1.0,
-          0.5,
-          30.0
-        ],
-        "power": 380,
-        "angle": 24
-      },
-      {
-        "from": [
-          -1.0,
-          80.5,
-          2.0
-        ],
-        "to": [
-          -1.0,
-          0.5,
-          30.0
-        ],
-        "power": 380,
-        "angle": 24
-      },
-      {
-        "from": [
-          79.0,
-          0.5,
-          2.0
-        ],
-        "to": [
-          -1.0,
-          0.5,
-          30.0
-        ],
-        "power": 380,
-        "angle": 24
-      },
-      {
-        "from": [
-          -81.0,
-          0.5,
-          2.0
-        ],
-        "to": [
-          -1.0,
-          0.5,
-          30.0
-        ],
-        "power": 380,
-        "angle": 24
-      },
-      {
-        "from": [
-          -73.0,
-          -71.5,
-          2.0
-        ],
-        "to": [
-          -44.6,
-          -43.1,
-          26.0
-        ],
-        "power": 190,
-        "angle": 9
-      },
-      {
-        "from": [
-          -73.0,
-          72.5,
-          2.0
-        ],
-        "to": [
-          -44.6,
-          44.1,
-          26.0
-        ],
-        "power": 190,
-        "angle": 9
-      },
-      {
-        "from": [
-          71.0,
-          -71.5,
-          2.0
-        ],
-        "to": [
-          42.6,
-          -43.1,
-          26.0
-        ],
-        "power": 190,
-        "angle": 9
-      },
-      {
-        "from": [
-          71.0,
-          72.5,
-          2.0
-        ],
-        "to": [
-          42.6,
-          44.1,
-          26.0
-        ],
-        "power": 190,
-        "angle": 9
-      },
-      {
-        "from": [
-          -99.6,
-          0.5,
-          2.0
-        ],
-        "to": [
-          -139.6,
-          0.5,
-          12.0
-        ],
-        "power": 380,
-        "angle": 30
-      },
-      {
-        "from": [
-          97.6,
-          0.5,
-          2.0
-        ],
-        "to": [
-          137.6,
-          0.5,
-          12.0
-        ],
-        "power": 380,
-        "angle": 30
-      },
-      {
-        "from": [
-          -1,
-          -325,
-          2.0
-        ],
-        "to": [
-          -1,
-          -368,
-          14.0
-        ],
-        "power": 380,
-        "angle": 30
-      }
-    ],
-    "credit": "Elevation: AWS Terrain Tiles (Mapzen / Tilezen; SRTM, GMTED, NED, ETOPO1 and others)"
+    "credit": "Elevation: AWS Terrain Tiles (Mapzen / Tilezen; SRTM, GMTED, NED, ETOPO1 and others)",
+    "quant": 16,
+    "mesh_tris_max": 65000
   },
   "life": {
-    "helicopter": 0
-  }
+    "night_people": 0.1,
+    "helicopter": 0,
+    "fountain_hours": [
+      [
+        6.5,
+        18
+      ]
+    ],
+    "no_cars": [
+      [
+        0,
+        0,
+        500
+      ]
+    ],
+    "note_no_cars": "Petrol and diesel vehicles are banned within 500 m of the monument (tajmahal.gov.in, dos and don'ts)"
+  },
+  "timezone": "Asia/Kolkata"
 }
