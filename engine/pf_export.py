@@ -23,7 +23,7 @@ SKIP = ("city", "trees", "street_lamps", "haze", "clouds_high", "clouds_low", "g
 
 def season_menu():
     """The seasons the page offers. web.seasons names them; without it a tropical place that lists no seasons of its own keeps summer only
-    (snow on Sigiriya or on the Petronas Towers is never true), and every other place offers all five."""
+    (snow on the Petronas Towers is never true), and every other place offers all five."""
     s = cfg("web.seasons")
     if s:
         return ["summer"] + [x for x in ("autumn", "winter", "bare", "blossom") if x in s]

@@ -1,0 +1,164 @@
+# Reference photo credits
+
+Licensed photos (may be shown with this credit):
+
+- `cc_01_wikidata.jpg`: "Great Pyramid of Giza - Pyramid of Khufu.jpg" by Douwe C. van der Zee, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg
+- `cc_02_commons.jpg`: "The Great Sphinx of Giza with the Great Pyramid in the background.jpg" by Slyronit, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:The_Great_Sphinx_of_Giza_with_the_Great_Pyramid_in_the_background.jpg
+- `cc_03_commons.jpg`: "Giza Pyramids Egypt Camels Desert Landscape Photo by Ludovic Delot Bravo.jpg" by Ludovic Delot, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Giza_Pyramids_Egypt_Camels_Desert_Landscape_Photo_by_Ludovic_Delot_Bravo.jpg
+- `cc_04_openverse.jpg`: "Great Pyramid of Giza" by girolame, CC BY 2.0. https://www.flickr.com/photos/91241612@N00/2427530661
+- `cc_05_commons.jpg`: "The Great Sphinx of Giza with the Great Pyramid in the background 2.jpg" by Slyronit, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:The_Great_Sphinx_of_Giza_with_the_Great_Pyramid_in_the_background_2.jpg
+- `cc_06_commons.jpg`: "Egypt Travel (53610740507).jpg" by Ron Frazier from Bloomington IL, United States, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Egypt_Travel_(53610740507).jpg
+- `cc_07_openverse.jpg`: "The Great Pyramids at Giza from NASA Satellite" by NASA's Marshall Space Flight Center, CC BY-NC 2.0. https://www.flickr.com/photos/28634332@N05/16262257981
+- `cc_08_commons.jpg`: "The Prime Minister, Shri Narendra Modi visits the Great Pyramid of Giza at Cairo, in Egypt on June 25, 2023 (11).jpg" by Prime Minister's Office, GODL-India. https://commons.wikimedia.org/wiki/File:The_Prime_Minister,_Shri_Narendra_Modi_visits_the_Great_Pyramid_of_Giza_at_Cairo,_in_Egypt_on_June_25,_2023_(11).jpg
+- `cc_09_commons.jpg`: "Egypt Travel (53610740412).jpg" by Ron Frazier from Bloomington IL, United States, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Egypt_Travel_(53610740412).jpg
+- `cc_10_openverse.jpg`: "Khufu's (Cheops') Great Pyramid at Giza, Egypt" by Paul Mannix, CC BY 2.0. https://www.flickr.com/photos/19511776@N00/310248569
+- `cc_11_commons.png`: "Desert road leading to Khafre's Pyramid at Giza.png" by Wikieditor738, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Desert_road_leading_to_Khafre%27s_Pyramid_at_Giza.png
+- `cc_12_commons.jpg`: "Egypt Travel (53611613441).jpg" by Ron Frazier from Bloomington IL, United States, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Egypt_Travel_(53611613441).jpg
+- `cc_13_openverse.jpg`: "The Great Pyramid of Giza" by George M. Groutas, CC BY 2.0. https://www.flickr.com/photos/22083482@N03/4817014119
+- `cc_14_commons.jpg`: "Great Pyramid (Pyramid of Cheops Khufu), Giza, GG, EGY (40936203693).jpg" by Warren LeMay from Chicago, IL, United States, CC0. https://commons.wikimedia.org/wiki/File:Great_Pyramid_(Pyramid_of_Cheops_Khufu),_Giza,_GG,_EGY_(40936203693).jpg
+- `cc_15_commons.jpg`: "Egypt Travel (53611951504).jpg" by Ron Frazier from Bloomington IL, United States, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Egypt_Travel_(53611951504).jpg
+- `cc_16_openverse.jpg`: "Great Pyramid of Giza, Cairo" by Mohd Azli Abdul Malek, CC BY-NC-SA 2.0. https://www.flickr.com/photos/10033121@N05/2996308387
+- `cc_17_commons.jpg`: "Great Pyramid (Pyramid of Cheops Khufu), Giza, GG, EGY (47902746011).jpg" by Warren LeMay from Chicago, IL, United States, CC0. https://commons.wikimedia.org/wiki/File:Great_Pyramid_(Pyramid_of_Cheops_Khufu),_Giza,_GG,_EGY_(47902746011).jpg
+- `cc_18_commons.jpg`: "Horse carriage at the Great Pyramid of Giza.jpg" by Menna Hosny, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Horse_carriage_at_the_Great_Pyramid_of_Giza.jpg
+- `cc_19_openverse.jpg`: "The Great Pyramids of Giza" by mattwan, CC BY-NC-ND 2.0. https://www.flickr.com/photos/37693542@N06/4734939361
+- `cc_20_commons.jpg`: "Great Pyramid (Pyramid of Cheops Khufu), Giza, GG, EGY (40936205113).jpg" by Warren LeMay from Chicago, IL, United States, CC0. https://commons.wikimedia.org/wiki/File:Great_Pyramid_(Pyramid_of_Cheops_Khufu),_Giza,_GG,_EGY_(40936205113).jpg
+- `cc_21_commons.jpg`: "By ovedc - Great Pyramid of Giza - A 06.jpg" by Ovedc, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:By_ovedc_-_Great_Pyramid_of_Giza_-_A_06.jpg
+- `cc_22_openverse.jpg`: "Great Pyramids of Giza" by Darren Krape, CC BY-NC 2.0. https://www.flickr.com/photos/13894404@N05/5154685775
+- `cc_23_commons.jpg`: "Great Pyramid (Pyramid of Cheops Khufu), Giza, GG, EGY (40936215363).jpg" by Warren LeMay from Chicago, IL, United States, CC0. https://commons.wikimedia.org/wiki/File:Great_Pyramid_(Pyramid_of_Cheops_Khufu),_Giza,_GG,_EGY_(40936215363).jpg
+- `cc_24_commons.jpg`: "By ovedc - Great Pyramid of Giza - A 18.jpg" by Ovedc, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:By_ovedc_-_Great_Pyramid_of_Giza_-_A_18.jpg
+- `cc_25_wikidata.jpg`: "Pyramids of the Giza Necropolis.jpg" by KennyOMG, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Pyramids_of_the_Giza_Necropolis.jpg
+- `cc_26_commons.jpg`: "View of Giza Pyramid site.jpg" by Caoimheen3, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:View_of_Giza_Pyramid_site.jpg
+- `cc_27_commons.jpg`: "Khafre's Pyramid and Sphinx in Giza in Egypt.jpg" by AmiraAdel93, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Khafre%27s_Pyramid_and_Sphinx_in_Giza_in_Egypt.jpg
+- `cc_28_commons.jpg`: "By ovedc - Khufu ship - 14.jpg" by Ovedc, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:By_ovedc_-_Khufu_ship_-_14.jpg
+- `cc_29_openverse.jpg`: "05 DSCN0261c Pyramid of Khafre, Giza Plateau. 29th March 2018" by Paul Ealing 2011, CC BY-NC-SA 2.0. https://www.flickr.com/photos/64622294@N07/27540382188
+- `cc_30_commons.jpg`: "Pyramid of Khafre with camels, Giza, 2020.jpg" by Middle East Minorities, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Pyramid_of_Khafre_with_camels,_Giza,_2020.jpg
+- `cc_31_commons.jpg`: "Pyramid of Khafre (Cheprhen), Giza, GG, EGY (47850623022).jpg" by Warren LeMay from Chicago, IL, United States, CC0. https://commons.wikimedia.org/wiki/File:Pyramid_of_Khafre_(Cheprhen),_Giza,_GG,_EGY_(47850623022).jpg
+- `cc_32_commons.jpg`: "By ovedc - Khufu ship - 15.jpg" by Ovedc, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:By_ovedc_-_Khufu_ship_-_15.jpg
+- `cc_33_openverse.jpg`: "Pyramid of Khafre, Giza - ギザ・カフラー王のピラミッド" by kawanet, CC BY 2.0. https://www.flickr.com/photos/50902562@N00/192901965
+- `cc_34_commons.jpg`: "Pyramid of Khafre (Cheprhen), Giza, GG, EGY (47902721891).jpg" by Warren LeMay from Chicago, IL, United States, CC0. https://commons.wikimedia.org/wiki/File:Pyramid_of_Khafre_(Cheprhen),_Giza,_GG,_EGY_(47902721891).jpg
+- `cc_35_commons.jpg`: "Pyramid of Khafre (Cheprhen), Giza, GG, EGY (47850625402).jpg" by Warren LeMay from Chicago, IL, United States, CC0. https://commons.wikimedia.org/wiki/File:Pyramid_of_Khafre_(Cheprhen),_Giza,_GG,_EGY_(47850625402).jpg
+- `cc_36_commons.jpg`: "By ovedc - Khufu ship - 16.jpg" by Ovedc, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:By_ovedc_-_Khufu_ship_-_16.jpg
+- `cc_37_openverse.jpg`: "Pyramid of Khafre - Giza" by BillBl, CC BY 2.0. https://www.flickr.com/photos/48264958@N00/2041650378
+- `cc_38_commons.jpg`: "Pyramid of Khafre (Cheprhen), Giza, GG, EGY (47850626612).jpg" by Warren LeMay from Chicago, IL, United States, CC0. https://commons.wikimedia.org/wiki/File:Pyramid_of_Khafre_(Cheprhen),_Giza,_GG,_EGY_(47850626612).jpg
+- `cc_39_commons.jpg`: "Pyramid of Khafre (Cheprhen), Giza, GG, EGY (47902725021).jpg" by Warren LeMay from Chicago, IL, United States, CC0. https://commons.wikimedia.org/wiki/File:Pyramid_of_Khafre_(Cheprhen),_Giza,_GG,_EGY_(47902725021).jpg
+- `cc_40_commons.jpg`: "By ovedc - Khufu ship - 17.jpg" by Ovedc, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:By_ovedc_-_Khufu_ship_-_17.jpg
+- `cc_41_openverse.jpg`: "Pyramid of Khafre, Giza" by twiga_swala, CC BY-SA 2.0. https://www.flickr.com/photos/21013862@N08/2275550982
+- `cc_42_commons.jpg`: "Pyramid of Khafre (Cheprhen), Giza, GG, EGY (47113250544).jpg" by Warren LeMay from Chicago, IL, United States, CC0. https://commons.wikimedia.org/wiki/File:Pyramid_of_Khafre_(Cheprhen),_Giza,_GG,_EGY_(47113250544).jpg
+- `cc_43_commons.jpg`: "Pyramid of Khafre (Cheprhen), Giza, GG, EGY (47113251504).jpg" by Warren LeMay from Chicago, IL, United States, CC0. https://commons.wikimedia.org/wiki/File:Pyramid_of_Khafre_(Cheprhen),_Giza,_GG,_EGY_(47113251504).jpg
+- `cc_44_commons.jpg`: "By ovedc - Khufu ship - 18.jpg" by Ovedc, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:By_ovedc_-_Khufu_ship_-_18.jpg
+- `cc_45_openverse.jpg`: "Pyramid Of Khafre, Giza" by cliff.hellis, CC BY-NC-ND 2.0. https://www.flickr.com/photos/30099537@N02/5790464823
+- `cc_46_commons.jpg`: "Pyramid of Khafre (Cheprhen), Giza, GG, EGY (46986575725).jpg" by Warren LeMay from Chicago, IL, United States, CC0. https://commons.wikimedia.org/wiki/File:Pyramid_of_Khafre_(Cheprhen),_Giza,_GG,_EGY_(46986575725).jpg
+- `cc_47_commons.jpg`: "Pyramid of Khafre (Cheprhen), Giza, GG, Egypt (47850670012).jpg" by Warren LeMay from Chicago, IL, United States, CC0. https://commons.wikimedia.org/wiki/File:Pyramid_of_Khafre_(Cheprhen),_Giza,_GG,_Egypt_(47850670012).jpg
+- `cc_48_commons.jpg`: "By ovedc - Khufu ship - 20.jpg" by Ovedc, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:By_ovedc_-_Khufu_ship_-_20.jpg
+- `cc_49_wikidata.jpg`: "Menkaure's pyramid.jpg" by kallerna, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Menkaure%27s_pyramid.jpg
+- `cc_50_commons.jpg`: "Mortuary chapel next to Satellite Pyramid GIII-a.jpg" by Quintin Soloviev, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Mortuary_chapel_next_to_Satellite_Pyramid_GIII-a.jpg
+- `cc_51_commons.jpg`: "By ovedc - Khufu ship - 21.jpg" by Ovedc, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:By_ovedc_-_Khufu_ship_-_21.jpg
+- `cc_52_openverse.jpg`: "Pyramid of Menkaure" by Darren Krape, CC BY-NC 2.0. https://www.flickr.com/photos/13894404@N05/5154684093
+- `cc_53_commons.jpg`: "Pyramid G3-c.jpg" by Quintin Soloviev, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Pyramid_G3-c.jpg
+- `cc_54_commons.jpg`: "By ovedc - Khufu ship - 22.jpg" by Ovedc, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:By_ovedc_-_Khufu_ship_-_22.jpg
+- `cc_55_openverse.jpg`: "Pyramid of Menkaure (or Mykerinos)" by OmegaESP, CC BY-NC-SA 2.0. https://www.flickr.com/photos/8820476@N04/2945472610
+- `cc_56_commons.jpg`: "Great Pyramid (Pyramid of Cheops Khufu), Giza, GG, EGY (47113314524).jpg" by Warren LeMay from Chicago, IL, United States, CC0. https://commons.wikimedia.org/wiki/File:Great_Pyramid_(Pyramid_of_Cheops_Khufu),_Giza,_GG,_EGY_(47113314524).jpg
+- `cc_57_commons.jpg`: "By ovedc - Khufu ship - 23.jpg" by Ovedc, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:By_ovedc_-_Khufu_ship_-_23.jpg
+- `cc_58_openverse.jpg`: "Giza-0016 Pyramid of Menkaure" by kairoinfo4u, CC BY-NC-SA 2.0. https://www.flickr.com/photos/82575904@N00/5223618621
+- `cc_59_commons.jpg`: "Three pyramids belong to the pyramid of Menkaure.jpg" by Ismaiel, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Three_pyramids_belong_to_the_pyramid_of_Menkaure.jpg
+- `cc_60_commons.jpg`: "Pyramid Temple of Khufu from the west.jpg" by A. Parrot, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Pyramid_Temple_of_Khufu_from_the_west.jpg
+- `cc_61_openverse.jpg`: "Giza Plateau - Pyramid of Menkaure" by Daniel Mayer, CC BY-SA 4.0. https://commons.wikimedia.org/w/index.php?curid=4672591
+- `cc_62_commons.jpg`: "Menkaure Iso.jpg" by R.F.Morgan, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Menkaure_Iso.jpg
+- `cc_63_commons.jpg`: "Giseh 50.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Giseh_50.jpg
+- `cc_64_openverse.jpg`: "The damaged Pyramid of Menkaure (Mycerinus) and its satellite pyramids" by Jorge Lascar, CC BY 2.0. https://www.flickr.com/photos/8721758@N06/14777215676
+- `cc_65_commons.jpg`: "Menkaure's Pyramid Complex (III).jpg" by Institute for the Study of the Ancient World, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Menkaure%27s_Pyramid_Complex_(III).jpg
+- `cc_66_commons.jpg`: "Giseh 51.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Giseh_51.jpg
+- `cc_67_openverse.jpg`: "Giza-041 Pyramid of Menkaure" by kairoinfo4u, CC BY-NC-SA 2.0. https://www.flickr.com/photos/82575904@N00/5225465087
+- `cc_68_commons.jpg`: "Menkaure's Pyramid Complex (IV).jpg" by Institute for the Study of the Ancient World, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Menkaure%27s_Pyramid_Complex_(IV).jpg
+- `cc_69_commons.jpg`: "Giseh 52.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Giseh_52.jpg
+- `cc_70_openverse.jpg`: "Giza-0036 satellite pyramids of Menkaure" by kairoinfo4u, CC BY-NC-SA 2.0. https://www.flickr.com/photos/82575904@N00/5226053122
+- `cc_71_commons.jpg`: "Menkaure's pyramid, unfinished stones.jpg" by WLU (t) (c) Wikipedia's rules:simple/complex, Public domain. https://commons.wikimedia.org/wiki/File:Menkaure%27s_pyramid,_unfinished_stones.jpg
+- `cc_72_commons.jpg`: "Giseh 53.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Giseh_53.jpg
+- `cc_73_wikidata.jpg`: "Great Sphinx of Giza May 2015.JPG" by MusikAnimal, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Great_Sphinx_of_Giza_May_2015.JPG
+- `cc_74_commons.jpg`: "The Great Sphinx of Giza, Cairo, Egypt.jpg" by CivArmy, CC BY 4.0. https://commons.wikimedia.org/wiki/File:The_Great_Sphinx_of_Giza,_Cairo,_Egypt.jpg
+- `cc_75_commons.jpg`: "The Sphinx of Giza.jpg" by ZoLa srbija, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:The_Sphinx_of_Giza.jpg
+- `cc_76_commons.jpg`: "Giseh 54.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Giseh_54.jpg
+- `cc_77_commons.jpg`: "Great Sphinx (أبو الهول).jpg" by Petar Milošević, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Great_Sphinx_(%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D9%87%D9%88%D9%84).jpg
+- `cc_78_commons.jpg`: "The Great Sphinx, Giza, GG, EGY (47113253734).jpg" by Warren LeMay from Chicago, IL, United States, CC0. https://commons.wikimedia.org/wiki/File:The_Great_Sphinx,_Giza,_GG,_EGY_(47113253734).jpg
+- `cc_79_commons.jpg`: "Giseh 55.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Giseh_55.jpg
+- `cc_80_commons.jpg`: "Great Sphinx of Giza (أبو الهول).jpg" by Petar Milošević, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Great_Sphinx_of_Giza_(%D8%A3%D8%A8%D9%88_%D8%A7%D9%84%D9%87%D9%88%D9%84).jpg
+- `cc_81_commons.jpg`: "The Great Sphinx, Giza, GG, EGY (47113258414).jpg" by Warren LeMay from Chicago, IL, United States, CC0. https://commons.wikimedia.org/wiki/File:The_Great_Sphinx,_Giza,_GG,_EGY_(47113258414).jpg
+- `cc_82_commons.jpg`: "Giseh 56.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Giseh_56.jpg
+- `cc_83_commons.jpg`: "Great Sphinx of Giza 2022.jpg" by Onceinawhile, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Great_Sphinx_of_Giza_2022.jpg
+- `cc_84_commons.jpg`: "The Great Sphinx, Giza, GG, EGY (47113252664).jpg" by Warren LeMay from Chicago, IL, United States, CC0. https://commons.wikimedia.org/wiki/File:The_Great_Sphinx,_Giza,_GG,_EGY_(47113252664).jpg
+- `cc_85_commons.jpg`: "Giseh 57.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Giseh_57.jpg
+- `cc_86_commons.jpg`: "The great sphinx of Giza.jpg" by Jim Joel, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:The_great_sphinx_of_Giza.jpg
+- `cc_87_commons.jpg`: "The Great Sphinx, Giza, GG, EGY (47850558722).jpg" by Warren LeMay from Chicago, IL, United States, CC0. https://commons.wikimedia.org/wiki/File:The_Great_Sphinx,_Giza,_GG,_EGY_(47850558722).jpg
+- `cc_88_commons.jpg`: "Pyramids of Cheops and Chephren (left) and the damaged Mykerinus and its satellite pyramids-LR1 (14613477269).jpg" by Jorge Láscar from Melbourne, Australia, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Pyramids_of_Cheops_and_Chephren_(left)_and_the_damaged_Mykerinus_and_its_satellite_pyramids-LR1_(14613477269).jpg
+- `cc_89_commons.jpg`: "The Great Sphinx, Giza, GG, EGY (40936132703).jpg" by Warren LeMay from Chicago, IL, United States, CC0. https://commons.wikimedia.org/wiki/File:The_Great_Sphinx,_Giza,_GG,_EGY_(40936132703).jpg
+- `cc_90_commons.jpg`: "Pyramids of Cheops- Chephren and Mykerinus (Giza) (14797779154).jpg" by Jorge Láscar from Melbourne, Australia, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Pyramids_of_Cheops-_Chephren_and_Mykerinus_(Giza)_(14797779154).jpg
+- `cc_91_commons.jpg`: "The Great Sphinx, Pyramids of Gizeh-1839) by David Roberts, RA.jpg" by David Roberts, Public domain. https://commons.wikimedia.org/wiki/File:The_Great_Sphinx,_Pyramids_of_Gizeh-1839)_by_David_Roberts,_RA.jpg
+- `cc_92_commons.jpg`: "Pyramid of Cheops (14793427384).jpg" by Jorge Láscar from Melbourne, Australia, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Pyramid_of_Cheops_(14793427384).jpg
+- `cc_93_commons.jpg`: "Sphinx partially excavated2.jpg" by Maison Bonfils (Beirut, Lebanon), photographers : Félix (1831-1885), his wife, Lydie (1837-1918) and his son, Adrien (1861-1929). Most possible done by Félix, Public domain. https://commons.wikimedia.org/wiki/File:Sphinx_partially_excavated2.jpg
+- `cc_94_commons.jpg`: "Sphinx with the third pyramid.jpg" by Hesham Ebaid, CC0. https://commons.wikimedia.org/wiki/File:Sphinx_with_the_third_pyramid.jpg
+- `cc_95_commons.jpg`: "Towards Pyramid of Khafre.jpg" by Bilal Detailz, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Towards_Pyramid_of_Khafre.jpg
+- `cc_96_commons.jpg`: "Gizeh Sonnenbarke BW 1.jpg" by Berthold Werner, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Gizeh_Sonnenbarke_BW_1.jpg
+- `cc_97_commons.jpg`: "Pyramid of Khafre (50283854781).jpg" by Vincent Brown, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Pyramid_of_Khafre_(50283854781).jpg
+- `cc_98_commons.jpg`: "Gizeh 3 (3336054399).jpg" by Stéphane Gallay from Laconnex, Switzerland, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Gizeh_3_(3336054399).jpg
+- `cc_99_commons.jpg`: "Solar boat by a rancid amoeba.jpg" by a rancid amoeba, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Solar_boat_by_a_rancid_amoeba.jpg
+- `cc_100_commons.jpg`: "Khafre's Pyramid Complex (I).jpg" by Institute for the Study of the Ancient World, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Khafre%27s_Pyramid_Complex_(I).jpg
+- `cc_101_commons.jpg`: "Giza Great Pyramid of Khufu (9793820575).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Giza_Great_Pyramid_of_Khufu_(9793820575).jpg
+- `cc_102_commons.jpg`: "Khafre's Pyramid Complex (III).jpg" by Institute for the Study of the Ancient World, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Khafre%27s_Pyramid_Complex_(III).jpg
+- `cc_103_commons.jpg`: "Giza Great Pyramid of Khufu (9793898043).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Giza_Great_Pyramid_of_Khufu_(9793898043).jpg
+- `cc_104_commons.jpg`: "Khafre's Pyramid Complex (II).jpg" by Institute for the Study of the Ancient World, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Khafre%27s_Pyramid_Complex_(II).jpg
+- `cc_105_commons.jpg`: "Giza Great Pyramid of Khufu (9793952173).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Giza_Great_Pyramid_of_Khufu_(9793952173).jpg
+- `cc_106_commons.jpg`: "Pyramid of Khafre, south-west corner.jpg" by Jerome Bon from Paris, France, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Pyramid_of_Khafre,_south-west_corner.jpg
+- `cc_107_commons.jpg`: "Giza Great Pyramid of Khufu (9793885004).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Giza_Great_Pyramid_of_Khufu_(9793885004).jpg
+- `cc_108_commons.jpg`: "Khafre's Pyramid at Giza (2427492641).jpg" by Jerome Bon from Paris, France, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Khafre%27s_Pyramid_at_Giza_(2427492641).jpg
+- `cc_109_commons.jpg`: "Khafre's Pyramid at Giza (2428311384).jpg" by Jerome Bon from Paris, France, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Khafre%27s_Pyramid_at_Giza_(2428311384).jpg
+- `cc_110_commons.jpg`: "Giza Solar Boat Burial Site (9793882734).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Giza_Solar_Boat_Burial_Site_(9793882734).jpg
+- `cc_111_commons.jpg`: "Giza Old and New Entrances to Great Pyramid of Khufu (9793880364).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Giza_Old_and_New_Entrances_to_Great_Pyramid_of_Khufu_(9793880364).jpg
+- `cc_112_commons.jpg`: "Pyramid of Menkaure vice versa.jpg" by Bilal Detailz, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Pyramid_of_Menkaure_vice_versa.jpg
+- `cc_113_commons.jpg`: "The path leads toward the smallest of the pyramids.jpg" by Mohamedibrahem2025, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:The_path_leads_toward_the_smallest_of_the_pyramids.jpg
+- `cc_114_commons.jpg`: "Gizeh Mykerinos 09.JPG" by Sebi, Public domain. https://commons.wikimedia.org/wiki/File:Gizeh_Mykerinos_09.JPG
+- `cc_115_commons.jpg`: "Giza Great Pyramid of Khufu (9793848546).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Giza_Great_Pyramid_of_Khufu_(9793848546).jpg
+- `cc_116_commons.jpg`: "Giza Great Pyramid of Khufu (9793885174).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Giza_Great_Pyramid_of_Khufu_(9793885174).jpg
+- `cc_117_commons.jpg`: "Pyramid of Cheops (35985213670) (2).jpg" by Bernard DUPONT from FRANCE, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Pyramid_of_Cheops_(35985213670)_(2).jpg
+- `cc_118_commons.jpg`: "The Great Pyramid of Giza as Seen From Secretary Kerry's Plane as He Travels From Vienna to Cairo (26824771360).jpg" by U.S. Department of State from United States, Public domain. https://commons.wikimedia.org/wiki/File:The_Great_Pyramid_of_Giza_as_Seen_From_Secretary_Kerry%27s_Plane_as_He_Travels_From_Vienna_to_Cairo_(26824771360).jpg
+- `cc_119_commons.jpg`: "Aerial views, Alexandria? etc. (pyramids) LOC matpc.13693.jpg" by Matson Collection, Public domain. https://commons.wikimedia.org/wiki/File:Aerial_views,_Alexandria%3F_etc._(pyramids)_LOC_matpc.13693.jpg
+- `cc_120_commons.jpg`: "Aerial views, Alexandria? etc. (pyramids) LOC matpc.13697.jpg" by Matson Collection, Public domain. https://commons.wikimedia.org/wiki/File:Aerial_views,_Alexandria%3F_etc._(pyramids)_LOC_matpc.13697.jpg
+- `cc_121_commons.jpg`: "Spelterini Pyramids.jpg" by Eduard Spelterini, Public domain. https://commons.wikimedia.org/wiki/File:Spelterini_Pyramids.jpg
+- `cc_122_commons.jpg`: "Mena House hotel (tam jsem bydlel)... (28260381853).jpg" by Honza Soukup from Czech Republic, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Mena_House_hotel_(tam_jsem_bydlel)..._(28260381853).jpg
+- `cc_123_commons.jpg`: "Egypt. Cairo. Sunset reflected in Nile overflow near Mena House LOC matpc.00275.jpg" by Matson Collection, Public domain. https://commons.wikimedia.org/wiki/File:Egypt._Cairo._Sunset_reflected_in_Nile_overflow_near_Mena_House_LOC_matpc.00275.jpg
+- `cc_124_commons.jpg`: "Air views of Palestine. Cairo and the pyramids. The Pyramids. Distant view showing the Mena House Hotel LOC matpc.15916.jpg" by Matson Collection, Public domain. https://commons.wikimedia.org/wiki/File:Air_views_of_Palestine._Cairo_and_the_pyramids._The_Pyramids._Distant_view_showing_the_Mena_House_Hotel_LOC_matpc.15916.jpg
+- `cc_125_commons.jpg`: "Sandstorm is coming (Unsplash).jpg" by Anastasia Fomina turbomauze, CC0. https://commons.wikimedia.org/wiki/File:Sandstorm_is_coming_(Unsplash).jpg
+- `cc_126_commons.jpg`: "In The Shadow Of Monuments (181188353).jpeg" by Simon Matzinger, CC BY 3.0. https://commons.wikimedia.org/wiki/File:In_The_Shadow_Of_Monuments_(181188353).jpeg
+- `cc_127_commons.jpg`: "Nazlet El-Semman, Al Haram, Giza Governorate, Egypt - panoramio (21).jpg" by EliziR, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Nazlet_El-Semman,_Al_Haram,_Giza_Governorate,_Egypt_-_panoramio_(21).jpg
+- `cc_128_commons.jpg`: "Kheops & Khafre & Sphinx 003.JPG" by لا روسا, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Kheops_%26_Khafre_%26_Sphinx_003.JPG
+- `cc_129_commons.jpg`: "Nazlet El-Semman, Al Haram, Giza Governorate, Egypt - panoramio (26).jpg" by EliziR, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Nazlet_El-Semman,_Al_Haram,_Giza_Governorate,_Egypt_-_panoramio_(26).jpg
+- `cc_130_commons.jpg`: "منطقة الاهرامات بالجيزة.JPG" by Nourakik, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:%D9%85%D9%86%D8%B7%D9%82%D8%A9_%D8%A7%D9%84%D8%A7%D9%87%D8%B1%D8%A7%D9%85%D8%A7%D8%AA_%D8%A8%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9.JPG
+- `cc_131_commons.jpg`: "Nazlet El-Semman, Al Haram, Giza Governorate, Egypt - panoramio (20).jpg" by EliziR, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Nazlet_El-Semman,_Al_Haram,_Giza_Governorate,_Egypt_-_panoramio_(20).jpg
+- `cc_132_commons.jpg`: "Kheops & Khafre & Sphinx 004.JPG" by لا روسا, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Kheops_%26_Khafre_%26_Sphinx_004.JPG
+- `cc_133_commons.jpg`: "Nazlet El-Semman, Al Haram, Giza Governorate, Egypt - panoramio (25).jpg" by EliziR, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Nazlet_El-Semman,_Al_Haram,_Giza_Governorate,_Egypt_-_panoramio_(25).jpg
+- `cc_134_commons.jpg`: "Kheops & Khafre 001.JPG" by لا روسا, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Kheops_%26_Khafre_001.JPG
+- `cc_135_commons.jpg`: "Nazlet El-Semman, Al Haram, Giza Governorate, Egypt - panoramio (23).jpg" by EliziR, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Nazlet_El-Semman,_Al_Haram,_Giza_Governorate,_Egypt_-_panoramio_(23).jpg
+- `cc_136_commons.jpg`: "Khafre & Menkaure & Sphinx 009.JPG" by لا روسا, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Khafre_%26_Menkaure_%26_Sphinx_009.JPG
+- `cc_137_commons.jpg`: "Nazlet El-Semman, Al Haram, Giza Governorate, Egypt - panoramio (28).jpg" by EliziR, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Nazlet_El-Semman,_Al_Haram,_Giza_Governorate,_Egypt_-_panoramio_(28).jpg
+- `cc_138_commons.jpg`: "Nazlet El-Semman, Al Haram, Giza Governorate, Egypt - panoramio (24).jpg" by EliziR, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Nazlet_El-Semman,_Al_Haram,_Giza_Governorate,_Egypt_-_panoramio_(24).jpg
+- `cc_139_commons.jpg`: "Nazlet El-Semman, Al Haram, Giza Governorate, Egypt - panoramio (22).jpg" by EliziR, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Nazlet_El-Semman,_Al_Haram,_Giza_Governorate,_Egypt_-_panoramio_(22).jpg
+- `cc_140_commons.jpg`: "Nazlet El-Semman, Al Haram, Giza Governorate, Egypt - panoramio (19).jpg" by EliziR, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Nazlet_El-Semman,_Al_Haram,_Giza_Governorate,_Egypt_-_panoramio_(19).jpg
+- `cc_141_commons.jpg`: "Cheops Pyramid (203759283).jpeg" by Guja Bergel, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Cheops_Pyramid_(203759283).jpeg
+- `cc_142_commons.jpg`: "Grand Egyptian Museum Facade 2.jpg" by Slyronit, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Grand_Egyptian_Museum_Facade_2.jpg
+- `cc_143_commons.jpg`: "Grand Egyptian Museum Facade 3.jpg" by Slyronit, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Grand_Egyptian_Museum_Facade_3.jpg
+- `cc_144_commons.jpg`: "Grand Egyptian Museum Facade.jpg" by Slyronit, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Grand_Egyptian_Museum_Facade.jpg
+- `cc_145_commons.jpg`: "10 2023 - Palazzo Altemps, Roma, Lazio, 00186, Italia - Sarcofago Grande Ludovisi (Grande Ludovisi sarcophagus) - Arte Romana - Photo Paolo Villa FO232047 ombre gimp bis.jpg" by (Anonymous), CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:10_2023_-_Palazzo_Altemps,_Roma,_Lazio,_00186,_Italia_-_Sarcofago_Grande_Ludovisi_(Grande_Ludovisi_sarcophagus)_-_Arte_Romana_-_Photo_Paolo_Villa_FO232047_ombre_gimp_bis.jpg
+- `cc_146_commons.jpg`: "Grand Egyptian Museum 2019-11-07b.jpg" by Djehouty, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Grand_Egyptian_Museum_2019-11-07b.jpg
+- `cc_147_commons.png`: "Alexandria of Egypt- view from the great square, No. 2 (SM stf561).png" by Hammerschmidt, Wilhelm Wilhelm Hammerschmidt, PDM-owner. https://commons.wikimedia.org/wiki/File:Alexandria_of_Egypt-_view_from_the_great_square,_No._2_(SM_stf561).png
+- `cc_148_commons.png`: "English Church in Alexandria (SM stf556).png" by Hammerschmidt, Wilhelm Wilhelm Hammerschmidt, PDM-owner. https://commons.wikimedia.org/wiki/File:English_Church_in_Alexandria_(SM_stf556).png
+- `cc_149_commons.jpg`: "The Great Umayyed Mosque of Damascus, Syria western portico, mosaic depicting a continuous landscape.jpg" by James Gordon from Los Angeles, California, USA, CC BY 2.0. https://commons.wikimedia.org/wiki/File:The_Great_Umayyed_Mosque_of_Damascus,_Syria_western_portico,_mosaic_depicting_a_continuous_landscape.jpg
+- `cc_150_commons.jpg`: "The Great Umayyed Mosque of Damascus, Syria - 6.jpg" by James Gordon from Los Angeles, California, USA, CC BY 2.0. https://commons.wikimedia.org/wiki/File:The_Great_Umayyed_Mosque_of_Damascus,_Syria_-_6.jpg
+- `cc_151_commons.jpg`: "Bronze doors, The Great Umayyed Mosque of Damascus, Syria.jpg" by James Gordon from Los Angeles, California, USA, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Bronze_doors,_The_Great_Umayyed_Mosque_of_Damascus,_Syria.jpg
+- `cc_152_commons.jpg`: "The Great Umayyed Mosque of Damascus, Syria - 10.jpg" by James Gordon from Los Angeles, California, USA, CC BY 2.0. https://commons.wikimedia.org/wiki/File:The_Great_Umayyed_Mosque_of_Damascus,_Syria_-_10.jpg
+- `cc_153_commons.jpg`: "The Great Umayyed Mosque of Damascus, Syria - 8.jpg" by James Gordon from Los Angeles, California, USA, CC BY 2.0. https://commons.wikimedia.org/wiki/File:The_Great_Umayyed_Mosque_of_Damascus,_Syria_-_8.jpg
+- `cc_154_commons.jpg`: "The Great Umayyed Mosque of Damascus, Syria, and Khazne (Treasury).jpg" by James Gordon from Los Angeles, California, USA, CC BY 2.0. https://commons.wikimedia.org/wiki/File:The_Great_Umayyed_Mosque_of_Damascus,_Syria,_and_Khazne_(Treasury).jpg
+- `cc_155_commons.jpg`: "The Great Umayyed Mosque of Damascus, Syria - 7.jpg" by James Gordon from Los Angeles, California, USA, CC BY 2.0. https://commons.wikimedia.org/wiki/File:The_Great_Umayyed_Mosque_of_Damascus,_Syria_-_7.jpg
+- `cc_156_commons.jpg`: "The Great Sphinx, Giza, GG, EGY (47850553762).jpg" by Warren LeMay from Chicago, IL, United States, CC0. https://commons.wikimedia.org/wiki/File:The_Great_Sphinx,_Giza,_GG,_EGY_(47850553762).jpg
+- `cc_157_commons.jpg`: "The Great Sphinx, Giza, GG, EGY (47113247684).jpg" by Warren LeMay from Chicago, IL, United States, CC0. https://commons.wikimedia.org/wiki/File:The_Great_Sphinx,_Giza,_GG,_EGY_(47113247684).jpg
+- `cc_158_commons.jpg`: "Giza, Pyramids, Pictures, F. Bonfils, photo 2 of 27 - Archivio fotografico Museo Egizio, Turin INV01 004.jpg" by Félix Bonfils, CC0. https://commons.wikimedia.org/wiki/File:Giza,_Pyramids,_Pictures,_F._Bonfils,_photo_2_of_27_-_Archivio_fotografico_Museo_Egizio,_Turin_INV01_004.jpg
+- `cc_159_commons.jpg`: "Giza, Pyramids, Pictures, 1870-1888, photo 16 of 27 - Archivio fotografico Museo Egizio, Turin INV36 001.jpg" by Antonio Beato, CC0. https://commons.wikimedia.org/wiki/File:Giza,_Pyramids,_Pictures,_1870-1888,_photo_16_of_27_-_Archivio_fotografico_Museo_Egizio,_Turin_INV36_001.jpg
+- `cc_160_commons.jpg`: "Space Station view of the Pyramids at Giza (1842).jpg" by Currently, all photographs of Earth taken by astronauts from the Space Shuttle and Space Station are released to the public for scientific and educational benef, Public domain. https://commons.wikimedia.org/wiki/File:Space_Station_view_of_the_Pyramids_at_Giza_(1842).jpg

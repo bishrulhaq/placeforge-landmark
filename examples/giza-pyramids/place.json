@@ -1,0 +1,443 @@
+{
+  "name": "Giza Pyramids",
+  "lat": 29.97917,
+  "lon": 31.13417,
+  "radius_m": 1500.0,
+  "far_radius_m": "auto",
+  "landmark": {
+    "height_m": 143.1,
+    "clear_radius_m": 0,
+    "remove_names": [
+      "هرم خوفو",
+      "هرم خفرع",
+      "هرم منقرع",
+      "هرم الملكة",
+      "Pyramid of Meritites I",
+      "أبو الهول",
+      "هرم خنت كاوس",
+      "The Great Sphinx"
+    ],
+    "foot_m": -3.0
+  },
+  "refs": {
+    "target": "refs/cc_01_wikidata.jpg",
+    "since": 2018
+  },
+  "camera": {},
+  "views": {
+    "diorama": {"label": "Diorama", "from": [-1150, -1250, 980], "to": [-190, -290, 20], "lens": 32},
+    "hero": {
+      "label": "The three pyramids",
+      "from": [
+        520,
+        -1120,
+        210
+      ],
+      "to": [
+        -230,
+        -330,
+        45
+      ],
+      "lens": 34
+    },
+    "khufu": {
+      "label": "Great Pyramid, from the south-east",
+      "from": [
+        330,
+        -290,
+        70
+      ],
+      "to": [
+        5,
+        22,
+        55
+      ],
+      "lens": 28
+    },
+    "khafre": {
+      "label": "Khafre's casing cap",
+      "from": [
+        -100,
+        -700,
+        60
+      ],
+      "to": [
+        -369,
+        -351,
+        95
+      ],
+      "lens": 30
+    },
+    "sphinx": {
+      "label": "The Great Sphinx, Khafre behind",
+      "from": [
+        418,
+        -350,
+        -30
+      ],
+      "to": [
+        331,
+        -430,
+        -26
+      ],
+      "lens": 40
+    },
+    "menkaure": {
+      "label": "Menkaure and the queens",
+      "from": [
+        -330,
+        -1010,
+        60
+      ],
+      "to": [
+        -570,
+        -760,
+        26
+      ],
+      "lens": 30
+    },
+    "steps": {
+      "label": "The courses",
+      "from": [
+        180,
+        -170,
+        25
+      ],
+      "to": [
+        110,
+        -100,
+        12
+      ],
+      "lens": 30
+    },
+    "top": {
+      "label": "From above",
+      "from": [
+        -100,
+        -250,
+        950
+      ],
+      "to": [
+        -100,
+        -250,
+        0
+      ],
+      "lens": 36
+    },
+    "mastabas": {
+      "label": "Western Cemetery",
+      "from": [
+        -120,
+        330,
+        40
+      ],
+      "to": [
+        -320,
+        70,
+        4
+      ],
+      "lens": 32
+    },
+    "street": {"label": "From the village edge", "from": [478, -345, -28], "to": [338, -428, -30], "lens": 70},
+    "sphinx_front": {
+      "label": "Sphinx, from the east",
+      "from": [
+        440,
+        -440,
+        -24
+      ],
+      "to": [
+        331,
+        -430,
+        -22
+      ],
+      "lens": 42
+    },
+    "entrance": {
+      "label": "Great Pyramid: entrance and robbers' tunnel",
+      "from": [
+        40,
+        235,
+        28
+      ],
+      "to": [
+        12,
+        137,
+        16
+      ],
+      "lens": 34
+    },
+    "menkaure_gash": {
+      "label": "Menkaure: the north-face breach",
+      "from": [
+        -520,
+        -560,
+        40
+      ],
+      "to": [
+        -556,
+        -675,
+        30
+      ],
+      "lens": 34
+    }
+  },
+  "time": {
+    "tod": "day"
+  },
+  "look": {
+    "haze": {
+      "day": 1.4e-05
+    },
+    "haze_glow": {
+      "day": 0.2
+    },
+    "cloud_shadows": false,
+    "exposure": {
+      "day": -0.5
+    }
+  },
+  "region": {
+    "drive": "right",
+    "pitched_share": 0.0,
+    "roof_tanks": 0.1,
+    "weathering": 0.1,
+    "default_floors": [
+      3,
+      5
+    ],
+    "floor_m": 3.2,
+    "trees": {
+      "palm": 0.55,
+      "round": 0.2,
+      "broad": 0.25,
+      "tall": 0.0,
+      "conifer": 0.0
+    },
+    "street_tree": "palm",
+    "tree_density": 0.5,
+    "ground": [
+      [
+        0.34,
+        0.2,
+        0.075
+      ],
+      [
+        0.52,
+        0.34,
+        0.14
+      ]
+    ],
+    "walls": [
+      [[0.34, 0.185, 0.115], 40],
+      [[0.41, 0.26, 0.17], 30],
+      [
+        [
+          0.52,
+          0.44,
+          0.32
+        ],
+        30
+      ],
+      [
+        [
+          0.6,
+          0.52,
+          0.4
+        ],
+        25
+      ],
+      [
+        [
+          0.45,
+          0.38,
+          0.28
+        ],
+        20
+      ],
+      [
+        [
+          0.58,
+          0.5,
+          0.46
+        ],
+        10
+      ],
+      [
+        [
+          0.4,
+          0.34,
+          0.27
+        ],
+        15
+      ]
+    ],
+    "roofs_flat": [
+      [
+        [
+          0.45,
+          0.4,
+          0.33
+        ],
+        45
+      ],
+      [
+        [
+          0.36,
+          0.32,
+          0.28
+        ],
+        30
+      ],
+      [
+        [
+          0.52,
+          0.46,
+          0.38
+        ],
+        25
+      ]
+    ]
+  },
+  "facts": [
+    {
+      "what": "Great Pyramid, height now",
+      "value": 138.5,
+      "measure": "top_of",
+      "match": "khufu",
+      "tol": 0.01,
+      "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+    },
+    {
+      "what": "Great Pyramid, base",
+      "value": 230.33,
+      "measure": "khufu_base",
+      "tol": 0.005,
+      "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+    },
+    {
+      "what": "Pyramid of Khafre, base",
+      "value": 215.25,
+      "measure": "khafre_base",
+      "tol": 0.005,
+      "source": "https://en.wikipedia.org/wiki/Pyramid_of_Khafre"
+    },
+    {
+      "what": "Pyramid of Khafre, height now",
+      "value": 136.4,
+      "measure": "khafre_height",
+      "tol": 0.01,
+      "source": "https://en.wikipedia.org/wiki/Pyramid_of_Khafre"
+    },
+    {
+      "what": "Pyramid of Menkaure, height now",
+      "value": 61,
+      "measure": "menkaure_height",
+      "tol": 0.02,
+      "source": "https://en.wikipedia.org/wiki/Pyramid_of_Menkaure"
+    },
+    {
+      "what": "Great Pyramid, remaining courses",
+      "value": 203,
+      "measure": "khufu_courses",
+      "unit": "",
+      "tol_m": 0,
+      "tol": 0,
+      "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+    },
+    {
+      "what": "Queens' pyramid G1-a, base",
+      "value": 49.5,
+      "measure": "g1a_base",
+      "tol": 0.02,
+      "source": "https://en.wikipedia.org/wiki/Pyramid_G1-a"
+    },
+    {
+      "what": "Queens' pyramid G1-b, base",
+      "value": 50.0,
+      "measure": "g1b_base",
+      "tol": 0.02,
+      "source": "https://en.wikipedia.org/wiki/Pyramid_G1-b"
+    },
+    {
+      "what": "Queens' pyramid G1-c, base",
+      "value": 46.25,
+      "measure": "g1c_base",
+      "tol": 0.02,
+      "source": "https://en.wikipedia.org/wiki/Pyramid_G1-c"
+    },
+    {
+      "what": "Menkaure's satellite G3-a, base",
+      "value": 44.0,
+      "measure": "g3a_base",
+      "tol": 0.03,
+      "source": "https://en.wikipedia.org/wiki/Pyramid_of_Menkaure"
+    },
+    {
+      "what": "Great Sphinx, length",
+      "value": 73,
+      "measure": "sphinx_length",
+      "tol": 0.04,
+      "source": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza"
+    },
+    {
+      "what": "Great Sphinx, height",
+      "value": 20,
+      "measure": "sphinx_height",
+      "tol": 0.06,
+      "source": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza"
+    },
+    {
+      "what": "Great Sphinx, width at the haunches",
+      "value": 19,
+      "measure": "sphinx_width",
+      "tol": 0.1,
+      "source": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza"
+    }
+  ],
+  "web": {
+    "seasons": ["summer"],
+    "moon": 1,
+    "windows": {"side": 0.33, "sill": 0.32, "head": 0.78, "shutter": [0.14, 0.10, 0.07]},
+    "credit": "Elevation: AWS Terrain Tiles (SRTM and others), levelled under the monuments",
+    "simplify_deg": 0,
+    "links": {
+      "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+      "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+    },
+    "loader": {
+      "place": "Giza, Egypt",
+      "status": "Building the Giza plateau…"
+    },
+    "rock": {
+      "scrub": 0,
+      "color": [
+        0.25,
+        0.17,
+        0.09
+      ],
+      "from": 0.62,
+      "to": 0.42
+    }
+  },
+  "infill": {
+    "density": 0.93, "roads": ["residential", "tertiary", "secondary", "living_street", "unclassified"],
+    "lot_m": [9, 14], "floors": [3, 7], "gap_m": [0.0, 0.8], "setback_m": [0.6, 1.6], "clear_m": 10,
+    "drop": [[-150, -200, 640], [-500, -700, 500], [390, -300, 110], [420, -175, 85], [370, -80, 100], [200, -760, 330], [0, -950, 650]]
+  },
+  "far": {
+    "fill": {"floors": [3, 8], "areas": [[[500, 600], [250, 950], [150, 1150], [-200, 1650], [250, 1930], [620, 1820], [950, 1600], [1300, 1620], [1800, 1760], [2450, 1900], [2900, 2230], [3600, 2500], [4300, 2850], [5000, 3050], [6000, 3550], [6000, 2150], [5350, 1980], [5600, 1350], [5050, 1050], [5500, 450], [4800, 250], [4650, -250], [4000, -520], [3550, -230], [3050, -420], [2850, -720], [2450, -380], [2150, -650], [1950, -1000], [2050, -1350], [1800, -1600], [2000, -1980], [1650, -2250], [1380, -1900], [1250, -1500], [1050, -1280], [1000, -950], [780, -800], [700, -620], [500, -650]]]}
+  },
+  "life": {
+    "night_people": 0.02,
+    "helicopter": false,
+    "no_cars": [[-200, -300, 720]],
+    "note_no_cars": "Private cars and tour coaches are banned from the plateau since April 2025, electric shuttles only (english.ahram.org.eg/News/544317.aspx); the circle is an estimate"
+  },
+  "checks": {
+    "skip": [
+      "named"
+    ]
+  },
+  "timezone": "Africa/Cairo"
+}

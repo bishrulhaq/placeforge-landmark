@@ -1,0 +1,86 @@
+{
+ "name": "Atomium",
+ "lat": 50.89492,
+ "lon": 4.34153,
+ "radius_m": 1200.0,
+ "far_radius_m": "auto",
+ "landmark": {
+  "height_m": 102,
+  "clear_radius_m": 60
+ },
+ "refs": {
+  "target": "refs/cc_01_wikidata.jpg",
+  "since": 2006
+ },
+ "camera": {},
+ "views": {
+  "diorama": {
+   "label": "Miniature",
+   "from": [
+    180,
+    -260,
+    190
+   ],
+   "to": [
+    0,
+    0,
+    45
+   ],
+   "lens": 38
+  }
+ },
+ "time": {
+  "tod": "day"
+ },
+ "look": {},
+ "region": {
+  "drive": "right",
+  "pitched_share": 0.8,
+  "glass_share": 0.04,
+  "roof_tanks": 0.0,
+  "weathering": 0.3,
+  "trees": {
+   "broad": 5,
+   "round": 4,
+   "tall": 2,
+   "palm": 0,
+   "conifer": 0.5
+  },
+  "street_tree": "broad",
+  "tree_accent": 0.08,
+  "seasons": {
+   "winter": [
+    12,
+    1,
+    2
+   ],
+   "autumn": [
+    10,
+    11
+   ]
+  },
+  "ice": "full"
+ },
+ "timezone": "Europe/Brussels",
+ "infill": {
+  "density": 0
+ },
+ "life": {
+  "helicopter": 0
+ },
+ "facts": [
+  {
+   "what": "Height",
+   "value": 102,
+   "measure": "height",
+   "source": "https://atomium.be/the_atomium_in_figures"
+  }
+ ],
+ "web": {
+  "credit": "Elevation: IGN RGE ALTI (Licence Ouverte / Etalab 2.0) and AWS Terrain Tiles (Mapzen / Tilezen)",
+  "links": {
+   "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+   "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+  }
+ }
+}
