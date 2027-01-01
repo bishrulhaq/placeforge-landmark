@@ -1,0 +1,790 @@
+{
+ "name": "Great Mosque of Djenné",
+ "lat": 13.90528,
+ "lon": -4.55528,
+ "radius_m": 800.0,
+ "far_radius_m": 2600.0,
+ "landmark": {
+  "height_m": 19.2,
+  "clear_radius_m": 0,
+  "clear_rects": [
+   [
+    -58,
+    -59,
+    21,
+    19
+   ]
+  ]
+ },
+ "refs": {
+  "target": "refs/cc_24_commons.jpg"
+ },
+ "camera": {},
+ "views": {
+  "hero": {
+   "from": [
+    66,
+    -25,
+    8
+   ],
+   "to": [
+    0,
+    -27,
+    9
+   ],
+   "lens": 32
+  },
+  "diorama": {
+   "from": [
+    92,
+    -112,
+    82
+   ],
+   "to": [
+    -14,
+    -16,
+    0
+   ],
+   "lens": 44
+  },
+  "street": {
+   "from": [
+    47,
+    -22,
+    2.0
+   ],
+   "to": [
+    0,
+    -19,
+    8
+   ],
+   "lens": 30
+  },
+  "north": {
+   "from": [
+    36,
+    66,
+    15
+   ],
+   "to": [
+    -16,
+    -12,
+    7
+   ],
+   "lens": 34
+  },
+  "south": {
+   "from": [
+    12,
+    -92,
+    17
+   ],
+   "to": [
+    -17,
+    -30,
+    6
+   ],
+   "lens": 36
+  },
+  "roof": {
+   "from": [
+    -44,
+    -20,
+    19
+   ],
+   "to": [
+    6,
+    -20,
+    10
+   ],
+   "lens": 26
+  },
+  "lane": {
+   "from": [
+    -105.2,
+    20.4,
+    2.0
+   ],
+   "to": [
+    -121.1,
+    19.3,
+    2.4
+   ],
+   "lens": 24
+  }
+ },
+ "time": {
+  "tod": "day",
+  "day": {
+   "sun_elevation": 34,
+   "sun_bearing": 150
+  },
+  "sunset": {
+   "sun_elevation": 6,
+   "sun_bearing": 262
+  },
+  "night": {
+   "sun_elevation": 42,
+   "sun_bearing": 120
+  }
+ },
+ "look": {},
+ "region": {
+  "drive": "right",
+  "floor_m": 3.1,
+  "default_floors": [
+   1,
+   3
+  ],
+  "pitched_share": 0.0,
+  "glass_share": 0.0,
+  "roof_tanks": 0.0,
+  "weathering": 0.7,
+  "facades": [],
+  "walls": [
+   [
+    [
+     0.3736,
+     0.2221,
+     0.0978
+    ],
+    4.0
+   ],
+   [
+    [
+     0.3408,
+     0.1908,
+     0.0845
+    ],
+    3.0
+   ],
+   [
+    [
+     0.4031,
+     0.2444,
+     0.1098
+    ],
+    3.0
+   ],
+   [
+    [
+     0.3096,
+     0.1683,
+     0.0762
+    ],
+    2.0
+   ],
+   [
+    [
+     0.4286,
+     0.2719,
+     0.136
+    ],
+    1.0
+   ],
+   [
+    [
+     0.2639,
+     0.136,
+     0.0557
+    ],
+    1.0
+   ]
+  ],
+  "roofs_flat": [
+   [
+    [
+     0.3981,
+     0.2369,
+     0.1049
+    ],
+    3.0
+   ],
+   [
+    [
+     0.4338,
+     0.2679,
+     0.1199
+    ],
+    2.0
+   ],
+   [
+    [
+     0.3228,
+     0.1842,
+     0.0803
+    ],
+    2.0
+   ]
+  ],
+  "roofs_pitched": [
+   [
+    [
+     0.3053,
+     0.1842,
+     0.0933
+    ],
+    1.0
+   ]
+  ],
+  "mat_walls": {
+   "brick": [
+    [
+     [
+      0.3736,
+      0.2221,
+      0.0978
+     ],
+     4.0
+    ],
+    [
+     [
+      0.3408,
+      0.1908,
+      0.0845
+     ],
+     3.0
+    ],
+    [
+     [
+      0.4031,
+      0.2444,
+      0.1098
+     ],
+     3.0
+    ],
+    [
+     [
+      0.3096,
+      0.1683,
+      0.0762
+     ],
+     2.0
+    ],
+    [
+     [
+      0.4286,
+      0.2719,
+      0.136
+     ],
+     1.0
+    ],
+    [
+     [
+      0.2639,
+      0.136,
+      0.0557
+     ],
+     1.0
+    ]
+   ],
+   "stone": [
+    [
+     [
+      0.3736,
+      0.2221,
+      0.0978
+     ],
+     4.0
+    ],
+    [
+     [
+      0.3408,
+      0.1908,
+      0.0845
+     ],
+     3.0
+    ],
+    [
+     [
+      0.4031,
+      0.2444,
+      0.1098
+     ],
+     3.0
+    ],
+    [
+     [
+      0.3096,
+      0.1683,
+      0.0762
+     ],
+     2.0
+    ],
+    [
+     [
+      0.4286,
+      0.2719,
+      0.136
+     ],
+     1.0
+    ],
+    [
+     [
+      0.2639,
+      0.136,
+      0.0557
+     ],
+     1.0
+    ]
+   ],
+   "concrete": [
+    [
+     [
+      0.3736,
+      0.2221,
+      0.0978
+     ],
+     4.0
+    ],
+    [
+     [
+      0.3408,
+      0.1908,
+      0.0845
+     ],
+     3.0
+    ],
+    [
+     [
+      0.4031,
+      0.2444,
+      0.1098
+     ],
+     3.0
+    ],
+    [
+     [
+      0.3096,
+      0.1683,
+      0.0762
+     ],
+     2.0
+    ],
+    [
+     [
+      0.4286,
+      0.2719,
+      0.136
+     ],
+     1.0
+    ],
+    [
+     [
+      0.2639,
+      0.136,
+      0.0557
+     ],
+     1.0
+    ]
+   ],
+   "mud": [
+    [
+     [
+      0.3736,
+      0.2221,
+      0.0978
+     ],
+     4.0
+    ],
+    [
+     [
+      0.3408,
+      0.1908,
+      0.0845
+     ],
+     3.0
+    ],
+    [
+     [
+      0.4031,
+      0.2444,
+      0.1098
+     ],
+     3.0
+    ],
+    [
+     [
+      0.3096,
+      0.1683,
+      0.0762
+     ],
+     2.0
+    ],
+    [
+     [
+      0.4286,
+      0.2719,
+      0.136
+     ],
+     1.0
+    ],
+    [
+     [
+      0.2639,
+      0.136,
+      0.0557
+     ],
+     1.0
+    ]
+   ],
+   "adobe": [
+    [
+     [
+      0.3736,
+      0.2221,
+      0.0978
+     ],
+     4.0
+    ],
+    [
+     [
+      0.3408,
+      0.1908,
+      0.0845
+     ],
+     3.0
+    ],
+    [
+     [
+      0.4031,
+      0.2444,
+      0.1098
+     ],
+     3.0
+    ],
+    [
+     [
+      0.3096,
+      0.1683,
+      0.0762
+     ],
+     2.0
+    ],
+    [
+     [
+      0.4286,
+      0.2719,
+      0.136
+     ],
+     1.0
+    ],
+    [
+     [
+      0.2639,
+      0.136,
+      0.0557
+     ],
+     1.0
+    ]
+   ],
+   "clay": [
+    [
+     [
+      0.3736,
+      0.2221,
+      0.0978
+     ],
+     4.0
+    ],
+    [
+     [
+      0.3408,
+      0.1908,
+      0.0845
+     ],
+     3.0
+    ],
+    [
+     [
+      0.4031,
+      0.2444,
+      0.1098
+     ],
+     3.0
+    ],
+    [
+     [
+      0.3096,
+      0.1683,
+      0.0762
+     ],
+     2.0
+    ],
+    [
+     [
+      0.4286,
+      0.2719,
+      0.136
+     ],
+     1.0
+    ],
+    [
+     [
+      0.2639,
+      0.136,
+      0.0557
+     ],
+     1.0
+    ]
+   ]
+  },
+  "hide_covered": true,
+  "trees": {
+   "broad": 6,
+   "round": 3,
+   "tall": 0,
+   "palm": 1,
+   "conifer": 0
+  },
+  "street_tree": "broad",
+  "tree_density": 0.06,
+  "tree_accent": 0.0,
+  "ground": [
+   [
+    0.235,
+    0.15,
+    0.082
+   ],
+   [
+    0.4,
+    0.275,
+    0.155
+   ]
+  ],
+  "water": [
+   0.075,
+   0.075,
+   0.038
+  ],
+  "sea": [
+   0.075,
+   0.075,
+   0.038
+  ],
+  "water_rough": 0.08,
+  "shore": "soft",
+  "shore_foam": 0
+ },
+ "timezone": "Africa/Bamako",
+ "infill": {
+  "density": 0
+ },
+ "far": {
+  "urban": 0.08,
+  "trees": 0.15
+ },
+ "life": {
+  "helicopter": 0,
+  "vehicles": 0.03,
+  "people": 0.5,
+  "street_lamps": false,
+  "smoke": false,
+  "balloon": false,
+  "birds": true,
+  "night_people": 0.25,
+  "boats": 0,
+  "no_cars": [
+   [
+    0,
+    -10,
+    190
+   ],
+   [
+    482,
+    436,
+    120
+   ]
+  ]
+ },
+ "facts": [
+  {
+   "what": "Central tower above the platform",
+   "value": 16,
+   "measure": "tower_above_platform",
+   "tol": 0.05,
+   "source": "Wikipedia, Great Mosque of Djenne"
+  },
+  {
+   "what": "Platform side",
+   "value": 75,
+   "measure": "platform_side",
+   "tol": 0.03,
+   "source": "Wikipedia"
+  },
+  {
+   "what": "Platform height",
+   "value": 3,
+   "measure": "platform_height",
+   "tol": 0.03,
+   "source": "Wikipedia"
+  },
+  {
+   "what": "Prayer hall, east to west",
+   "value": 26,
+   "measure": "hall_depth",
+   "tol": 0.05,
+   "source": "Wikipedia"
+  },
+  {
+   "what": "Prayer hall, north to south",
+   "value": 50,
+   "measure": "hall_length",
+   "tol": 0.05,
+   "source": "Wikipedia"
+  },
+  {
+   "what": "Courtyard, east to west",
+   "value": 20,
+   "measure": "court_width",
+   "tol": 0.2,
+   "source": "Wikipedia"
+  },
+  {
+   "what": "Courtyard, north to south",
+   "value": 46,
+   "measure": "court_length",
+   "tol": 0.15,
+   "source": "Wikipedia"
+  }
+ ],
+ "checks": {
+  "skip": [
+   "named"
+  ]
+ },
+ "web": {
+  "balance": [
+   1.07,
+   1.0,
+   0.86
+  ],
+  "moon": 0.45,
+  "seasons": [
+   "summer"
+  ],
+  "windows": {
+   "side": 0.5,
+   "sill": 0.5,
+   "head": 0.5
+  },
+  "water": {
+   "deep": [
+    0.06,
+    0.062,
+    0.032
+   ],
+   "shallow": [
+    0.13,
+    0.115,
+    0.06
+   ],
+   "real": true
+  },
+  "diorama_trees": {
+   "accent": 0.0,
+   "greens": [
+    [
+     0.08,
+     0.15,
+     0.035
+    ],
+    [
+     0.11,
+     0.17,
+     0.045
+    ],
+    [
+     0.06,
+     0.11,
+     0.03
+    ]
+   ]
+  },
+  "patterns": {
+   "dj_mud*": {
+    "kind": "plaster",
+    "under": [
+     0.3,
+     0.18,
+     0.095
+    ],
+    "worn": 0.3
+   },
+   "dj_platform": {
+    "kind": "plaster",
+    "under": [
+     0.27,
+     0.165,
+     0.09
+    ],
+    "worn": 0.4
+   },
+   "dj_roof*": {
+    "kind": "plaster",
+    "under": [
+     0.4,
+     0.245,
+     0.12
+    ],
+    "worn": 0.15
+   }
+  },
+  "floodlights": [
+   {
+    "from": [
+     60,
+     -42,
+     9
+    ],
+    "to": [
+     8,
+     -24,
+     8
+    ],
+    "power": 26,
+    "angle": 55,
+    "color": [
+     1.0,
+     0.72,
+     0.45
+    ]
+   },
+   {
+    "from": [
+     60,
+     2,
+     9
+    ],
+    "to": [
+     8,
+     -14,
+     8
+    ],
+    "power": 26,
+    "angle": 55,
+    "color": [
+     1.0,
+     0.72,
+     0.45
+    ]
+   }
+  ],
+  "links": {
+   "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+   "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+  },
+  "loader": {
+   "place": "Djenné, Mali",
+   "status": "Building the Great Mosque of Djenné…"
+  },
+  "mesh_tris_max": 0
+ },
+ "areas": {
+  "skip": [
+   "farm",
+   "grass",
+   "forest"
+  ]
+ }
+}

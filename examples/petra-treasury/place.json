@@ -1,0 +1,362 @@
+{
+ "name": "The Treasury, Petra",
+ "lat": 30.322084,
+ "lon": 35.451556,
+ "radius_m": 700,
+ "far_radius_m": 2500,
+ "landmark": {
+  "height_m": 39.1,
+  "clear_radius_m": 0
+ },
+ "refs": {
+  "target": ""
+ },
+ "camera": {},
+ "views": {
+  "hero": {
+   "from": [
+    31.4,
+    13.1,
+    11
+   ],
+   "to": [
+    0.0,
+    0.0,
+    19.5
+   ],
+   "lens": 18,
+   "level": true
+  },
+  "siq": {
+   "from": [
+    74.0,
+    29.8,
+    1.7
+   ],
+   "to": [
+    0.0,
+    3.0,
+    19.0
+   ],
+   "lens": 42,
+   "level": true,
+   "ground": true
+  },
+  "street": {
+   "from": [
+    21.3,
+    19.9,
+    1.65
+   ],
+   "to": [
+    0.4,
+    -0.9,
+    12
+   ],
+   "lens": 22
+  },
+  "facade": {
+   "from": [
+    31.7,
+    12.2,
+    18
+   ],
+   "to": [
+    0.0,
+    0.0,
+    21
+   ],
+   "lens": 35
+  },
+  "diorama": {
+   "from": [
+    81.0,
+    56.8,
+    132
+   ],
+   "to": [
+    1.9,
+    0.7,
+    20
+   ],
+   "lens": 48
+  },
+  "close": {
+   "from": [
+    27.7,
+    3.1,
+    16
+   ],
+   "to": [
+    0.0,
+    0.0,
+    27
+   ],
+   "lens": 38
+  },
+  "wide": {
+   "from": [
+    161.5,
+    -2.3,
+    150
+   ],
+   "to": [
+    0.0,
+    0.0,
+    25
+   ],
+   "lens": 30
+  },
+  "top": {
+   "from": [
+    56.0,
+    21.5,
+    330
+   ],
+   "to": [
+    16.8,
+    6.5,
+    0
+   ],
+   "lens": 35
+  }
+ },
+ "time": {
+  "tod": "day",
+  "day": {
+   "sun_elevation": 55,
+   "sun_bearing": 96
+  }
+ },
+ "look": {
+  "style": "diorama",
+  "exposure": {
+   "day": 0.35
+  }
+ },
+ "region": {
+  "drive": "right",
+  "pitched_share": 0.0,
+  "glass_share": 0.0,
+  "roof_tanks": 0.0,
+  "weathering": 0.2,
+  "tree_density": 0.04,
+  "trees": {
+   "broad": 0,
+   "round": 1,
+   "tall": 0,
+   "palm": 0,
+   "conifer": 0,
+   "cypress": 0
+  },
+  "street_tree": "round",
+  "tree_accent": 0.0,
+  "hedges": 0,
+  "ground": [
+   [
+    0.4452,
+    0.1812,
+    0.0976
+   ],
+   [
+    0.6308,
+    0.3325,
+    0.1812
+   ]
+  ],
+  "walls": [
+   [
+    [
+     0.5149,
+     0.2623,
+     0.1413
+    ],
+    1
+   ]
+  ],
+  "roofs_flat": [
+   [
+    [
+     0.4851,
+     0.2831,
+     0.162
+    ],
+    1
+   ]
+  ]
+ },
+ "timezone": "Asia/Amman",
+ "infill": {
+  "density": 0
+ },
+ "far": {
+  "trees": 0,
+  "urban": 0
+ },
+ "life": {
+  "helicopter": 0,
+  "vehicles": 0,
+  "people": 0,
+  "street_lamps": false,
+  "smoke": false,
+  "balloon": false,
+  "birds": true,
+  "boats": 0,
+  "night_people": 0.4
+ },
+ "checks": {
+  "skip": [
+   "named"
+  ]
+ },
+ "facts": [
+  {
+   "what": "Facade height, ground to the top of the urn",
+   "value": 39.1,
+   "measure": "top_of",
+   "match": "treasury",
+   "source": "https://en.wikipedia.org/wiki/Al-Khazneh"
+  },
+  {
+   "what": "Facade width",
+   "value": 25.3,
+   "measure": "facade_width",
+   "source": "https://en.wikipedia.org/wiki/Al-Khazneh",
+   "hard": true
+  }
+ ],
+ "web": {
+  "seasons": [
+   "summer",
+   "autumn",
+   "winter"
+  ],
+  "far_mosaic": false,
+  "rock": {
+   "color": [
+    0.402,
+    0.1413,
+    0.0762
+   ],
+   "from": 0.86,
+   "to": 0.66,
+   "bed": 3.0,
+   "scrub": 0.0
+  },
+  "diorama_trees": {
+   "accent": 0,
+   "greens": [
+    [
+     0.15,
+     0.1878,
+     0.0612
+    ]
+   ]
+  },
+  "patterns": {
+   "petra_carved": {
+    "kind": "plaster",
+    "under": [
+     0.4793,
+     0.1384,
+     0.0802
+    ],
+    "worn": 0.4
+   },
+   "petra_facade": {
+    "kind": "plaster",
+    "under": [
+     0.7605,
+     0.2542,
+     0.1384
+    ],
+    "worn": 0.22
+   },
+   "petra_relief": {
+    "kind": "plaster",
+    "under": [
+     0.402,
+     0.1274,
+     0.0648
+    ],
+    "worn": 0.35
+   }
+  },
+  "links": {
+   "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+   "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+  },
+  "loader": {
+   "place": "Petra, Jordan",
+   "status": "Building The Treasury…"
+  },
+  "simplify_min": 150000,
+  "mesh_tris_max": 150000,
+  "credit": "Elevation: AWS Terrain Tiles · Camel models: Poly by Google (CC-BY 3.0)",
+  "moon": 1.2,
+  "floodlights": [
+   {
+    "from": [
+     18.2,
+     -2.7,
+     0.4
+    ],
+    "to": [
+     1.8,
+     -4.7,
+     14
+    ],
+    "power": 55,
+    "angle": 40,
+    "color": [
+     1,
+     0.55,
+     0.25
+    ]
+   },
+   {
+    "from": [
+     11.7,
+     14.1,
+     0.4
+    ],
+    "to": [
+     -1.8,
+     4.7,
+     14
+    ],
+    "power": 55,
+    "angle": 40,
+    "color": [
+     1,
+     0.55,
+     0.25
+    ]
+   },
+   {
+    "from": [
+     20.5,
+     7.9,
+     0.4
+    ],
+    "to": [
+     0.0,
+     0.0,
+     28
+    ],
+    "power": 40,
+    "angle": 30,
+    "color": [
+     1,
+     0.6,
+     0.3
+    ]
+   }
+  ],
+  "balance": [
+   1.07,
+   1.0,
+   0.9
+  ]
+ }
+}

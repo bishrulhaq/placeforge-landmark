@@ -1,0 +1,326 @@
+{
+ "name": "Borobudur",
+ "lat": -7.6079,
+ "lon": 110.2038,
+ "radius_m": 850.0,
+ "far_radius_m": 3000.0,
+ "landmark": {
+  "height_m": 35.4,
+  "clear_radius_m": 88,
+  "centre": [
+   2.0,
+   -4.4
+  ]
+ },
+ "refs": {
+  "target": ""
+ },
+ "camera": {},
+ "views": {
+  "hero": {
+   "from": [
+    -158,
+    -160,
+    16
+   ],
+   "to": [
+    2,
+    -6,
+    15
+   ],
+   "lens": 46
+  },
+  "diorama": {
+   "from": [
+    106,
+    -176,
+    146
+   ],
+   "to": [
+    -9,
+    -14,
+    3
+   ],
+   "lens": 45
+  },
+  "street": {
+   "from": [
+    6,
+    -118,
+    2.0
+   ],
+   "to": [
+    2,
+    -10,
+    17
+   ],
+   "lens": 30
+  },
+  "stupas": {
+   "from": [
+    -22,
+    -38,
+    30
+   ],
+   "to": [
+    4,
+    -2,
+    27
+   ],
+   "lens": 30
+  },
+  "menoreh": {
+   "from": [
+    7,
+    30,
+    31
+   ],
+   "to": [
+    -20,
+    -600,
+    5
+   ],
+   "lens": 28
+  },
+  "top": {
+   "from": [
+    2,
+    -6,
+    240
+   ],
+   "to": [
+    2,
+    -4.4,
+    0
+   ],
+   "lens": 60
+  }
+ },
+ "time": {
+  "tod": "day"
+ },
+ "look": {},
+ "region": {
+  "drive": "left",
+  "pitched_share": 0.95,
+  "glass_share": 0.0,
+  "roof_tanks": 0.0,
+  "weathering": 0.4,
+  "trees": {
+   "broad": 5,
+   "round": 4,
+   "tall": 2,
+   "palm": 3,
+   "conifer": 0
+  },
+  "street_tree": "broad",
+  "tree_accent": 0.04,
+  "roofs_pitched": [
+   [
+    [
+     0.3712,
+     0.0844,
+     0.0423
+    ],
+    5
+   ],
+   [
+    [
+     0.2705,
+     0.0578,
+     0.0331
+    ],
+    3
+   ],
+   [
+    [
+     0.4793,
+     0.1413,
+     0.0685
+    ],
+    2
+   ],
+   [
+    [
+     0.159,
+     0.0865,
+     0.0648
+    ],
+    1
+   ]
+  ],
+  "walls": [
+   [
+    [
+     0.7913,
+     0.7231,
+     0.5972
+    ],
+    4
+   ],
+   [
+    [
+     0.6939,
+     0.5711,
+     0.3916
+    ],
+    2
+   ],
+   [
+    [
+     0.5711,
+     0.6038,
+     0.552
+    ],
+    1
+   ],
+   [
+    [
+     0.4851,
+     0.2307,
+     0.1329
+    ],
+    1
+   ]
+  ],
+  "roofs_flat": [
+   [
+    [
+     0.3231,
+     0.2961,
+     0.2542
+    ],
+    1
+   ],
+   [
+    [
+     0.3712,
+     0.0844,
+     0.0423
+    ],
+    2
+   ]
+  ],
+  "ground": [
+   [
+    0.052,
+    0.105,
+    0.022
+   ],
+   [
+    0.13,
+    0.175,
+    0.045
+   ]
+  ],
+  "plain_kinds": [
+   "temple"
+  ],
+  "hide_covered": true,
+  "facade_styles": {
+   "punched": 0.9,
+   "shops": 0.2
+  }
+ },
+ "timezone": "Asia/Jakarta",
+ "facts": [
+  {
+   "what": "Height above the ground today",
+   "value": 35.4,
+   "measure": "height",
+   "source": "https://en.wikipedia.org/wiki/Borobudur"
+  },
+  {
+   "what": "Side of the base",
+   "value": 123,
+   "measure": "long_side",
+   "tol": 0.07,
+   "source": "https://en.wikipedia.org/wiki/Borobudur"
+  }
+ ],
+ "infill": {
+  "density": 0.35
+ },
+ "life": {
+  "helicopter": 0,
+  "vehicles": 0.25,
+  "night_people": 0.05,
+  "no_cars": [
+   [
+    2,
+    -4,
+    380
+   ]
+  ]
+ },
+ "checks": {
+  "skip": [
+   "named"
+  ]
+ },
+ "web": {
+  "patterns": {
+   "bo_andesite*": {
+    "kind": "courses",
+    "size": [
+     0.75,
+     0.34
+    ],
+    "age": 0.6
+   },
+   "bo_base": {
+    "kind": "courses",
+    "size": [
+     0.65,
+     0.32
+    ],
+    "age": 0.6
+   },
+   "bo_stupa": {
+    "kind": "courses",
+    "size": [
+     0.75,
+     0.34
+    ],
+    "age": 0.4
+   },
+   "bo_terrace": {
+    "kind": "courses",
+    "size": [
+     1.1,
+     1.1
+    ],
+    "age": 0.3
+   },
+   "bo_paving": {
+    "kind": "courses",
+    "size": [
+     0.9,
+     0.9
+    ],
+    "age": 0.3
+   },
+   "bo_figure": {
+    "kind": "courses",
+    "size": [
+     0.5,
+     0.3
+    ],
+    "age": 0.3
+   }
+  },
+  "diorama_trees": {
+   "accent": 0
+  },
+  "moon": 0.3,
+  "forest_ground": false,
+  "links": {
+   "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+   "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+  },
+  "loader": {
+   "place": "Magelang, Indonesia",
+   "status": "Building Borobudur…"
+  }
+ }
+}

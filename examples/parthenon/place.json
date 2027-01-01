@@ -1,0 +1,440 @@
+{
+ "name": "Parthenon",
+ "lat": 37.97153,
+ "lon": 23.72667,
+ "radius_m": 800.0,
+ "far_radius_m": 1600,
+ "landmark": {
+  "height_m": 19.0,
+  "clear_radius_m": 0,
+  "foot_m": -46
+ },
+ "refs": {
+  "target": ""
+ },
+ "camera": {},
+ "views": {
+  "hero": {
+   "from": [
+    -228,
+    -150,
+    38
+   ],
+   "to": [
+    -30,
+    6,
+    0
+   ],
+   "lens": 60
+  },
+  "diorama": {
+   "from": [
+    -330,
+    -390,
+    250
+   ],
+   "to": [
+    -35,
+    -15,
+    -16
+   ],
+   "lens": 52
+  },
+  "west": {
+   "from": [
+    -96,
+    -10,
+    2
+   ],
+   "to": [
+    -5,
+    -1,
+    8
+   ],
+   "lens": 35
+  },
+  "east": {
+   "from": [
+    108,
+    -40,
+    15
+   ],
+   "to": [
+    0,
+    -2,
+    6
+   ],
+   "lens": 40
+  },
+  "plateau": {
+   "from": [
+    -96,
+    50,
+    15
+   ],
+   "to": [
+    -8,
+    2,
+    5
+   ],
+   "lens": 35
+  },
+  "street": {
+   "from": [
+    -74,
+    21,
+    1.7
+   ],
+   "to": [
+    -14,
+    -1,
+    8
+   ],
+   "lens": 28,
+   "ground": true
+  },
+  "tall": {
+   "from": [
+    -205,
+    -238,
+    150
+   ],
+   "to": [
+    -14,
+    -4,
+    -4
+   ],
+   "lens": 64
+  },
+  "pnyx": {
+   "from": [
+    -430,
+    -75,
+    8
+   ],
+   "to": [
+    -105,
+    12,
+    -8
+   ],
+   "lens": 85
+  }
+ },
+ "time": {
+  "tod": "day",
+  "day": {
+   "sun_elevation": 24.2,
+   "sun_bearing": 231.1
+  }
+ },
+ "look": {},
+ "region": {
+  "drive": "right",
+  "pitched_share": 0.22,
+  "glass_share": 0.04,
+  "roof_tanks": 0.35,
+  "weathering": 0.35,
+  "hide_covered": true,
+  "plain_kinds": [
+   "castle",
+   "wall",
+   "city_wall",
+   "fort",
+   "monument"
+  ],
+  "trees": {
+   "broad": 4,
+   "round": 4,
+   "tall": 0,
+   "palm": 0,
+   "conifer": 4,
+   "cypress": 1
+  },
+  "street_tree": "round",
+  "tree_accent": 0.05,
+  "walls": [
+   [
+    [
+     0.807,
+     0.7758,
+     0.7011
+    ],
+    5.0
+   ],
+   [
+    [
+     0.7305,
+     0.6514,
+     0.5089
+    ],
+    4.0
+   ],
+   [
+    [
+     0.6939,
+     0.5457,
+     0.3515
+    ],
+    2.0
+   ],
+   [
+    [
+     0.5972,
+     0.5647,
+     0.491
+    ],
+    2.0
+   ],
+   [
+    [
+     0.7682,
+     0.6105,
+     0.4793
+    ],
+    1.0
+   ],
+   [
+    [
+     0.5841,
+     0.2747,
+     0.1441
+    ],
+    1.0
+   ],
+   [
+    [
+     0.4851,
+     0.5395,
+     0.552
+    ],
+    1.0
+   ]
+  ],
+  "roofs_flat": [
+   [
+    [
+     0.5776,
+     0.5457,
+     0.4793
+    ],
+    4.0
+   ],
+   [
+    [
+     0.4564,
+     0.4179,
+     0.3515
+    ],
+    3.0
+   ],
+   [
+    [
+     0.6867,
+     0.6584,
+     0.5906
+    ],
+    2.0
+   ],
+   [
+    [
+     0.3968,
+     0.2747,
+     0.2016
+    ],
+    2.0
+   ]
+  ],
+  "roofs_pitched": [
+   [
+    [
+     0.4342,
+     0.117,
+     0.0497
+    ],
+    4.0
+   ],
+   [
+    [
+     0.3231,
+     0.0782,
+     0.0395
+    ],
+    2.0
+   ],
+   [
+    [
+     0.4851,
+     0.1946,
+     0.0908
+    ],
+    1.0
+   ]
+  ],
+  "ground": [
+   [
+    0.085,
+    0.1,
+    0.04
+   ],
+   [
+    0.34,
+    0.28,
+    0.18
+   ]
+  ],
+  "facade_styles": {
+   "punched": 0.45,
+   "balcony": 0.5,
+   "ribbon": 0.05,
+   "shops": 0.5
+  },
+  "seasons": {
+   "autumn": [
+    11
+   ]
+  }
+ },
+ "timezone": "Europe/Athens",
+ "infill": {
+  "density": 0
+ },
+ "life": {
+  "helicopter": 0
+ },
+ "checks": {
+  "skip": [
+   "named"
+  ]
+ },
+ "facts": [
+  {
+   "what": "Stylobate length",
+   "value": 69.5,
+   "measure": "stylobate_length_m",
+   "source": "https://en.wikipedia.org/wiki/Parthenon"
+  },
+  {
+   "what": "Stylobate width",
+   "value": 30.88,
+   "measure": "stylobate_width_m",
+   "source": "https://en.wikipedia.org/wiki/Parthenon"
+  },
+  {
+   "what": "Column height",
+   "value": 10.43,
+   "measure": "column_height_m",
+   "source": "https://en.wikipedia.org/wiki/Parthenon"
+  },
+  {
+   "what": "Stylobate to top of cornice",
+   "value": 13.72,
+   "measure": "height_to_cornice_m",
+   "source": "https://www.wikidata.org/wiki/Q10288"
+  },
+  {
+   "what": "Outer column positions",
+   "value": 46,
+   "measure": "columns_outer",
+   "tol_m": 0,
+   "source": "https://en.wikipedia.org/wiki/Parthenon"
+  },
+  {
+   "what": "Columns at each end",
+   "value": 8,
+   "measure": "columns_front",
+   "tol_m": 0,
+   "source": "https://en.wikipedia.org/wiki/Parthenon"
+  },
+  {
+   "what": "Columns along each side",
+   "value": 17,
+   "measure": "columns_side",
+   "tol_m": 0,
+   "source": "https://en.wikipedia.org/wiki/Parthenon"
+  }
+ ],
+ "web": {
+  "balance": [
+   1.05,
+   1.0,
+   0.89
+  ],
+  "seasons": [
+   "summer",
+   "autumn",
+   "winter",
+   "blossom",
+   "spring"
+  ],
+  "patterns": {
+   "ac_wall": {
+    "kind": "courses",
+    "size": [
+     1.2,
+     0.55
+    ],
+    "age": 0.6
+   },
+   "ac_wallb": {
+    "kind": "courses",
+    "size": [
+     0.7,
+     0.4
+    ],
+    "age": 0.7
+   },
+   "ac_odeon": {
+    "kind": "courses",
+    "size": [
+     0.9,
+     0.45
+    ],
+    "age": 0.6
+   },
+   "pt_honey": {
+    "kind": "plaster",
+    "under": [
+     0.44,
+     0.25,
+     0.1
+    ],
+    "worn": 0.3
+   },
+   "pt_cream": {
+    "kind": "plaster",
+    "under": [
+     0.52,
+     0.32,
+     0.14
+    ],
+    "worn": 0.22
+   },
+   "pt_pale": {
+    "kind": "plaster",
+    "under": [
+     0.54,
+     0.38,
+     0.21
+    ],
+    "worn": 0.18
+   },
+   "pt_flute": {
+    "kind": "plaster",
+    "under": [
+     0.36,
+     0.22,
+     0.1
+    ],
+    "worn": 0.15
+   }
+  },
+  "links": {
+   "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+   "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+  },
+  "loader": {
+   "place": "Athens, Greece",
+   "status": "Building the Parthenon\u2026"
+  }
+ }
+}

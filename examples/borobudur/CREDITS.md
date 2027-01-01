@@ -1,0 +1,48 @@
+# Reference photo credits
+
+Licensed photos (may be shown with this credit):
+
+- `cc_01_wikidata.jpg`: "Borobudur-Temple-Park Indonesia Stupas-of-Borobudur-12.jpg" by CEphoto, Uwe Aranas, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Borobudur-Temple-Park_Indonesia_Stupas-of-Borobudur-12.jpg
+- `cc_02_commons.jpg`: "Borobudur Bombing 1985.jpg" by Gunawan Kartapranata, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Borobudur_Bombing_1985.jpg
+- `cc_03_commons.jpg`: "Borobudur, Java, Indonesia, 20220817 1028 8800.jpg" by Jakub Hałun, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Borobudur,_Java,_Indonesia,_20220817_1028_8800.jpg
+- `cc_04_commons.jpg`: "Borobudur, Java, Indonesia, 20220817 1013 8739.jpg" by Jakub Hałun, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Borobudur,_Java,_Indonesia,_20220817_1013_8739.jpg
+- `cc_05_commons.jpg`: "Borobudur, Java, Indonesia, 20220817 1003 8695.jpg" by Jakub Hałun, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Borobudur,_Java,_Indonesia,_20220817_1003_8695.jpg
+- `cc_06_commons.jpg`: "Borobudur, Java, Indonesia, 20220817 1058 8808.jpg" by Jakub Hałun, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Borobudur,_Java,_Indonesia,_20220817_1058_8808.jpg
+- `cc_07_commons.jpg`: "Borobudur, Java, Indonesia, 20220817 1016 8762.jpg" by Jakub Hałun, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Borobudur,_Java,_Indonesia,_20220817_1016_8762.jpg
+- `cc_08_commons.jpg`: "Pradaksina.jpg" by Heri nugroho, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Pradaksina.jpg
+- `cc_09_commons.jpg`: "Borobudur, Java, Indonesia, 20220817 1013 8738.jpg" by Jakub Hałun, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Borobudur,_Java,_Indonesia,_20220817_1013_8738.jpg
+- `cc_10_commons.jpg`: "Borobudur stupas on upper terrace.jpg" by Gunawan Kartapranata, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Borobudur_stupas_on_upper_terrace.jpg
+- `cc_11_commons.jpg`: "KITLV 90016, Borobudur relief, dancer with orchestra.jpg" by Original sculpture unknown from 9th century C.E. Photo by Isidore van Kinsbergen, CC BY 1.0. https://commons.wikimedia.org/wiki/File:KITLV_90016,_Borobudur_relief,_dancer_with_orchestra.jpg
+- `cc_12_commons.jpg`: "One of the reliefs in Borobudur temple.jpg" by AprilJochen19, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:One_of_the_reliefs_in_Borobudur_temple.jpg
+- `cc_13_commons.jpg`: "Sunrise at Borobudur temple.jpg" by Maulana Yusuf, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Sunrise_at_Borobudur_temple.jpg
+- `cc_14_commons.jpg`: "Borobudur in the Afternoon.jpg" by Aditya Prabaswara, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Borobudur_in_the_Afternoon.jpg
+- `cc_15_commons.jpg`: "Borobudur Sunrise 2012-01-05.jpg" by Justine Hong, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Borobudur_Sunrise_2012-01-05.jpg
+- `cc_16_commons.jpg`: "Borobudur-Temple-Park Indonesia Stupas-of-Borobudur-11.jpg" by CEphoto, Uwe Aranas, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Borobudur-Temple-Park_Indonesia_Stupas-of-Borobudur-11.jpg
+- `cc_17_commons.jpg`: "Borobudur Blue Sunrise.jpg" by Thrillseekr, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Borobudur_Blue_Sunrise.jpg
+- `cc_18_commons.jpg`: "Borobudur-Temple-Park Indonesia Stupas-of-Borobudur-01.jpg" by CEphoto, Uwe Aranas, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Borobudur-Temple-Park_Indonesia_Stupas-of-Borobudur-01.jpg
+- `cc_19_commons.jpg`: "Borobudur grounds.jpg" by Andrew Otto, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Borobudur_grounds.jpg
+- `cc_20_commons.jpg`: "Borobudur Indonesia 13.jpg" by Philip Nalangan, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Borobudur_Indonesia_13.jpg
+- `cc_21_commons.jpg`: "Borobudur - The many stupas.jpg" by Andrew Otto, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Borobudur_-_The_many_stupas.jpg
+- `cc_22_commons.jpg`: "Borobudur Indonesia 12.jpg" by Philip Nalangan, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Borobudur_Indonesia_12.jpg
+- `cc_23_commons.jpg`: "Borobudur from park grounds.jpg" by S Z, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Borobudur_from_park_grounds.jpg
+- `cc_24_commons.jpg`: "Borobudur Indonesia 10.jpg" by Philip Nalangan, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Borobudur_Indonesia_10.jpg
+- `cc_25_commons.jpg`: "Borobudur - a mountain between two stupas.jpg" by Andrew Otto, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Borobudur_-_a_mountain_between_two_stupas.jpg
+- `cc_26_commons.jpg`: "Borobudur Indonesia 6.jpg" by Philip Nalangan, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Borobudur_Indonesia_6.jpg
+- `cc_27_commons.jpg`: "Borobudur - Buddha statue inside an enclosed stupa.jpg" by Andrew Otto, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Borobudur_-_Buddha_statue_inside_an_enclosed_stupa.jpg
+- `cc_28_commons.jpg`: "Borobudur Indonesia 5.jpg" by Philip Nalangan, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Borobudur_Indonesia_5.jpg
+- `cc_29_commons.jpg`: "Borobudur Buddha statues 2008-05-09.jpg" by born1945, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Borobudur_Buddha_statues_2008-05-09.jpg
+- `cc_30_commons.jpg`: "Borobudur Indonesia 11.jpg" by Philip Nalangan, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Borobudur_Indonesia_11.jpg
+- `cc_31_commons.jpg`: "Borobudur lute 9th century.jpg" by relief sculpture unknown from 9th century C.E. photographer unknown from before 1910, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Borobudur_lute_9th_century.jpg
+- `cc_32_commons.jpg`: "Borobudur Indonesia 14.jpg" by Philip Nalangan, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Borobudur_Indonesia_14.jpg
+- `cc_33_commons.jpg`: "Borobudur 9th century lutenist.jpg" by relief sculpture unknown from 9th century C.E. photographer unknown from before 1910, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Borobudur_9th_century_lutenist.jpg
+- `cc_34_commons.jpg`: "Borobudur Indonesia 2.jpg" by Philip Nalangan, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Borobudur_Indonesia_2.jpg
+- `cc_35_commons.jpg`: "Borobudur Indonesia 4.jpg" by Philip Nalangan, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Borobudur_Indonesia_4.jpg
+- `cc_36_commons.jpg`: "Borobudur Indonesia 9.jpg" by Philip Nalangan, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Borobudur_Indonesia_9.jpg
+- `cc_37_commons.jpg`: "Borobudur Indonesia 8.jpg" by Philip Nalangan, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Borobudur_Indonesia_8.jpg
+- `cc_38_commons.jpg`: "Borobudur Indonesia 7.jpg" by Philip Nalangan, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Borobudur_Indonesia_7.jpg
+- `cc_39_commons.jpg`: "Borobudur Indonesia 3.jpg" by Philip Nalangan, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Borobudur_Indonesia_3.jpg
+- `cc_40_commons.jpg`: "Borobudur Indonesia 1.jpg" by Philip Nalangan, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Borobudur_Indonesia_1.jpg
+- `cc_41_commons.jpg`: "Borobudur-Nothwest-view.jpg" by Gunawan Kartapranata, Public domain. https://commons.wikimedia.org/wiki/File:Borobudur-Nothwest-view.jpg
+- `cc_42_commons.jpg`: "Borobudur Morning.jpg" by Andrew Otto, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Borobudur_Morning.jpg
+- `cc_43_commons.jpg`: "Borobudur - Buddha statue.jpg" by Andrew Otto, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Borobudur_-_Buddha_statue.jpg
+- `cc_44_commons.jpg`: "Borobudur from outside.jpg" by Andrew Otto, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Borobudur_from_outside.jpg

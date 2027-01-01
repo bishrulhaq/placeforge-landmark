@@ -1,0 +1,780 @@
+{
+ "name": "Temple of Heaven",
+ "lat": 39.88222,
+ "lon": 116.40661,
+ "radius_m": 850.0,
+ "far_radius_m": 3400.0,
+ "landmark": {
+  "height_m": 38.0,
+  "clear_radius_m": 0,
+  "clear_rects": [
+   [
+    -111,
+    -150,
+    92,
+    98
+   ],
+   [
+    -2,
+    -505,
+    40,
+    -138
+   ],
+   [
+    -12,
+    -665,
+    62,
+    -494
+   ],
+   [
+    -57,
+    -828,
+    120,
+    -655
+   ]
+  ]
+ },
+ "refs": {
+  "target": ""
+ },
+ "camera": {},
+ "views": {
+  "hero": {
+   "label": "From the south court",
+   "from": [
+    -10,
+    -87,
+    15
+   ],
+   "to": [
+    1,
+    4,
+    18
+   ],
+   "lens": 36
+  },
+  "diorama": {
+   "label": "Diorama",
+   "from": [
+    175,
+    -225,
+    165
+   ],
+   "to": [
+    2,
+    -22,
+    4
+   ],
+   "lens": 50
+  },
+  "street": {
+   "label": "In the court",
+   "from": [
+    -22,
+    -74,
+    1.7
+   ],
+   "to": [
+    1,
+    4,
+    17
+   ],
+   "lens": 22,
+   "level": true
+  },
+  "south": {
+   "label": "Name board",
+   "from": [
+    2,
+    -82,
+    11
+   ],
+   "to": [
+    1,
+    4,
+    20
+   ],
+   "lens": 50
+  },
+  "close": {
+   "label": "Roofs and brackets",
+   "from": [
+    22,
+    -34,
+    12
+   ],
+   "to": [
+    2,
+    -2,
+    18
+   ],
+   "lens": 42
+  },
+  "axis": {
+   "label": "The whole axis",
+   "from": [
+    230,
+    -960,
+    300
+   ],
+   "to": [
+    12,
+    -300,
+    0
+   ],
+   "lens": 42
+  },
+  "vault": {
+   "label": "Imperial Vault",
+   "from": [
+    48,
+    -625,
+    27
+   ],
+   "to": [
+    26,
+    -562,
+    8
+   ],
+   "lens": 38
+  },
+  "mound": {
+   "label": "Circular Mound",
+   "from": [
+    120,
+    -860,
+    70
+   ],
+   "to": [
+    30,
+    -735,
+    2
+   ],
+   "lens": 40
+  },
+  "bridge": {
+   "label": "Danbi Bridge",
+   "from": [
+    9,
+    -330,
+    3.2
+   ],
+   "to": [
+    2,
+    0,
+    18
+   ],
+   "lens": 45,
+   "level": true
+  },
+  "north": {
+   "label": "Imperial Hall of Heaven",
+   "from": [
+    48,
+    138,
+    40
+   ],
+   "to": [
+    0,
+    30,
+    10
+   ],
+   "lens": 40
+  },
+  "compare": {
+   "label": "South face",
+   "from": [
+    -1,
+    -86,
+    9
+   ],
+   "to": [
+    0.8,
+    4.4,
+    22.5
+   ],
+   "lens": 56
+  },
+  "card": {
+   "label": "Miniature",
+   "from": [
+    62,
+    -150,
+    112
+   ],
+   "to": [
+    1,
+    -6,
+    11
+   ],
+   "lens": 56
+  }
+ },
+ "time": {
+  "tod": "day"
+ },
+ "look": {},
+ "region": {
+  "drive": "right",
+  "pitched_share": 0.35,
+  "glass_share": 0.12,
+  "roof_tanks": 0.0,
+  "weathering": 0.35,
+  "trees": {
+   "broad": 0,
+   "round": 1,
+   "tall": 0,
+   "palm": 0,
+   "conifer": 2,
+   "cypress": 7
+  },
+  "street_tree": "broad",
+  "tree_accent": 0.0,
+  "mat_walls": {
+   "brick": [
+    [
+     [
+      0.2801,
+      0.0722,
+      0.0373
+     ],
+     3.0
+    ],
+    [
+     [
+      0.1942,
+      0.0507,
+      0.0272
+     ],
+     2.0
+    ],
+    [
+     [
+      0.3981,
+      0.2331,
+      0.1049
+     ],
+     1.0
+    ]
+   ],
+   "stone": [
+    [
+     [
+      0.5933,
+      0.5274,
+      0.3981
+     ],
+     3.0
+    ],
+    [
+     [
+      0.4932,
+      0.4234,
+      0.301
+     ],
+     2.0
+    ]
+   ],
+   "limestone": [
+    [
+     [
+      0.6247,
+      0.5568,
+      0.4183
+     ],
+     1.0
+    ]
+   ],
+   "sandstone": [
+    [
+     [
+      0.5568,
+      0.4183,
+      0.2331
+     ],
+     1.0
+    ]
+   ],
+   "granite": [
+    [
+     [
+      0.2521,
+      0.2149,
+      0.1976
+     ],
+     1.0
+    ]
+   ],
+   "concrete": [
+    [
+     [
+      0.4657,
+      0.439,
+      0.3785
+     ],
+     3.0
+    ],
+    [
+     [
+      0.3641,
+      0.3454,
+      0.301
+     ],
+     2.0
+    ]
+   ],
+   "wood": [
+    [
+     [
+      0.2444,
+      0.1305,
+      0.0592
+     ],
+     1.0
+    ]
+   ],
+   "timber_framed": [
+    [
+     [
+      0.6311,
+      0.5688,
+      0.4496
+     ],
+     1.0
+    ]
+   ]
+  },
+  "plain_kinds": [
+   "#dfd8bf",
+   "castle",
+   "wall",
+   "city_wall",
+   "fort",
+   "monument"
+  ],
+  "hide_covered": true,
+  "walls": [
+   [
+    [
+     0.4286,
+     0.4031,
+     0.35
+    ],
+    4.0
+   ],
+   [
+    [
+     0.5688,
+     0.5158,
+     0.4183
+    ],
+    3.0
+   ],
+   [
+    [
+     0.2883,
+     0.2719,
+     0.2406
+    ],
+    3.0
+   ],
+   [
+    [
+     0.35,
+     0.2331,
+     0.1531
+    ],
+    2.0
+   ],
+   [
+    [
+     0.6635,
+     0.6439,
+     0.5871
+    ],
+    2.0
+   ],
+   [
+    [
+     0.2406,
+     0.091,
+     0.0557
+    ],
+    1.0
+   ]
+  ],
+  "walls_tall": [
+   [
+    [
+     0.5332,
+     0.4876,
+     0.3981
+    ],
+    3.0
+   ],
+   [
+    [
+     0.3882,
+     0.3981,
+     0.3785
+    ],
+    2.0
+   ],
+   [
+    [
+     0.3981,
+     0.2406,
+     0.1591
+    ],
+    2.0
+   ],
+   [
+    [
+     0.6311,
+     0.6057,
+     0.539
+    ],
+    2.0
+   ],
+   [
+    [
+     0.1714,
+     0.2114,
+     0.2406
+    ],
+    1.0
+   ]
+  ],
+  "roofs_flat": [
+   [
+    [
+     0.2968,
+     0.2842,
+     0.2521
+    ],
+    3.0
+   ],
+   [
+    [
+     0.1842,
+     0.1778,
+     0.1591
+    ],
+    3.0
+   ],
+   [
+    [
+     0.4443,
+     0.4234,
+     0.3688
+    ],
+    2.0
+   ],
+   [
+    [
+     0.2331,
+     0.091,
+     0.0592
+    ],
+    1.0
+   ]
+  ],
+  "roofs_pitched": [
+   [
+    [
+     0.0955,
+     0.1025,
+     0.1098
+    ],
+    5.0
+   ],
+   [
+    [
+     0.1416,
+     0.1444,
+     0.136
+    ],
+    3.0
+   ],
+   [
+    [
+     0.1875,
+     0.0592,
+     0.0373
+    ],
+    1.0
+   ]
+  ],
+  "facade_styles": {
+   "punched": 0.6,
+   "balcony": 0.15,
+   "ribbon": 0.15,
+   "piers": 0.1,
+   "shops": 0.4
+  }
+ },
+ "timezone": "Asia/Shanghai",
+ "checks": {
+  "skip": [
+   "named"
+  ]
+ },
+ "infill": {
+  "density": 0.5
+ },
+ "life": {
+  "helicopter": 0
+ },
+ "facts": [
+  {
+   "what": "Height of the hall with its three terraces",
+   "value": 38.0,
+   "measure": "height",
+   "tol": 0.02,
+   "source": "https://english.beijing.gov.cn/specials/parktours/guidevisitors/templeofheaven/mustsee/202301/t20230112_2897330.html"
+  },
+  {
+   "what": "Bottom terrace across",
+   "value": 90.9,
+   "measure": "bottom_terrace",
+   "tol": 0.02,
+   "source": "https://www.visitbeijing.com.cn (祈谷坛: 91 / 80 / 68 m)"
+  },
+  {
+   "what": "Middle terrace across",
+   "value": 80.0,
+   "measure": "middle_terrace",
+   "tol": 0.02,
+   "source": "same"
+  },
+  {
+   "what": "Top terrace across",
+   "value": 68.0,
+   "measure": "top_terrace",
+   "tol": 0.02,
+   "source": "same"
+  },
+  {
+   "what": "Lowest roof across",
+   "value": 32.7,
+   "measure": "eave",
+   "tol": 0.03,
+   "source": "same (hall diameter)"
+  },
+  {
+   "what": "Imperial Vault height",
+   "value": 19.5,
+   "measure": "vault_height",
+   "tol": 0.03,
+   "source": "https://en.wikipedia.org/wiki/Temple_of_Heaven"
+  },
+  {
+   "what": "Circular Mound bottom tier across",
+   "value": 54.9,
+   "measure": "mound",
+   "tol": 0.02,
+   "source": "https://en.wikipedia.org/wiki/Temple_of_Heaven"
+  }
+ ],
+ "web": {
+  "balance": [
+   1.045,
+   1.0,
+   0.915
+  ],
+  "links": {
+   "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+   "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+  },
+  "loader": {
+   "place": "Beijing, China",
+   "status": "Building the Temple of Heaven…"
+  },
+  "seasons": [
+   "summer",
+   "winter",
+   "autumn",
+   "blossom",
+   "spring"
+  ],
+  "diorama_trees": {
+   "accent": 0,
+   "greens": [
+    [
+     0.035,
+     0.13,
+     0.035
+    ],
+    [
+     0.025,
+     0.1,
+     0.03
+    ],
+    [
+     0.05,
+     0.16,
+     0.04
+    ],
+    [
+     0.03,
+     0.11,
+     0.045
+    ]
+   ]
+  },
+  "floodlights": [
+   {
+    "from": [
+     49.66401628086724,
+     22.185047452934775,
+     9
+    ],
+    "to": [
+     9.257233587073177,
+     7.478181289931019,
+     18
+    ],
+    "power": 90,
+    "angle": 24,
+    "color": [
+     1.0,
+     0.78,
+     0.5
+    ]
+   },
+   {
+    "from": [
+     22.77614961051637,
+     51.5280049259058,
+     9
+    ],
+    "to": [
+     4.603564355666295,
+     12.55677008332985,
+     18
+    ],
+    "power": 90,
+    "angle": 24,
+    "color": [
+     1.0,
+     0.78,
+     0.5
+    ]
+   },
+   {
+    "from": [
+     -16.985047452934772,
+     53.26401628086724,
+     9
+    ],
+    "to": [
+     -2.2781812899310188,
+     12.857233587073177,
+     18
+    ],
+    "power": 90,
+    "angle": 24,
+    "color": [
+     1.0,
+     0.78,
+     0.5
+    ]
+   },
+   {
+    "from": [
+     -46.3280049259058,
+     26.37614961051637,
+     9
+    ],
+    "to": [
+     -7.35677008332985,
+     8.203564355666295,
+     18
+    ],
+    "power": 90,
+    "angle": 24,
+    "color": [
+     1.0,
+     0.78,
+     0.5
+    ]
+   },
+   {
+    "from": [
+     -48.06401628086724,
+     -13.385047452934769,
+     9
+    ],
+    "to": [
+     -7.6572335870731765,
+     1.3218187100689827,
+     18
+    ],
+    "power": 90,
+    "angle": 24,
+    "color": [
+     1.0,
+     0.78,
+     0.5
+    ]
+   },
+   {
+    "from": [
+     -21.176149610516354,
+     -42.7280049259058,
+     9
+    ],
+    "to": [
+     -3.0035643556662928,
+     -3.756770083329849,
+     18
+    ],
+    "power": 90,
+    "angle": 24,
+    "color": [
+     1.0,
+     0.78,
+     0.5
+    ]
+   },
+   {
+    "from": [
+     18.585047452934788,
+     -44.464016280867234,
+     9
+    ],
+    "to": [
+     3.878181289931021,
+     -4.057233587073174,
+     18
+    ],
+    "power": 90,
+    "angle": 24,
+    "color": [
+     1.0,
+     0.78,
+     0.5
+    ]
+   },
+   {
+    "from": [
+     47.928004925905796,
+     -17.57614961051636,
+     9
+    ],
+    "to": [
+     8.95677008332985,
+     0.5964356443337073,
+     18
+    ],
+    "power": 90,
+    "angle": 24,
+    "color": [
+     1.0,
+     0.78,
+     0.5
+    ]
+   }
+  ]
+ }
+}

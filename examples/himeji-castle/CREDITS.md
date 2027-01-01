@@ -1,0 +1,44 @@
+# Reference photo credits
+
+Licensed photos (may be shown with this credit):
+
+- `cc_01_wikidata.jpg`: "Himeji Castle, Hyōgo Prefecture; August 2018 (04).jpg" by _steffen, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Himeji_Castle,_Hy%C5%8Dgo_Prefecture;_August_2018_(04).jpg
+- `cc_02_commons.jpg`: "Himeji Castle Keep Tower 24.jpg" by Ad Meskens, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Himeji_Castle_Keep_Tower_24.jpg
+- `cc_03_commons.jpg`: "Guns at Himeji Castle.jpg" by Immanuelle, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Guns_at_Himeji_Castle.jpg
+- `cc_04_commons.jpg`: "Himeji Himeji-jo Keep View to the Castle Grounds 2.jpg" by Zairon, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Himeji_Himeji-jo_Keep_View_to_the_Castle_Grounds_2.jpg
+- `cc_05_commons.jpg`: "Bars at Himeji Castle 2.jpg" by Immanuelle, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Bars_at_Himeji_Castle_2.jpg
+- `cc_06_commons.jpg`: "Himeji Castle Nishinomaru.jpg" by Drivephotographer, CC0. https://commons.wikimedia.org/wiki/File:Himeji_Castle_Nishinomaru.jpg
+- `cc_07_commons.jpg`: "View of a Sculpture and Landscape Beyond a Protective Grid from a High Vantage Point.jpg" by Immanuelle, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:View_of_a_Sculpture_and_Landscape_Beyond_a_Protective_Grid_from_a_High_Vantage_Point.jpg
+- `cc_08_commons.jpg`: "Himeji Castle Hyakken Gallery.jpg" by Drivephotographer, CC0. https://commons.wikimedia.org/wiki/File:Himeji_Castle_Hyakken_Gallery.jpg
+- `cc_09_commons.jpg`: "Lamp in Himeji Castle.jpg" by Immanuelle, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Lamp_in_Himeji_Castle.jpg
+- `cc_10_commons.jpg`: "Himeji Castle Koukoen2.jpg" by Drivephotographer, CC0. https://commons.wikimedia.org/wiki/File:Himeji_Castle_Koukoen2.jpg
+- `cc_11_commons.jpg`: "View from Tenshu of Himeji Castle (south).jpg" by そらみみ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:View_from_Tenshu_of_Himeji_Castle_(south).jpg
+- `cc_12_commons.jpg`: "Himeji Castle Koukoen.jpg" by Drivephotographer, CC0. https://commons.wikimedia.org/wiki/File:Himeji_Castle_Koukoen.jpg
+- `cc_13_commons.jpg`: "Osakabe Shrine in Tenshu of Himeji Castle.jpg" by そらみみ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Osakabe_Shrine_in_Tenshu_of_Himeji_Castle.jpg
+- `cc_14_commons.jpg`: "Himeji-sho Reservoir eau crop.jpg" by Popolon, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Himeji-sho_Reservoir_eau_crop.jpg
+- `cc_15_commons.jpg`: "View from Tenshu of Himeji Castle (south) 2.jpg" by そらみみ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:View_from_Tenshu_of_Himeji_Castle_(south)_2.jpg
+- `cc_16_commons.jpg`: "View from Tenshu of Himeji Castle (west) 5.jpg" by そらみみ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:View_from_Tenshu_of_Himeji_Castle_(west)_5.jpg
+- `cc_17_commons.jpg`: "View from Tenshu of Himeji Castle (south) 4.jpg" by そらみみ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:View_from_Tenshu_of_Himeji_Castle_(south)_4.jpg
+- `cc_18_commons.jpg`: "Himeji-jou banner.jpg" by Panzer VI-II, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Himeji-jou_banner.jpg
+- `cc_19_commons.jpg`: "View from Tenshu of Himeji Castle (north).jpg" by そらみみ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:View_from_Tenshu_of_Himeji_Castle_(north).jpg
+- `cc_20_commons.jpg`: "Himeji Castle in 2018.jpg" by Christophe95, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Himeji_Castle_in_2018.jpg
+- `cc_21_commons.jpg`: "View from Tenshu of Himeji Castle (north) 3.jpg" by そらみみ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:View_from_Tenshu_of_Himeji_Castle_(north)_3.jpg
+- `cc_22_commons.jpg`: "Himeji Castle Interior.jpg" by ScribblingGeek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Himeji_Castle_Interior.jpg
+- `cc_23_commons.jpg`: "View from Tenshu of Himeji Castle (north) 2.jpg" by そらみみ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:View_from_Tenshu_of_Himeji_Castle_(north)_2.jpg
+- `cc_24_commons.jpg`: "Himeji Castle with tree.jpg" by Chme82, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Himeji_Castle_with_tree.jpg
+- `cc_25_commons.jpg`: "View from Tenshu of Himeji Castle (west) 4.jpg" by そらみみ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:View_from_Tenshu_of_Himeji_Castle_(west)_4.jpg
+- `cc_26_commons.jpg`: "Himeji Castle, November 2016 -01.jpg" by Martin Falbisoner, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Himeji_Castle,_November_2016_-01.jpg
+- `cc_27_commons.jpg`: "View from Tenshu of Himeji Castle (west) 3.jpg" by そらみみ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:View_from_Tenshu_of_Himeji_Castle_(west)_3.jpg
+- `cc_28_commons.jpg`: "Himeji Castle, November 2016 -03.jpg" by Martin Falbisoner, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Himeji_Castle,_November_2016_-03.jpg
+- `cc_29_commons.jpg`: "View from Tenshu of Himeji Castle (southwest).jpg" by そらみみ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:View_from_Tenshu_of_Himeji_Castle_(southwest).jpg
+- `cc_30_commons.jpg`: "Himeji Castle No09 019.jpg" by Corpse Reviver, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Himeji_Castle_No09_019.jpg
+- `cc_31_commons.jpg`: "Osakabe Shrine in Tenshu of Himeji Castle 2.jpg" by そらみみ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Osakabe_Shrine_in_Tenshu_of_Himeji_Castle_2.jpg
+- `cc_32_commons.jpg`: "Himeji Castle No09 111.jpg" by Corpse Reviver, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Himeji_Castle_No09_111.jpg
+- `cc_33_commons.jpg`: "View from Tenshu of Himeji Castle (west) 6.jpg" by そらみみ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:View_from_Tenshu_of_Himeji_Castle_(west)_6.jpg
+- `cc_34_commons.jpg`: "Himeji Castle No09 112.jpg" by Corpse Reviver, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Himeji_Castle_No09_112.jpg
+- `cc_35_commons.jpg`: "Ubagaishi Stone of Himeji Castle.jpg" by そらみみ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Ubagaishi_Stone_of_Himeji_Castle.jpg
+- `cc_36_commons.jpg`: "Trip to Himeji; October 2008 (01).jpg" by decade_null, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Trip_to_Himeji;_October_2008_(01).jpg
+- `cc_37_commons.jpg`: "View to the south from the Himeji Castle Keep Tower.jpg" by Christophe95, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:View_to_the_south_from_the_Himeji_Castle_Keep_Tower.jpg
+- `cc_38_commons.jpg`: "DSC01380 Himeji Castle.jpg" by Anonymous, CC BY-SA 2.5. https://commons.wikimedia.org/wiki/File:DSC01380_Himeji_Castle.jpg
+- `cc_39_commons.jpg`: "Castle Entrance (180578491).jpeg" by Dimitri Ségard, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Castle_Entrance_(180578491).jpeg
+- `cc_40_commons.jpg`: "Himeji Castle Japan.jpg" by Gilles Desjardins, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Himeji_Castle_Japan.jpg

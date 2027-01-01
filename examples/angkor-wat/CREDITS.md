@@ -1,0 +1,44 @@
+# Reference photo credits
+
+Licensed photos (may be shown with this credit):
+
+- `cc_01_wikidata.jpg`: "Angkor Wat.jpg" by Bjørn Christian Tørrissen, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Angkor_Wat.jpg
+- `cc_02_commons.jpg`: "Angkor Wat, details - Angkor1168.jpg" by lumoplank, CC0. https://commons.wikimedia.org/wiki/File:Angkor_Wat,_details_-_Angkor1168.jpg
+- `cc_03_openverse.jpg`: "Angkor Wat" by cornstaruk, CC BY 2.0. https://www.flickr.com/photos/23508331@N00/456945151
+- `cc_04_commons.jpg`: "Angkor Wat, details - Angkor1156.jpg" by lumoplank, CC0. https://commons.wikimedia.org/wiki/File:Angkor_Wat,_details_-_Angkor1156.jpg
+- `cc_05_openverse.jpg`: "Angkor Wat Cambodia" by Nhị Đắng, CC BY 2.0. https://www.flickr.com/photos/61690238@N03/6285309520
+- `cc_06_commons.jpg`: "Angkor Wat, details - Angkor1151.jpg" by lumoplank, CC0. https://commons.wikimedia.org/wiki/File:Angkor_Wat,_details_-_Angkor1151.jpg
+- `cc_07_openverse.jpg`: "Temple of Angkor Wat | Angkor | Siem Reap Province | Cambodia" by Christian Junker | Photography, CC BY-NC-ND 2.0. https://www.flickr.com/photos/47789610@N04/5148522141
+- `cc_08_commons.jpg`: "Angkor Wat, details - Angkor1146.jpg" by lumoplank, CC0. https://commons.wikimedia.org/wiki/File:Angkor_Wat,_details_-_Angkor1146.jpg
+- `cc_09_openverse.jpg`: "@Angkor Wat, Cambodia" by Khánh Hmoong, CC BY-NC 2.0. https://www.flickr.com/photos/7997148@N05/9301075506
+- `cc_10_commons.jpg`: "Angkor Wat, details - Angkor1134.jpg" by lumoplank, CC0. https://commons.wikimedia.org/wiki/File:Angkor_Wat,_details_-_Angkor1134.jpg
+- `cc_11_openverse.jpg`: "Angkor Wat, reflected" by cornstaruk, CC BY 2.0. https://www.flickr.com/photos/23508331@N00/456976615
+- `cc_12_commons.jpg`: "Angkor Wat, Krong Siem Reap, Cambodia (Unsplash 8nO2P6U2AXE).jpg" by JJ Ying jjying, CC0. https://commons.wikimedia.org/wiki/File:Angkor_Wat,_Krong_Siem_Reap,_Cambodia_(Unsplash_8nO2P6U2AXE).jpg
+- `cc_13_openverse.jpg`: "Angkor Wat, Cambodia" by Khánh Hmoong, CC BY-NC 2.0. https://www.flickr.com/photos/7997148@N05/9427678451
+- `cc_14_commons.jpg`: "Angkor Wat, Krong Siem Reap, Cambodia (Unsplash).jpg" by Amaryllis Liampoti amaryllis, CC0. https://commons.wikimedia.org/wiki/File:Angkor_Wat,_Krong_Siem_Reap,_Cambodia_(Unsplash).jpg
+- `cc_15_openverse.jpg`: "@Angkor Wat, 7/2013" by Khánh Hmoong, CC BY-NC 2.0. https://www.flickr.com/photos/7997148@N05/9338193155
+- `cc_16_commons.jpg`: "Angkor Wat, Krong Siem Reap, Cambodia (Unsplash sd-Pq5aDoO4).jpg" by Joshua Medway dampgambit, CC0. https://commons.wikimedia.org/wiki/File:Angkor_Wat,_Krong_Siem_Reap,_Cambodia_(Unsplash_sd-Pq5aDoO4).jpg
+- `cc_17_commons.jpg`: "Cethosia cyane-male ventral.jpg" by Peterwchen, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Cethosia_cyane-male_ventral.jpg
+- `cc_18_commons.jpg`: "Angkor Wat Tempel 29.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Angkor_Wat_Tempel_29.jpg
+- `cc_19_commons.jpg`: "Angkor Wat Tempel 30.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Angkor_Wat_Tempel_30.jpg
+- `cc_20_commons.jpg`: "Angkor Wat Tempel 31.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Angkor_Wat_Tempel_31.jpg
+- `cc_21_commons.jpg`: "Angkor Wat Tempel 40.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Angkor_Wat_Tempel_40.jpg
+- `cc_22_commons.jpg`: "Angkor Wat Tempel 41.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Angkor_Wat_Tempel_41.jpg
+- `cc_23_commons.jpg`: "Angkor Wat Tempel 42.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Angkor_Wat_Tempel_42.jpg
+- `cc_24_commons.jpg`: "Angkor Wat Tempel 43.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Angkor_Wat_Tempel_43.jpg
+- `cc_25_commons.jpg`: "Angkor Wat Tempel 44.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Angkor_Wat_Tempel_44.jpg
+- `cc_26_commons.jpg`: "Angkor Wat Tempel 45.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Angkor_Wat_Tempel_45.jpg
+- `cc_27_commons.jpg`: "Angkor Wat Tempel 46.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Angkor_Wat_Tempel_46.jpg
+- `cc_28_commons.jpg`: "Angkor Wat 116.jpg" by Krzysztof Golik, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Angkor_Wat_116.jpg
+- `cc_29_commons.jpg`: "Angkor Wat 117.jpg" by Krzysztof Golik, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Angkor_Wat_117.jpg
+- `cc_30_commons.jpg`: "Angkor Wat 115.jpg" by Krzysztof Golik, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Angkor_Wat_115.jpg
+- `cc_31_commons.jpg`: "Angkor Wat 114.jpg" by Krzysztof Golik, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Angkor_Wat_114.jpg
+- `cc_32_commons.jpg`: "Angkor Wat 113.jpg" by Krzysztof Golik, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Angkor_Wat_113.jpg
+- `cc_33_commons.jpg`: "Angkor Wat 119.jpg" by Krzysztof Golik, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Angkor_Wat_119.jpg
+- `cc_34_commons.jpg`: "Angkor Wat 120.jpg" by Krzysztof Golik, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Angkor_Wat_120.jpg
+- `cc_35_commons.jpg`: "Angkor Wat 122.jpg" by Krzysztof Golik, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Angkor_Wat_122.jpg
+- `cc_36_commons.jpg`: "Angkor Wat 123.jpg" by Krzysztof Golik, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Angkor_Wat_123.jpg
+- `cc_37_commons.jpg`: "Angkor Wat 124.jpg" by Krzysztof Golik, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Angkor_Wat_124.jpg
+- `cc_38_commons.jpg`: "Angkor Wat 126.jpg" by Krzysztof Golik, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Angkor_Wat_126.jpg
+- `cc_39_commons.jpg`: "Angkor Wat 127.jpg" by Krzysztof Golik, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Angkor_Wat_127.jpg
+- `cc_40_commons.jpg`: "Angkor Wat 128.jpg" by Krzysztof Golik, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Angkor_Wat_128.jpg

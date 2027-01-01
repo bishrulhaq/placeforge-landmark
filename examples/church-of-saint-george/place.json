@@ -1,0 +1,372 @@
+{
+ "name": "Church of Saint George",
+ "lat": 12.031626,
+ "lon": 39.041141,
+ "radius_m": 800.0,
+ "far_radius_m": "auto",
+ "landmark": {
+  "height_m": 0,
+  "clear_radius_m": 0
+ },
+ "refs": {
+  "target": ""
+ },
+ "camera": {},
+ "views": {
+  "hero": {
+   "from": [
+    -27.5,
+    -18.0,
+    21.0
+   ],
+   "to": [
+    0.49,
+    -0.08,
+    -6.5
+   ],
+   "lens": 40
+  },
+  "diorama": {
+   "from": [
+    -55.92,
+    -43.36,
+    50
+   ],
+   "to": [
+    0.0,
+    0.0,
+    -6
+   ],
+   "lens": 42
+  },
+  "pit": {
+   "from": [
+    -11.4,
+    8.8,
+    -9.2
+   ],
+   "to": [
+    -0.17,
+    -0.99,
+    -6.0
+   ],
+   "lens": 18
+  },
+  "overhead": {
+   "from": [
+    -0.13,
+    -0.79,
+    52
+   ],
+   "to": [
+    0.0,
+    0.0,
+    -6
+   ],
+   "lens": 40
+  },
+  "street": {
+   "from": [
+    -21.95,
+    -10.01,
+    1.7
+   ],
+   "to": [
+    0.99,
+    -0.17,
+    -5
+   ],
+   "lens": 24,
+   "ground": true
+  },
+  "door": {
+   "from": [
+    -9.5,
+    -3.0,
+    -9.4
+   ],
+   "to": [
+    -5.29,
+    1.7,
+    -9.2
+   ],
+   "lens": 18
+  },
+  "way_in": {
+   "from": [
+    -25.82,
+    -11.9,
+    5.0
+   ],
+   "to": [
+    -19.99,
+    -0.71,
+    -6
+   ],
+   "lens": 26
+  }
+ },
+ "time": {
+  "tod": "day"
+ },
+ "look": {},
+ "region": {
+  "drive": "right",
+  "pitched_share": 0.75,
+  "glass_share": 0.0,
+  "roof_tanks": 0.0,
+  "weathering": 0.6,
+  "trees": {
+   "broad": 5,
+   "round": 5,
+   "tall": 1,
+   "palm": 0,
+   "conifer": 0
+  },
+  "street_tree": "broad",
+  "tree_accent": 0.0,
+  "hide_covered": true,
+  "ground": [
+   [
+    0.085,
+    0.1,
+    0.032
+   ],
+   [
+    0.27,
+    0.16,
+    0.085
+   ]
+  ],
+  "walls": [
+   [
+    [
+     0.25,
+     0.12,
+     0.075
+    ],
+    3
+   ],
+   [
+    [
+     0.32,
+     0.2,
+     0.12
+    ],
+    3
+   ],
+   [
+    [
+     0.22,
+     0.17,
+     0.12
+    ],
+    2
+   ],
+   [
+    [
+     0.4,
+     0.33,
+     0.24
+    ],
+    1
+   ]
+  ],
+  "walls_big": [
+   [
+    [
+     0.28,
+     0.13,
+     0.085
+    ],
+    2
+   ],
+   [
+    [
+     0.45,
+     0.37,
+     0.27
+    ],
+    2
+   ]
+  ],
+  "roofs_pitched": [
+   [
+    [
+     0.3,
+     0.32,
+     0.34
+    ],
+    5
+   ],
+   [
+    [
+     0.25,
+     0.1,
+     0.06
+    ],
+    2
+   ],
+   [
+    [
+     0.28,
+     0.21,
+     0.1
+    ],
+    3
+   ]
+  ],
+  "roofs_flat": [
+   [
+    [
+     0.3,
+     0.31,
+     0.32
+    ],
+    2
+   ],
+   [
+    [
+     0.25,
+     0.18,
+     0.12
+    ],
+    1
+   ]
+  ],
+  "facade_styles": {
+   "punched": 1.0
+  },
+  "tree_density": 0.45
+ },
+ "timezone": "Africa/Addis_Ababa",
+ "infill": {
+  "density": 0
+ },
+ "life": {
+  "helicopter": 0
+ },
+ "facts": [
+  {
+   "what": "Height of the church from the pit floor to the roof",
+   "value": 12,
+   "measure": "church_height",
+   "tol": 0.03,
+   "source": "https://hiddenarchitecture.net/biet-ghiorgis-churc/"
+  },
+  {
+   "what": "Arm tip to arm tip",
+   "value": 12,
+   "measure": "cross_span",
+   "tol": 0.05,
+   "source": "https://hiddenarchitecture.net/biet-ghiorgis-churc/"
+  },
+  {
+   "what": "Doors",
+   "value": 3,
+   "measure": "doors",
+   "source": "https://library.biblicalarchaeology.org/sidebar/the-rock-hewn-churches-of-lalibela",
+   "hard": false
+  },
+  {
+   "what": "Upper windows",
+   "value": 12,
+   "measure": "upper_windows",
+   "source": "https://library.biblicalarchaeology.org/sidebar/the-rock-hewn-churches-of-lalibela",
+   "hard": false
+  },
+  {
+   "what": "Blind lower windows",
+   "value": 9,
+   "measure": "blind_windows",
+   "source": "https://library.biblicalarchaeology.org/sidebar/the-rock-hewn-churches-of-lalibela",
+   "hard": false
+  }
+ ],
+ "web": {
+  "links": {
+   "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+   "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+  },
+  "loader": {
+   "place": "Lalibela, Ethiopia",
+   "status": "Building the Church of Saint George…"
+  },
+  "far_mosaic": false,
+  "forest_ground": true,
+  "patterns": {
+   "cg_wall_low": {
+    "kind": "plaster",
+    "under": [
+     0.235,
+     0.118,
+     0.064
+    ],
+    "worn": 0.25
+   },
+   "cg_wall_mid": {
+    "kind": "plaster",
+    "under": [
+     0.31,
+     0.155,
+     0.055
+    ],
+    "worn": 0.28
+   },
+   "cg_wall_top": {
+    "kind": "plaster",
+    "under": [
+     0.31,
+     0.18,
+     0.06
+    ],
+    "worn": 0.36
+   },
+   "cg_ledge": {
+    "kind": "plaster",
+    "under": [
+     0.35,
+     0.215,
+     0.06
+    ],
+    "worn": 0.35
+   },
+   "cg_step": {
+    "kind": "plaster",
+    "under": [
+     0.27,
+     0.108,
+     0.068
+    ],
+    "worn": 0.4
+   },
+   "cg_step_riser": {
+    "kind": "plaster",
+    "under": [
+     0.205,
+     0.082,
+     0.052
+    ],
+    "worn": 0.4
+   }
+  },
+  "balance": [
+   1.07,
+   1.0,
+   0.89
+  ],
+  "seasons": [
+   "summer",
+   "winter",
+   "autumn",
+   "blossom",
+   "spring"
+  ]
+ },
+ "checks": {
+  "skip": [
+   "named",
+   "landmark"
+  ]
+ }
+}

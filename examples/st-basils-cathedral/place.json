@@ -1,0 +1,512 @@
+{
+ "name": "St Basil's Cathedral",
+ "lat": 55.7525,
+ "lon": 37.62306,
+ "radius_m": 750.0,
+ "far_radius_m": 2500.0,
+ "landmark": {
+  "height_m": 71,
+  "clear_radius_m": 0
+ },
+ "refs": {
+  "target": ""
+ },
+ "camera": {},
+ "views": {
+  "hero": {
+   "label": "From Red Square",
+   "from": [
+    -87,
+    -38,
+    13
+   ],
+   "to": [
+    0,
+    0,
+    31
+   ],
+   "lens": 25
+  },
+  "diorama": {
+   "label": "Miniature",
+   "from": [
+    121,
+    103,
+    113
+   ],
+   "to": [
+    -14,
+    0,
+    30
+   ],
+   "lens": 40
+  },
+  "street": {
+   "label": "On the cobbles",
+   "from": [
+    -52,
+    -38,
+    1.9
+   ],
+   "to": [
+    0,
+    -2,
+    23
+   ],
+   "lens": 22
+  },
+  "domes": {
+   "label": "The domes",
+   "from": [
+    -78,
+    -40,
+    41
+   ],
+   "to": [
+    0,
+    0,
+    33
+   ],
+   "lens": 42
+  },
+  "square": {
+   "label": "Spasskaya and the cathedral",
+   "from": [
+    -105,
+    118,
+    17
+   ],
+   "to": [
+    -55,
+    0,
+    28
+   ],
+   "lens": 27
+  },
+  "river": {
+   "label": "From across the river",
+   "from": [
+    45,
+    -420,
+    55
+   ],
+   "to": [
+    -25,
+    0,
+    28
+   ],
+   "lens": 55
+  }
+ },
+ "time": {
+  "tod": "day"
+ },
+ "look": {},
+ "region": {
+  "drive": "right",
+  "pitched_share": 0.75,
+  "glass_share": 0.06,
+  "roof_tanks": 0.0,
+  "weathering": 0.25,
+  "trees": {
+   "broad": 5,
+   "round": 4,
+   "tall": 0,
+   "palm": 0,
+   "conifer": 2
+  },
+  "street_tree": "broad",
+  "tree_accent": 0.05,
+  "walls": [
+   [
+    [
+     0.6311,
+     0.5332,
+     0.3228
+    ],
+    4.0
+   ],
+   [
+    [
+     0.7036,
+     0.6635,
+     0.5749
+    ],
+    3.0
+   ],
+   [
+    [
+     0.5933,
+     0.3594,
+     0.1842
+    ],
+    2.0
+   ],
+   [
+    [
+     0.4338,
+     0.1942,
+     0.1199
+    ],
+    2.0
+   ],
+   [
+    [
+     0.5216,
+     0.4932,
+     0.4183
+    ],
+    2.0
+   ],
+   [
+    [
+     0.3641,
+     0.4338,
+     0.35
+    ],
+    1.0
+   ],
+   [
+    [
+     0.6311,
+     0.4234,
+     0.1305
+    ],
+    2.0
+   ]
+  ],
+  "walls_big": [
+   [
+    [
+     0.612,
+     0.539,
+     0.3688
+    ],
+    4.0
+   ],
+   [
+    [
+     0.5449,
+     0.4657,
+     0.3053
+    ],
+    2.0
+   ],
+   [
+    [
+     0.3594,
+     0.3408,
+     0.3053
+    ],
+    1.0
+   ]
+  ],
+  "roofs_flat": [
+   [
+    [
+     0.2482,
+     0.2719,
+     0.2639
+    ],
+    3.0
+   ],
+   [
+    [
+     0.1444,
+     0.1778,
+     0.1531
+    ],
+    2.0
+   ],
+   [
+    [
+     0.3454,
+     0.3363,
+     0.301
+    ],
+    2.0
+   ]
+  ],
+  "roofs_pitched": [
+   [
+    [
+     0.1025,
+     0.1305,
+     0.1251
+    ],
+    4.0
+   ],
+   [
+    [
+     0.0683,
+     0.1778,
+     0.1098
+    ],
+    3.0
+   ],
+   [
+    [
+     0.1842,
+     0.043,
+     0.0272
+    ],
+    2.0
+   ],
+   [
+    [
+     0.2331,
+     0.2521,
+     0.2599
+    ],
+    2.0
+   ]
+  ],
+  "mat_walls": {
+   "brick": [
+    [
+     [
+      0.2968,
+      0.0592,
+      0.0321
+     ],
+     3.0
+    ],
+    [
+     [
+      0.2221,
+      0.043,
+      0.0218
+     ],
+     2.0
+    ]
+   ],
+   "stone": [
+    [
+     [
+      0.5933,
+      0.5274,
+      0.3981
+     ],
+     3.0
+    ]
+   ],
+   "plaster": [
+    [
+     [
+      0.6311,
+      0.5332,
+      0.3228
+     ],
+     3.0
+    ]
+   ]
+  },
+  "plain_kinds": [
+   "#dfd8bf",
+   "castle",
+   "wall",
+   "city_wall",
+   "fort",
+   "monument",
+   "#ec8859"
+  ],
+  "hide_covered": true,
+  "facade_styles": {
+   "punched": 0.85,
+   "piers": 0.15,
+   "shops": 0.35
+  }
+ },
+ "timezone": "Europe/Moscow",
+ "facts": [
+  {
+   "what": "Cathedral, ground to the top of the cross",
+   "value": 65,
+   "measure": "top_of",
+   "match": "sb_domes",
+   "source": "https://ru.wikipedia.org/wiki/Собор_Василия_Блаженного"
+  },
+  {
+   "what": "Spasskaya Tower to the top of the star",
+   "value": 71,
+   "measure": "top_of",
+   "match": "sp_tower",
+   "source": "https://en.wikipedia.org/wiki/Spasskaya_Tower"
+  }
+ ],
+ "infill": {
+  "density": 0
+ },
+ "life": {
+  "helicopter": 0,
+  "vehicles": 0.4,
+  "people": 0.5,
+  "night_people": 0.6,
+  "no_cars": [
+   [
+    0,
+    0,
+    75
+   ],
+   [
+    -60,
+    50,
+    95
+   ],
+   [
+    -130,
+    140,
+    100
+   ],
+   [
+    -200,
+    220,
+    110
+   ],
+   [
+    -105,
+    0,
+    40
+   ],
+   [
+    -40,
+    -100,
+    60
+   ]
+  ]
+ },
+ "checks": {
+  "skip": [
+   "named"
+  ]
+ },
+ "neighbours": [
+  {
+   "match": "ГУМ",
+   "walls": [
+    0.612,
+    0.5274,
+    0.3408
+   ],
+   "roof": [
+    0.2521,
+    0.2968,
+    0.2719
+   ],
+   "height_m": 19,
+   "glass": 0
+  },
+  {
+   "match": "Исторический музей",
+   "walls": [
+    0.2482,
+    0.0346,
+    0.0189
+   ],
+   "roof": [
+    0.5332,
+    0.5509,
+    0.5332
+   ]
+  },
+  {
+   "match": "Казанский",
+   "walls": [
+    0.3981,
+    0.091,
+    0.0557
+   ],
+   "roof": [
+    0.0683,
+    0.1778,
+    0.1098
+   ]
+  },
+  {
+   "match": "Мавзолей",
+   "walls": [
+    0.091,
+    0.017,
+    0.0121
+   ],
+   "roof": [
+    0.0346,
+    0.0121,
+    0.0107
+   ]
+  },
+  {
+   "match": "Средние торговые",
+   "walls": [
+    0.6569,
+    0.5871,
+    0.4183
+   ],
+   "roof": [
+    0.1444,
+    0.1683,
+    0.1561
+   ]
+  },
+  {
+   "match": "Сенатский",
+   "walls": [
+    0.6311,
+    0.4183,
+    0.0955
+   ],
+   "roof": [
+    0.1444,
+    0.2521,
+    0.1591
+   ]
+  }
+ ],
+ "web": {
+  "balance": [
+   1.03,
+   1.0,
+   0.94
+  ],
+  "patterns": {
+   "sb_brick": "brick",
+   "sb_brickdeep": "brick",
+   "sb_kremlinbrick": "brick",
+   "sb_cobble": "setts",
+   "sb_creamstone": {
+    "kind": "courses",
+    "size": [
+     1.2,
+     0.55
+    ]
+   }
+  },
+  "water": {
+   "deep": [
+    0.045,
+    0.06,
+    0.052
+   ],
+   "shallow": [
+    0.11,
+    0.12,
+    0.09
+   ],
+   "real": true
+  },
+  "seasons": [
+   "summer",
+   "winter",
+   "autumn",
+   "blossom"
+  ],
+  "links": {
+   "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+   "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+  },
+  "loader": {
+   "place": "Moscow, Russia",
+   "status": "Building St Basil's Cathedral…"
+  }
+ }
+}

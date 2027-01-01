@@ -1,0 +1,72 @@
+# Reference photo credits
+
+Licensed photos (may be shown with this credit):
+
+- `cc_01_wikidata.jpg`: "Temple of Heaven 20160323 01.jpg" by Shujianyang, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_20160323_01.jpg
+- `cc_02_commons.jpg`: "Temple of Heaven, Beijing (50835526423).jpg" by DavideGorla, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Temple_of_Heaven,_Beijing_(50835526423).jpg
+- `cc_03_openverse.jpg`: "Hall of Prayer for Good Harvests, Temple of heaven, Beijing, China - 祈年殿，天壇，北京，中国" by Romain Pontida, CC BY-SA 2.0. https://www.flickr.com/photos/105106606@N05/25147646967
+- `cc_04_commons.jpg`: "Beijing - Temple of Heaven Park IMG 5060 Hall of Prayer for Good Harvest.jpg" by Bjoertvedt, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Beijing_-_Temple_of_Heaven_Park_IMG_5060_Hall_of_Prayer_for_Good_Harvest.jpg
+- `cc_05_openverse.jpg`: "Hall for Prayer of Good Harvests - Temple of Heaven, Beijing, China" by mmmyoso, CC BY-NC-ND 2.0. https://www.flickr.com/photos/32400437@N07/50164833016
+- `cc_06_commons.jpg`: "Beijing - Temple of Heaven Park IMG 5062 Hall of Prayer for Good Harvest.jpg" by Bjoertvedt, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Beijing_-_Temple_of_Heaven_Park_IMG_5062_Hall_of_Prayer_for_Good_Harvest.jpg
+- `cc_07_openverse.jpg`: "Hall of Prayer for Good Harvests - Temple of Heaven, Beijing" by mmmyoso, CC BY-NC-ND 2.0. https://www.flickr.com/photos/32400437@N07/33205068351
+- `cc_08_commons.jpg`: "20160504 China 5816 Beijing sRGB (29995138475).jpg" by Dan Lundberg, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:20160504_China_5816_Beijing_sRGB_(29995138475).jpg
+- `cc_09_openverse.jpg`: "Sarah and Theron at the Hall of Prayer for Good Harvests, Temple of Heaven" by notanyron, CC BY-NC-SA 2.0. https://www.flickr.com/photos/41894169878@N01/15880033920
+- `cc_10_commons.jpg`: "2014.09.29.170906 Calves interior Temple of Heaven Bejing.jpg" by Hermann Luyken, CC0. https://commons.wikimedia.org/wiki/File:2014.09.29.170906_Calves_interior_Temple_of_Heaven_Bejing.jpg
+- `cc_11_openverse.jpg`: "Hall of Prayer for Good Harvest, Temple of Heaven" by Matthew Goulding, CC BY-NC-ND 2.0. https://www.flickr.com/photos/12377708@N04/17081477598
+- `cc_12_commons.jpg`: "2014.09.29.171101 Interior Temple of Heaven Bejing.jpg" by Hermann Luyken, CC0. https://commons.wikimedia.org/wiki/File:2014.09.29.171101_Interior_Temple_of_Heaven_Bejing.jpg
+- `cc_13_openverse.jpg`: "Hall of Prayer For Good Harvest, Temple of Heaven, Beijing, China, 2008" by travfotos, CC BY-NC 2.0. https://www.flickr.com/photos/60204143@N00/3128209745
+- `cc_14_commons.jpg`: "2014.09.29.171132 Interior Temple of Heaven Bejing.jpg" by Hermann Luyken, CC0. https://commons.wikimedia.org/wiki/File:2014.09.29.171132_Interior_Temple_of_Heaven_Bejing.jpg
+- `cc_15_commons.jpg`: "2014.09.29.171215 Calf interior Temple of Heaven Bejing.jpg" by Hermann Luyken, CC0. https://commons.wikimedia.org/wiki/File:2014.09.29.171215_Calf_interior_Temple_of_Heaven_Bejing.jpg
+- `cc_16_commons.jpg`: "2014.09.29.171453 Skyline Temple of Heaven Bejing.jpg" by Hermann Luyken, CC0. https://commons.wikimedia.org/wiki/File:2014.09.29.171453_Skyline_Temple_of_Heaven_Bejing.jpg
+- `cc_17_commons.jpg`: "Tempio della pace celeste (7949626930).jpg" by Dino Quinzani from Brescia, Italy, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Tempio_della_pace_celeste_(7949626930).jpg
+- `cc_18_commons.jpg`: "TempleHeaven (6840099208).jpg" by Francisco Anzola, CC BY 2.0. https://commons.wikimedia.org/wiki/File:TempleHeaven_(6840099208).jpg
+- `cc_19_commons.jpg`: "Pekin (221).JPG" by PIERRE ANDRE LECLERCQ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Pekin_(221).JPG
+- `cc_20_commons.jpg`: "Pekin (223).JPG" by PIERRE ANDRE LECLERCQ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Pekin_(223).JPG
+- `cc_21_commons.jpg`: "Pekin (225).JPG" by PIERRE ANDRE LECLERCQ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Pekin_(225).JPG
+- `cc_22_commons.jpg`: "Pekin (228).JPG" by PIERRE ANDRE LECLERCQ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Pekin_(228).JPG
+- `cc_23_commons.jpg`: "Pekin (229).JPG" by PIERRE ANDRE LECLERCQ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Pekin_(229).JPG
+- `cc_24_commons.jpg`: "Pekin (230).JPG" by PIERRE ANDRE LECLERCQ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Pekin_(230).JPG
+- `cc_25_commons.jpg`: "Pekin Le temple du Ciel (2).jpg" by PIERRE ANDRE LECLERCQ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Pekin_Le_temple_du_Ciel_(2).jpg
+- `cc_26_commons.jpg`: "Pékin Le temple du Ciel.jpg" by Pierre André Leclercq, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:P%C3%A9kin_Le_temple_du_Ciel.jpg
+- `cc_27_commons.jpg`: "Dongcheng, Beijing, China - panoramio (18).jpg" by Fumihiko Ueno, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Dongcheng,_Beijing,_China_-_panoramio_(18).jpg
+- `cc_28_commons.jpg`: "Temple of Heaven (9864338126).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_(9864338126).jpg
+- `cc_29_commons.jpg`: "Temple of Heaven (9864334696).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_(9864334696).jpg
+- `cc_30_commons.jpg`: "Temple of Heaven (9864329265).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_(9864329265).jpg
+- `cc_31_commons.jpg`: "Donald Trump and Xi Jinping at the Temple of Heaven (2)-20260514.jpg" by The White House, Public domain. https://commons.wikimedia.org/wiki/File:Donald_Trump_and_Xi_Jinping_at_the_Temple_of_Heaven_(2)-20260514.jpg
+- `cc_32_commons.jpg`: "Temple of Heaven (9864327374).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_(9864327374).jpg
+- `cc_33_openverse.jpg`: "祈年殿 - Hall of Prayer for Good Harvests" by ahenobarbus, CC BY-SA 2.0. https://www.flickr.com/photos/25698914@N05/8006744566
+- `cc_34_commons.jpg`: "Donald Trump and Xi Jinping at the Temple of Heaven (1)-20260514.jpg" by The White House, Public domain. https://commons.wikimedia.org/wiki/File:Donald_Trump_and_Xi_Jinping_at_the_Temple_of_Heaven_(1)-20260514.jpg
+- `cc_35_commons.jpg`: "Temple of Heaven (9864335996).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_(9864335996).jpg
+- `cc_36_openverse.jpg`: "天壇 祈年殿" by Foxy Who \(^∀^)/, CC BY-NC-SA 2.0. https://www.flickr.com/photos/32427577@N08/37875853025
+- `cc_37_commons.jpg`: "Temple of Heaven - Hall of Prayer for Good Harvests 03.jpg" by xiquinhosilva, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_-_Hall_of_Prayer_for_Good_Harvests_03.jpg
+- `cc_38_commons.jpg`: "Temple of Heaven (9864328235).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_(9864328235).jpg
+- `cc_39_openverse.jpg`: "Hall of Prayer for Good Harvests (祈年殿)" by fanjw, CC BY-NC-SA 2.0. https://www.flickr.com/photos/29493413@N07/14454209851
+- `cc_40_commons.jpg`: "Temple of Heaven (9864324796).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_(9864324796).jpg
+- `cc_41_openverse.jpg`: "天坛 祈年殿外断残的古树和年轮" by POPOEVER, CC BY-NC-ND 2.0. https://www.flickr.com/photos/49503064331@N01/2980720812
+- `cc_42_commons.jpg`: "Temple of Heaven - Hall of Prayer for Good Harvests 01.jpg" by xiquinhosilva, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_-_Hall_of_Prayer_for_Good_Harvests_01.jpg
+- `cc_43_commons.jpg`: "Temple of Heaven (9864340605).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_(9864340605).jpg
+- `cc_44_openverse.jpg`: "祈年殿 / The Hall of Prayer for Good Harvests" by Guo Qi, CC BY-NC-ND 2.0. https://www.flickr.com/photos/8193559@N08/4592491624
+- `cc_45_commons.jpg`: "Temple of Heaven - Hall of Prayer for Good Harvests 01 (cropped).jpg" by xiquinhosilva, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_-_Hall_of_Prayer_for_Good_Harvests_01_(cropped).jpg
+- `cc_46_commons.jpg`: "Temple of Heaven (9864327576).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_(9864327576).jpg
+- `cc_47_openverse.jpg`: "大雪像 天壇 祈年殿" by iyoupapa, CC BY-SA 2.0. https://www.flickr.com/photos/9938180@N07/5430522117
+- `cc_48_commons.jpg`: "Beijing - Hall of Prayer for Good Harvests at the Temple of Heaven.jpg" by Marek Śliwecki, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Beijing_-_Hall_of_Prayer_for_Good_Harvests_at_the_Temple_of_Heaven.jpg
+- `cc_49_commons.jpg`: "Temple of Heaven (9864326526).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_(9864326526).jpg
+- `cc_50_openverse.jpg`: "天坛 祈年殿 青铜香炉炉耳" by POPOEVER, CC BY-NC-ND 2.0. https://www.flickr.com/photos/49503064331@N01/2980737528
+- `cc_51_commons.jpg`: "Temple of Heaven Nov 2017.jpg" by Foxy1219, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_Nov_2017.jpg
+- `cc_52_commons.jpg`: "Temple of Heaven (9864321375).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_(9864321375).jpg
+- `cc_53_openverse.jpg`: "天坛 祈年殿外古树上光溜溜的树瘤" by POPOEVER, CC BY-NC-ND 2.0. https://www.flickr.com/photos/49503064331@N01/2979917281
+- `cc_54_commons.jpg`: "Temple of Heaven (9864320516).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_(9864320516).jpg
+- `cc_55_openverse.jpg`: "祈年門與祈年殿" by rishon lin, CC BY 2.0. https://www.flickr.com/photos/35444525@N02/4367667576
+- `cc_56_commons.jpg`: "Temple of Heaven (9864307816).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_(9864307816).jpg
+- `cc_57_openverse.jpg`: "天坛 祈年殿外宫闱上的琉璃瓦飞檐" by POPOEVER, CC BY-NC-ND 2.0. https://www.flickr.com/photos/49503064331@N01/2980723332
+- `cc_58_commons.jpg`: "Hall of Prayer for Good Harvests.JPG" by Zcm11, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Hall_of_Prayer_for_Good_Harvests.JPG
+- `cc_59_commons.jpg`: "Temple of Heaven (9864305165).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_(9864305165).jpg
+- `cc_60_openverse.jpg`: "天坛 祈年殿" by POPOEVER, CC BY-NC-ND 2.0. https://www.flickr.com/photos/49503064331@N01/2980732234
+- `cc_61_commons.jpg`: "Temple of Heaven (9864299484).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_(9864299484).jpg
+- `cc_62_openverse.jpg`: "2011-04-16 Hall of Prayer for Good Harvests 祈年殿 - pink tour group photo 1" by Pondspider, CC BY-NC-SA 2.0. https://www.flickr.com/photos/72987657@N00/6786875304
+- `cc_63_commons.jpg`: "Temple of Heaven (9864293654).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_(9864293654).jpg
+- `cc_64_commons.jpg`: "Temple of Heaven (9864298524).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_(9864298524).jpg
+- `cc_65_commons.jpg`: "Temple of Heaven (9864295675).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_(9864295675).jpg
+- `cc_66_commons.jpg`: "First Temple, Temple of Heaven, by Harold Stephen Bucklin, c. 1923-1924, from the Digital Commonwealth - commonwealth td96nv812.jpg" by Harold Stephen Bucklin, Public domain. https://commons.wikimedia.org/wiki/File:First_Temple,_Temple_of_Heaven,_by_Harold_Stephen_Bucklin,_c._1923-1924,_from_the_Digital_Commonwealth_-_commonwealth_td96nv812.jpg
+- `cc_67_commons.jpg`: "Temple of Heaven (9864289284).jpg" by Gary Todd from Xinzheng, China, CC0. https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_(9864289284).jpg
+- `cc_68_commons.jpg`: "First Temple, Temple of Heaven, by Harold Stephen Bucklin, c. 1923-1924, from the Digital Commonwealth - commonwealth 0k2283450.jpg" by Harold Stephen Bucklin, Public domain. https://commons.wikimedia.org/wiki/File:First_Temple,_Temple_of_Heaven,_by_Harold_Stephen_Bucklin,_c._1923-1924,_from_the_Digital_Commonwealth_-_commonwealth_0k2283450.jpg
