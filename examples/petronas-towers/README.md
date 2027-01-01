@@ -6,7 +6,7 @@ their feet. It was made from licensed photos, a map pin and a 1,500 m radius. Us
 landmark that is two buildings built as mirror images, for a plan drawn from one repeated outline, for matching
 upright-corrected photos with a level camera and a lens shift, and for a night page with floodlights.
 
-**Live 3D page:** [bishrulhaq.com/demos/petronas-towers-3d.html](https://bishrulhaq.com/demos/petronas-towers-3d.html)  ·  **Article:** [bishrulhaq.com/posts/rebuild-any-landmark-in-3d](https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d)
+**Live 3D page:** [bishrulhaq.com/world?place=petronas-towers](https://bishrulhaq.com/world?place=petronas-towers)  ·  **Article:** [bishrulhaq.com/posts/rebuild-any-landmark-in-3d](https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d)
 
 The live page is one 34.5 MB file, so open it on a laptop or a desktop.
 

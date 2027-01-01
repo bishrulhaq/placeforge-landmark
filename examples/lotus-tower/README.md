@@ -3,7 +3,7 @@
 The place this skill was born from: the 351.5 m Lotus Tower (Nelum Kuluna) on Beira Lake, rebuilt from a handful of
 reference photos, a map pin and a 1,500 m radius (4,253 mapped buildings inside it, plus 61,709 mapped buildings in the far ring out to 7 km).
 
-**Live 3D demo:** [bishrulhaq.com/demos/lotus-tower-3d.html](https://bishrulhaq.com/demos/lotus-tower-3d.html)  ·  **Article:** [bishrulhaq.com/posts/rebuild-any-landmark-in-3d](https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d)
+**Live 3D demo:** [bishrulhaq.com/world?place=lotus-tower](https://bishrulhaq.com/world?place=lotus-tower)  ·  **Article:** [bishrulhaq.com/posts/rebuild-any-landmark-in-3d](https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d)
 
 [![Play the Lotus Tower film](media/film_play.jpg)](media/lotus_tower_film.mp4)
 
@@ -42,7 +42,7 @@ Colombo regional settings (terracotta roofs, roof water tanks, a green-brown lak
 Built from the same scene description by `pf web`: orbit controls, view buttons, a time-of-day slider, traffic,
 people, trains and the helicopter moving.
 
-The screenshots below are the page `pf web` builds. The [live demo](https://bishrulhaq.com/demos/lotus-tower-3d.html) is the hand-tuned viewer from the
+The screenshots below are the page `pf web` builds. The [live demo](https://bishrulhaq.com/world?place=lotus-tower) is the hand-tuned viewer from the
 original project, which has more in it (a cloud layer, reflections on the lake, buttons to follow the bus, the train
 and the helicopter).
 

@@ -7,7 +7,7 @@ radius. Use it as the worked example for a landmark whose form follows one state
 sphere), for fitting that rule to a photo by least squares, for a hand-built neighbour (the bridge) that replaces the
 map's stand-in, for terrain that carries roof heights, and for a harbour scene with floodlights at night.
 
-**Live 3D page:** [bishrulhaq.com/demos/sydney-opera-house-3d.html](https://bishrulhaq.com/demos/sydney-opera-house-3d.html)  ·  **Article:** [bishrulhaq.com/posts/rebuild-any-landmark-in-3d](https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d)
+**Live 3D page:** [bishrulhaq.com/world?place=sydney-opera-house](https://bishrulhaq.com/world?place=sydney-opera-house)  ·  **Article:** [bishrulhaq.com/posts/rebuild-any-landmark-in-3d](https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d)
 
 The live page is one 40.5 MB file, so open it on a laptop or a desktop.
 

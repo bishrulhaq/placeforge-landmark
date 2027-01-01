@@ -7,7 +7,7 @@ from licensed photos, a map pin and a 2,500 m radius. Use it as the worked examp
 building (a bridge drawn in its own frame along its axis), for a pin that stands over water, for removing map areas
 too big to build, and for cameras solved from photos.
 
-**Live 3D page:** [bishrulhaq.com/demos/golden-gate-bridge-3d.html](https://bishrulhaq.com/demos/golden-gate-bridge-3d.html)  ·  **Article:** [bishrulhaq.com/posts/rebuild-any-landmark-in-3d](https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d)
+**Live 3D page:** [bishrulhaq.com/world?place=golden-gate-bridge](https://bishrulhaq.com/world?place=golden-gate-bridge)  ·  **Article:** [bishrulhaq.com/posts/rebuild-any-landmark-in-3d](https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d)
 
 The live page is one file of about 26 MB, so open it on a laptop or a desktop.
 

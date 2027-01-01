@@ -5,7 +5,7 @@ photos, a map pin and a 1,500 m radius (2,523 mapped buildings inside it, plus 3
 for everything added after the Lotus Tower: named neighbours modelled by hand, generic roof detail and greenery,
 weather presets, the photographic finish, `pf inspect` and `pf bake`.
 
-**Live 3D page:** [bishrulhaq.com/demos/burj-khalifa-3d.html](https://bishrulhaq.com/demos/burj-khalifa-3d.html)  ·  **Article:** [bishrulhaq.com/posts/rebuild-any-landmark-in-3d](https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d)
+**Live 3D page:** [bishrulhaq.com/world?place=burj-khalifa](https://bishrulhaq.com/world?place=burj-khalifa)  ·  **Article:** [bishrulhaq.com/posts/rebuild-any-landmark-in-3d](https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d)
 
 [![Play the Burj Khalifa film](media/intro_card.jpg)](media/burj_khalifa_film.mp4)
 

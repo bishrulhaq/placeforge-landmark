@@ -6,7 +6,7 @@ made from licensed photos, a map pin and a 1,500 m radius. Use it as the worked 
 landmark is more than one building), for cleaning faulty terrain tiles, for a river bank that sits below the
 terrace, and for a night page with floodlights.
 
-**Live 3D page:** [bishrulhaq.com/demos/taj-mahal-3d.html](https://bishrulhaq.com/demos/taj-mahal-3d.html)  ·  **Article:** [bishrulhaq.com/posts/rebuild-any-landmark-in-3d](https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d)
+**Live 3D page:** [bishrulhaq.com/world?place=taj-mahal](https://bishrulhaq.com/world?place=taj-mahal)  ·  **Article:** [bishrulhaq.com/posts/rebuild-any-landmark-in-3d](https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d)
 
 The live page is one 21.4 MB file, so open it on a laptop or a desktop.
 

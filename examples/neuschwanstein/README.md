@@ -2,7 +2,7 @@
 
 ![Neuschwanstein in snow: the red gatehouse in front, the white Palas and its towers behind, forest all round](media/hero.jpg)
 
-[Open the live page](https://bishrulhaq.com/demos/neuschwanstein-3d.html)
+[Open the live page](https://bishrulhaq.com/world?place=neuschwanstein)
 
 The page shows full detail within 1,200 m, simple buildings out to 8.5 km and the real mountains out to 28 km. The castle hill and the valley stand on Bavaria's 1 m laser survey. The houses below (1,624 of them, up to 3.2 km away) come from the state's 3D building survey, with their real heights and roof shapes.
 

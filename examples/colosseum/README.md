@@ -7,7 +7,7 @@ the podium and the open hypogeum. The Arch of Constantine stands to the west. It
 pin and a 1,000 m radius. Use it as the worked example for a ruin: a ring that only partly stands, a broken outline
 on the map, a pit dug into the ground, and old remains round it that the map marks as buildings.
 
-**Live 3D page:** [bishrulhaq.com/demos/colosseum-3d.html](https://bishrulhaq.com/demos/colosseum-3d.html)  ·  **Article:** [bishrulhaq.com/posts/rebuild-any-landmark-in-3d](https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d)
+**Live 3D page:** [bishrulhaq.com/world?place=colosseum](https://bishrulhaq.com/world?place=colosseum)  ·  **Article:** [bishrulhaq.com/posts/rebuild-any-landmark-in-3d](https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d)
 
 The live page is one 26.3 MB file, so open it on a laptop or a desktop.
 

@@ -5,7 +5,7 @@ the Bund and the Pudong skyline, from licensed photos, a map pin and a 1,500 m r
 a landmark made of spheres, columns and lattices instead of mapped tiers, for a night light show that runs the same
 in Cycles and on the web page, for river traffic, and for a film split across two rented GPUs.
 
-**Live 3D page:** [bishrulhaq.com/demos/oriental-pearl-3d.html](https://bishrulhaq.com/demos/oriental-pearl-3d.html)  ·  **Article:** [bishrulhaq.com/posts/rebuild-any-landmark-in-3d](https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d)
+**Live 3D page:** [bishrulhaq.com/world?place=oriental-pearl](https://bishrulhaq.com/world?place=oriental-pearl)  ·  **Article:** [bishrulhaq.com/posts/rebuild-any-landmark-in-3d](https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d)
 
 [![Play the Oriental Pearl Tower film](media/intro_card.jpg)](media/oriental_pearl_film.mp4)
 

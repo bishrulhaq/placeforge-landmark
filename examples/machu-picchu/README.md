@@ -5,7 +5,7 @@ The tenth place built with this skill: the Inca citadel on its saddle at 2,430 m
 a map pin and a 1,100 m radius. Use it as the worked example for a mountain site: a peak rebuilt where the elevation
 tiles flatten it, bare rock on steep ground, far ranges out to 9 km, and ruins drawn as stone walls on stepped platforms.
 
-**Live 3D page:** [bishrulhaq.com/demos/machu-picchu-3d.html](https://bishrulhaq.com/demos/machu-picchu-3d.html)  ·  **Article:** [bishrulhaq.com/posts/rebuild-any-landmark-in-3d](https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d)
+**Live 3D page:** [bishrulhaq.com/world?place=machu-picchu](https://bishrulhaq.com/world?place=machu-picchu)  ·  **Article:** [bishrulhaq.com/posts/rebuild-any-landmark-in-3d](https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d)
 
 The live page is one 15.2 MB file, so open it on a laptop or a desktop.
 

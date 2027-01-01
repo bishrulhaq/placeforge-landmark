@@ -6,7 +6,7 @@ mapped buildings inside the radius and 109,922 more in the far ring out to 6 km.
 open lattice landmark (you can see through it, so everything under and inside it shows), for real ground heights
 (`pf terrain`), for boats on a narrow river, and for a night sparkle with a turning beacon.
 
-**Live 3D page:** [bishrulhaq.com/demos/eiffel-tower-3d.html](https://bishrulhaq.com/demos/eiffel-tower-3d.html)  ·  **Article:** [bishrulhaq.com/posts/rebuild-any-landmark-in-3d](https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d)
+**Live 3D page:** [bishrulhaq.com/world?place=eiffel-tower](https://bishrulhaq.com/world?place=eiffel-tower)  ·  **Article:** [bishrulhaq.com/posts/rebuild-any-landmark-in-3d](https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d)
 
 The live page is 45.6 MB, so open it on a laptop or a desktop.
 
