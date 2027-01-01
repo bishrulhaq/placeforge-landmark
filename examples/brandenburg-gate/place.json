@@ -1,0 +1,808 @@
+{
+ "name": "Brandenburg Gate",
+ "lat": 52.51628,
+ "lon": 13.3777,
+ "radius_m": 800.0,
+ "far_radius_m": 3500.0,
+ "landmark": {
+  "height_m": 26.0,
+  "clear_radius_m": 0,
+  "clear_rects": [
+   [
+    -10,
+    -35,
+    27,
+    34
+   ]
+  ]
+ },
+ "refs": {
+  "target": ""
+ },
+ "camera": {},
+ "views": {
+  "hero": {
+   "from": [
+    70,
+    18,
+    2.6
+   ],
+   "to": [
+    0,
+    -0.6,
+    11.6
+   ],
+   "lens": 40,
+   "level": true
+  },
+  "west": {
+   "from": [
+    -39,
+    -14,
+    2.6
+   ],
+   "to": [
+    0,
+    0,
+    11.8
+   ],
+   "lens": 24,
+   "level": true
+  },
+  "diorama": {
+   "from": [
+    118,
+    -52,
+    92
+   ],
+   "to": [
+    3,
+    -1,
+    6
+   ],
+   "lens": 34
+  },
+  "street": {
+   "from": [
+    19.5,
+    2.4,
+    1.7
+   ],
+   "to": [
+    -40,
+    -5,
+    5.0
+   ],
+   "lens": 22,
+   "level": true
+  },
+  "square": {
+   "from": [
+    128,
+    -52,
+    34
+   ],
+   "to": [
+    10,
+    0,
+    6
+   ],
+   "lens": 35
+  },
+  "memorial": {
+   "from": [
+    -60,
+    -400,
+    55
+   ],
+   "to": [
+    60,
+    -255,
+    0
+   ],
+   "lens": 35
+  },
+  "reichstag": {
+   "from": [
+    -150,
+    20,
+    45
+   ],
+   "to": [
+    -108,
+    256,
+    22
+   ],
+   "lens": 40
+  },
+  "close": {
+   "from": [
+    62,
+    16,
+    6
+   ],
+   "to": [
+    0,
+    0,
+    13
+   ],
+   "lens": 45,
+   "hidden": true
+  }
+ },
+ "time": {
+  "tod": "day"
+ },
+ "look": {},
+ "region": {
+  "mat_walls": {
+   "brick": [
+    [
+     [
+      0.2801,
+      0.0722,
+      0.0373
+     ],
+     3.0
+    ],
+    [
+     [
+      0.1942,
+      0.0507,
+      0.0272
+     ],
+     2.0
+    ],
+    [
+     [
+      0.3981,
+      0.2331,
+      0.1049
+     ],
+     1.0
+    ]
+   ],
+   "stone": [
+    [
+     [
+      0.5933,
+      0.5274,
+      0.3981
+     ],
+     3.0
+    ],
+    [
+     [
+      0.4932,
+      0.4234,
+      0.301
+     ],
+     2.0
+    ]
+   ],
+   "limestone": [
+    [
+     [
+      0.6247,
+      0.5568,
+      0.4183
+     ],
+     1.0
+    ]
+   ],
+   "sandstone": [
+    [
+     [
+      0.5568,
+      0.4183,
+      0.2331
+     ],
+     1.0
+    ]
+   ],
+   "granite": [
+    [
+     [
+      0.2521,
+      0.2149,
+      0.1976
+     ],
+     1.0
+    ]
+   ],
+   "concrete": [
+    [
+     [
+      0.4657,
+      0.439,
+      0.3785
+     ],
+     3.0
+    ],
+    [
+     [
+      0.3641,
+      0.3454,
+      0.301
+     ],
+     2.0
+    ]
+   ],
+   "wood": [
+    [
+     [
+      0.2444,
+      0.1305,
+      0.0592
+     ],
+     1.0
+    ]
+   ],
+   "timber_framed": [
+    [
+     [
+      0.6311,
+      0.5688,
+      0.4496
+     ],
+     1.0
+    ]
+   ]
+  },
+  "plain_kinds": [
+   "#dfd8bf",
+   "castle",
+   "wall",
+   "city_wall",
+   "fort",
+   "monument",
+   "#a8987a"
+  ],
+  "drive": "right",
+  "pitched_share": 0.35,
+  "glass_share": 0.08,
+  "roof_tanks": 0.0,
+  "weathering": 0.25,
+  "hide_covered": true,
+  "trees": {
+   "broad": 0,
+   "round": 8,
+   "tall": 3,
+   "palm": 0,
+   "conifer": 0,
+   "cypress": 0
+  },
+  "street_tree": "round",
+  "tree_accent": 0.06,
+  "walls": [
+   [
+    [
+     0.7372,
+     0.68,
+     0.5605
+    ],
+    4.0
+   ],
+   [
+    [
+     0.6592,
+     0.5605,
+     0.3787
+    ],
+    3.0
+   ],
+   [
+    [
+     0.6055,
+     0.5295,
+     0.4313
+    ],
+    2.0
+   ],
+   [
+    [
+     0.7969,
+     0.7667,
+     0.6941
+    ],
+    2.0
+   ],
+   [
+    [
+     0.5295,
+     0.4313,
+     0.2932
+    ],
+    2.0
+   ],
+   [
+    [
+     0.4045,
+     0.3787,
+     0.3392
+    ],
+    1.0
+   ],
+   [
+    [
+     0.4936,
+     0.259,
+     0.145
+    ],
+    1.0
+   ]
+  ],
+  "roofs_flat": [
+   [
+    [
+     0.2716,
+     0.259,
+     0.2349
+    ],
+    3.0
+   ],
+   [
+    [
+     0.3993,
+     0.3736,
+     0.3204
+    ],
+    2.0
+   ],
+   [
+    [
+     0.1604,
+     0.145,
+     0.1332
+    ],
+    1.0
+   ]
+  ],
+  "roofs_pitched": [
+   [
+    [
+     0.3297,
+     0.0759,
+     0.0385
+    ],
+    3.0
+   ],
+   [
+    [
+     0.1062,
+     0.1139,
+     0.1332
+    ],
+    2.0
+   ],
+   [
+    [
+     0.1604,
+     0.3587,
+     0.2674
+    ],
+    1.0
+   ]
+  ],
+  "facade_styles": {
+   "punched": 0.9,
+   "shops": 0.4
+  },
+  "tree_density": 1.6
+ },
+ "timezone": "Europe/Berlin",
+ "infill": {
+  "density": 0
+ },
+ "life": {
+  "helicopter": 0
+ },
+ "checks": {
+  "skip": [
+   "named"
+  ]
+ },
+ "neighbours": [
+  {
+   "match": "Adlon",
+   "walls": [
+    0.72,
+    0.6,
+    0.44
+   ],
+   "roof": [
+    0.2,
+    0.42,
+    0.33
+   ]
+  },
+  {
+   "match": "Haus Sommer",
+   "walls": [
+    0.74,
+    0.71,
+    0.63
+   ],
+   "glass": 0
+  },
+  {
+   "match": "Franz\u00f6sischen",
+   "walls": [
+    0.66,
+    0.64,
+    0.58
+   ],
+   "glass": 0
+  },
+  {
+   "match": "Vereinigten Staaten",
+   "walls": [
+    0.76,
+    0.68,
+    0.52
+   ],
+   "glass": 0
+  },
+  {
+   "match": "Allianz",
+   "walls": [
+    0.58,
+    0.48,
+    0.34
+   ],
+   "glass": 0
+  },
+  {
+   "match": "Reichstag",
+   "walls": [
+    0.46,
+    0.37,
+    0.24
+   ],
+   "glass": 0
+  }
+ ],
+ "web": {
+  "balance": [
+   1.04,
+   1.0,
+   0.925
+  ],
+  "floodlights": [
+   {
+    "from": [
+     -10.8,
+     -12,
+     0.5
+    ],
+    "to": [
+     -4.3999999999999995,
+     -12,
+     11
+    ],
+    "power": 8,
+    "angle": 36,
+    "color": [
+     1.0,
+     0.7,
+     0.4
+    ]
+   },
+   {
+    "from": [
+     -10.8,
+     -1,
+     0.5
+    ],
+    "to": [
+     -4.3999999999999995,
+     -1,
+     11
+    ],
+    "power": 8,
+    "angle": 36,
+    "color": [
+     1.0,
+     0.7,
+     0.4
+    ]
+   },
+   {
+    "from": [
+     -10.8,
+     10,
+     0.5
+    ],
+    "to": [
+     -4.3999999999999995,
+     10,
+     11
+    ],
+    "power": 8,
+    "angle": 36,
+    "color": [
+     1.0,
+     0.7,
+     0.4
+    ]
+   },
+   {
+    "from": [
+     10,
+     -19,
+     0.5
+    ],
+    "to": [
+     18,
+     -27,
+     6
+    ],
+    "power": 9,
+    "angle": 40,
+    "color": [
+     1.0,
+     0.7,
+     0.4
+    ]
+   },
+   {
+    "from": [
+     10,
+     18,
+     0.5
+    ],
+    "to": [
+     18,
+     26,
+     6
+    ],
+    "power": 9,
+    "angle": 40,
+    "color": [
+     1.0,
+     0.7,
+     0.4
+    ]
+   },
+   {
+    "from": [
+     -26,
+     0,
+     1.0
+    ],
+    "to": [
+     0,
+     -1,
+     22.5
+    ],
+    "power": 8,
+    "angle": 9,
+    "color": [
+     1.0,
+     0.86,
+     0.68
+    ]
+   },
+   {
+    "from": [
+     11.2,
+     -12,
+     0.5
+    ],
+    "to": [
+     4.8,
+     -12,
+     11
+    ],
+    "power": 13,
+    "angle": 36,
+    "color": [
+     1.0,
+     0.7,
+     0.4
+    ]
+   },
+   {
+    "from": [
+     11.2,
+     -1,
+     0.5
+    ],
+    "to": [
+     4.8,
+     -1,
+     11
+    ],
+    "power": 13,
+    "angle": 36,
+    "color": [
+     1.0,
+     0.7,
+     0.4
+    ]
+   },
+   {
+    "from": [
+     11.2,
+     10,
+     0.5
+    ],
+    "to": [
+     4.8,
+     10,
+     11
+    ],
+    "power": 13,
+    "angle": 36,
+    "color": [
+     1.0,
+     0.7,
+     0.4
+    ]
+   },
+   {
+    "from": [
+     26,
+     -19,
+     0.5
+    ],
+    "to": [
+     18,
+     -27,
+     6
+    ],
+    "power": 9,
+    "angle": 40,
+    "color": [
+     1.0,
+     0.7,
+     0.4
+    ]
+   },
+   {
+    "from": [
+     26,
+     18,
+     0.5
+    ],
+    "to": [
+     18,
+     26,
+     6
+    ],
+    "power": 9,
+    "angle": 40,
+    "color": [
+     1.0,
+     0.7,
+     0.4
+    ]
+   },
+   {
+    "from": [
+     26,
+     0,
+     1.0
+    ],
+    "to": [
+     0,
+     -1,
+     22.5
+    ],
+    "power": 8,
+    "angle": 9,
+    "color": [
+     1.0,
+     0.86,
+     0.68
+    ]
+   }
+  ],
+  "patterns": {
+   "bg_stone": {
+    "kind": "courses",
+    "size": [
+     1.5,
+     0.58
+    ],
+    "age": 0.28
+   },
+   "bg_shaft*": {
+    "kind": "plaster",
+    "under": [
+     0.4,
+     0.25,
+     0.12
+    ],
+    "worn": 0.22
+   },
+   "bg_wall": {
+    "kind": "plaster",
+    "under": [
+     0.55,
+     0.4,
+     0.21
+    ],
+    "worn": 0.16
+   },
+   "bg_relief*": {
+    "kind": "plaster",
+    "under": [
+     0.3,
+     0.22,
+     0.13
+    ],
+    "worn": 0.28
+   },
+   "bg_bronze*": "metal",
+   "bg_cobble": "setts",
+   "bg_flag": {
+    "kind": "courses",
+    "size": [
+     0.9,
+     0.6
+    ]
+   }
+  },
+  "links": {
+   "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+   "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+  },
+  "loader": {
+   "place": "Berlin, Germany",
+   "status": "Building Brandenburg Gate\u2026"
+  },
+  "diorama_trees": {
+   "accent": 0
+  }
+ },
+ "facts": [
+  {
+   "what": "Height to the top of the quadriga",
+   "value": 26,
+   "measure": "height",
+   "source": "https://en.wikipedia.org/wiki/Brandenburg_Gate"
+  },
+  {
+   "what": "Height of the stone structure",
+   "value": 20.3,
+   "measure": "structure_height",
+   "source": "https://de.wikipedia.org/wiki/Brandenburger_Tor"
+  },
+  {
+   "what": "Width with the side buildings",
+   "value": 62.5,
+   "measure": "nb_width",
+   "tol": 0.03,
+   "source": "https://de.wikipedia.org/wiki/Brandenburger_Tor"
+  },
+  {
+   "what": "Depth of the gate",
+   "value": 11,
+   "measure": "gate_depth",
+   "tol": 0.03,
+   "source": "https://de.wikipedia.org/wiki/Brandenburger_Tor"
+  },
+  {
+   "what": "Column height",
+   "value": 13.5,
+   "measure": "column_height",
+   "tol": 0.03,
+   "source": "https://de.wikipedia.org/wiki/Brandenburger_Tor"
+  },
+  {
+   "what": "Column diameter at the foot",
+   "value": 1.73,
+   "measure": "column_diameter",
+   "tol": 0.03,
+   "source": "https://de.wikipedia.org/wiki/Brandenburger_Tor"
+  },
+  {
+   "what": "Columns of the gate",
+   "value": 12,
+   "measure": "columns",
+   "tol": 0.001,
+   "source": "https://en.wikipedia.org/wiki/Brandenburg_Gate"
+  }
+ ]
+}

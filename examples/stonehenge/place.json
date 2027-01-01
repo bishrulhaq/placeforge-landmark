@@ -1,0 +1,381 @@
+{
+ "name": "Stonehenge",
+ "lat": 51.17888,
+ "lon": -1.82622,
+ "radius_m": 800.0,
+ "far_radius_m": 3500.0,
+ "landmark": {
+  "height_m": 7.0,
+  "clear_radius_m": 0,
+  "foot_m": -2.3
+ },
+ "refs": {
+  "target": ""
+ },
+ "camera": {},
+ "views": {
+  "hero": {
+   "from": [
+    -22,
+    13.5,
+    2.4
+   ],
+   "to": [
+    1,
+    -3,
+    3.1
+   ],
+   "lens": 36,
+   "ground": true
+  },
+  "diorama": {
+   "from": [
+    -34,
+    -37,
+    31
+   ],
+   "to": [
+    2,
+    -2,
+    0
+   ],
+   "lens": 44,
+   "ground": true
+  },
+  "street": {
+   "from": [
+    -31,
+    9,
+    1.7
+   ],
+   "to": [
+    2,
+    -3,
+    2.8
+   ],
+   "lens": 36,
+   "ground": true
+  },
+  "between": {
+   "from": [
+    -11.5,
+    6.5,
+    1.4
+   ],
+   "to": [
+    6,
+    -5,
+    3.0
+   ],
+   "lens": 26,
+   "ground": true
+  },
+  "sunrise": {
+   "from": [
+    -4.2,
+    -6.7,
+    2.5
+   ],
+   "to": [
+    62,
+    48,
+    2.4
+   ],
+   "lens": 35,
+   "ground": true
+  },
+  "north_east": {
+   "from": [
+    33,
+    27,
+    3.0
+   ],
+   "to": [
+    0,
+    -4,
+    2.8
+   ],
+   "lens": 40,
+   "ground": true
+  },
+  "heel_stone": {
+   "from": [
+    74,
+    59,
+    2.2
+   ],
+   "to": [
+    20,
+    12,
+    2.8
+   ],
+   "lens": 40,
+   "ground": true
+  },
+  "plain": {
+   "from": [
+    -210,
+    -330,
+    75
+   ],
+   "to": [
+    10,
+    20,
+    0
+   ],
+   "lens": 35,
+   "ground": true
+  },
+  "above": {
+   "from": [
+    1.5,
+    -3,
+    70
+   ],
+   "to": [
+    1.5,
+    -1.9,
+    0
+   ],
+   "lens": 60,
+   "ground": true
+  },
+  "road": {
+   "from": [
+    -70,
+    -150,
+    7
+   ],
+   "to": [
+    60,
+    -140,
+    1
+   ],
+   "lens": 35,
+   "ground": true
+  },
+  "miniature": {
+   "from": [
+    -43,
+    -48,
+    46
+   ],
+   "to": [
+    2,
+    -2,
+    0
+   ],
+   "lens": 44,
+   "ground": true
+  }
+ },
+ "time": {
+  "tod": "day",
+  "day": {
+   "sun_elevation": 34,
+   "sun_bearing": 235
+  },
+  "sunset": {
+   "sun_elevation": 3,
+   "sun_bearing": 52
+  },
+  "night": {
+   "sun_elevation": 35,
+   "sun_bearing": 150
+  }
+ },
+ "look": {},
+ "region": {
+  "drive": "left",
+  "pitched_share": 0.9,
+  "glass_share": 0.0,
+  "weathering": 0.3,
+  "roof_tanks": 0.0,
+  "hide_covered": true,
+  "ground": [
+   [
+    0.075,
+    0.17,
+    0.022
+   ],
+   [
+    0.155,
+    0.25,
+    0.048
+   ]
+  ],
+  "trees": {
+   "broad": 5,
+   "round": 3,
+   "tall": 0,
+   "palm": 0,
+   "conifer": 1
+  },
+  "tree_density": 1.0,
+  "walls": [
+   [
+    [
+     0.35,
+     0.17,
+     0.11
+    ],
+    3
+   ],
+   [
+    [
+     0.55,
+     0.52,
+     0.45
+    ],
+    3
+   ],
+   [
+    [
+     0.42,
+     0.38,
+     0.3
+    ],
+    2
+   ]
+  ],
+  "roofs_pitched": [
+   [
+    [
+     0.2,
+     0.08,
+     0.05
+    ],
+    3
+   ],
+   [
+    [
+     0.1,
+     0.1,
+     0.11
+    ],
+    2
+   ]
+  ],
+  "roofs_flat": [
+   [
+    [
+     0.22,
+     0.22,
+     0.22
+    ],
+    1
+   ]
+  ],
+  "seasons": {
+   "winter": [],
+   "autumn": [
+    10,
+    11
+   ],
+   "bare": [
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  "street_tree": "broad"
+ },
+ "timezone": "Europe/London",
+ "infill": {
+  "density": 0
+ },
+ "life": {
+  "vehicles": 0.5,
+  "people": 0,
+  "street_lamps": false,
+  "helicopter": 0,
+  "birds": true,
+  "balloon": false,
+  "smoke": false,
+  "night_people": 0
+ },
+ "checks": {
+  "skip": [
+   "named"
+  ]
+ },
+ "web": {
+  "links": {
+   "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+   "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+  },
+  "loader": {
+   "place": "Wiltshire, United Kingdom",
+   "status": "Building Stonehenge…"
+  },
+  "moon": 1.7,
+  "seasons": [
+   "summer",
+   "winter",
+   "autumn",
+   "bare",
+   "blossom"
+  ],
+  "ground_drop": 0.0,
+  "mesh_tris_max": 220000,
+  "refine": 0.04,
+  "refine_max": 150000
+ },
+ "facts": [
+  {
+   "what": "Top of the great trilithon upright (Stone 56)",
+   "value": 6.7,
+   "measure": "stone56_height",
+   "tol": 0.08,
+   "source": "https://en.wikipedia.org/wiki/Stonehenge",
+   "hard": false
+  },
+  {
+   "what": "Smallest trilithon, ground to lintel top",
+   "value": 6.0,
+   "measure": "trilithon_height",
+   "tol": 0.08,
+   "source": "https://en.wikipedia.org/wiki/Stonehenge",
+   "hard": false
+  },
+  {
+   "what": "Outer circle lintel tops",
+   "value": 4.9,
+   "measure": "circle_top",
+   "tol": 0.08,
+   "source": "https://en.wikipedia.org/wiki/Stonehenge",
+   "hard": false
+  },
+  {
+   "what": "Heel Stone above ground",
+   "value": 4.7,
+   "measure": "heel_height",
+   "tol": 0.1,
+   "source": "https://en.wikipedia.org/wiki/Heel_Stone",
+   "hard": false
+  },
+  {
+   "what": "Outer circle stones still standing",
+   "value": 17,
+   "measure": "count_standing",
+   "tol": 0.0,
+   "source": "https://commons.wikimedia.org/wiki/File:Stone_Plan.jpg",
+   "hard": false
+  },
+  {
+   "what": "Outer circle lintels still in place",
+   "value": 6,
+   "measure": "count_lintels",
+   "tol": 0.0,
+   "source": "https://commons.wikimedia.org/wiki/File:Stone_Plan.jpg",
+   "hard": false
+  }
+ ],
+ "areas": {
+  "skip": [
+   "grass",
+   "park"
+  ]
+ }
+}
