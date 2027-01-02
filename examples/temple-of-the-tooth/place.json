@@ -1,0 +1,385 @@
+{
+ "name": "Temple of the Tooth",
+ "lat": 7.29364,
+ "lon": 80.64135,
+ "radius_m": 900.0,
+ "far_radius_m": 3500.0,
+ "landmark": {
+  "height_m": 22.7,
+  "clear_radius_m": 0,
+  "foot_m": -2.8,
+  "clear_rects": [
+   [
+    -132,
+    -42,
+    -55,
+    -2
+   ]
+  ]
+ },
+ "refs": {
+  "target": ""
+ },
+ "camera": {},
+ "views": {
+  "hero": {
+   "from": [
+    -106,
+    -19.5,
+    4.6
+   ],
+   "to": [
+    -34,
+    -16,
+    9
+   ],
+   "lens": 44,
+   "ground": true
+  },
+  "wide": {
+   "from": [
+    45,
+    -335,
+    48
+   ],
+   "to": [
+    -18,
+    -20,
+    5
+   ],
+   "lens": 62,
+   "ground": true
+  },
+  "close": {
+   "from": [
+    -50.5,
+    -48,
+    7
+   ],
+   "to": [
+    -36,
+    -14,
+    8.5
+   ],
+   "lens": 36,
+   "ground": true
+  },
+  "street": {
+   "from": [
+    -92,
+    -19,
+    1.6
+   ],
+   "to": [
+    -36,
+    -17,
+    9
+   ],
+   "lens": 30,
+   "ground": true,
+   "level": true
+  },
+  "top": {
+   "from": [
+    -5,
+    -20,
+    330
+   ],
+   "to": [
+    -5,
+    10,
+    0
+   ],
+   "lens": 40,
+   "ground": true
+  },
+  "diorama": {
+   "from": [
+    -190,
+    -200,
+    150
+   ],
+   "to": [
+    -18,
+    0,
+    0
+   ],
+   "lens": 48,
+   "ground": true
+  }
+ },
+ "time": {
+  "tod": "day"
+ },
+ "look": {},
+ "region": {
+  "drive": "left",
+  "pitched_share": 0.9,
+  "glass_share": 0.0,
+  "roof_tanks": 0.15,
+  "weathering": 0.45,
+  "trees": {
+   "broad": 7,
+   "round": 4,
+   "tall": 1,
+   "palm": 2,
+   "conifer": 0
+  },
+  "street_tree": "broad",
+  "hide_covered": true,
+  "plain_kinds": [
+   "wall",
+   "monument",
+   "#f0ede4"
+  ],
+  "walls": [
+   [
+    [
+     0.8148,
+     0.7835,
+     0.7011
+    ],
+    4
+   ],
+   [
+    [
+     0.6939,
+     0.5972,
+     0.4342
+    ],
+    2
+   ],
+   [
+    [
+     0.624,
+     0.3467,
+     0.2384
+    ],
+    1
+   ]
+  ],
+  "roofs_pitched": [
+   [
+    [
+     0.3712,
+     0.0666,
+     0.0284
+    ],
+    5
+   ],
+   [
+    [
+     0.2384,
+     0.0513,
+     0.0262
+    ],
+    3
+   ],
+   [
+    [
+     0.4564,
+     0.117,
+     0.0452
+    ],
+    2
+   ],
+   [
+    [
+     0.1559,
+     0.1683,
+     0.1779
+    ],
+    1
+   ]
+  ],
+  "roofs_flat": [
+   [
+    [
+     0.3325,
+     0.3095,
+     0.2623
+    ],
+    3
+   ],
+   [
+    [
+     0.3712,
+     0.0666,
+     0.0284
+    ],
+    2
+   ],
+   [
+    [
+     0.5841,
+     0.552,
+     0.4793
+    ],
+    1
+   ]
+  ],
+  "facade_styles": {
+   "punched": 1.0,
+   "shops": 0.4
+  },
+  "shore": "soft",
+  "tree_density": 2.0,
+  "ground": [
+   [
+    0.045,
+    0.085,
+    0.022
+   ],
+   [
+    0.085,
+    0.12,
+    0.035
+   ]
+  ]
+ },
+ "neighbours": [
+  {
+   "at": [
+    54.1,
+    -2.7
+   ],
+   "drop": true
+  },
+  {
+   "at": [
+    75.5,
+    1.0
+   ],
+   "drop": true
+  },
+  {
+   "at": [
+    98.2,
+    5.2
+   ],
+   "drop": true
+  },
+  {
+   "at": [
+    35.8,
+    101.0
+   ],
+   "drop": true
+  },
+  {
+   "at": [
+    67.8,
+    94.5
+   ],
+   "drop": true
+  },
+  {
+   "at": [
+    105.4,
+    -30.6
+   ],
+   "drop": true
+  },
+  {
+   "at": [
+    97.8,
+    36.2
+   ],
+   "drop": true
+  },
+  {
+   "at": [
+    23.7,
+    -47.3
+   ],
+   "drop": true
+  },
+  {
+   "at": [
+    -26.0,
+    50.0
+   ],
+   "drop": true
+  },
+  {
+   "at": [
+    -16.7,
+    74.4
+   ],
+   "drop": true
+  },
+  {
+   "at": [
+    -68.7,
+    41.7
+   ],
+   "drop": true
+  },
+  {
+   "at": [
+    -126.4,
+    53.9
+   ],
+   "drop": true
+  }
+ ],
+ "timezone": "Asia/Colombo",
+ "infill": {
+  "density": 0.35
+ },
+ "life": {
+  "helicopter": 0,
+  "people": 0.4,
+  "vehicles": 0.5,
+  "smoke": false
+ },
+ "checks": {
+  "skip": [
+   "named"
+  ]
+ },
+ "facts": [
+  {
+   "what": "Golden canopy area (about 2,900 sq ft)",
+   "value": 270,
+   "measure": "canopy_area",
+   "tol": 0.03,
+   "source": "https://www.newswire.lk/s116"
+  },
+  {
+   "what": "Length of the Walakulu Bamma cloud wall",
+   "value": 633.82,
+   "measure": "cloud_wall",
+   "tol": 0.02,
+   "source": "https://en.wikipedia.org/wiki/Kandy_Lake"
+  }
+ ],
+ "web": {
+  "seasons": [
+   "summer"
+  ],
+  "links": {
+   "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+   "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+  },
+  "loader": {
+   "place": "Kandy, Sri Lanka",
+   "status": "Building the Temple of the Tooth…"
+  },
+  "forest_ground": true,
+  "patterns": {
+   "tt_white": {
+    "kind": "plaster",
+    "under": [
+     0.76,
+     0.6,
+     0.33
+    ],
+    "worn": 0.12
+   }
+  },
+  "diorama_trees": {
+   "accent": 0
+  }
+ }
+}

@@ -1,0 +1,380 @@
+{
+ "name": "Great Wall at Mutianyu",
+ "lat": 40.43915,
+ "lon": 116.56113,
+ "radius_m": 1000.0,
+ "far_radius_m": 4000.0,
+ "landmark": {
+  "height_m": 0,
+  "clear_radius_m": 0,
+  "foot_m": -257.8
+ },
+ "refs": {
+  "target": ""
+ },
+ "camera": {},
+ "views": {
+  "hero": {
+   "from": [
+    -106,
+    126,
+    93
+   ],
+   "to": [
+    -205,
+    218,
+    60
+   ],
+   "lens": 28,
+   "label": "Tower 14"
+  },
+  "wide": {
+   "from": [
+    60,
+    -40,
+    110
+   ],
+   "to": [
+    -170,
+    230,
+    62
+   ],
+   "lens": 35,
+   "label": "Up the ridge"
+  },
+  "close": {
+   "from": [
+    -36,
+    128,
+    94
+   ],
+   "to": [
+    -88,
+    156,
+    78
+   ],
+   "lens": 30,
+   "label": "Watchtower"
+  },
+  "street": {
+   "from": [
+    -51,
+    93,
+    62.7
+   ],
+   "to": [
+    -85,
+    153,
+    80
+   ],
+   "lens": 30,
+   "label": "On the wall"
+  },
+  "top": {
+   "from": [
+    -100,
+    -181,
+    1500
+   ],
+   "to": [
+    -100,
+    -180,
+    0
+   ],
+   "lens": 35,
+   "label": "From above"
+  },
+  "diorama": {
+   "from": [
+    70,
+    -20,
+    215
+   ],
+   "to": [
+    -110,
+    165,
+    62
+   ],
+   "lens": 40,
+   "label": "Diorama"
+  },
+  "west": {
+   "from": [
+    -120,
+    100,
+    135
+   ],
+   "to": [
+    -420,
+    560,
+    50
+   ],
+   "lens": 35,
+   "label": "West ridge"
+  },
+  "pass": {
+   "from": [
+    345,
+    -945,
+    -35
+   ],
+   "to": [
+    393,
+    -995,
+    -72
+   ],
+   "lens": 28,
+   "label": "Zhengguan Pass"
+  }
+ },
+ "time": {
+  "tod": "day"
+ },
+ "look": {
+  "toy_clouds": 0
+ },
+ "region": {
+  "drive": "right",
+  "pitched_share": 0.9,
+  "glass_share": 0.0,
+  "roof_tanks": 0.0,
+  "weathering": 0.3,
+  "trees": {
+   "broad": 5,
+   "round": 6,
+   "tall": 0,
+   "palm": 0,
+   "conifer": 1
+  },
+  "street_tree": "broad",
+  "tree_accent": 0.06,
+  "ground": [
+   [
+    0.016,
+    0.034,
+    0.009
+   ],
+   [
+    0.036,
+    0.062,
+    0.018
+   ]
+  ],
+  "walls": [
+   [
+    [
+     0.45,
+     0.42,
+     0.36
+    ],
+    3
+   ],
+   [
+    [
+     0.35,
+     0.3,
+     0.25
+    ],
+    2
+   ],
+   [
+    [
+     0.4,
+     0.18,
+     0.12
+    ],
+    1
+   ]
+  ],
+  "roofs_pitched": [
+   [
+    [
+     0.07,
+     0.075,
+     0.08
+    ],
+    4
+   ],
+   [
+    [
+     0.25,
+     0.07,
+     0.04
+    ],
+    1
+   ]
+  ],
+  "roofs_flat": [
+   [
+    [
+     0.3,
+     0.3,
+     0.28
+    ],
+    1
+   ]
+  ],
+  "plain_kinds": [
+   "city_wall"
+  ],
+  "hide_covered": true,
+  "tree_density": 0.0
+ },
+ "timezone": "Asia/Shanghai",
+ "infill": {
+  "density": 0
+ },
+ "areas": {
+  "skip": [
+   "forest",
+   "scrub",
+   "wetland",
+   "grass"
+  ]
+ },
+ "life": {
+  "helicopter": 0,
+  "smoke": false,
+  "street_lamps": false,
+  "night_people": 0.0,
+  "vehicles": 0.0,
+  "people": 0.1,
+  "balloon": false
+ },
+ "web": {
+  "forest_ground": true,
+  "far_mosaic": false,
+  "tree_full_r": 400,
+  "moon": 1.7,
+  "credit": "Elevation: AWS Terrain Tiles (Mapzen / Tilezen; SRTM, GMTED, NED, ETOPO1 and others)",
+  "patterns": {
+   "gw_granite": {
+    "kind": "courses",
+    "size": [
+     0.9,
+     0.38
+    ],
+    "age": 0.4
+   },
+   "gw_brick": {
+    "kind": "brick"
+   },
+   "gw_trim": {
+    "kind": "courses",
+    "size": [
+     1.4,
+     0.3
+    ],
+    "age": 0.25
+   },
+   "gw_cap": {
+    "kind": "courses",
+    "size": [
+     0.4,
+     0.4
+    ],
+    "age": 0.3
+   }
+  },
+  "rock": {
+   "color": [
+    0.11,
+    0.115,
+    0.08
+   ],
+   "from": 0.4,
+   "to": 0.27,
+   "scrub": 0.9
+  },
+  "links": {
+   "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+   "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+  },
+  "loader": {
+   "place": "Huairou, Beijing, China",
+   "status": "Building the Great Wall at Mutianyu…"
+  },
+  "mesh_tris_max": 150000,
+  "masonry": [
+   "gw_pave"
+  ],
+  "masonry_size": {
+   "gw_pave": [
+    0.42,
+    0.42
+   ]
+  },
+  "diorama_trees": {
+   "accent": 0.0,
+   "greens": [
+    [
+     0.05,
+     0.17,
+     0.035
+    ],
+    [
+     0.07,
+     0.2,
+     0.04
+    ],
+    [
+     0.045,
+     0.14,
+     0.03
+    ],
+    [
+     0.09,
+     0.23,
+     0.05
+    ],
+    [
+     0.055,
+     0.15,
+     0.045
+    ]
+   ]
+  }
+ },
+ "checks": {
+  "skip": [
+   "named"
+  ]
+ },
+ "facts": [
+  {
+   "what": "Width of the wall on top (4 to 5 m)",
+   "value": 4.5,
+   "measure": "wall_top_width",
+   "tol": 0.12,
+   "source": "https://www.travelchinaguide.com/china_great_wall/scene/beijing/mutianyu-construction.htm"
+  },
+  {
+   "what": "Wall height with battlements (7 to 8 m)",
+   "value": 7.5,
+   "measure": "wall_with_parapet",
+   "tol": 0.07,
+   "source": "https://www.travelchinaguide.com/china_great_wall/scene/beijing/mutianyu-construction.htm"
+  },
+  {
+   "what": "Zhengguan Pass platform, north to south",
+   "value": 37.76,
+   "measure": "zhengguan_terrace_length",
+   "tol": 0.02,
+   "source": "https://www.chinadaily.com.cn/a/202406/06/WS6661764da31082fc043cb468.html"
+  },
+  {
+   "what": "Zhengguan Pass platform, east to west",
+   "value": 15.1,
+   "measure": "zhengguan_terrace_width",
+   "tol": 0.02,
+   "source": "https://www.chinadaily.com.cn/a/202406/06/WS6661764da31082fc043cb468.html"
+  }
+ ],
+ "far": {
+  "urban": 0
+ },
+ "relief": {
+  "from_m": 1300,
+  "to_m": 1600
+ }
+}

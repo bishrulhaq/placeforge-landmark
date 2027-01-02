@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://bishrulhaq.com/world"><b>Open the world</b></a> &nbsp;·&nbsp;
-  <a href="#places"><b>51 places</b></a> &nbsp;·&nbsp;
+  <a href="#places"><b>54 places</b></a> &nbsp;·&nbsp;
   <a href="#install"><b>Install</b></a> &nbsp;·&nbsp;
   <a href="https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d"><b>How it was made</b></a>
 </p>
@@ -40,10 +40,10 @@ It renders the scene, compares it with a photo, fixes the biggest difference and
 </table>
 
 <a id="places"></a><a id="examples"></a>
-## 51 places
+## 54 places
 
-The first 30 were built for a challenge [on X](https://x.com/bishrulhaq): 30 landmarks in 30 days. Twenty-one more came after it.
-You can walk into 50 of them from [one globe](https://bishrulhaq.com/world): pick a place and it opens in 3D in your browser.
+The first 30 were built for a challenge [on X](https://x.com/bishrulhaq): 30 landmarks in 30 days. Twenty-four more came after it.
+You can walk into 53 of them from [one globe](https://bishrulhaq.com/world): pick a place and it opens in 3D in your browser.
 Their code is in [`examples`](examples), so you can build them yourself.
 
 <table>

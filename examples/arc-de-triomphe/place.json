@@ -1,0 +1,415 @@
+{
+ "name": "Arc de Triomphe",
+ "lat": 48.873792,
+ "lon": 2.295028,
+ "radius_m": 750.0,
+ "far_radius_m": "auto",
+ "landmark": {
+  "height_m": 49.54,
+  "clear_radius_m": 0,
+  "bearing": 295.3,
+  "centre": [
+   0.6,
+   -1.5
+  ],
+  "clear_rects": [
+   [
+    -64,
+    -64,
+    64,
+    64
+   ],
+   [
+    -90,
+    -40,
+    90,
+    40
+   ],
+   [
+    -40,
+    -90,
+    40,
+    90
+   ],
+   [
+    -80,
+    -54,
+    80,
+    54
+   ],
+   [
+    -54,
+    -80,
+    54,
+    80
+   ]
+  ],
+  "foot_m": -1.7
+ },
+ "refs": {
+  "target": "refs/cc_01_wikidata.jpg",
+  "since": 2000
+ },
+ "camera": {},
+ "views": {
+  "hero": {
+   "from": [
+    112,
+    -57.5,
+    9
+   ],
+   "to": [
+    -0.7,
+    -4.2,
+    23.5
+   ],
+   "lens": 35,
+   "ground": true
+  },
+  "wide": {
+   "from": [
+    157.3,
+    -208.3,
+    90
+   ],
+   "to": [
+    0.6,
+    -1.5,
+    10
+   ],
+   "lens": 38,
+   "ground": true
+  },
+  "close": {
+   "from": [
+    62.1,
+    7.0,
+    14
+   ],
+   "to": [
+    16.1,
+    5.6,
+    17
+   ],
+   "lens": 45,
+   "ground": true
+  },
+  "street": {
+   "from": [
+    45.9,
+    -6.3,
+    1.6
+   ],
+   "to": [
+    0.6,
+    -1.5,
+    22
+   ],
+   "lens": 19,
+   "ground": true
+  },
+  "top": {
+   "from": [
+    36.8,
+    -18.6,
+    420
+   ],
+   "to": [
+    0.6,
+    -1.5,
+    0
+   ],
+   "lens": 35,
+   "ground": true
+  },
+  "diorama": {
+   "from": [
+    120.2,
+    -251.6,
+    190
+   ],
+   "to": [
+    0.6,
+    -1.5,
+    8
+   ],
+   "lens": 42,
+   "ground": true
+  },
+  "vault": {
+   "from": [
+    15.7,
+    -7.0,
+    2.0
+   ],
+   "to": [
+    -1.2,
+    -0.6,
+    25
+   ],
+   "lens": 20,
+   "ground": true
+  },
+  "west": {
+   "from": [
+    -98.9,
+    7.9,
+    20
+   ],
+   "to": [
+    0.6,
+    -1.5,
+    24
+   ],
+   "lens": 34,
+   "ground": true
+  }
+ },
+ "time": {
+  "tod": "day",
+  "day": {
+   "sun_elevation": 30,
+   "sun_bearing": 168
+  }
+ },
+ "look": {},
+ "region": {
+  "drive": "right",
+  "pitched_share": 0.75,
+  "glass_share": 0.03,
+  "roof_tanks": 0.0,
+  "weathering": 0.12,
+  "trees": {
+   "broad": 6,
+   "round": 4,
+   "tall": 0,
+   "palm": 0,
+   "conifer": 0,
+   "cypress": 0,
+   "pine": 0
+  },
+  "street_tree": "broad",
+  "tree_accent": 0.03,
+  "floor_m": 3.2,
+  "default_floors": [
+   5,
+   7
+  ],
+  "walls": [
+   [
+    [
+     0.56,
+     0.48,
+     0.33
+    ],
+    40
+   ],
+   [
+    [
+     0.5,
+     0.42,
+     0.29
+    ],
+    25
+   ],
+   [
+    [
+     0.6,
+     0.53,
+     0.39
+    ],
+    20
+   ],
+   [
+    [
+     0.44,
+     0.38,
+     0.28
+    ],
+    10
+   ]
+  ],
+  "roofs_pitched": [
+   [
+    [
+     0.17,
+     0.19,
+     0.22
+    ],
+    60
+   ],
+   [
+    [
+     0.13,
+     0.15,
+     0.18
+    ],
+    28
+   ],
+   [
+    [
+     0.3,
+     0.14,
+     0.08
+    ],
+    4
+   ]
+  ],
+  "roofs_flat": [
+   [
+    [
+     0.2,
+     0.22,
+     0.25
+    ],
+    50
+   ],
+   [
+    [
+     0.25,
+     0.27,
+     0.3
+    ],
+    35
+   ],
+   [
+    [
+     0.3,
+     0.3,
+     0.29
+    ],
+    15
+   ]
+  ],
+  "facade_styles": {
+   "punched": 0.75,
+   "balcony": 0.25,
+   "shops": 0.8
+  },
+  "plain_kinds": [
+   "#dfd8bf",
+   "monument"
+  ],
+  "hide_covered": true,
+  "seasons": {
+   "bare": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "autumn": [
+    10,
+    11
+   ]
+  }
+ },
+ "timezone": "Europe/Paris",
+ "infill": {
+  "density": 0
+ },
+ "life": {
+  "helicopter": 0
+ },
+ "checks": {
+  "skip": [
+   "named"
+  ]
+ },
+ "facts": [
+  {
+   "what": "Height",
+   "value": 49.54,
+   "measure": "height",
+   "source": "https://fr.wikipedia.org/wiki/Arc_de_triomphe_de_l%27%C3%89toile"
+  },
+  {
+   "what": "Length of the long front",
+   "value": 44.82,
+   "measure": "arch_length",
+   "source": "https://fr.wikipedia.org/wiki/Arc_de_triomphe_de_l%27%C3%89toile"
+  },
+  {
+   "what": "Depth",
+   "value": 22.21,
+   "measure": "arch_depth",
+   "source": "https://fr.wikipedia.org/wiki/Arc_de_triomphe_de_l%27%C3%89toile"
+  },
+  {
+   "what": "Great vault, height",
+   "value": 29.19,
+   "measure": "great_vault_height",
+   "source": "https://fr.wikipedia.org/wiki/Arc_de_triomphe_de_l%27%C3%89toile"
+  },
+  {
+   "what": "Great vault, width",
+   "value": 14.62,
+   "measure": "great_vault_width",
+   "source": "https://fr.wikipedia.org/wiki/Arc_de_triomphe_de_l%27%C3%89toile"
+  },
+  {
+   "what": "Side vaults, height",
+   "value": 18.68,
+   "measure": "side_vault_height",
+   "source": "https://fr.wikipedia.org/wiki/Arc_de_triomphe_de_l%27%C3%89toile"
+  },
+  {
+   "what": "Side vaults, width",
+   "value": 8.44,
+   "measure": "side_vault_width",
+   "source": "https://fr.wikipedia.org/wiki/Arc_de_triomphe_de_l%27%C3%89toile"
+  }
+ ],
+ "web": {
+  "balance": [
+   1.1,
+   1.0,
+   0.83
+  ],
+  "patterns": {
+   "at_stone": {
+    "kind": "courses",
+    "size": [
+     1.7,
+     0.66
+    ],
+    "age": 0.0
+   },
+   "br_cobbles": {
+    "kind": "courses",
+    "size": [
+     0.7,
+     0.5
+    ],
+    "age": 0.35
+   },
+   "br_paving": {
+    "kind": "courses",
+    "size": [
+     1.2,
+     0.8
+    ],
+    "age": 0.0
+   }
+  },
+  "links": {
+   "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+   "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+  },
+  "loader": {
+   "place": "Paris, France",
+   "status": "Building the Arc de Triomphe…"
+  },
+  "windows": {
+   "side": 0.33,
+   "sill": 0.26,
+   "head": 0.8
+  },
+  "mesh_tris_max": 80000,
+  "quant": 32,
+  "simplify_deg": 0.5,
+  "diorama_trees": {
+   "accent": 0
+  }
+ }
+}
