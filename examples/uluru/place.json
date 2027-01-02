@@ -1,0 +1,240 @@
+{
+ "name": "Uluru",
+ "lat": -25.3448,
+ "lon": 131.037,
+ "radius_m": 4400.0,
+ "far_radius_m": 34000,
+ "landmark": {
+  "height_m": 348.0,
+  "clear_radius_m": 0,
+  "clear_rects": [
+   [
+    2300,
+    -1600,
+    4300,
+    300
+   ]
+  ],
+  "foot_m": -7.0
+ },
+ "refs": {
+  "target": "refs/cc_13_commons.jpg"
+ },
+ "camera": {},
+ "views": {
+  "hero": {
+   "label": "From the sunset viewing area",
+   "from": [
+    -3205,
+    1032,
+    6
+   ],
+   "to": [
+    -423,
+    -91,
+    150
+   ],
+   "lens": 47,
+   "level": true,
+   "ground": true
+  },
+  "wide": {
+   "from": [
+    2150,
+    -2050,
+    170
+   ],
+   "to": [
+    -60,
+    -120,
+    110
+   ],
+   "lens": 32
+  },
+  "close": {
+   "label": "Ribs and stains, southern side",
+   "from": [
+    520,
+    -960,
+    14
+   ],
+   "to": [
+    380,
+    -520,
+    90
+   ],
+   "lens": 32
+  },
+  "street": {
+   "label": "On the southern base walk",
+   "from": [
+    825,
+    -643,
+    1.6
+   ],
+   "to": [
+    640,
+    -470,
+    62
+   ],
+   "lens": 24,
+   "ground": true
+  },
+  "top": {
+   "label": "From above",
+   "from": [
+    -400,
+    -1000,
+    6400
+   ],
+   "to": [
+    -350,
+    0,
+    100
+   ],
+   "lens": 40
+  },
+  "diorama": {
+   "label": "Diorama",
+   "from": [
+    -2750,
+    -2350,
+    1900
+   ],
+   "to": [
+    -330,
+    -40,
+    40
+   ],
+   "lens": 40
+  }
+ },
+ "time": {
+  "tod": "day",
+  "day": {
+   "sun_elevation": 25,
+   "sun_bearing": 226
+  },
+  "sunset": {
+   "sun_elevation": 11,
+   "sun_bearing": 266
+  }
+ },
+ "look": {
+  "toy_clouds": 0
+ },
+ "region": {
+  "drive": "left",
+  "ground": [
+   [
+    0.33,
+    0.088,
+    0.027
+   ],
+   [
+    0.43,
+    0.118,
+    0.036
+   ]
+  ],
+  "pitched_share": 0.0,
+  "glass_share": 0,
+  "roof_tanks": 0,
+  "weathering": 0.1,
+  "walls": [
+   [
+    [
+     0.36,
+     0.19,
+     0.1
+    ],
+    1
+   ]
+  ],
+  "roofs_flat": [
+   [
+    [
+     0.33,
+     0.3,
+     0.25
+    ],
+    1
+   ]
+  ],
+  "tree_density": 0,
+  "seasons": {},
+  "trees": {
+   "broad": 0,
+   "round": 1,
+   "tall": 0,
+   "palm": 0,
+   "conifer": 0
+  },
+  "street_tree": "round"
+ },
+ "timezone": "Australia/Darwin",
+ "facts": [
+  {
+   "what": "Height above the plain",
+   "value": 348,
+   "measure": "top_of",
+   "match": "ul_rock",
+   "tol": 0.03,
+   "source": "https://uluru.gov.au/discover/highlights/amazing-facts"
+  }
+ ],
+ "areas": {
+  "skip": [
+   "scrub",
+   "forest",
+   "rock",
+   "wetland",
+   "grass"
+  ]
+ },
+ "far": {
+  "urban": 0,
+  "trees": 0,
+  "mapped_min": 0
+ },
+ "infill": {
+  "density": 0
+ },
+ "life": {
+  "helicopter": 0,
+  "vehicles": 0.18,
+  "people": 0.12,
+  "smoke": false,
+  "balloon": false,
+  "street_lamps": false,
+  "birds": true,
+  "bus_share": 0.18,
+  "night_people": 0.0
+ },
+ "web": {
+  "seasons": [
+   "summer"
+  ],
+  "moon": 1.6,
+  "far_mosaic": false,
+  "diorama_trees": {
+   "accent": 0
+  },
+  "links": {
+   "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+   "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+  },
+  "loader": {
+   "place": "Northern Territory, Australia",
+   "status": "Building Uluru…"
+  },
+  "credit": "Elevation: Copernicus DEM GLO-30, provided under COPERNICUS by the European Union and ESA",
+  "mesh_tris_max": 50000
+ },
+ "checks": {
+  "skip": [
+   "named",
+   "landmark"
+  ]
+ }
+}

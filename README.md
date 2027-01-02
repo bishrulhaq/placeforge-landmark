@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://bishrulhaq.com/world"><b>Open the world</b></a> &nbsp;·&nbsp;
-  <a href="#places"><b>73 places</b></a> &nbsp;·&nbsp;
+  <a href="#places"><b>76 places</b></a> &nbsp;·&nbsp;
   <a href="#install"><b>Install</b></a> &nbsp;·&nbsp;
   <a href="https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d"><b>How it was made</b></a>
 </p>
@@ -40,10 +40,10 @@ It renders the scene, compares it with a photo, fixes the biggest difference and
 </table>
 
 <a id="places"></a><a id="examples"></a>
-## 73 places
+## 76 places
 
-The first 30 were built for a challenge [on X](https://x.com/bishrulhaq): 30 landmarks in 30 days. Forty-three more came after it.
-You can walk into 72 of them from [one globe](https://bishrulhaq.com/world): pick a place and it opens in 3D in your browser.
+The first 30 were built for a challenge [on X](https://x.com/bishrulhaq): 30 landmarks in 30 days. Forty-six more came after it.
+You can walk into 75 of them from [one globe](https://bishrulhaq.com/world): pick a place and it opens in 3D in your browser.
 Their code is in [`examples`](examples), so you can build them yourself.
 
 <table>
@@ -423,6 +423,33 @@ Their code is in [`examples`](examples), so you can build them yourself.
       <a href="https://bishrulhaq.com/world?place=fushimi-inari"><img width="100%" src="docs/wall/fushimi-inari.webp" alt="Fushimi Inari, Kyoto, as a miniature"></a><br>
       <b>Fushimi Inari</b><br><sub>Kyoto</sub><br>
       <sub><a href="https://bishrulhaq.com/world?place=fushimi-inari">Open in 3D</a> · <a href="examples/fushimi-inari">Code</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=chrysler-building"><img width="100%" src="docs/wall/chrysler-building.webp" alt="Chrysler Building, New York, as a miniature"></a><br>
+      <b>Chrysler Building</b><br><sub>New York</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=chrysler-building">Open in 3D</a> · <a href="examples/chrysler-building">Code</a></sub>
+    </td>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=bagan"><img width="100%" src="docs/wall/bagan.webp" alt="Bagan, Mandalay Region, as a miniature"></a><br>
+      <b>Bagan</b><br><sub>Mandalay Region</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=bagan">Open in 3D</a> · <a href="examples/bagan">Code</a></sub>
+    </td>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=lalibela"><img width="100%" src="docs/wall/lalibela.webp" alt="Bete Medhane Alem, Lalibela, as a miniature"></a><br>
+      <b>Bete Medhane Alem</b><br><sub>Lalibela</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=lalibela">Open in 3D</a> · <a href="examples/lalibela">Code</a></sub>
+    </td>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=uluru"><img width="100%" src="docs/wall/uluru.webp" alt="Uluru, Northern Territory, as a miniature"></a><br>
+      <b>Uluru</b><br><sub>Northern Territory</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=uluru">Open in 3D</a> · <a href="examples/uluru">Code</a></sub>
+    </td>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=las-lajas"><img width="100%" src="docs/wall/las-lajas.webp" alt="Las Lajas Sanctuary, Ipiales, as a miniature"></a><br>
+      <b>Las Lajas Sanctuary</b><br><sub>Ipiales</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=las-lajas">Open in 3D</a> · <a href="examples/las-lajas">Code</a></sub>
     </td>
   </tr>
 </table>

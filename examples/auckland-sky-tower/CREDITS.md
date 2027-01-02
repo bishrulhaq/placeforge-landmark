@@ -1,0 +1,46 @@
+# Reference photo credits
+
+Licensed photos (may be shown with this credit):
+
+- `cc_01_commons.jpg`: "-i---i- (52370289448).jpg" by Carlos Pacheco from Toronto, Canada, CC BY 2.0. https://commons.wikimedia.org/wiki/File:-i---i-_(52370289448).jpg
+- `cc_02_commons.jpg`: "Interior of Sky Tower (52372516179).jpg" by Carlos Pacheco from Toronto, Canada, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Interior_of_Sky_Tower_(52372516179).jpg
+- `cc_03_commons.jpg`: "Roger-ges.jpg" by Jhatka4u, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Roger-ges.jpg
+- `cc_04_commons.jpg`: "Auckland - View from Sky Tower - Jordan Donaldson - @jordi.d 2016 (Unsplash).jpg" by Jordan Donaldson / @jordi.d jordan, CC0. https://commons.wikimedia.org/wiki/File:Auckland_-_View_from_Sky_Tower_-_Jordan_Donaldson_-_@jordi.d_2016_(Unsplash).jpg
+- `cc_05_commons.jpg`: "Sky Tower Auckland (31296763753).jpg" by Tony Hisgett from Birmingham, UK, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Sky_Tower_Auckland_(31296763753).jpg
+- `cc_06_commons.jpg`: "The Sky Tower, Auckland - panoramio.jpg" by Bob Linsdell, CC BY 3.0. https://commons.wikimedia.org/wiki/File:The_Sky_Tower,_Auckland_-_panoramio.jpg
+- `cc_07_commons.jpg`: "View from the Sky Tower, Auckland - panoramio (1).jpg" by Bob Linsdell, CC BY 3.0. https://commons.wikimedia.org/wiki/File:View_from_the_Sky_Tower,_Auckland_-_panoramio_(1).jpg
+- `cc_08_commons.jpg`: "View from the Sky Tower, Auckland - panoramio (2).jpg" by Bob Linsdell, CC BY 3.0. https://commons.wikimedia.org/wiki/File:View_from_the_Sky_Tower,_Auckland_-_panoramio_(2).jpg
+- `cc_09_commons.jpg`: "View from the Sky Tower, Auckland - panoramio (3).jpg" by Bob Linsdell, CC BY 3.0. https://commons.wikimedia.org/wiki/File:View_from_the_Sky_Tower,_Auckland_-_panoramio_(3).jpg
+- `cc_10_commons.jpg`: "View from the Sky Tower, Auckland - panoramio (10).jpg" by Bob Linsdell, CC BY 3.0. https://commons.wikimedia.org/wiki/File:View_from_the_Sky_Tower,_Auckland_-_panoramio_(10).jpg
+- `cc_11_commons.jpg`: "The Sky Tower, Auckland - panoramio (1).jpg" by Bob Linsdell, CC BY 3.0. https://commons.wikimedia.org/wiki/File:The_Sky_Tower,_Auckland_-_panoramio_(1).jpg
+- `cc_12_commons.jpg`: "View from the Sky Tower, Auckland - panoramio (11).jpg" by Bob Linsdell, CC BY 3.0. https://commons.wikimedia.org/wiki/File:View_from_the_Sky_Tower,_Auckland_-_panoramio_(11).jpg
+- `cc_13_commons.jpg`: "View from the Sky Tower, Auckland - panoramio (13).jpg" by Bob Linsdell, CC BY 3.0. https://commons.wikimedia.org/wiki/File:View_from_the_Sky_Tower,_Auckland_-_panoramio_(13).jpg
+- `cc_14_commons.jpg`: "View from the Sky Tower, Auckland - panoramio (14).jpg" by Bob Linsdell, CC BY 3.0. https://commons.wikimedia.org/wiki/File:View_from_the_Sky_Tower,_Auckland_-_panoramio_(14).jpg
+- `cc_15_commons.jpg`: "View from the Sky Tower, Auckland - panoramio (15).jpg" by Bob Linsdell, CC BY 3.0. https://commons.wikimedia.org/wiki/File:View_from_the_Sky_Tower,_Auckland_-_panoramio_(15).jpg
+- `cc_16_commons.jpg`: "View from the Sky Tower, Auckland - panoramio (16).jpg" by Bob Linsdell, CC BY 3.0. https://commons.wikimedia.org/wiki/File:View_from_the_Sky_Tower,_Auckland_-_panoramio_(16).jpg
+- `cc_17_commons.jpg`: "View from the Sky Tower, Auckland - panoramio (17).jpg" by Bob Linsdell, CC BY 3.0. https://commons.wikimedia.org/wiki/File:View_from_the_Sky_Tower,_Auckland_-_panoramio_(17).jpg
+- `cc_18_commons.jpg`: "View from the Sky Tower, Auckland - panoramio (18).jpg" by Bob Linsdell, CC BY 3.0. https://commons.wikimedia.org/wiki/File:View_from_the_Sky_Tower,_Auckland_-_panoramio_(18).jpg
+- `cc_19_commons.jpg`: "View from the Sky Tower, Auckland - panoramio (19).jpg" by Bob Linsdell, CC BY 3.0. https://commons.wikimedia.org/wiki/File:View_from_the_Sky_Tower,_Auckland_-_panoramio_(19).jpg
+- `cc_20_commons.jpg`: "View from the Sky Tower, Auckland - panoramio (20).jpg" by Bob Linsdell, CC BY 3.0. https://commons.wikimedia.org/wiki/File:View_from_the_Sky_Tower,_Auckland_-_panoramio_(20).jpg
+- `cc_21_commons.jpg`: "View from the Sky Tower, Auckland - panoramio (21).jpg" by Bob Linsdell, CC BY 3.0. https://commons.wikimedia.org/wiki/File:View_from_the_Sky_Tower,_Auckland_-_panoramio_(21).jpg
+- `cc_22_commons.jpg`: "View from the Sky Tower, Auckland - panoramio (22).jpg" by Bob Linsdell, CC BY 3.0. https://commons.wikimedia.org/wiki/File:View_from_the_Sky_Tower,_Auckland_-_panoramio_(22).jpg
+- `cc_23_commons.jpg`: "View from the Sky Tower, Auckland - panoramio (23).jpg" by Bob Linsdell, CC BY 3.0. https://commons.wikimedia.org/wiki/File:View_from_the_Sky_Tower,_Auckland_-_panoramio_(23).jpg
+- `cc_24_commons.jpg`: "View from the Sky Tower, Auckland - panoramio (24).jpg" by Bob Linsdell, CC BY 3.0. https://commons.wikimedia.org/wiki/File:View_from_the_Sky_Tower,_Auckland_-_panoramio_(24).jpg
+- `cc_25_commons.jpg`: "View from the Sky Tower, Auckland - panoramio (25).jpg" by Bob Linsdell, CC BY 3.0. https://commons.wikimedia.org/wiki/File:View_from_the_Sky_Tower,_Auckland_-_panoramio_(25).jpg
+- `cc_26_commons.jpg`: "View from the Sky Tower, Auckland - panoramio (26).jpg" by Bob Linsdell, CC BY 3.0. https://commons.wikimedia.org/wiki/File:View_from_the_Sky_Tower,_Auckland_-_panoramio_(26).jpg
+- `cc_27_commons.jpg`: "View from the Sky Tower, Auckland - panoramio (27).jpg" by Bob Linsdell, CC BY 3.0. https://commons.wikimedia.org/wiki/File:View_from_the_Sky_Tower,_Auckland_-_panoramio_(27).jpg
+- `cc_28_commons.jpg`: "View from the Sky Tower, Auckland - panoramio (28).jpg" by Bob Linsdell, CC BY 3.0. https://commons.wikimedia.org/wiki/File:View_from_the_Sky_Tower,_Auckland_-_panoramio_(28).jpg
+- `cc_29_commons.jpg`: "View from the Sky Tower, Auckland - panoramio (29).jpg" by Bob Linsdell, CC BY 3.0. https://commons.wikimedia.org/wiki/File:View_from_the_Sky_Tower,_Auckland_-_panoramio_(29).jpg
+- `cc_30_commons.jpg`: "View from the Sky Tower, Auckland - panoramio (30).jpg" by Bob Linsdell, CC BY 3.0. https://commons.wikimedia.org/wiki/File:View_from_the_Sky_Tower,_Auckland_-_panoramio_(30).jpg
+- `cc_31_commons.jpg`: "View from the Sky Tower, Auckland - panoramio (31).jpg" by Bob Linsdell, CC BY 3.0. https://commons.wikimedia.org/wiki/File:View_from_the_Sky_Tower,_Auckland_-_panoramio_(31).jpg
+- `cc_32_commons.jpg`: "Mt Eden from Sky Tower (8578027199).jpg" by gérard from Nouméa, (Nouvelle-Calédonie), CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Mt_Eden_from_Sky_Tower_(8578027199).jpg
+- `cc_33_commons.jpg`: "Auckland Town Hall from Sky Tower.jpg" by Bob Linsdell, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Auckland_Town_Hall_from_Sky_Tower.jpg
+- `cc_34_commons.jpg`: "Auckland Harbour Bridge aerial.jpg" by Robert Linsdell, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Auckland_Harbour_Bridge_aerial.jpg
+- `cc_35_commons.jpg`: "View from the Sky Tower, Auckland (482504) (9483050678).jpg" by Robert Linsdell from St. Andrews, Canada, CC BY 2.0. https://commons.wikimedia.org/wiki/File:View_from_the_Sky_Tower,_Auckland_(482504)_(9483050678).jpg
+- `cc_36_commons.jpg`: "View from the Sky Tower, Auckland (482467) (9482202604).jpg" by Robert Linsdell from St. Andrews, Canada, CC BY 2.0. https://commons.wikimedia.org/wiki/File:View_from_the_Sky_Tower,_Auckland_(482467)_(9482202604).jpg
+- `cc_37_commons.jpg`: "Farmers Building Santa - View from the Sky Tower, Auckland (482479).jpg" by Robert Linsdell, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Farmers_Building_Santa_-_View_from_the_Sky_Tower,_Auckland_(482479).jpg
+- `cc_38_commons.jpg`: "Hobson Bay View from the Sky Tower, Auckland (482490).jpg" by Robert Linsdell, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Hobson_Bay_View_from_the_Sky_Tower,_Auckland_(482490).jpg
+- `cc_39_commons.jpg`: "Lower Auckland CBD And Viaduct Basin.jpg" by Ingolfson, Public domain. https://commons.wikimedia.org/wiki/File:Lower_Auckland_CBD_And_Viaduct_Basin.jpg
+- `cc_40_commons.jpg`: "Auckland, NZ - panoramio.jpg" by Nelson Pérez, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Auckland,_NZ_-_panoramio.jpg
+- `cc_41_commons.jpg`: "ANZ Skyscraper In Auckland CDB.jpg" by Ingolfson, Public domain. https://commons.wikimedia.org/wiki/File:ANZ_Skyscraper_In_Auckland_CDB.jpg
+- `cc_42_commons.jpg`: "Image-View from Sky Tower Akl Edit 1.jpg" by Antilived. Re-stitch by Diliff, CC BY-SA 2.5. https://commons.wikimedia.org/wiki/File:Image-View_from_Sky_Tower_Akl_Edit_1.jpg

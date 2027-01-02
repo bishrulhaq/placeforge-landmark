@@ -1,0 +1,305 @@
+{
+ "name": "Las Lajas Sanctuary",
+ "lat": 0.805604,
+ "lon": -77.586008,
+ "radius_m": 750.0,
+ "far_radius_m": 4000,
+ "landmark": {
+  "height_m": 45.0,
+  "clear_radius_m": 0,
+  "clear_rects": []
+ },
+ "refs": {
+  "target": ""
+ },
+ "camera": {},
+ "views": {
+  "hero": {
+   "from": [
+    38,
+    -142.3,
+    19
+   ],
+   "to": [
+    -19.8,
+    -27.7,
+    13
+   ],
+   "lens": 32
+  },
+  "wide": {
+   "label": "The canyon",
+   "from": [
+    52.9,
+    -178.3,
+    80
+   ],
+   "to": [
+    -20.9,
+    -12.8,
+    0
+   ],
+   "lens": 32
+  },
+  "close": {
+   "label": "The front",
+   "from": [
+    -30,
+    -86,
+    22
+   ],
+   "to": [
+    -13,
+    -19,
+    21
+   ],
+   "lens": 32
+  },
+  "street": {
+   "label": "On the bridge",
+   "from": [
+    -29.7,
+    -42.8,
+    1.6
+   ],
+   "to": [
+    -13,
+    -19,
+    15.5
+   ],
+   "lens": 19
+  },
+  "top": {
+   "label": "From above",
+   "from": [
+    -32.9,
+    -54.2,
+    190
+   ],
+   "to": [
+    -13.0,
+    -19.0,
+    0
+   ],
+   "lens": 45
+  },
+  "diorama": {
+   "label": "Diorama",
+   "from": [
+    13.8,
+    -179.6,
+    115
+   ],
+   "to": [
+    -14.2,
+    -20.6,
+    -2
+   ],
+   "lens": 38
+  }
+ },
+ "time": {
+  "tod": "day",
+  "day": {
+   "sun_elevation": 48,
+   "sun_bearing": 160
+  },
+  "sunset": {
+   "sun_elevation": 9,
+   "sun_bearing": 262
+  }
+ },
+ "look": {
+  "weather": "fair"
+ },
+ "region": {
+  "drive": "right",
+  "pitched_share": 0.75,
+  "glass_share": 0.0,
+  "roof_tanks": 0.1,
+  "weathering": 0.35,
+  "trees": {
+   "broad": 5,
+   "round": 4,
+   "tall": 2,
+   "palm": 0,
+   "conifer": 0
+  },
+  "street_tree": "broad",
+  "tree_accent": 0.0,
+  "tree_density": 1.0,
+  "ground": [
+   [
+    0.04,
+    0.075,
+    0.018
+   ],
+   [
+    0.1,
+    0.15,
+    0.035
+   ]
+  ],
+  "walls": [
+   [
+    [
+     0.75,
+     0.73,
+     0.68
+    ],
+    4
+   ],
+   [
+    [
+     0.62,
+     0.3,
+     0.14
+    ],
+    2
+   ],
+   [
+    [
+     0.7,
+     0.48,
+     0.2
+    ],
+    1.5
+   ],
+   [
+    [
+     0.55,
+     0.52,
+     0.47
+    ],
+    2
+   ]
+  ],
+  "roofs_pitched": [
+   [
+    [
+     0.3,
+     0.09,
+     0.045
+    ],
+    4
+   ],
+   [
+    [
+     0.24,
+     0.23,
+     0.22
+    ],
+    2
+   ]
+  ],
+  "hide_covered": true
+ },
+ "facts": [
+  {
+   "what": "Church, front to back against the rock",
+   "value": 27.5,
+   "measure": "depth_church",
+   "source": "https://es.wikipedia.org/wiki/Santuario_de_Las_Lajas"
+  },
+  {
+   "what": "Bridge, width",
+   "value": 17,
+   "measure": "bridge_width",
+   "source": "https://es.wikipedia.org/wiki/Santuario_de_Las_Lajas"
+  },
+  {
+   "what": "Church front, width",
+   "value": 15,
+   "tol": 0.15,
+   "measure": "front_width",
+   "source": "https://es.wikipedia.org/wiki/Santuario_de_Las_Lajas"
+  }
+ ],
+ "timezone": "America/Bogota",
+ "infill": {
+  "density": 0
+ },
+ "life": {
+  "helicopter": 0,
+  "vehicles": 0.15,
+  "people": 0.5,
+  "smoke": false,
+  "street_lamps": true
+ },
+ "checks": {
+  "skip": [
+   "landmark",
+   "named"
+  ]
+ },
+ "web": {
+  "diorama_trees": {
+   "accent": 0.0
+  },
+  "forest_ground": true,
+  "patterns": {
+   "LL_stone_church": {
+    "kind": "courses",
+    "size": [
+     1.1,
+     0.55
+    ]
+   },
+   "LL_stone_bridge": {
+    "kind": "courses",
+    "size": [
+     0.9,
+     0.42
+    ]
+   },
+   "path_wall": {
+    "kind": "courses",
+    "size": [
+     0.8,
+     0.4
+    ]
+   },
+   "LL_paving_deck": {
+    "kind": "courses",
+    "size": [
+     1.4,
+     0.9
+    ]
+   },
+   "path_stone": {
+    "kind": "courses",
+    "size": [
+     1.2,
+     0.8
+    ]
+   }
+  },
+  "credit": "Elevation: AWS Terrain Tiles (Mapzen / Tilezen), with the gorge cut from photographs",
+  "links": {
+   "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+   "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+  },
+  "loader": {
+   "place": "Ipiales, Colombia",
+   "status": "Building Las Lajas Sanctuary…"
+  },
+  "water": {
+   "deep": [
+    0.045,
+    0.05,
+    0.028
+   ],
+   "shallow": [
+    0.085,
+    0.08,
+    0.045
+   ]
+  },
+  "balance": [
+   1.07,
+   1.02,
+   0.9
+  ],
+  "tree_full_r": 300
+ }
+}
