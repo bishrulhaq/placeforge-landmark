@@ -1,0 +1,737 @@
+{
+ "name": "London Eye",
+ "lat": 51.503324,
+ "lon": -0.119543,
+ "radius_m": 800,
+ "far_radius_m": 3200,
+ "landmark": {
+  "height_m": 135.0,
+  "clear_radius_m": 0,
+  "remove_names": [
+   "London Eye",
+   "County Hall",
+   "Shell Centre",
+   "Two Southbank Place",
+   "One Casson Square",
+   "Thirty Casson Square",
+   "Four Casson Square",
+   "SEVEN"
+  ],
+  "clear_rects": [
+   [
+    -14,
+    -70,
+    40,
+    74
+   ],
+   [
+    -16,
+    -268,
+    116,
+    -34
+   ],
+   [
+    -462,
+    -591,
+    -307,
+    -567
+   ],
+   [
+    -460,
+    -567,
+    -304,
+    -543
+   ],
+   [
+    -457,
+    -543,
+    -302,
+    -519
+   ],
+   [
+    -455,
+    -519,
+    -299,
+    -495
+   ],
+   [
+    -452,
+    -495,
+    -297,
+    -471
+   ],
+   [
+    -450,
+    -471,
+    -294,
+    -447
+   ],
+   [
+    -447,
+    -447,
+    -292,
+    -423
+   ],
+   [
+    -445,
+    -423,
+    -289,
+    -399
+   ],
+   [
+    -442,
+    -399,
+    -287,
+    -375
+   ],
+   [
+    -440,
+    -375,
+    -284,
+    -351
+   ],
+   [
+    -437,
+    -351,
+    -282,
+    -327
+   ],
+   [
+    -435,
+    -327,
+    -279,
+    -303
+   ],
+   [
+    -432,
+    -303,
+    -277,
+    -279
+   ],
+   [
+    -360.7,
+    -306.7,
+    -336.7,
+    -280.7
+   ]
+  ],
+  "foot_m": -9.0,
+  "on_water": true
+ },
+ "refs": {
+  "target": ""
+ },
+ "camera": {},
+ "views": {
+  "hero": {
+   "label": "From Westminster",
+   "from": [
+    -222,
+    -177,
+    8
+   ],
+   "to": [
+    -7,
+    -3,
+    66
+   ],
+   "lens": 38,
+   "level": true
+  },
+  "wide": {
+   "label": "The South Bank",
+   "from": [
+    -520,
+    -330,
+    130
+   ],
+   "to": [
+    -60,
+    -60,
+    40
+   ],
+   "lens": 36
+  },
+  "close": {
+   "label": "Capsules & platform",
+   "from": [
+    -92,
+    -52,
+    11
+   ],
+   "to": [
+    -10,
+    2,
+    19
+   ],
+   "lens": 34
+  },
+  "street": {
+   "label": "Across the river",
+   "from": [
+    -235,
+    -10,
+    1.6
+   ],
+   "to": [
+    -10,
+    2,
+    62
+   ],
+   "lens": 27,
+   "level": true,
+   "ground": true
+  },
+  "top": {
+   "label": "Top of the wheel",
+   "from": [
+    -75,
+    55,
+    152
+   ],
+   "to": [
+    -6,
+    -12,
+    112
+   ],
+   "lens": 34
+  },
+  "bigben": {
+   "label": "Big Ben",
+   "from": [
+    -80,
+    -215,
+    38
+   ],
+   "to": [
+    -325,
+    -395,
+    34
+   ],
+   "lens": 31
+  },
+  "diorama": {
+   "label": "Diorama",
+   "from": [
+    -335,
+    -75,
+    175
+   ],
+   "to": [
+    -8,
+    -4,
+    52
+   ],
+   "lens": 42
+  }
+ },
+ "time": {
+  "tod": "day",
+  "day": {
+   "sun_elevation": 38,
+   "sun_bearing": 225
+  },
+  "sunset": {
+   "sun_elevation": 7,
+   "sun_bearing": 245
+  }
+ },
+ "look": {
+  "weather": "fair",
+  "toy_clouds": 0
+ },
+ "region": {
+  "shore": "wall",
+  "quay_color": [
+   0.22,
+   0.2,
+   0.17
+  ],
+  "quay_max": 9,
+  "drive": "left",
+  "floor_m": 3.4,
+  "pitched_share": 0.45,
+  "glass_share": 0.15,
+  "weathering": 0.15,
+  "roof_tanks": 0.0,
+  "hide_covered": true,
+  "trees": {
+   "broad": 0.75,
+   "round": 0.2,
+   "tall": 0.05,
+   "palm": 0,
+   "conifer": 0.0
+  },
+  "street_tree": "broad",
+  "water": [
+   0.085,
+   0.075,
+   0.045
+  ],
+  "sea": [
+   0.085,
+   0.075,
+   0.045
+  ],
+  "water_rough": 0.18,
+  "walls": [
+   [
+    [
+     0.624,
+     0.5647,
+     0.4342
+    ],
+    3
+   ],
+   [
+    [
+     0.4735,
+     0.3231,
+     0.1683
+    ],
+    2
+   ],
+   [
+    [
+     0.3231,
+     0.0931,
+     0.0561
+    ],
+    2
+   ],
+   [
+    [
+     0.7529,
+     0.7231,
+     0.6445
+    ],
+    2
+   ],
+   [
+    [
+     0.3864,
+     0.3613,
+     0.3231
+    ],
+    2
+   ]
+  ],
+  "walls_tall": [
+   [
+    [
+     0.6867,
+     0.6584,
+     0.5841
+    ],
+    3
+   ],
+   [
+    [
+     0.3419,
+     0.3813,
+     0.402
+    ],
+    2
+   ],
+   [
+    [
+     0.4851,
+     0.4508,
+     0.3813
+    ],
+    2
+   ]
+  ],
+  "roofs_pitched": [
+   [
+    [
+     0.063,
+     0.0704,
+     0.0865
+    ],
+    4
+   ],
+   [
+    [
+     0.2542,
+     0.0887,
+     0.0612
+    ],
+    1
+   ]
+  ],
+  "roofs_flat": [
+   [
+    [
+     0.1845,
+     0.1812,
+     0.1946
+    ],
+    2
+   ],
+   [
+    [
+     0.2664,
+     0.2542,
+     0.227
+    ],
+    1
+   ]
+  ],
+  "mat_walls": {
+   "brick": [
+    [
+     [
+      0.3231,
+      0.0931,
+      0.0561
+     ],
+     2
+    ],
+    [
+     [
+      0.4342,
+      0.2542,
+      0.1221
+     ],
+     2
+    ]
+   ],
+   "stone": [
+    [
+     [
+      0.6724,
+      0.6038,
+      0.4564
+     ],
+     1
+    ]
+   ]
+  },
+  "plain_kinds": [
+   "wall",
+   "monument"
+  ],
+  "facade_styles": {
+   "punched": 0.6,
+   "ribbon": 0.15,
+   "piers": 0.15,
+   "grid": 0.1,
+   "shops": 0.3
+  },
+  "seasons": {
+   "bare": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "autumn": [
+    10,
+    11
+   ],
+   "blossom": [
+    4
+   ]
+  }
+ },
+ "timezone": "Europe/London",
+ "decks": [
+  {
+   "line": [
+    [
+     -309.7,
+     -269.4,
+     0.06
+    ],
+    [
+     -279.7,
+     -270.7,
+     3.4
+    ],
+    [
+     -30.7,
+     -281.5,
+     3.4
+    ],
+    [
+     -0.7,
+     -282.8,
+     0.06
+    ]
+   ],
+   "half_width": 13,
+   "draw": false,
+   "lamps": false
+  },
+  {
+   "line": [
+    [
+     101.0,
+     269.0,
+     0.4
+    ],
+    [
+     -161.0,
+     399.0,
+     0.4
+    ]
+   ],
+   "half_width": 3.0,
+   "lamps": false,
+   "draw": true
+  },
+  {
+   "line": [
+    [
+     79.0,
+     225.0,
+     0.4
+    ],
+    [
+     -210.0,
+     368.0,
+     0.4
+    ]
+   ],
+   "half_width": 3.0,
+   "lamps": false,
+   "draw": true
+  },
+  {
+   "line": [
+    [
+     316.0,
+     340.0,
+     0.06
+    ],
+    [
+     283.0,
+     396.0,
+     3.4
+    ],
+    [
+     76.0,
+     764.0,
+     3.4
+    ],
+    [
+     42.0,
+     822.0,
+     3.4
+    ]
+   ],
+   "half_width": 13,
+   "lamps": true,
+   "draw": true
+  }
+ ],
+ "neighbours": [
+  {
+   "match": "The County Hall North Block",
+   "walls": [
+    0.6724,
+    0.6038,
+    0.4342
+   ],
+   "roof": [
+    0.1441,
+    0.0423,
+    0.0232
+   ],
+   "glass": 0
+  },
+  {
+   "match": "The County Hall East Block",
+   "walls": [
+    0.6724,
+    0.6038,
+    0.4342
+   ],
+   "roof": [
+    0.1441,
+    0.0423,
+    0.0232
+   ],
+   "glass": 0
+  },
+  {
+   "match": "Hayward",
+   "walls": [
+    0.2747,
+    0.2582,
+    0.2232
+   ],
+   "roof": [
+    0.1845,
+    0.1746,
+    0.1529
+   ],
+   "glass": 0
+  },
+  {
+   "match": "Thomas",
+   "walls": [
+    0.624,
+    0.6308,
+    0.6038
+   ],
+   "roof": [
+    0.2664,
+    0.2542,
+    0.227
+   ],
+   "glass": 0
+  },
+  {
+   "match": "Westminster Abbey",
+   "walls": [
+    0.6105,
+    0.521,
+    0.3325
+   ],
+   "roof": [
+    0.0908,
+    0.0953,
+    0.107
+   ],
+   "glass": 0
+  }
+ ],
+ "life": {
+  "vehicles": 0.8,
+  "people": 1.0,
+  "helicopter": 0,
+  "balloon": false,
+  "smoke": false,
+  "boats": 0.45,
+  "bus_share": 0.16,
+  "boat_models": [
+   "tourboat"
+  ],
+  "skip_models": [
+   "cargo_ship",
+   "bus"
+  ],
+  "boat_lanes": [
+   [
+    [
+     -120,
+     -760
+    ],
+    [
+     -128,
+     -600
+    ],
+    [
+     -118,
+     -450
+    ],
+    [
+     -115,
+     -330
+    ],
+    [
+     -118,
+     -275
+    ],
+    [
+     -112,
+     -220
+    ],
+    [
+     -100,
+     -120
+    ],
+    [
+     -105,
+     0
+    ],
+    [
+     -105,
+     100
+    ],
+    [
+     -90,
+     200
+    ],
+    [
+     -40,
+     300
+    ],
+    [
+     0,
+     370
+    ],
+    [
+     70,
+     450
+    ],
+    [
+     200,
+     560
+    ],
+    [
+     330,
+     640
+    ]
+   ]
+  ],
+  "boat_offsets": [
+   14,
+   36
+  ]
+ },
+ "facts": [
+  {
+   "what": "Height to the top of the highest capsule",
+   "measure": "top_of_capsules",
+   "value": 135.0,
+   "tol": 0.01,
+   "tol_m": 0.5,
+   "source": "https://en.wikipedia.org/wiki/London_Eye"
+  },
+  {
+   "what": "Wheel diameter",
+   "measure": "wheel_diameter",
+   "value": 120.0,
+   "tol": 0.01,
+   "source": "https://en.wikipedia.org/wiki/London_Eye"
+  },
+  {
+   "what": "Capsules",
+   "measure": "capsules",
+   "value": 32,
+   "tol": 0.0,
+   "source": "https://en.wikipedia.org/wiki/London_Eye"
+  }
+ ],
+ "web": {
+  "simplify_deg": 0,
+  "diorama_trees": {
+   "accent": 0
+  },
+  "credit": "Big Ben across the river from the Big Ben example",
+  "water": {
+   "deep": [
+    0.07,
+    0.062,
+    0.038
+   ],
+   "shallow": [
+    0.135,
+    0.115,
+    0.07
+   ],
+   "real": true
+  },
+  "links": {
+   "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+   "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+  },
+  "loader": {
+   "place": "South Bank, London, United Kingdom",
+   "status": "Building the London Eye…"
+  }
+ }
+}

@@ -1,0 +1,52 @@
+# Reference photo credits
+
+Licensed photos (may be shown with this credit):
+
+- `cc_01_wikidata.jpg`: "Fushimiinari-taisha, naihaiden-1.jpg" by Saigen Jiro, CC0. https://commons.wikimedia.org/wiki/File:Fushimiinari-taisha,_naihaiden-1.jpg
+- `cc_02_commons.jpg`: "Fushimi Inari-taisha, Kyoto, 20240818 1416 4513.jpg" by Jakub Hałun, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Fushimi_Inari-taisha,_Kyoto,_20240818_1416_4513.jpg
+- `cc_03_commons.jpg`: "Ge-haiden, Fushimi Inari-taisha, Kyoto, 20240818 1456 4575.jpg" by Jakub Hałun, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Ge-haiden,_Fushimi_Inari-taisha,_Kyoto,_20240818_1456_4575.jpg
+- `cc_04_commons.jpg`: "Fushimi Inari-taisha, Kyoto, 20240818 1448 4560.jpg" by Jakub Hałun, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Fushimi_Inari-taisha,_Kyoto,_20240818_1448_4560.jpg
+- `cc_05_commons.jpg`: "Statue with Bib (53423341695).jpg" by Michael Coghlan from Adelaide, Australia, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Statue_with_Bib_(53423341695).jpg
+- `cc_06_commons.jpg`: "Fushimi Inari-taisha, Kyoto, 20240818 1454 4567.jpg" by Jakub Hałun, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Fushimi_Inari-taisha,_Kyoto,_20240818_1454_4567.jpg
+- `cc_07_commons.jpg`: "Fushimi-inari Shrine (53423067748).jpg" by Michael Coghlan from Adelaide, Australia, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Fushimi-inari_Shrine_(53423067748).jpg
+- `cc_08_commons.jpg`: "Fushimi Inari-taisha, Kyoto, 20240818 1414 4503.jpg" by Jakub Hałun, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Fushimi_Inari-taisha,_Kyoto,_20240818_1414_4503.jpg
+- `cc_09_commons.jpg`: "Sando and torii in front of Romon gate of Fushimi Inari Grand Shrine.jpg" by そらみみ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Sando_and_torii_in_front_of_Romon_gate_of_Fushimi_Inari_Grand_Shrine.jpg
+- `cc_10_commons.jpg`: "Fushimi Inari-taisha, Kyoto, 20240818 1453 4566.jpg" by Jakub Hałun, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Fushimi_Inari-taisha,_Kyoto,_20240818_1453_4566.jpg
+- `cc_11_commons.jpg`: "Lost in Japan (Unsplash).jpg" by Redd Angelo reddangelo16, CC0. https://commons.wikimedia.org/wiki/File:Lost_in_Japan_(Unsplash).jpg
+- `cc_12_commons.jpg`: "Fushimi Inari-taisha, Kyoto, 20240818 1341 4404.jpg" by Jakub Hałun, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Fushimi_Inari-taisha,_Kyoto,_20240818_1341_4404.jpg
+- `cc_13_commons.jpg`: "Senbon Torii (215888793).jpeg" by Strangeeye 294, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Senbon_Torii_(215888793).jpeg
+- `cc_14_commons.jpg`: "Romon, Fushimi Inari-taisha, Kyoto, 20240818 1455 4572.jpg" by Jakub Hałun, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Romon,_Fushimi_Inari-taisha,_Kyoto,_20240818_1455_4572.jpg
+- `cc_15_commons.jpg`: "Fushimi Inari Shrine Oinari San (215889151).jpeg" by Strangeeye 294, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Fushimi_Inari_Shrine_Oinari_San_(215889151).jpeg
+- `cc_16_commons.jpg`: "Fushimi Inari-taisha, Kyoto, 20240818 1357 4465.jpg" by Jakub Hałun, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Fushimi_Inari-taisha,_Kyoto,_20240818_1357_4465.jpg
+- `cc_17_commons.jpg`: "Fushimi Inari-taisha at night Japan 20170410100448 (33536766464).jpg" by Yiannis Theologos Michellis, CC0. https://commons.wikimedia.org/wiki/File:Fushimi_Inari-taisha_at_night_Japan_20170410100448_(33536766464).jpg
+- `cc_18_commons.jpg`: "Fushimi Inari-Taisha, Füchse.jpg" by Renate Hano, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Fushimi_Inari-Taisha,_F%C3%BCchse.jpg
+- `cc_19_commons.jpg`: "Fushimi-Inari-taisha sembon-torii Japan 20170410101849 (34291538341).jpg" by Yiannis Theologos Michellis, CC0. https://commons.wikimedia.org/wiki/File:Fushimi-Inari-taisha_sembon-torii_Japan_20170410101849_(34291538341).jpg
+- `cc_20_commons.jpg`: "Fushimi Inari-taisha 2023-08-31 (1).jpg" by Mauricio V. Genta, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Fushimi_Inari-taisha_2023-08-31_(1).jpg
+- `cc_21_commons.jpg`: "Fushimi-Inari-taisha sembon-torii Japan 20170410091545 (33838699580).jpg" by Yiannis Theologos Michellis, CC0. https://commons.wikimedia.org/wiki/File:Fushimi-Inari-taisha_sembon-torii_Japan_20170410091545_(33838699580).jpg
+- `cc_22_commons.jpg`: "Fushimi Inari-taisha 2023-08-31 (4).jpg" by Mauricio V. Genta, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Fushimi_Inari-taisha_2023-08-31_(4).jpg
+- `cc_23_commons.jpg`: "Fushimi Inari-taisha Japan 20170410091713 (34380968466).jpg" by Yiannis Theologos Michellis, CC0. https://commons.wikimedia.org/wiki/File:Fushimi_Inari-taisha_Japan_20170410091713_(34380968466).jpg
+- `cc_24_commons.jpg`: "Fushimi Inari-taisha 2023-08-31 (2).jpg" by Mauricio V. Genta, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Fushimi_Inari-taisha_2023-08-31_(2).jpg
+- `cc_25_commons.jpg`: "Japan 050416 Fushimi 005.jpg" by Oren Rozen, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Japan_050416_Fushimi_005.jpg
+- `cc_26_commons.jpg`: "Fushimi Inari Shrine (164422371).jpeg" by Robert Jenssen, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Fushimi_Inari_Shrine_(164422371).jpeg
+- `cc_27_commons.jpg`: "Fukakusa Yabunouchicho, Fushimi Ward, Kyoto, Kyoto Prefecture 612-0882, Japan - panoramio (10).jpg" by 米田賢一, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Fukakusa_Yabunouchicho,_Fushimi_Ward,_Kyoto,_Kyoto_Prefecture_612-0882,_Japan_-_panoramio_(10).jpg
+- `cc_28_commons.jpg`: "Fushimi Inari Taisha, Kyoto, Japan (Unsplash).jpg" by freddie marriage fredmarriage, CC0. https://commons.wikimedia.org/wiki/File:Fushimi_Inari_Taisha,_Kyoto,_Japan_(Unsplash).jpg
+- `cc_29_commons.jpg`: "FUS - Senbon torii path at Fushimi Inari-taisha, Kyoto, Japan, 2015.jpg" by Josep M. Gracia, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:FUS_-_Senbon_torii_path_at_Fushimi_Inari-taisha,_Kyoto,_Japan,_2015.jpg
+- `cc_30_commons.jpg`: "FUS - Inscribed Senbon torii at Fushimi Inari-taisha, Kyoto, Japan, 2015.jpg" by Josep M. Gracia, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:FUS_-_Inscribed_Senbon_torii_at_Fushimi_Inari-taisha,_Kyoto,_Japan,_2015.jpg
+- `cc_31_commons.jpg`: "FUS - Torii gates among trees at Fushimi Inari-taisha, Kyoto, Japan, 2015.jpg" by Josep M. Gracia, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:FUS_-_Torii_gates_among_trees_at_Fushimi_Inari-taisha,_Kyoto,_Japan,_2015.jpg
+- `cc_32_commons.jpg`: "FUS - Torii passage at Fushimi Inari-taisha, Kyoto, Japan, 2015.jpg" by Josep M. Gracia, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:FUS_-_Torii_passage_at_Fushimi_Inari-taisha,_Kyoto,_Japan,_2015.jpg
+- `cc_33_commons.jpg`: "FUS - Curving Senbon torii path at Fushimi Inari-taisha, Kyoto, Japan, 2015.jpg" by Josep M. Gracia, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:FUS_-_Curving_Senbon_torii_path_at_Fushimi_Inari-taisha,_Kyoto,_Japan,_2015.jpg
+- `cc_34_commons.jpg`: "FUS - Inari fox statue at Fushimi Inari-taisha, Kyoto, Japan, 2015.jpg" by Josep M. Gracia, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:FUS_-_Inari_fox_statue_at_Fushimi_Inari-taisha,_Kyoto,_Japan,_2015.jpg
+- `cc_35_commons.jpg`: "Outer Haiden of Fushimi Inari Grand Shrine 2.JPG" by そらみみ, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Outer_Haiden_of_Fushimi_Inari_Grand_Shrine_2.JPG
+- `cc_36_commons.jpg`: "The Red Tunnel (147066111).jpeg" by Sachie Nagasawa, CC BY 3.0. https://commons.wikimedia.org/wiki/File:The_Red_Tunnel_(147066111).jpeg
+- `cc_37_commons.jpg`: "Fushimi-Inari Taisha (11121723016).jpg" by KimonBerlin, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Fushimi-Inari_Taisha_(11121723016).jpg
+- `cc_38_commons.jpg`: "Fushimi-Inari Taisha (11121745014).jpg" by KimonBerlin, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Fushimi-Inari_Taisha_(11121745014).jpg
+- `cc_39_commons.jpg`: "Fushimi-Inari Taisha (11121829733).jpg" by KimonBerlin, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Fushimi-Inari_Taisha_(11121829733).jpg
+- `cc_40_commons.jpg`: "Fushimi Inari Shrine, Kyoto City; November 2013 (01).jpg" by chee.hong, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Fushimi_Inari_Shrine,_Kyoto_City;_November_2013_(01).jpg
+- `cc_41_commons.jpg`: "Fushimi Inari Shrine, Kyoto City; November 2013 (03).jpg" by chee.hong, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Fushimi_Inari_Shrine,_Kyoto_City;_November_2013_(03).jpg
+- `cc_42_commons.jpg`: "Fushimi Inari Shrine, Kyoto City; November 2013 (02).jpg" by chee.hong, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Fushimi_Inari_Shrine,_Kyoto_City;_November_2013_(02).jpg
+- `cc_43_commons.jpg`: "Fushimi Inari Shrine, Kyoto City; November 2013 (04).jpg" by chee.hong, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Fushimi_Inari_Shrine,_Kyoto_City;_November_2013_(04).jpg
+- `cc_44_commons.jpg`: "Fushimi Inari Shrine, Kyoto City; November 2013 (06).jpg" by chee.hong, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Fushimi_Inari_Shrine,_Kyoto_City;_November_2013_(06).jpg
+- `cc_45_commons.jpg`: "Fushimi Inari Shrine, Kyoto City; November 2013 (07).jpg" by chee.hong, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Fushimi_Inari_Shrine,_Kyoto_City;_November_2013_(07).jpg
+- `cc_46_commons.jpg`: "Fushimi Inari Shrine, Kyoto City; November 2013 (08).jpg" by chee.hong, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Fushimi_Inari_Shrine,_Kyoto_City;_November_2013_(08).jpg
+- `cc_47_commons.jpg`: "Fushimi Inari Shrine, Kyoto City; November 2013 (09).jpg" by chee.hong, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Fushimi_Inari_Shrine,_Kyoto_City;_November_2013_(09).jpg
+- `cc_48_commons.jpg`: "Fushimi Inari Shrine, Kyoto City; November 2013 (10).jpg" by chee.hong, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Fushimi_Inari_Shrine,_Kyoto_City;_November_2013_(10).jpg

@@ -1,0 +1,42 @@
+# Reference photo credits
+
+Licensed photos (may be shown with this credit):
+
+- `cc_01_wikidata.jpg`: "ZA77 Teotihuacán edo de mex Herberto de la rosa.jpg" by Hdlrosa, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:ZA77_Teotihuac%C3%A1n_edo_de_mex_Herberto_de_la_rosa.jpg
+- `cc_02_commons.jpg`: "RodadaTeotihuacan20220710 ohs00.jpg" by PetrohsW, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:RodadaTeotihuacan20220710_ohs00.jpg
+- `cc_03_commons.jpg`: "RodadaTeotihuacan20220710 ohs01.jpg" by PetrohsW, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:RodadaTeotihuacan20220710_ohs01.jpg
+- `cc_04_commons.jpg`: "Dog Crossview Stereogram 02.jpg" by Carchiav, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Dog_Crossview_Stereogram_02.jpg
+- `cc_05_commons.jpg`: "RodadaTeotihuacan20220710 ohs05.jpg" by PetrohsW, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:RodadaTeotihuacan20220710_ohs05.jpg
+- `cc_06_commons.jpg`: "RodadaTeotihuacan20220710 ohs06.jpg" by PetrohsW, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:RodadaTeotihuacan20220710_ohs06.jpg
+- `cc_07_commons.jpg`: "RodadaTeotihuacan20220710 ohs07.jpg" by PetrohsW, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:RodadaTeotihuacan20220710_ohs07.jpg
+- `cc_08_commons.jpg`: "Wiki Loves Pyramids JC 07.JPG" by Jonathan Cardy, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Wiki_Loves_Pyramids_JC_07.JPG
+- `cc_09_commons.jpg`: "Wiki Loves Pyramids JC 31.JPG" by Jonathan Cardy, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Wiki_Loves_Pyramids_JC_31.JPG
+- `cc_10_commons.jpg`: "RodadaTeotihuacan20220710 ohs08.jpg" by PetrohsW, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:RodadaTeotihuacan20220710_ohs08.jpg
+- `cc_11_commons.jpg`: "RodadaTeotihuacan20220710 ohs10.jpg" by PetrohsW, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:RodadaTeotihuacan20220710_ohs10.jpg
+- `cc_12_commons.jpg`: "Wiki Loves Pyramids JC 32.JPG" by Jonathan Cardy, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Wiki_Loves_Pyramids_JC_32.JPG
+- `cc_13_commons.jpg`: "Teotihuacan Pyramid of the sun top.jpg" by Polimerek, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Teotihuacan_Pyramid_of_the_sun_top.jpg
+- `cc_14_commons.jpg`: "Ovedc Teotihuacan 63.jpg" by Ovedc, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Ovedc_Teotihuacan_63.jpg
+- `cc_15_commons.jpg`: "Ovedc Teotihuacan 64.jpg" by Ovedc, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Ovedc_Teotihuacan_64.jpg
+- `cc_16_commons.jpg`: "Ovedc Teotihuacan 65.jpg" by Ovedc, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Ovedc_Teotihuacan_65.jpg
+- `cc_17_commons.jpg`: "Globos en Teotihuacán Nov 2021 - 8.jpg" by Jorge Castro Ruso, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Globos_en_Teotihuac%C3%A1n_Nov_2021_-_8.jpg
+- `cc_18_commons.jpg`: "Globos en Teotihuacán Nov 2021 - 2.jpg" by Jorge Castro Ruso, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Globos_en_Teotihuac%C3%A1n_Nov_2021_-_2.jpg
+- `cc_19_commons.jpg`: "Ovedc Teotihuacan 66.jpg" by Ovedc, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Ovedc_Teotihuacan_66.jpg
+- `cc_20_commons.jpg`: "Globos en Teotihuacán Nov 2021 - 7.jpg" by Jorge Castro Ruso, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Globos_en_Teotihuac%C3%A1n_Nov_2021_-_7.jpg
+- `cc_21_commons.jpg`: "Ovedc Teotihuacan 76.jpg" by Ovedc, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Ovedc_Teotihuacan_76.jpg
+- `cc_22_commons.jpg`: "Globos en Teotihuacán Nov 2021 - 9.jpg" by Jorge Castro Ruso, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Globos_en_Teotihuac%C3%A1n_Nov_2021_-_9.jpg
+- `cc_23_commons.jpg`: "Top of Pyramid of the Sun 20150720.jpg" by MIKHEIL, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Top_of_Pyramid_of_the_Sun_20150720.jpg
+- `cc_24_commons.jpg`: "View from Pyramid of the Sun 20150720 10 59.jpg" by MIKHEIL, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:View_from_Pyramid_of_the_Sun_20150720_10_59.jpg
+- `cc_25_commons.jpg`: "View from Pyramid of the Sun 20150720 11.jpg" by MIKHEIL, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:View_from_Pyramid_of_the_Sun_20150720_11.jpg
+- `cc_26_commons.jpg`: "View from Pyramid of the Sun 20150720 11 01.jpg" by MIKHEIL, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:View_from_Pyramid_of_the_Sun_20150720_11_01.jpg
+- `cc_27_commons.jpg`: "View from Pyramid of the Sun 20150720 11 01 56.jpg" by MIKHEIL, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:View_from_Pyramid_of_the_Sun_20150720_11_01_56.jpg
+- `cc_28_commons.jpg`: "View from Pyramid of the Sun 20150720 11 02.jpg" by MIKHEIL, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:View_from_Pyramid_of_the_Sun_20150720_11_02.jpg
+- `cc_29_commons.jpg`: "View from Pyramid of the Sun 20150720 11 03.jpg" by MIKHEIL, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:View_from_Pyramid_of_the_Sun_20150720_11_03.jpg
+- `cc_30_commons.jpg`: "View from Pyramid of the Sun 20150720 11 10.jpg" by MIKHEIL, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:View_from_Pyramid_of_the_Sun_20150720_11_10.jpg
+- `cc_31_commons.jpg`: "Teotihuacan Mexico 20251126 panorama 360.jpg" by Fuzheado, CC0. https://commons.wikimedia.org/wiki/File:Teotihuacan_Mexico_20251126_panorama_360.jpg
+- `cc_32_commons.jpg`: "Panoramic view of Teotihuacan.jpg" by Rene Trohs, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Teotihuacan.jpg
+- `cc_33_commons.jpg`: "Teotihuacan-360degree-Panorama.jpg" by Kuczora, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Teotihuacan-360degree-Panorama.jpg
+- `cc_34_commons.jpg`: "View from Pyramid of the Sun 20150720 11 07.jpg" by MIKHEIL, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:View_from_Pyramid_of_the_Sun_20150720_11_07.jpg
+- `cc_35_commons.jpg`: "Avenue of the Dead at Teotihuacan panorama 1.jpg" by Polimerek, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Avenue_of_the_Dead_at_Teotihuacan_panorama_1.jpg
+- `cc_36_commons.jpg`: "View from Pyramid of the Sun 20150720 11 07 35.jpg" by MIKHEIL, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:View_from_Pyramid_of_the_Sun_20150720_11_07_35.jpg
+- `cc_37_commons.jpg`: "Avenue of the Dead at Teotihuacan panorama 5.jpg" by Polimerek, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Avenue_of_the_Dead_at_Teotihuacan_panorama_5.jpg
+- `cc_38_commons.jpg`: "View from Pyramid of the Sun 20150720 11 13.jpg" by MIKHEIL, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:View_from_Pyramid_of_the_Sun_20150720_11_13.jpg

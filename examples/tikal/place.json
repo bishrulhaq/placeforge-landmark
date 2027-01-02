@@ -1,0 +1,269 @@
+{
+ "name": "Tikal",
+ "lat": 17.22213,
+ "lon": -89.62361,
+ "radius_m": 850.0,
+ "far_radius_m": 3000.0,
+ "landmark": {
+  "height_m": 70.0,
+  "clear_radius_m": 0,
+  "clear_rects": [
+   [
+    -1200,
+    -1200,
+    1200,
+    1200
+   ]
+  ]
+ },
+ "refs": {
+  "target": ""
+ },
+ "camera": {},
+ "views": {
+  "hero": {
+   "from": [
+    -29.0,
+    -21.0,
+    7.0
+   ],
+   "to": [
+    58.0,
+    -8.0,
+    23.0
+   ],
+   "lens": 31
+  },
+  "wide": {
+   "from": [
+    165,
+    -170,
+    90
+   ],
+   "to": [
+    -12,
+    8,
+    14
+   ],
+   "lens": 40
+  },
+  "close": {
+   "from": [
+    -12.0,
+    -33.0,
+    27.0
+   ],
+   "to": [
+    56.0,
+    -9.0,
+    32.0
+   ],
+   "lens": 56
+  },
+  "street": {
+   "from": [
+    -14.0,
+    -9.0,
+    1.6
+   ],
+   "to": [
+    55.0,
+    -9.0,
+    20.0
+   ],
+   "lens": 26
+  },
+  "top": {
+   "from": [
+    0,
+    -1,
+    430
+   ],
+   "to": [
+    0,
+    0,
+    0
+   ],
+   "lens": 45
+  },
+  "diorama": {
+   "from": [
+    -182,
+    -112,
+    138
+   ],
+   "to": [
+    4,
+    2,
+    8
+   ],
+   "lens": 46
+  },
+  "canopy": {
+   "from": [
+    -646,
+    165,
+    58
+   ],
+   "to": [
+    -100,
+    5,
+    28
+   ],
+   "lens": 62
+  }
+ },
+ "time": {
+  "tod": "day",
+  "day": {
+   "sun_elevation": 34,
+   "sun_bearing": 236
+  }
+ },
+ "look": {},
+ "region": {
+  "drive": "right",
+  "pitched_share": 0.0,
+  "glass_share": 0.0,
+  "roof_tanks": 0.0,
+  "weathering": 0.5,
+  "trees": {
+   "broad": 5,
+   "round": 4,
+   "tall": 2,
+   "palm": 0.4,
+   "conifer": 0
+  },
+  "street_tree": "broad",
+  "tree_accent": 0.0,
+  "ground": [
+   [
+    0.022,
+    0.045,
+    0.012
+   ],
+   [
+    0.045,
+    0.08,
+    0.024
+   ]
+  ]
+ },
+ "infill": {
+  "density": 0
+ },
+ "far": {
+  "urban": 1e-06,
+  "trees": 0.6
+ },
+ "life": {
+  "helicopter": 0,
+  "vehicles": 0,
+  "boats": 0,
+  "people": 0.5
+ },
+ "timezone": "America/Guatemala",
+ "web": {
+  "seasons": [
+   "summer"
+  ],
+  "diorama_trees": {
+   "accent": 0,
+   "greens": [
+    [
+     0.08,
+     0.22,
+     0.035
+    ],
+    [
+     0.12,
+     0.3,
+     0.045
+    ],
+    [
+     0.06,
+     0.17,
+     0.035
+    ],
+    [
+     0.16,
+     0.33,
+     0.05
+    ],
+    [
+     0.1,
+     0.24,
+     0.06
+    ]
+   ]
+  },
+  "forest_ground": true,
+  "tree_full_r": 720,
+  "patterns": {
+   "tk_st_*": {
+    "kind": "courses",
+    "size": [
+     0.72,
+     0.34
+    ],
+    "age": 0.75
+   }
+  },
+  "links": {
+   "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+   "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+  },
+  "loader": {
+   "place": "Tikal, Guatemala",
+   "status": "Building the Great Plaza\u2026"
+  },
+  "balance": [
+   1.06,
+   1.0,
+   0.9
+  ],
+  "moon": 0.9
+ },
+ "checks": {
+  "skip": [
+   "named"
+  ]
+ },
+ "facts": [
+  {
+   "what": "Temple I height",
+   "value": 47,
+   "measure": "top_of",
+   "match": "tk_temple_1",
+   "source": "https://en.wikipedia.org/wiki/Tikal (Martin & Grube 2000, p.47)"
+  },
+  {
+   "what": "Temple II height as it stands",
+   "value": 38,
+   "measure": "top_of",
+   "match": "tk_temple_2",
+   "source": "https://en.wikipedia.org/wiki/Tikal_Temple_II"
+  },
+  {
+   "what": "Temple III height",
+   "value": 55,
+   "measure": "top_of",
+   "match": "nb_temple_3",
+   "source": "https://en.wikipedia.org/wiki/Tikal_Temple_III"
+  },
+  {
+   "what": "Temple IV, plaza floor to roof comb",
+   "value": 70,
+   "measure": "top_of",
+   "match": "nb_temple_4",
+   "source": "https://en.wikipedia.org/wiki/Tikal_Temple_IV (64.6 m above its platform, 70 m in all)"
+  },
+  {
+   "what": "Temple V height",
+   "value": 57,
+   "measure": "top_of",
+   "match": "nb_temple_5",
+   "source": "https://en.wikipedia.org/wiki/Tikal_Temple_V"
+  }
+ ]
+}

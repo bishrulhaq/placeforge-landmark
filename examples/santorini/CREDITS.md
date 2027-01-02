@@ -1,0 +1,61 @@
+# Reference photo credits
+
+Licensed photos (may be shown with this credit):
+
+- `cc_01_commons.jpg`: "Oia Santorini 2023.jpg" by Skigo Wedding Stories, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Oia_Santorini_2023.jpg
+- `cc_02_commons.jpg`: "1000 Three domes of Oia in Santorini Photo by Giles Laurent.jpg" by Giles Laurent, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:1000_Three_domes_of_Oia_in_Santorini_Photo_by_Giles_Laurent.jpg
+- `cc_03_commons.jpg`: "Oia by night.jpg" by Piotr.Wassermann, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Oia_by_night.jpg
+- `cc_04_commons.jpg`: "1002 Panoramic view of Oia at night in Santorini Photo by Giles Laurent.jpg" by Giles Laurent, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:1002_Panoramic_view_of_Oia_at_night_in_Santorini_Photo_by_Giles_Laurent.jpg
+- `cc_05_commons.jpg`: "Oia - Santorini 2019.jpg" by User:Anna.Tsolidou, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Oia_-_Santorini_2019.jpg
+- `cc_06_commons.jpg`: "1041 Three domes of Oia in Santorini at night Photo by Giles Laurent.jpg" by Giles Laurent, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:1041_Three_domes_of_Oia_in_Santorini_at_night_Photo_by_Giles_Laurent.jpg
+- `cc_07_commons.jpg`: "Oia Santorini 06 2017 3488.jpg" by Mariordo (Mario Roberto Durán Ortiz), CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Oia_Santorini_06_2017_3488.jpg
+- `cc_08_commons.jpg`: "1042 Oia at night in Santorini Photo by Giles Laurent.jpg" by Giles Laurent, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:1042_Oia_at_night_in_Santorini_Photo_by_Giles_Laurent.jpg
+- `cc_09_commons.jpg`: "Oia Santorini 06 2017 3502.jpg" by Mariordo (Mario Roberto Durán Ortiz), CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Oia_Santorini_06_2017_3502.jpg
+- `cc_10_commons.jpg`: "1043 Oia at night in Santorini Photo by Giles Laurent.jpg" by Giles Laurent, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:1043_Oia_at_night_in_Santorini_Photo_by_Giles_Laurent.jpg
+- `cc_11_commons.jpg`: "Oia Santorini 06 2017 3460.jpg" by Mariordo (Mario Roberto Durán Ortiz), CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Oia_Santorini_06_2017_3460.jpg
+- `cc_12_commons.jpg`: "Άγιοι Απόστολοι.jpg" by Dimitamp, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:%CE%86%CE%B3%CE%B9%CE%BF%CE%B9_%CE%91%CF%80%CF%8C%CF%83%CF%84%CE%BF%CE%BB%CE%BF%CE%B9.jpg
+- `cc_13_commons.jpg`: "Oia in Santorini, Greece 003.jpg" by Moonik, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Oia_in_Santorini,_Greece_003.jpg
+- `cc_14_commons.jpg`: "Village of Oia, Santorini (38640583721).jpg" by Eduard Marmet, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Village_of_Oia,_Santorini_(38640583721).jpg
+- `cc_15_commons.jpg`: "Oia Santorini Greek Islands.JPG" by Understandingmedia13, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Oia_Santorini_Greek_Islands.JPG
+- `cc_16_commons.jpg`: "View from Oia to Palea and Nea kameni, Thirasia island on the right side.jpg" by Maverickn2, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:View_from_Oia_to_Palea_and_Nea_kameni,_Thirasia_island_on_the_right_side.jpg
+- `cc_17_commons.jpg`: "07-17-2012 - Oia - Santorini - Greece - 02.jpg" by Norbert Nagel, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:07-17-2012_-_Oia_-_Santorini_-_Greece_-_02.jpg
+- `cc_18_commons.jpg`: "Amoudi port with Oia above.jpg" by Kladema, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Amoudi_port_with_Oia_above.jpg
+- `cc_19_commons.jpg`: "07-17-2012 - Oia - Santorini - Greece - 46.jpg" by Norbert Nagel, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:07-17-2012_-_Oia_-_Santorini_-_Greece_-_46.jpg
+- `cc_20_commons.jpg`: "Oία.jpg" by EvanTh23, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:O%CE%AF%CE%B1.jpg
+- `cc_21_commons.jpg`: "07-17-2012 - Oia - Santorini - Greece - 39.jpg" by Norbert Nagel, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:07-17-2012_-_Oia_-_Santorini_-_Greece_-_39.jpg
+- `cc_22_commons.jpg`: "Γκρεμοί Οία.jpg" by EvanTh23, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:%CE%93%CE%BA%CF%81%CE%B5%CE%BC%CE%BF%CE%AF_%CE%9F%CE%AF%CE%B1.jpg
+- `cc_23_commons.jpg`: "07-17-2012 - Oia - Santorini - Greece - 06.jpg" by Norbert Nagel, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:07-17-2012_-_Oia_-_Santorini_-_Greece_-_06.jpg
+- `cc_24_commons.jpg`: "Santorini, Greece (39056399205).jpg" by Joe deSousa, CC0. https://commons.wikimedia.org/wiki/File:Santorini,_Greece_(39056399205).jpg
+- `cc_25_commons.jpg`: "Santorini Church - Flickr - Mustang Joe.jpg" by Joe deSousa, CC0. https://commons.wikimedia.org/wiki/File:Santorini_Church_-_Flickr_-_Mustang_Joe.jpg
+- `cc_26_commons.jpg`: "Santorini Church (53663818370).jpg" by Mustang Joe, CC0. https://commons.wikimedia.org/wiki/File:Santorini_Church_(53663818370).jpg
+- `cc_27_commons.jpg`: "Santorini, Greece (49838138201).jpg" by Mustang Joe, CC0. https://commons.wikimedia.org/wiki/File:Santorini,_Greece_(49838138201).jpg
+- `cc_28_commons.jpg`: "Oia church, Santorini (28369324442).jpg" by Mustang Joe, CC0. https://commons.wikimedia.org/wiki/File:Oia_church,_Santorini_(28369324442).jpg
+- `cc_29_commons.jpg`: "Bougainvillea (35606116122).jpg" by Mustang Joe, CC0. https://commons.wikimedia.org/wiki/File:Bougainvillea_(35606116122).jpg
+- `cc_30_commons.jpg`: "Oia, Santorini, Greece (31253789610).jpg" by Mustang Joe, CC0. https://commons.wikimedia.org/wiki/File:Oia,_Santorini,_Greece_(31253789610).jpg
+- `cc_31_commons.jpg`: "The island of Santorini, Greece.jpg" by Mustang Joe, CC0. https://commons.wikimedia.org/wiki/File:The_island_of_Santorini,_Greece.jpg
+- `cc_32_commons.jpg`: "Santorini-208 (22424537517).jpg" by CucombreLibre from New York, NY, USA, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Santorini-208_(22424537517).jpg
+- `cc_33_commons.jpg`: "Santorini-106 (22654890300).jpg" by CucombreLibre from New York, NY, USA, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Santorini-106_(22654890300).jpg
+- `cc_34_commons.jpg`: "Santorini-052 (22450734709).jpg" by CucombreLibre from New York, NY, USA, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Santorini-052_(22450734709).jpg
+- `cc_35_commons.jpg`: "Santorini-033 (22220184094).jpg" by CucombreLibre from New York, NY, USA, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Santorini-033_(22220184094).jpg
+- `cc_36_commons.jpg`: "Santorini-028 (22424570808).jpg" by CucombreLibre from New York, NY, USA, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Santorini-028_(22424570808).jpg
+- `cc_37_commons.jpg`: "Santorini-007 (22842912935).jpg" by CucombreLibre from New York, NY, USA, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Santorini-007_(22842912935).jpg
+- `cc_38_commons.jpg`: "4k-oia.jpg" by Anastasios Pappas, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:4k-oia.jpg
+- `cc_39_commons.jpg`: "I simboli di Santorini - panoramio.jpg" by patano, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:I_simboli_di_Santorini_-_panoramio.jpg
+- `cc_40_commons.jpg`: "Oia, Grecia - panoramio.jpg" by patano, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Oia,_Grecia_-_panoramio.jpg
+- `cc_41_commons.jpg`: "Oia 847 02, Greece - panoramio (4).jpg" by logopop, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Oia_847_02,_Greece_-_panoramio_(4).jpg
+- `cc_42_commons.jpg`: "Oia1.jpg" by RoyBatty8888, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Oia1.jpg
+- `cc_43_commons.jpg`: "The Traditional Village of Oia - Santorini, Greece.jpg" by Michael Nicht, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:The_Traditional_Village_of_Oia_-_Santorini,_Greece.jpg
+- `cc_44_commons.jpg`: "Oia Castle.jpg" by Michael Nicht, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Oia_Castle.jpg
+- `cc_45_commons.jpg`: "Thira3.jpg" by RoyBatty8888, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Thira3.jpg
+- `cc_46_commons.jpg`: "07-17-2012 - Oia - Santorini - Greece - 17.jpg" by Norbert Nagel, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:07-17-2012_-_Oia_-_Santorini_-_Greece_-_17.jpg
+- `cc_47_commons.jpg`: "07-17-2012 - Oia - Santorini - Greece - 18.jpg" by Norbert Nagel, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:07-17-2012_-_Oia_-_Santorini_-_Greece_-_18.jpg
+- `cc_48_commons.jpg`: "07-17-2012 - Oia - Santorini - Greece - 16.jpg" by Norbert Nagel, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:07-17-2012_-_Oia_-_Santorini_-_Greece_-_16.jpg
+- `cc_49_commons.jpg`: "07-17-2012 - Oia - Santorini - Greece - 15.jpg" by Norbert Nagel, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:07-17-2012_-_Oia_-_Santorini_-_Greece_-_15.jpg
+- `cc_50_commons.jpg`: "07-17-2012 - Oia - Santorini - Greece - 38.jpg" by Norbert Nagel, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:07-17-2012_-_Oia_-_Santorini_-_Greece_-_38.jpg
+- `cc_51_commons.jpg`: "Waiting for the sunset in Oia, Santorini.jpg" by Michael Nicht, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Waiting_for_the_sunset_in_Oia,_Santorini.jpg
+- `cc_52_commons.jpg`: "Sunset in Oia, Santorini.jpg" by Michael Nicht, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Sunset_in_Oia,_Santorini.jpg
+- `cc_53_commons.jpg`: "After the sunset in Oia.jpg" by Michael Nicht, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:After_the_sunset_in_Oia.jpg
+- `cc_54_commons.jpg`: "Oia est - panoramio.jpg" by patano, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Oia_est_-_panoramio.jpg
+- `cc_55_commons.jpg`: "Una strada di Oia - panoramio.jpg" by patano, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Una_strada_di_Oia_-_panoramio.jpg
+- `cc_56_commons.jpg`: "Forme rotonde e colori a Oia - panoramio.jpg" by patano, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Forme_rotonde_e_colori_a_Oia_-_panoramio.jpg
+- `cc_57_commons.jpg`: "Santorini, Oia.jpg" by Olivier Teyssandier, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Santorini,_Oia.jpg

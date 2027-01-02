@@ -1,0 +1,60 @@
+# Reference photo credits
+
+Licensed photos (may be shown with this credit):
+
+- `cc_01_wikidata.jpg`: "20110724 Milan Cathedral 5260.jpg" by Jakub Hałun, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:20110724_Milan_Cathedral_5260.jpg
+- `cc_02_commons.jpg`: "Madonnina - Duomo - Milan 2014 02.jpg" by José Luiz, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Madonnina_-_Duomo_-_Milan_2014_02.jpg
+- `cc_03_commons.jpg`: "Madonnina - Duomo - Milan 2014 03.jpg" by José Luiz, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Madonnina_-_Duomo_-_Milan_2014_03.jpg
+- `cc_04_commons.jpg`: "Madonnina - Duomo - Milan 2014 01.jpg" by José Luiz, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Madonnina_-_Duomo_-_Milan_2014_01.jpg
+- `cc_05_commons.jpg`: "Flank - Duomo - Milan 2014.jpg" by José Luiz, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Flank_-_Duomo_-_Milan_2014.jpg
+- `cc_06_commons.jpg`: "Side view and spire - Duomo - Milan 2014.jpg" by José Luiz, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Side_view_and_spire_-_Duomo_-_Milan_2014.jpg
+- `cc_07_commons.jpg`: "Detail - Facade of the Duomo - Milan 2014.jpg" by José Luiz, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Detail_-_Facade_of_the_Duomo_-_Milan_2014.jpg
+- `cc_08_commons.jpg`: "Detail - Facade of the Duomo - Milan 2014 (2).jpg" by José Luiz, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Detail_-_Facade_of_the_Duomo_-_Milan_2014_(2).jpg
+- `cc_09_commons.jpg`: "Flank - Duomo - Milan 2014 (8).jpg" by José Luiz, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Flank_-_Duomo_-_Milan_2014_(8).jpg
+- `cc_10_commons.jpg`: "Madonnina at night - Duomo - Milan 2014.jpg" by José Luiz, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Madonnina_at_night_-_Duomo_-_Milan_2014.jpg
+- `cc_11_commons.jpg`: "Arch - Roof of the Duomo - Milan 2014 (3).jpg" by José Luiz, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Arch_-_Roof_of_the_Duomo_-_Milan_2014_(3).jpg
+- `cc_12_commons.jpg`: "Arch - Roof of the Duomo - Milan 2014 (2).jpg" by José Luiz, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Arch_-_Roof_of_the_Duomo_-_Milan_2014_(2).jpg
+- `cc_13_commons.jpg`: "Arch - Roof of the Duomo - Milan 2014 (4).jpg" by José Luiz, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Arch_-_Roof_of_the_Duomo_-_Milan_2014_(4).jpg
+- `cc_14_commons.jpg`: "Arch - Roof of the Duomo - Milan 2014.jpg" by José Luiz, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Arch_-_Roof_of_the_Duomo_-_Milan_2014.jpg
+- `cc_15_commons.jpg`: "Gallery Vittorio Emanuelle II - Roof of the Duomo - Milan 2014.JPG" by José Luiz, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Gallery_Vittorio_Emanuelle_II_-_Roof_of_the_Duomo_-_Milan_2014.JPG
+- `cc_16_commons.jpg`: "Roof of the Duomo - Milan 2014.jpg" by José Luiz, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Roof_of_the_Duomo_-_Milan_2014.jpg
+- `cc_17_commons.jpg`: "Roof of the Duomo - Milan 2014 (4).jpg" by José Luiz, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Roof_of_the_Duomo_-_Milan_2014_(4).jpg
+- `cc_18_commons.jpg`: "Pinnacles of the Duomo - Milan 2014 (2).jpg" by José Luiz, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Pinnacles_of_the_Duomo_-_Milan_2014_(2).jpg
+- `cc_19_commons.jpg`: "Detail of the facade of the Duomo - Milan 2014.jpg" by José Luiz, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Detail_of_the_facade_of_the_Duomo_-_Milan_2014.jpg
+- `cc_20_commons.jpg`: "Madonnina - Roof of the Duomo - Milan 2014.jpg" by José Luiz, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Madonnina_-_Roof_of_the_Duomo_-_Milan_2014.jpg
+- `cc_21_commons.jpg`: "Pinnacles of the Duomo - Milan 2014 (8).jpg" by José Luiz, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Pinnacles_of_the_Duomo_-_Milan_2014_(8).jpg
+- `cc_22_commons.jpg`: "Blessed Ildefonso Schuster - Duomo - Milan 2014.jpg" by José Luiz, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Blessed_Ildefonso_Schuster_-_Duomo_-_Milan_2014.jpg
+- `cc_23_commons.jpg`: "Ceiling - Duomo - Milan 2014.jpg" by José Luiz, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Ceiling_-_Duomo_-_Milan_2014.jpg
+- `cc_24_commons.jpg`: "Detail - Stained glass window - Duomo - Milan 2014 (3).jpg" by José Luiz, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Detail_-_Stained_glass_window_-_Duomo_-_Milan_2014_(3).jpg
+- `cc_25_commons.jpg`: "Detail - Stained glass window - Duomo - Milan 2014.jpg" by José Luiz, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Detail_-_Stained_glass_window_-_Duomo_-_Milan_2014.jpg
+- `cc_26_commons.jpg`: "Nave - Duomo - Milan 2014 (2).jpg" by José Luiz, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Nave_-_Duomo_-_Milan_2014_(2).jpg
+- `cc_27_commons.jpg`: "Nave - Duomo - Milan 2014.jpg" by José Luiz, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Nave_-_Duomo_-_Milan_2014.jpg
+- `cc_28_commons.jpg`: "Duomo di Milano 37.jpg" by FrDr, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_37.jpg
+- `cc_29_commons.jpg`: "Duomo di Milano 24.jpg" by FrDr, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_24.jpg
+- `cc_30_commons.jpg`: "Duomo di Milano 09.jpg" by FrDr, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_09.jpg
+- `cc_31_commons.jpg`: "Duomo di Milano 29.jpg" by FrDr, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_29.jpg
+- `cc_32_commons.jpg`: "Duomo di Milano 50.jpg" by FrDr, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_50.jpg
+- `cc_33_commons.jpg`: "Duomo di Milano 42.jpg" by FrDr, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_42.jpg
+- `cc_34_commons.jpg`: "Duomo di Milano 06.jpg" by FrDr, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_06.jpg
+- `cc_35_commons.jpg`: "Duomo di Milano 26.jpg" by FrDr, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_26.jpg
+- `cc_36_commons.jpg`: "Duomo di Milano 44.jpg" by FrDr, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_44.jpg
+- `cc_37_commons.jpg`: "Duomo di Milano 40.jpg" by FrDr, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_40.jpg
+- `cc_38_commons.jpg`: "Duomo di Milano 52.jpg" by FrDr, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_52.jpg
+- `cc_39_commons.jpg`: "Duomo di Milano 32.jpg" by FrDr, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_32.jpg
+- `cc_40_commons.jpg`: "Duomo di Milano 41.jpg" by FrDr, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_41.jpg
+- `cc_41_commons.jpg`: "Duomo di Milano 14.jpg" by FrDr, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_14.jpg
+- `cc_42_commons.jpg`: "Duomo di Milano 12.jpg" by FrDr, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_12.jpg
+- `cc_43_commons.jpg`: "Duomo di Milano 48.jpg" by FrDr, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_48.jpg
+- `cc_44_commons.jpg`: "Duomo di Milano 04.jpg" by FrDr, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_04.jpg
+- `cc_45_commons.jpg`: "Duomo di Milano 36.jpg" by FrDr, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_36.jpg
+- `cc_46_commons.jpg`: "Duomo di Milano 11.jpg" by FrDr, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_11.jpg
+- `cc_47_commons.jpg`: "Duomo di Milano 21.jpg" by FrDr, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Duomo_di_Milano_21.jpg
+- `cc_48_commons.jpg`: "Milano - Duomo di Milano - 2025-09-30 09-32-41 001.jpg" by SWT666, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Milano_-_Duomo_di_Milano_-_2025-09-30_09-32-41_001.jpg
+- `cc_49_commons.jpg`: "3447 - Milano, Duomo - Abside - Fuga in Egitto - Foto Giovanni Dall'Orto - 6-Dec-2007.jpg" by Picture by Giovanni Dall'Orto, Attribution. https://commons.wikimedia.org/wiki/File:3447_-_Milano,_Duomo_-_Abside_-_Fuga_in_Egitto_-_Foto_Giovanni_Dall%27Orto_-_6-Dec-2007.jpg
+- `cc_50_commons.jpg`: "8603 - Milano - Duomo - Abside di notte - Foto Giovanni Dall'Orto, 7-Sept-2007.jpg" by Picture by Giovanni Dall'Orto,, Attribution. https://commons.wikimedia.org/wiki/File:8603_-_Milano_-_Duomo_-_Abside_di_notte_-_Foto_Giovanni_Dall%27Orto,_7-Sept-2007.jpg
+- `cc_51_commons.jpg`: "IMG 3823 - Abside del Duomo di Milano - Foto di Giovanni Dall'Orto - 16-jan-2007.jpg" by G.dallorto, Attribution. https://commons.wikimedia.org/wiki/File:IMG_3823_-_Abside_del_Duomo_di_Milano_-_Foto_di_Giovanni_Dall%27Orto_-_16-jan-2007.jpg
+- `cc_52_commons.jpg`: "8534 - Milano - Duomo, abside - Giorgio Solari, Suonatore di corno (1404) - Foto Giovanni Dall'Orto, 31-Aug-2007.jpg" by Picture by Giovanni Dall'Orto,, Attribution. https://commons.wikimedia.org/wiki/File:8534_-_Milano_-_Duomo,_abside_-_Giorgio_Solari,_Suonatore_di_corno_(1404)_-_Foto_Giovanni_Dall%27Orto,_31-Aug-2007.jpg
+- `cc_53_commons.jpg`: "8533 - Milano - Duomo, abside - Matteo Raverti, Gigante (1404) - Foto Giovanni Dall'Orto, 31-Aug-2007.jpg" by Picture by Giovanni Dall'Orto,, Attribution. https://commons.wikimedia.org/wiki/File:8533_-_Milano_-_Duomo,_abside_-_Matteo_Raverti,_Gigante_(1404)_-_Foto_Giovanni_Dall%27Orto,_31-Aug-2007.jpg
+- `cc_54_commons.jpg`: "IMG 5893 - Milano - Duomo - Vetrata abside - Foto Giovanni Dall'Orto - 21-Feb-2007.jpg" by G.dallorto, Attribution. https://commons.wikimedia.org/wiki/File:IMG_5893_-_Milano_-_Duomo_-_Vetrata_abside_-_Foto_Giovanni_Dall%27Orto_-_21-Feb-2007.jpg
+- `cc_55_commons.jpg`: "Milano (1906) (14801954583).jpg" by Malaguzzi Valeri, Francesco, 1867-, No restrictions. https://commons.wikimedia.org/wiki/File:Milano_(1906)_(14801954583).jpg
+- `cc_56_commons.jpg`: "Fidenza lato sinistro e abside della Cattedrale.jpg" by Giuseppe Barberis, Public domain. https://commons.wikimedia.org/wiki/File:Fidenza_lato_sinistro_e_abside_della_Cattedrale.jpg

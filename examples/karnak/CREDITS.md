@@ -1,0 +1,52 @@
+# Reference photo credits
+
+Licensed photos (may be shown with this credit):
+
+- `cc_01_wikidata.jpg`: "Luxor, Egypt, Karnak.jpg" by Vyacheslav Argenberg, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Luxor,_Egypt,_Karnak.jpg
+- `cc_02_commons.jpg`: "Karnak Temple Complex, Egypt73.jpg" by ولاء, Public domain. https://commons.wikimedia.org/wiki/File:Karnak_Temple_Complex,_Egypt73.jpg
+- `cc_03_commons.jpg`: "Karnak Temple Complex, Egypt80.jpg" by ولاء, Public domain. https://commons.wikimedia.org/wiki/File:Karnak_Temple_Complex,_Egypt80.jpg
+- `cc_04_commons.jpg`: "Obélisques Karnak - Louxor (EG) - 2025-12-04 - 5.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Ob%C3%A9lisques_Karnak_-_Louxor_(EG)_-_2025-12-04_-_5.jpg
+- `cc_05_commons.jpg`: "Karnak Temple Complex, Egypt79.jpg" by ولاء, Public domain. https://commons.wikimedia.org/wiki/File:Karnak_Temple_Complex,_Egypt79.jpg
+- `cc_06_commons.jpg`: "Karnak Temple Complex, Egypt85.jpg" by ولاء, Public domain. https://commons.wikimedia.org/wiki/File:Karnak_Temple_Complex,_Egypt85.jpg
+- `cc_07_commons.jpg`: "Temple Amon Rê Karnak - Louxor (EG) - 2025-12-04 - 169.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Temple_Amon_R%C3%AA_Karnak_-_Louxor_(EG)_-_2025-12-04_-_169.jpg
+- `cc_08_commons.jpg`: "Karnak Temple Complex, Egypt84.jpg" by ولاء, Public domain. https://commons.wikimedia.org/wiki/File:Karnak_Temple_Complex,_Egypt84.jpg
+- `cc_09_commons.jpg`: "Karnak Temple Complex, Egypt15.jpg" by ولاء, Public domain. https://commons.wikimedia.org/wiki/File:Karnak_Temple_Complex,_Egypt15.jpg
+- `cc_10_commons.jpg`: "Temple Amon Rê Karnak - Louxor (EG) - 2025-12-04 - 178.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Temple_Amon_R%C3%AA_Karnak_-_Louxor_(EG)_-_2025-12-04_-_178.jpg
+- `cc_11_commons.jpg`: "Karnak Temple Complex, Egypt01.jpg" by ولاء, Public domain. https://commons.wikimedia.org/wiki/File:Karnak_Temple_Complex,_Egypt01.jpg
+- `cc_12_commons.jpg`: "Karnak Temple Complex, Egypt07.jpg" by ولاء, Public domain. https://commons.wikimedia.org/wiki/File:Karnak_Temple_Complex,_Egypt07.jpg
+- `cc_13_commons.jpg`: "Temple Amon Rê Karnak - Louxor (EG) - 2025-12-04 - 179.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Temple_Amon_R%C3%AA_Karnak_-_Louxor_(EG)_-_2025-12-04_-_179.jpg
+- `cc_14_commons.jpg`: "Karnak Temple Complex, Egypt46.jpg" by ولاء, Public domain. https://commons.wikimedia.org/wiki/File:Karnak_Temple_Complex,_Egypt46.jpg
+- `cc_15_commons.jpg`: "Karnak Temple Complex, Egypt70.jpg" by ولاء, Public domain. https://commons.wikimedia.org/wiki/File:Karnak_Temple_Complex,_Egypt70.jpg
+- `cc_16_commons.jpg`: "Temple Amon Rê Karnak - Louxor (EG) - 2025-12-04 - 180.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Temple_Amon_R%C3%AA_Karnak_-_Louxor_(EG)_-_2025-12-04_-_180.jpg
+- `cc_17_commons.jpg`: "Karnak Temple Complex, Egypt51.jpg" by ولاء, Public domain. https://commons.wikimedia.org/wiki/File:Karnak_Temple_Complex,_Egypt51.jpg
+- `cc_18_commons.jpg`: "Karnak Temple Complex, Egypt66.jpg" by ولاء, Public domain. https://commons.wikimedia.org/wiki/File:Karnak_Temple_Complex,_Egypt66.jpg
+- `cc_19_commons.jpg`: "Temple Amon Rê Karnak - Louxor (EG) - 2025-12-04 - 181.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Temple_Amon_R%C3%AA_Karnak_-_Louxor_(EG)_-_2025-12-04_-_181.jpg
+- `cc_20_commons.jpg`: "Karnak Temple Complex, Egypt20.jpg" by ولاء, Public domain. https://commons.wikimedia.org/wiki/File:Karnak_Temple_Complex,_Egypt20.jpg
+- `cc_21_commons.jpg`: "Karnak Temple Complex, Egypt05.jpg" by ولاء, Public domain. https://commons.wikimedia.org/wiki/File:Karnak_Temple_Complex,_Egypt05.jpg
+- `cc_22_commons.jpg`: "Temple Amon Rê Karnak - Louxor (EG) - 2025-12-04 - 182.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Temple_Amon_R%C3%AA_Karnak_-_Louxor_(EG)_-_2025-12-04_-_182.jpg
+- `cc_23_commons.jpg`: "Karnak Temple Complex, Egypt64.jpg" by ولاء, Public domain. https://commons.wikimedia.org/wiki/File:Karnak_Temple_Complex,_Egypt64.jpg
+- `cc_24_commons.jpg`: "Karnak Temple Complex, Egypt26.jpg" by ولاء, Public domain. https://commons.wikimedia.org/wiki/File:Karnak_Temple_Complex,_Egypt26.jpg
+- `cc_25_commons.jpg`: "Temple Amon Rê Karnak - Louxor (EG) - 2025-12-04 - 183.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Temple_Amon_R%C3%AA_Karnak_-_Louxor_(EG)_-_2025-12-04_-_183.jpg
+- `cc_26_commons.jpg`: "Temple Amon Rê Karnak - Louxor (EG) - 2025-12-04 - 184.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Temple_Amon_R%C3%AA_Karnak_-_Louxor_(EG)_-_2025-12-04_-_184.jpg
+- `cc_27_commons.jpg`: "Temple Amon Rê Karnak - Louxor (EG) - 2025-12-04 - 188.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Temple_Amon_R%C3%AA_Karnak_-_Louxor_(EG)_-_2025-12-04_-_188.jpg
+- `cc_28_commons.jpg`: "Temple Amon Rê Karnak - Louxor (EG) - 2025-12-04 - 189.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Temple_Amon_R%C3%AA_Karnak_-_Louxor_(EG)_-_2025-12-04_-_189.jpg
+- `cc_29_commons.jpg`: "Temple Amon Rê Karnak - Louxor (EG) - 2025-12-04 - 190.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Temple_Amon_R%C3%AA_Karnak_-_Louxor_(EG)_-_2025-12-04_-_190.jpg
+- `cc_30_commons.jpg`: "Temple Amon Rê Karnak - Louxor (EG) - 2025-12-04 - 191.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Temple_Amon_R%C3%AA_Karnak_-_Louxor_(EG)_-_2025-12-04_-_191.jpg
+- `cc_31_commons.jpg`: "Temple Amon Rê Karnak - Louxor (EG) - 2025-12-04 - 192.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Temple_Amon_R%C3%AA_Karnak_-_Louxor_(EG)_-_2025-12-04_-_192.jpg
+- `cc_32_commons.jpg`: "Temple Amon Rê Karnak - Louxor (EG) - 2025-12-04 - 411.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Temple_Amon_R%C3%AA_Karnak_-_Louxor_(EG)_-_2025-12-04_-_411.jpg
+- `cc_33_commons.jpg`: "Temple Amon Rê Karnak - Louxor (EG) - 2025-12-04 - 412.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Temple_Amon_R%C3%AA_Karnak_-_Louxor_(EG)_-_2025-12-04_-_412.jpg
+- `cc_34_commons.jpg`: "Temple Amon Rê Karnak - Louxor (EG) - 2025-12-04 - 413.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Temple_Amon_R%C3%AA_Karnak_-_Louxor_(EG)_-_2025-12-04_-_413.jpg
+- `cc_35_commons.jpg`: "Karnak Tempel Große Säulenhalle 01.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Karnak_Tempel_Gro%C3%9Fe_S%C3%A4ulenhalle_01.jpg
+- `cc_36_commons.jpg`: "Karnak Tempel Große Säulenhalle 02.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Karnak_Tempel_Gro%C3%9Fe_S%C3%A4ulenhalle_02.jpg
+- `cc_37_commons.jpg`: "Karnak Tempel Große Säulenhalle 03.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Karnak_Tempel_Gro%C3%9Fe_S%C3%A4ulenhalle_03.jpg
+- `cc_38_commons.jpg`: "Karnak Tempel Große Säulenhalle 04.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Karnak_Tempel_Gro%C3%9Fe_S%C3%A4ulenhalle_04.jpg
+- `cc_39_commons.jpg`: "Karnak Tempel Große Säulenhalle 05.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Karnak_Tempel_Gro%C3%9Fe_S%C3%A4ulenhalle_05.jpg
+- `cc_40_commons.jpg`: "Karnak Tempel Große Säulenhalle 06.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Karnak_Tempel_Gro%C3%9Fe_S%C3%A4ulenhalle_06.jpg
+- `cc_41_commons.jpg`: "Karnak Tempel Große Säulenhalle 07.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Karnak_Tempel_Gro%C3%9Fe_S%C3%A4ulenhalle_07.jpg
+- `cc_42_commons.jpg`: "Karnak Tempel Große Säulenhalle 08.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Karnak_Tempel_Gro%C3%9Fe_S%C3%A4ulenhalle_08.jpg
+- `cc_43_commons.jpg`: "Karnak Tempel Große Säulenhalle 09.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Karnak_Tempel_Gro%C3%9Fe_S%C3%A4ulenhalle_09.jpg
+- `cc_44_commons.jpg`: "Karnak Tempel Große Säulenhalle Stele 01.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Karnak_Tempel_Gro%C3%9Fe_S%C3%A4ulenhalle_Stele_01.jpg
+- `cc_45_commons.jpg`: "Karnak Tempel Große Säulenhalle Stele 02.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Karnak_Tempel_Gro%C3%9Fe_S%C3%A4ulenhalle_Stele_02.jpg
+- `cc_46_commons.jpg`: "Karnak Tempel Große Säulenhalle Stele 03.jpg" by Olaf Tausch, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Karnak_Tempel_Gro%C3%9Fe_S%C3%A4ulenhalle_Stele_03.jpg
+- `cc_47_commons.jpg`: "Luxor, Luxor City, Luxor, Luxor Governorate, Egypt - panoramio (152).jpg" by Максим Улитин, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Luxor,_Luxor_City,_Luxor,_Luxor_Governorate,_Egypt_-_panoramio_(152).jpg
+- `cc_48_commons.jpg`: "Luxor, Luxor City, Luxor, Luxor Governorate, Egypt - panoramio (154).jpg" by Максим Улитин, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Luxor,_Luxor_City,_Luxor,_Luxor_Governorate,_Egypt_-_panoramio_(154).jpg

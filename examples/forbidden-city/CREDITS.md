@@ -1,0 +1,77 @@
+# Reference photo credits
+
+Licensed photos (may be shown with this credit):
+
+- `cc_01_wikidata.jpg`: "Hall of Supreme Harmony (20241127120000).jpg" by N509FZ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Hall_of_Supreme_Harmony_(20241127120000).jpg
+- `cc_02_commons.jpg`: "Forbidden City (20240627).jpg" by CNHowey, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Forbidden_City_(20240627).jpg
+- `cc_03_commons.jpg`: "Forbidden City after snow (20200106114845).jpg" by N509FZ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Forbidden_City_after_snow_(20200106114845).jpg
+- `cc_04_commons.jpg`: "Views of the Forbidden City from Jingshan Park 1.jpg" by EditQ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Views_of_the_Forbidden_City_from_Jingshan_Park_1.jpg
+- `cc_05_commons.jpg`: "Forbidden City after snow (20200106114634).jpg" by N509FZ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Forbidden_City_after_snow_(20200106114634).jpg
+- `cc_06_commons.jpg`: "Views of the Forbidden City from Jingshan Park 3.jpg" by EditQ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Views_of_the_Forbidden_City_from_Jingshan_Park_3.jpg
+- `cc_07_commons.jpg`: "Forbidden City after snow (20200106114559).jpg" by N509FZ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Forbidden_City_after_snow_(20200106114559).jpg
+- `cc_08_commons.jpg`: "Views of the Forbidden City from Jingshan Park 2.jpg" by EditQ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Views_of_the_Forbidden_City_from_Jingshan_Park_2.jpg
+- `cc_09_commons.jpg`: "Forbidden City after snow (20200106114725).jpg" by N509FZ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Forbidden_City_after_snow_(20200106114725).jpg
+- `cc_10_commons.jpg`: "9527644 at Forbidden City, Jingshan Front St (20200106125953).jpg" by N509FZ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:9527644_at_Forbidden_City,_Jingshan_Front_St_(20200106125953).jpg
+- `cc_11_commons.jpg`: "2017-05-07 The Forbidden City.jpg" by Windmemories, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2017-05-07_The_Forbidden_City.jpg
+- `cc_12_commons.jpg`: "Forbidden City, as viewed from Jingshan.jpg" by Picrazy2, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Forbidden_City,_as_viewed_from_Jingshan.jpg
+- `cc_13_commons.jpg`: "Forbidden city pano 2014.jpg" by Ekrem Canli, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Forbidden_city_pano_2014.jpg
+- `cc_14_commons.jpg`: "The Forbidden City (May 2017).jpg" by Windmemories, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:The_Forbidden_City_(May_2017).jpg
+- `cc_15_commons.jpg`: "Forbidden City Panorama 1.jpg" by Tojan76, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Forbidden_City_Panorama_1.jpg
+- `cc_16_commons.jpg`: "Forbidden City in Smog.jpg" by Margarita byca, CC0. https://commons.wikimedia.org/wiki/File:Forbidden_City_in_Smog.jpg
+- `cc_17_commons.jpg`: "Forbidden City Panorama 4.JPG" by Tojan76, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Forbidden_City_Panorama_4.JPG
+- `cc_18_commons.jpg`: "Overlook of The Forbidden City from Jing Shan, Beijing, China - panoramio.jpg" by Aaron Zhu, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Overlook_of_The_Forbidden_City_from_Jing_Shan,_Beijing,_China_-_panoramio.jpg
+- `cc_19_commons.jpg`: "Forbidden City Panorama 2.jpg" by Tojan76, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Forbidden_City_Panorama_2.jpg
+- `cc_20_commons.jpg`: "View over Forbidden City to Jingshan Park, Beijing, in smog.jpg" by Daniel Case, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:View_over_Forbidden_City_to_Jingshan_Park,_Beijing,_in_smog.jpg
+- `cc_21_commons.jpg`: "Forbidden City Panorama 3.jpg" by Tojan76, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Forbidden_City_Panorama_3.jpg
+- `cc_22_commons.jpg`: "Beijing, Forbidden City - panoramio (3).jpg" by Scorewith German, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Beijing,_Forbidden_City_-_panoramio_(3).jpg
+- `cc_23_commons.png`: "Forbidden City Panorama 3 (cropped).png" by Tojan76, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Forbidden_City_Panorama_3_(cropped).png
+- `cc_24_commons.jpg`: "Gfp-beijing-forbidden-city-under-smog.jpg" by Yinan Chen, Public Domain. https://commons.wikimedia.org/wiki/File:Gfp-beijing-forbidden-city-under-smog.jpg
+- `cc_25_commons.jpg`: "A bride in Xiuhe dress between Taihedian and Zhonghedian (20220218120545).jpg" by N509FZ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:A_bride_in_Xiuhe_dress_between_Taihedian_and_Zhonghedian_(20220218120545).jpg
+- `cc_26_commons.jpg`: "A bride in Xiuhe dress between Taihedian and Zhonghedian (20220218120518).jpg" by N509FZ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:A_bride_in_Xiuhe_dress_between_Taihedian_and_Zhonghedian_(20220218120518).jpg
+- `cc_27_commons.jpg`: "Hall of Preserving Harmony in snow (20220318160000).jpg" by N509FZ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Hall_of_Preserving_Harmony_in_snow_(20220318160000).jpg
+- `cc_28_commons.jpg`: "Back view of Hall of Supreme Harmony.jpg" by そらみみ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Back_view_of_Hall_of_Supreme_Harmony.jpg
+- `cc_29_commons.jpg`: "Inside view of Hall of Central Harmony 20160826.jpg" by そらみみ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Inside_view_of_Hall_of_Central_Harmony_20160826.jpg
+- `cc_30_commons.jpg`: "Hall of Central Harmony 20160826.jpg" by そらみみ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Hall_of_Central_Harmony_20160826.jpg
+- `cc_31_commons.jpg`: "Hall of Preserving Harmony 20160826.jpg" by そらみみ, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Hall_of_Preserving_Harmony_20160826.jpg
+- `cc_32_commons.jpg`: "China R0010403 (28662181563).jpg" by Kuruman from Tokyo, Japan, CC BY 2.0. https://commons.wikimedia.org/wiki/File:China_R0010403_(28662181563).jpg
+- `cc_33_commons.jpg`: "China IMG 0412 (29248368526).jpg" by Kuruman from Tokyo, Japan, CC BY 2.0. https://commons.wikimedia.org/wiki/File:China_IMG_0412_(29248368526).jpg
+- `cc_34_commons.jpg`: "China IMG 0413 (28994167770).jpg" by Kuruman from Tokyo, Japan, CC BY 2.0. https://commons.wikimedia.org/wiki/File:China_IMG_0413_(28994167770).jpg
+- `cc_35_commons.jpg`: "China IMG 0414 (28661445943).jpg" by Kuruman from Tokyo, Japan, CC BY 2.0. https://commons.wikimedia.org/wiki/File:China_IMG_0414_(28661445943).jpg
+- `cc_36_commons.jpg`: "China IMG 0416 (29248378606).jpg" by Kuruman from Tokyo, Japan, CC BY 2.0. https://commons.wikimedia.org/wiki/File:China_IMG_0416_(29248378606).jpg
+- `cc_37_commons.jpg`: "China IMG 0417 (28994178610).jpg" by Kuruman from Tokyo, Japan, CC BY 2.0. https://commons.wikimedia.org/wiki/File:China_IMG_0417_(28994178610).jpg
+- `cc_38_commons.jpg`: "China IMG 0418 (29282402555).jpg" by Kuruman from Tokyo, Japan, CC BY 2.0. https://commons.wikimedia.org/wiki/File:China_IMG_0418_(29282402555).jpg
+- `cc_39_commons.jpg`: "China IMG 0421 (29282406005).jpg" by Kuruman from Tokyo, Japan, CC BY 2.0. https://commons.wikimedia.org/wiki/File:China_IMG_0421_(29282406005).jpg
+- `cc_40_commons.jpg`: "Flickr - Shinrya - The Forbidden City.jpg" by Pete Stewart from Perth, Australia, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Flickr_-_Shinrya_-_The_Forbidden_City.jpg
+- `cc_41_commons.jpg`: "Flickr - Shinrya - Touch me for luck.jpg" by Pete Stewart from Perth, Australia, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Flickr_-_Shinrya_-_Touch_me_for_luck.jpg
+- `cc_42_commons.jpg`: "Beijing 2012 (8207806709).jpg" by Marko Kudjerski from Toronto, Canada, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Beijing_2012_(8207806709).jpg
+- `cc_43_commons.jpg`: "Beijing 2012 (8207808481).jpg" by Marko Kudjerski from Toronto, Canada, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Beijing_2012_(8207808481).jpg
+- `cc_44_commons.jpg`: "Beijing 2012 (8207809931).jpg" by Marko Kudjerski from Toronto, Canada, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Beijing_2012_(8207809931).jpg
+- `cc_45_commons.jpg`: "Beijing 2012 (8207811321).jpg" by Marko Kudjerski from Toronto, Canada, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Beijing_2012_(8207811321).jpg
+- `cc_46_commons.jpg`: "Hall of Central Harmony.JPG" by Zcm11, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Hall_of_Central_Harmony.JPG
+- `cc_47_commons.jpg`: "Xicheng, Beijing, China - panoramio - Oleg Yu.Novikov (2).jpg" by Oleg Yu.Novikov, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Xicheng,_Beijing,_China_-_panoramio_-_Oleg_Yu.Novikov_(2).jpg
+- `cc_48_commons.jpg`: "·˙·ChinaUli2010·.· Beijing - Forbidden Town - panoramio (70).jpg" by ·˙·ChinaUli2010·.·, CC BY 3.0. https://commons.wikimedia.org/wiki/File:%C2%B7%CB%99%C2%B7ChinaUli2010%C2%B7.%C2%B7_Beijing_-_Forbidden_Town_-_panoramio_(70).jpg
+- `cc_49_commons.jpg`: "·˙·ChinaUli2010·.· Beijing - Forbidden Town - panoramio (72).jpg" by ·˙·ChinaUli2010·.·, CC BY 3.0. https://commons.wikimedia.org/wiki/File:%C2%B7%CB%99%C2%B7ChinaUli2010%C2%B7.%C2%B7_Beijing_-_Forbidden_Town_-_panoramio_(72).jpg
+- `cc_50_commons.jpg`: "·˙·ChinaUli2010·.· Beijing - Forbidden Town - panoramio (73).jpg" by ·˙·ChinaUli2010·.·, CC BY 3.0. https://commons.wikimedia.org/wiki/File:%C2%B7%CB%99%C2%B7ChinaUli2010%C2%B7.%C2%B7_Beijing_-_Forbidden_Town_-_panoramio_(73).jpg
+- `cc_51_commons.jpg`: "·˙·ChinaUli2010·.· Beijing - Forbidden Town - panoramio (74).jpg" by ·˙·ChinaUli2010·.·, CC BY 3.0. https://commons.wikimedia.org/wiki/File:%C2%B7%CB%99%C2%B7ChinaUli2010%C2%B7.%C2%B7_Beijing_-_Forbidden_Town_-_panoramio_(74).jpg
+- `cc_52_commons.jpg`: "·˙·ChinaUli2010·.· Beijing - Forbidden Town - panoramio (76).jpg" by ·˙·ChinaUli2010·.·, CC BY 3.0. https://commons.wikimedia.org/wiki/File:%C2%B7%CB%99%C2%B7ChinaUli2010%C2%B7.%C2%B7_Beijing_-_Forbidden_Town_-_panoramio_(76).jpg
+- `cc_53_commons.jpg`: "·˙·ChinaUli2010·.· Beijing - Forbidden Town - panoramio (77).jpg" by ·˙·ChinaUli2010·.·, CC BY 3.0. https://commons.wikimedia.org/wiki/File:%C2%B7%CB%99%C2%B7ChinaUli2010%C2%B7.%C2%B7_Beijing_-_Forbidden_Town_-_panoramio_(77).jpg
+- `cc_54_commons.jpg`: "·˙·ChinaUli2010·.· Beijing - Forbidden Town - panoramio (78).jpg" by ·˙·ChinaUli2010·.·, CC BY 3.0. https://commons.wikimedia.org/wiki/File:%C2%B7%CB%99%C2%B7ChinaUli2010%C2%B7.%C2%B7_Beijing_-_Forbidden_Town_-_panoramio_(78).jpg
+- `cc_55_commons.jpg`: "Xicheng, Beijing, China - panoramio (35).jpg" by Fumihiko Ueno, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Xicheng,_Beijing,_China_-_panoramio_(35).jpg
+- `cc_56_commons.jpg`: "Forbidden City Lion (14468143673).jpg" by Robert Baxter from China（中国）, CC0. https://commons.wikimedia.org/wiki/File:Forbidden_City_Lion_(14468143673).jpg
+- `cc_57_commons.jpg`: "Beijing zoo-aqaurium 2009 (3880069084).jpg" by buyalex, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Beijing_zoo-aqaurium_2009_(3880069084).jpg
+- `cc_58_commons.jpg`: "Xicheng, Beijing, China - panoramio (55).jpg" by gdczjkk, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Xicheng,_Beijing,_China_-_panoramio_(55).jpg
+- `cc_59_commons.jpg`: "1996 -248-2 Beijing Forbidden City (5069073134).jpg" by Dan Lundberg, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:1996_-248-2_Beijing_Forbidden_City_(5069073134).jpg
+- `cc_60_commons.jpg`: "Mao (3207443509).jpg" by istolethetv, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Mao_(3207443509).jpg
+- `cc_61_commons.jpg`: "Forbidden city (3208287692).jpg" by istolethetv, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Forbidden_city_(3208287692).jpg
+- `cc_62_commons.jpg`: "Corner (3208282084).jpg" by istolethetv, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Corner_(3208282084).jpg
+- `cc_63_commons.jpg`: "Forbidden crane (3207432657).jpg" by istolethetv, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Forbidden_crane_(3207432657).jpg
+- `cc_64_commons.jpg`: "Forbidden lion (3207430007).jpg" by istolethetv, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Forbidden_lion_(3207430007).jpg
+- `cc_65_commons.jpg`: "Mother lion (3207427605).jpg" by istolethetv, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Mother_lion_(3207427605).jpg
+- `cc_66_commons.jpg`: "Elephant clock (3208271202).jpg" by istolethetv, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Elephant_clock_(3208271202).jpg
+- `cc_67_commons.jpg`: "Automaton (3207421393).jpg" by istolethetv, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Automaton_(3207421393).jpg
+- `cc_68_commons.jpg`: "Feather fan (3208260860).jpg" by istolethetv, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Feather_fan_(3208260860).jpg
+- `cc_69_commons.jpg`: "4-star toilet (3207406961).jpg" by istolethetv, CC BY 2.0. https://commons.wikimedia.org/wiki/File:4-star_toilet_(3207406961).jpg
+- `cc_70_commons.jpg`: "Forbidden City-5 故宫 - panoramio.jpg" by fortheworld, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Forbidden_City-5_%E6%95%85%E5%AE%AB_-_panoramio.jpg
+- `cc_71_commons.jpg`: "Forbidden City-6 故宫皇建有极 - panoramio.jpg" by fortheworld, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Forbidden_City-6_%E6%95%85%E5%AE%AB%E7%9A%87%E5%BB%BA%E6%9C%89%E6%9E%81_-_panoramio.jpg
+- `cc_72_commons.jpg`: "Xicheng, Beijing, China - panoramio.jpg" by 陈伟汉, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Xicheng,_Beijing,_China_-_panoramio.jpg
+- `cc_73_commons.jpg`: "Flickr - Shinrya - Craftsmanship of the Forbidden City.jpg" by Pete Stewart from Perth, Australia, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Flickr_-_Shinrya_-_Craftsmanship_of_the_Forbidden_City.jpg

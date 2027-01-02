@@ -1,0 +1,71 @@
+# Reference photo credits
+
+Licensed photos (may be shown with this credit):
+
+- `cc_01_wikidata.jpg`: "Wat Arun from Chao Phraya River.jpg" by Diliff, CC BY 2.5. https://commons.wikimedia.org/wiki/File:Wat_Arun_from_Chao_Phraya_River.jpg
+- `cc_02_commons.jpg`: "Wat Arun 20240913.jpg" by Suicasmo, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Wat_Arun_20240913.jpg
+- `cc_03_commons.jpg`: "02f-Wat Arun (NgnL)-07841.jpg" by No(0)GoodNamesLeft, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:02f-Wat_Arun_(NgnL)-07841.jpg
+- `cc_04_commons.jpg`: "Wat Arun Prangs.jpg" by Jpatokal, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Wat_Arun_Prangs.jpg
+- `cc_05_commons.jpg`: "02f-Wat Arun (NgnL)-07850.jpg" by No(0)GoodNamesLeft, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:02f-Wat_Arun_(NgnL)-07850.jpg
+- `cc_06_commons.jpg`: "Wat Arun, Bangkok 2.jpg" by Slyronit, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Wat_Arun,_Bangkok_2.jpg
+- `cc_07_commons.jpg`: "02f-Wat Arun (NgnL)-07853.jpg" by No(0)GoodNamesLeft, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:02f-Wat_Arun_(NgnL)-07853.jpg
+- `cc_08_commons.jpg`: "02f-Wat Arun (NgnL)-07855.jpg" by No(0)GoodNamesLeft, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:02f-Wat_Arun_(NgnL)-07855.jpg
+- `cc_09_commons.jpg`: "02f-Wat Arun (NgnL)-07868.jpg" by No(0)GoodNamesLeft, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:02f-Wat_Arun_(NgnL)-07868.jpg
+- `cc_10_commons.jpg`: "02f-Wat Arun (NgnL)-07877.jpg" by No(0)GoodNamesLeft, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:02f-Wat_Arun_(NgnL)-07877.jpg
+- `cc_11_commons.jpg`: "02f-Wat Arun (NgnL)-07860.jpg" by No(0)GoodNamesLeft, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:02f-Wat_Arun_(NgnL)-07860.jpg
+- `cc_12_commons.jpg`: "02f-Wat Arun (NgnL)-07840.jpg" by No(0)GoodNamesLeft, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:02f-Wat_Arun_(NgnL)-07840.jpg
+- `cc_13_commons.jpg`: "02f-Wat Arun (NgnL)-07848.jpg" by No(0)GoodNamesLeft, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:02f-Wat_Arun_(NgnL)-07848.jpg
+- `cc_14_commons.jpg`: "02f-Wat Arun (NgnL)-07838.jpg" by No(0)GoodNamesLeft, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:02f-Wat_Arun_(NgnL)-07838.jpg
+- `cc_15_commons.jpg`: "02f-Wat Arun (NgnL)-07878.jpg" by No(0)GoodNamesLeft, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:02f-Wat_Arun_(NgnL)-07878.jpg
+- `cc_16_commons.jpg`: "02f-Wat Arun (NgnL)-07873.jpg" by No(0)GoodNamesLeft, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:02f-Wat_Arun_(NgnL)-07873.jpg
+- `cc_17_commons.jpg`: "02f-Wat Arun (NgnL)-07861.jpg" by No(0)GoodNamesLeft, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:02f-Wat_Arun_(NgnL)-07861.jpg
+- `cc_18_commons.jpg`: "02f-Wat Arun (NgnL)-07843.jpg" by No(0)GoodNamesLeft, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:02f-Wat_Arun_(NgnL)-07843.jpg
+- `cc_19_commons.jpg`: "02f-Wat Arun (NgnL)-07846.jpg" by No(0)GoodNamesLeft, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:02f-Wat_Arun_(NgnL)-07846.jpg
+- `cc_20_commons.jpg`: "02f-Wat Arun (NgnL)-07876.jpg" by No(0)GoodNamesLeft, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:02f-Wat_Arun_(NgnL)-07876.jpg
+- `cc_21_commons.jpg`: "02f-Wat Arun (NgnL)-07870.jpg" by No(0)GoodNamesLeft, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:02f-Wat_Arun_(NgnL)-07870.jpg
+- `cc_22_commons.jpg`: "02f-Wat Arun (NgnL)-07864.jpg" by No(0)GoodNamesLeft, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:02f-Wat_Arun_(NgnL)-07864.jpg
+- `cc_23_commons.jpg`: "02f-Wat Arun (NgnL)-07851.jpg" by No(0)GoodNamesLeft, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:02f-Wat_Arun_(NgnL)-07851.jpg
+- `cc_24_commons.jpg`: "02f-Wat Arun (NgnL)-07854.jpg" by No(0)GoodNamesLeft, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:02f-Wat_Arun_(NgnL)-07854.jpg
+- `cc_25_commons.jpg`: "02f-Wat Arun (NgnL)-07852.jpg" by No(0)GoodNamesLeft, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:02f-Wat_Arun_(NgnL)-07852.jpg
+- `cc_26_commons.jpg`: "Wat Arun - central prang (1).jpg" by Radosław Botev, CC BY 3.0 pl. https://commons.wikimedia.org/wiki/File:Wat_Arun_-_central_prang_(1).jpg
+- `cc_27_commons.jpg`: "Wat Arun, secondary prang (3).jpg" by Radosław Botev, CC BY 3.0 pl. https://commons.wikimedia.org/wiki/File:Wat_Arun,_secondary_prang_(3).jpg
+- `cc_28_commons.jpg`: "Wat Arun, secondary prang (4).jpg" by Radosław Botev, CC BY 3.0 pl. https://commons.wikimedia.org/wiki/File:Wat_Arun,_secondary_prang_(4).jpg
+- `cc_29_commons.jpg`: "Unidentified ornamental thing at Wat Arun-1.jpg" by Immanuelle, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Unidentified_ornamental_thing_at_Wat_Arun-1.jpg
+- `cc_30_commons.jpg`: "Unidentified Tower of Wat Arun-1.jpg" by Immanuelle, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Unidentified_Tower_of_Wat_Arun-1.jpg
+- `cc_31_commons.jpg`: "Detailed Reliefs of Wat Arun-2.jpg" by Immanuelle, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Detailed_Reliefs_of_Wat_Arun-2.jpg
+- `cc_32_commons.jpg`: "02f-Wat Arun (NgnL)-07879.jpg" by No(0)GoodNamesLeft, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:02f-Wat_Arun_(NgnL)-07879.jpg
+- `cc_33_commons.jpg`: "Wat Arun, May, 2018-1.jpg" by Alexey Komarov, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Wat_Arun,_May,_2018-1.jpg
+- `cc_34_commons.jpg`: "Wat Arun, May, 2018-2.jpg" by Alexey Komarov, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Wat_Arun,_May,_2018-2.jpg
+- `cc_35_commons.jpg`: "Citizen of Wat Arun.jpg" by Alexey Komarov, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Citizen_of_Wat_Arun.jpg
+- `cc_36_commons.jpg`: "View of the Grand Palace from Wat Arun.jpg" by Christophe95, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:View_of_the_Grand_Palace_from_Wat_Arun.jpg
+- `cc_37_commons.jpg`: "Viharn of Wat Arun.jpg" by Christophe95, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Viharn_of_Wat_Arun.jpg
+- `cc_38_commons.jpg`: "Wat Arun. Western mondop. 2016-10-10 14-47-41.jpg" by Shesmax, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Wat_Arun._Western_mondop._2016-10-10_14-47-41.jpg
+- `cc_39_commons.jpg`: "Wat Arun. Western mondop. Monks. 2016-10-10 14-57-31.jpg" by Shesmax, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Wat_Arun._Western_mondop._Monks._2016-10-10_14-57-31.jpg
+- `cc_40_commons.jpg`: "Wat Arun. Western mondop. Monks. 2016-10-10 14-57-36.jpg" by Shesmax, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Wat_Arun._Western_mondop._Monks._2016-10-10_14-57-36.jpg
+- `cc_41_commons.jpg`: "Wat Arun. Western mondop. Monks. 2016-10-10 14-57-37.jpg" by Shesmax, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Wat_Arun._Western_mondop._Monks._2016-10-10_14-57-37.jpg
+- `cc_42_commons.jpg`: "วัดอรุณราชวราราม (Temple of Dawn).jpg" by กสิณธร ราชโอรส, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B8%B8%E0%B8%93%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%A7%E0%B8%A3%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%A1_(Temple_of_Dawn).jpg
+- `cc_43_commons.jpg`: "Viewfromwatarun2014.jpg" by Wetstew, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Viewfromwatarun2014.jpg
+- `cc_44_commons.jpg`: "Bangkok Skyline (MK).jpg" by Mathias Krumbholz, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bangkok_Skyline_(MK).jpg
+- `cc_45_commons.jpg`: "Wat Arun, Bangkok yai, Bangkok thailand - panoramio.jpg" by trungydang, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Wat_Arun,_Bangkok_yai,_Bangkok_thailand_-_panoramio.jpg
+- `cc_46_commons.jpg`: "Wat Arun, Bangkok Yai, Bangkok Thailand - panoramio.jpg" by trungydang, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Wat_Arun,_Bangkok_Yai,_Bangkok_Thailand_-_panoramio.jpg
+- `cc_47_commons.jpg`: "Wat Arun,Bangkok yai, bangkok Thailand - panoramio.jpg" by trungydang, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Wat_Arun,Bangkok_yai,_bangkok_Thailand_-_panoramio.jpg
+- `cc_48_commons.jpg`: "2013-01-28 Wat Arun panorama.jpg" by Karl Baron, CC BY 2.0. https://commons.wikimedia.org/wiki/File:2013-01-28_Wat_Arun_panorama.jpg
+- `cc_49_commons.jpg`: "Flickr - Shinrya - Wat Arun HDR.jpg" by Pete Stewart from Perth, Australia, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Flickr_-_Shinrya_-_Wat_Arun_HDR.jpg
+- `cc_50_commons.jpg`: "Temple of Dawn - panoramio (1).jpg" by Fumihiko Ueno, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Temple_of_Dawn_-_panoramio_(1).jpg
+- `cc_51_commons.jpg`: "Temple of Dawn - panoramio (2).jpg" by Fumihiko Ueno, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Temple_of_Dawn_-_panoramio_(2).jpg
+- `cc_52_commons.jpg`: "The View from temple of dawn - panoramio.jpg" by Fumihiko Ueno, CC BY 3.0. https://commons.wikimedia.org/wiki/File:The_View_from_temple_of_dawn_-_panoramio.jpg
+- `cc_53_commons.jpg`: "Pointing at heaven - panoramio.jpg" by Fumihiko Ueno, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Pointing_at_heaven_-_panoramio.jpg
+- `cc_54_commons.jpg`: "Temple of Dawn - panoramio (3).jpg" by Fumihiko Ueno, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Temple_of_Dawn_-_panoramio_(3).jpg
+- `cc_55_commons.jpg`: "Lascar Steep steps to climb the central prang - Wat Arun (4509791242).jpg" by Jorge Láscar from Australia, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Lascar_Steep_steps_to_climb_the_central_prang_-_Wat_Arun_(4509791242).jpg
+- `cc_56_commons.jpg`: "Lascar Detail of the elaborated central prang - Wat Arun (4509142495).jpg" by Jorge Láscar from Australia, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Lascar_Detail_of_the_elaborated_central_prang_-_Wat_Arun_(4509142495).jpg
+- `cc_57_commons.jpg`: "Lascar Detail of one of the smaller Prangs - Wat Arun (4509144645).jpg" by Jorge Láscar from Australia, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Lascar_Detail_of_one_of_the_smaller_Prangs_-_Wat_Arun_(4509144645).jpg
+- `cc_58_commons.jpg`: "Lascar View from the central prang - Wat Arun (4509726010).jpg" by Jorge Láscar from Australia, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Lascar_View_from_the_central_prang_-_Wat_Arun_(4509726010).jpg
+- `cc_59_commons.jpg`: "Wat Arun, Bangkok Yai, Bangkok 10600, Thailand - panoramio.jpg" by Serj Kras, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Wat_Arun,_Bangkok_Yai,_Bangkok_10600,_Thailand_-_panoramio.jpg
+- `cc_60_commons.jpg`: "Wat Arun, Bangkok Yai, Bangkok 10600, Thailand - panoramio (3).jpg" by Evgeniy Metyolkin, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Wat_Arun,_Bangkok_Yai,_Bangkok_10600,_Thailand_-_panoramio_(3).jpg
+- `cc_61_commons.jpg`: "Wat Arun, Bangkok Yai, Bangkok 10600, Thailand - panoramio (4).jpg" by Evgeniy Metyolkin, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Wat_Arun,_Bangkok_Yai,_Bangkok_10600,_Thailand_-_panoramio_(4).jpg
+- `cc_62_commons.jpg`: "Wat Arun, Bangkok Yai, Bangkok 10600, Thailand - panoramio (6).jpg" by Evgeniy Metyolkin, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Wat_Arun,_Bangkok_Yai,_Bangkok_10600,_Thailand_-_panoramio_(6).jpg
+- `cc_63_commons.jpg`: "Wat Arun, Bangkok Yai, Bangkok 10600, Thailand - panoramio (7).jpg" by Evgeniy Metyolkin, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Wat_Arun,_Bangkok_Yai,_Bangkok_10600,_Thailand_-_panoramio_(7).jpg
+- `cc_64_commons.jpg`: "Wat Arun Bangkok - panoramio (1).jpg" by Arifuddin Ali, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Wat_Arun_Bangkok_-_panoramio_(1).jpg
+- `cc_65_commons.jpg`: "Central Prang--Wat Arun.jpg" by Kevinsmithnyc, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Central_Prang--Wat_Arun.jpg
+- `cc_66_commons.jpg`: "Detail of Central Prang--Wat Arun.jpg" by Kevinsmithnyc, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Detail_of_Central_Prang--Wat_Arun.jpg
+- `cc_67_commons.jpg`: "Lascar Damien at the base of the central prang - Wat Arun (4509146925).jpg" by Jorge Láscar from Australia, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Lascar_Damien_at_the_base_of_the_central_prang_-_Wat_Arun_(4509146925).jpg

@@ -1,0 +1,496 @@
+{
+ "name": "Chrysler Building",
+ "lat": 40.751603,
+ "lon": -73.975336,
+ "radius_m": 750.0,
+ "far_radius_m": 3500,
+ "landmark": {
+  "height_m": 318.9,
+  "clear_radius_m": 0,
+  "bearing": 29,
+  "centre": [
+   0,
+   0
+  ]
+ },
+ "refs": {
+  "target": "cc_01_wikidata.jpg"
+ },
+ "camera": {},
+ "views": {
+  "hero": {
+   "from": [
+    -314.5,
+    -349.3,
+    190
+   ],
+   "to": [
+    0,
+    0,
+    237
+   ],
+   "lens": 62
+  },
+  "wide": {
+   "from": [
+    -460.7,
+    -414.9,
+    300
+   ],
+   "to": [
+    0,
+    0,
+    175
+   ],
+   "lens": 44
+  },
+  "close": {
+   "from": [
+    -72.6,
+    -291.1,
+    262
+   ],
+   "to": [
+    0,
+    0,
+    254
+   ],
+   "lens": 56
+  },
+  "street": {
+   "from": [
+    -60,
+    26,
+    1.7
+   ],
+   "to": [
+    0,
+    0,
+    82
+   ],
+   "lens": 15
+  },
+  "top": {
+   "from": [
+    -60,
+    -160,
+    780
+   ],
+   "to": [
+    0,
+    0,
+    150
+   ],
+   "lens": 45
+  },
+  "diorama": {
+   "from": [
+    280,
+    -620,
+    520
+   ],
+   "to": [
+    -20,
+    20,
+    130
+   ],
+   "lens": 44
+  }
+ },
+ "time": {
+  "tod": "day",
+  "day": {
+   "sun_elevation": 36,
+   "sun_bearing": 250
+  }
+ },
+ "look": {},
+ "region": {
+  "drive": "right",
+  "pitched_share": 0.0,
+  "glass_share": 0.22,
+  "roof_tanks": 0.55,
+  "weathering": 0.35,
+  "trees": {
+   "broad": 5,
+   "round": 4,
+   "tall": 1,
+   "palm": 0,
+   "conifer": 0
+  },
+  "street_tree": "broad",
+  "tree_accent": 0.08,
+  "walls": [
+   [
+    [
+     0.2521,
+     0.0722,
+     0.043
+    ],
+    3.0
+   ],
+   [
+    [
+     0.1778,
+     0.0592,
+     0.0346
+    ],
+    2.0
+   ],
+   [
+    [
+     0.5332,
+     0.4183,
+     0.2599
+    ],
+    4.0
+   ],
+   [
+    [
+     0.6247,
+     0.5749,
+     0.4657
+    ],
+    3.0
+   ],
+   [
+    [
+     0.3594,
+     0.2968,
+     0.2149
+    ],
+    2.0
+   ],
+   [
+    [
+     0.2444,
+     0.2331,
+     0.2114
+    ],
+    2.0
+   ],
+   [
+    [
+     0.7036,
+     0.6767,
+     0.612
+    ],
+    1.0
+   ]
+  ],
+  "walls_tall": [
+   [
+    [
+     0.5216,
+     0.4234,
+     0.276
+    ],
+    4.0
+   ],
+   [
+    [
+     0.2968,
+     0.1305,
+     0.0742
+    ],
+    2.0
+   ],
+   [
+    [
+     0.612,
+     0.5688,
+     0.4766
+    ],
+    3.0
+   ],
+   [
+    [
+     0.2369,
+     0.2444,
+     0.2482
+    ],
+    2.0
+   ],
+   [
+    [
+     0.0803,
+     0.1049,
+     0.1305
+    ],
+    2.0
+   ],
+   [
+    [
+     0.0415,
+     0.0476,
+     0.054
+    ],
+    1.0
+   ]
+  ],
+  "roofs_flat": [
+   [
+    [
+     0.2331,
+     0.2221,
+     0.1976
+    ],
+    3.0
+   ],
+   [
+    [
+     0.4443,
+     0.4286,
+     0.3833
+    ],
+    2.0
+   ],
+   [
+    [
+     0.0978,
+     0.091,
+     0.0803
+    ],
+    3.0
+   ],
+   [
+    [
+     0.6247,
+     0.612,
+     0.5749
+    ],
+    1.0
+   ],
+   [
+    [
+     0.1778,
+     0.0592,
+     0.0346
+    ],
+    1.0
+   ]
+  ],
+  "facade_styles": {
+   "punched": 0.6,
+   "piers": 0.25,
+   "ribbon": 0.08,
+   "grid": 0.07,
+   "shops": 0.8
+  },
+  "mat_walls": {
+   "brick": [
+    [
+     [
+      0.2801,
+      0.0722,
+      0.0373
+     ],
+     3.0
+    ],
+    [
+     [
+      0.1942,
+      0.0507,
+      0.0272
+     ],
+     2.0
+    ],
+    [
+     [
+      0.3981,
+      0.2331,
+      0.1049
+     ],
+     1.0
+    ]
+   ],
+   "stone": [
+    [
+     [
+      0.5933,
+      0.5274,
+      0.3981
+     ],
+     3.0
+    ],
+    [
+     [
+      0.4932,
+      0.4234,
+      0.301
+     ],
+     2.0
+    ]
+   ],
+   "limestone": [
+    [
+     [
+      0.6247,
+      0.5568,
+      0.4183
+     ],
+     1.0
+    ]
+   ],
+   "sandstone": [
+    [
+     [
+      0.5568,
+      0.4183,
+      0.2331
+     ],
+     1.0
+    ]
+   ],
+   "granite": [
+    [
+     [
+      0.2521,
+      0.2149,
+      0.1976
+     ],
+     1.0
+    ]
+   ],
+   "concrete": [
+    [
+     [
+      0.4657,
+      0.439,
+      0.3785
+     ],
+     3.0
+    ],
+    [
+     [
+      0.3641,
+      0.3454,
+      0.301
+     ],
+     2.0
+    ]
+   ],
+   "wood": [
+    [
+     [
+      0.2444,
+      0.1305,
+      0.0592
+     ],
+     1.0
+    ]
+   ],
+   "timber_framed": [
+    [
+     [
+      0.6311,
+      0.5688,
+      0.4496
+     ],
+     1.0
+    ]
+   ]
+  },
+  "plain_kinds": [
+   "wall",
+   "monument"
+  ],
+  "hide_covered": true,
+  "seasons": {
+   "bare": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "blossom": [
+    4
+   ],
+   "autumn": [
+    10,
+    11
+   ]
+  }
+ },
+ "timezone": "America/New_York",
+ "infill": {
+  "density": 0
+ },
+ "life": {
+  "helicopter": 1,
+  "smoke": false,
+  "vehicles": 1.0,
+  "people": 1.0,
+  "bus_share": 0.08,
+  "night_people": 0.8,
+  "no_cars": [
+   [
+    -56.0,
+    9.3,
+    9.5
+   ]
+  ]
+ },
+ "checks": {
+  "skip": [
+   "named"
+  ]
+ },
+ "web": {
+  "balance": [
+   1.045,
+   1.0,
+   0.915
+  ],
+  "diorama_trees": {
+   "accent": 0
+  },
+  "patterns": {
+   "cb_brick": {
+    "kind": "courses",
+    "size": [
+     1.2,
+     0.45
+    ]
+   }
+  },
+  "links": {
+   "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+   "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+  },
+  "loader": {
+   "place": "New York, USA",
+   "status": "Building the Chrysler Building…"
+  }
+ },
+ "facts": [
+  {
+   "what": "Height to the tip of the spire",
+   "value": 318.9,
+   "measure": "height",
+   "source": "https://www.wikidata.org/wiki/Q11274"
+  },
+  {
+   "what": "Roof height",
+   "value": 282.0,
+   "measure": "roof_height",
+   "source": "https://en.wikipedia.org/wiki/Chrysler_Building"
+  }
+ ],
+ "neighbours": [
+  {
+   "match": "Grand Central Terminal",
+   "walls": [
+    0.55,
+    0.45,
+    0.3
+   ],
+   "roof": [
+    0.16,
+    0.3,
+    0.26
+   ],
+   "glass": 0
+  }
+ ]
+}

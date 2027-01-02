@@ -1,0 +1,790 @@
+{
+ "name": "Potala Palace",
+ "lat": 29.6578,
+ "lon": 91.117,
+ "radius_m": 900.0,
+ "far_radius_m": "auto",
+ "landmark": {
+  "height_m": 47.5,
+  "foot_m": -69.6,
+  "clear_radius_m": 0,
+  "clear_rects": [
+   [
+    -142,
+    -236,
+    262,
+    -42
+   ],
+   [
+    -140,
+    -42,
+    236,
+    66
+   ]
+  ]
+ },
+ "refs": {
+  "target": ""
+ },
+ "camera": {},
+ "views": {
+  "hero": {
+   "from": [
+    -6,
+    -455,
+    -48
+   ],
+   "to": [
+    -10,
+    -20,
+    -10
+   ],
+   "lens": 38.8
+  },
+  "wide": {
+   "from": [
+    -330,
+    -620,
+    30
+   ],
+   "to": [
+    40,
+    0,
+    -25
+   ],
+   "lens": 38
+  },
+  "close": {
+   "from": [
+    -10,
+    -160,
+    -12
+   ],
+   "to": [
+    48,
+    -18,
+    14
+   ],
+   "lens": 52
+  },
+  "street": {
+   "from": [
+    107,
+    -184,
+    -67.9
+   ],
+   "to": [
+    62,
+    -20,
+    -6
+   ],
+   "lens": 27,
+   "level": true
+  },
+  "top": {
+   "from": [
+    50,
+    -140,
+    470
+   ],
+   "to": [
+    50,
+    -40,
+    -40
+   ],
+   "lens": 40
+  },
+  "diorama": {
+   "from": [
+    300,
+    -440,
+    250
+   ],
+   "to": [
+    45,
+    -30,
+    -30
+   ],
+   "lens": 44
+  }
+ },
+ "time": {
+  "tod": "day",
+  "day": {
+   "sun_elevation": 40,
+   "sun_bearing": 165
+  }
+ },
+ "look": {
+  "sky": "gradient",
+  "sky_stops": [
+   [
+    0.0,
+    [
+     0.5,
+     0.62,
+     0.78
+    ]
+   ],
+   [
+    0.12,
+    [
+     0.22,
+     0.42,
+     0.72
+    ]
+   ],
+   [
+    0.4,
+    [
+     0.055,
+     0.17,
+     0.52
+    ]
+   ],
+   [
+    1.0,
+    [
+     0.015,
+     0.07,
+     0.33
+    ]
+   ]
+  ],
+  "haze": {
+   "day": 2.5e-05,
+   "sunset": 6e-05,
+   "night": 4e-05
+  }
+ },
+ "region": {
+  "drive": "right",
+  "pitched_share": 0.12,
+  "glass_share": 0.04,
+  "roof_tanks": 0.05,
+  "weathering": 0.25,
+  "floor_m": 3.2,
+  "default_floors": [
+   2,
+   5
+  ],
+  "trees": {
+   "broad": 5,
+   "round": 4,
+   "tall": 3,
+   "palm": 0,
+   "conifer": 1
+  },
+  "street_tree": "round",
+  "tree_accent": 0.04,
+  "tree_density": 1.1,
+  "walls": [
+   [
+    [
+     0.807,
+     0.7605,
+     0.6584
+    ],
+    5.0
+   ],
+   [
+    [
+     0.7231,
+     0.6445,
+     0.4969
+    ],
+    3.0
+   ],
+   [
+    [
+     0.5841,
+     0.3763,
+     0.1683
+    ],
+    2.0
+   ],
+   [
+    [
+     0.4793,
+     0.1912,
+     0.1022
+    ],
+    1.0
+   ],
+   [
+    [
+     0.3968,
+     0.3763,
+     0.3325
+    ],
+    1.0
+   ],
+   [
+    [
+     0.2705,
+     0.0423,
+     0.0273
+    ],
+    0.5
+   ]
+  ],
+  "roofs_flat": [
+   [
+    [
+     0.4793,
+     0.4179,
+     0.3231
+    ],
+    3.0
+   ],
+   [
+    [
+     0.3325,
+     0.2918,
+     0.2307
+    ],
+    3.0
+   ],
+   [
+    [
+     0.2747,
+     0.2122,
+     0.15
+    ],
+    1.0
+   ],
+   [
+    [
+     0.3763,
+     0.0802,
+     0.0423
+    ],
+    1.0
+   ],
+   [
+    [
+     0.1144,
+     0.1651,
+     0.2307
+    ],
+    1.0
+   ]
+  ],
+  "roofs_pitched": [
+   [
+    [
+     0.2542,
+     0.0423,
+     0.0252
+    ],
+    3.0
+   ],
+   [
+    [
+     0.4342,
+     0.2307,
+     0.0284
+    ],
+    1.0
+   ],
+   [
+    [
+     0.1144,
+     0.1441,
+     0.1683
+    ],
+    2.0
+   ]
+  ],
+  "ground": [
+   [
+    0.1441,
+    0.1022,
+    0.0595
+   ],
+   [
+    0.2623,
+    0.1946,
+    0.117
+   ]
+  ],
+  "facade_styles": {
+   "punched": 0.85,
+   "balcony": 0.15,
+   "shops": 0.4
+  },
+  "hide_covered": true,
+  "seasons": {
+   "winter": [],
+   "bare": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "autumn": [
+    10,
+    11
+   ]
+  }
+ },
+ "timezone": "Asia/Shanghai",
+ "infill": {
+  "density": 0
+ },
+ "life": {
+  "birds": true,
+  "helicopter": 0,
+  "smoke": false,
+  "balloon": false,
+  "vehicles": 0.5,
+  "people": 0.7,
+  "night_people": 0.4
+ },
+ "checks": {
+  "skip": [
+   "named"
+  ]
+ },
+ "facts": [
+  {
+   "what": "Height from the foot of the hill to the top of the roofs",
+   "value": 117,
+   "measure": "height_above_foot",
+   "tol": 0.03,
+   "source": "https://en.wikipedia.org/wiki/Potala_Palace"
+  },
+  {
+   "what": "Length, east to west",
+   "value": 360,
+   "measure": "palace_length",
+   "tol": 0.12,
+   "source": "https://www.tibetguru.com/lhasa/attractions/potala-palace/structure.htm",
+   "hard": false
+  }
+ ],
+ "relief": {
+  "tree_line_m": 3700,
+  "snow_line_m": 5400,
+  "palette": {
+   "wood": [
+    [
+     0.115,
+     0.085,
+     0.05
+    ],
+    [
+     0.17,
+     0.125,
+     0.07
+    ]
+   ],
+   "meadow": [
+    [
+     0.17,
+     0.125,
+     0.065
+    ],
+    [
+     0.25,
+     0.185,
+     0.1
+    ]
+   ],
+   "alp": [
+    [
+     0.16,
+     0.12,
+     0.075
+    ],
+    [
+     0.23,
+     0.175,
+     0.11
+    ]
+   ],
+   "shrub": [
+    [
+     0.11,
+     0.09,
+     0.05
+    ],
+    [
+     0.18,
+     0.135,
+     0.075
+    ]
+   ],
+   "rock": [
+    [
+     0.12,
+     0.095,
+     0.075
+    ],
+    [
+     0.24,
+     0.19,
+     0.14
+    ]
+   ],
+   "scree": [
+    [
+     0.19,
+     0.155,
+     0.12
+    ],
+    [
+     0.28,
+     0.235,
+     0.18
+    ]
+   ],
+   "ledge": [
+    [
+     0.15,
+     0.12,
+     0.09
+    ],
+    [
+     0.25,
+     0.2,
+     0.15
+    ]
+   ]
+  }
+ },
+ "web": {
+  "links": {
+   "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+   "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+  },
+  "loader": {
+   "place": "Lhasa, Tibet",
+   "status": "Building the Potala Palace…"
+  },
+  "balance": [
+   1.045,
+   1.0,
+   0.915
+  ],
+  "seasons": [
+   "summer",
+   "autumn",
+   "winter",
+   "spring"
+  ],
+  "rock": {
+   "color": [
+    0.1,
+    0.072,
+    0.048
+   ],
+   "from": 0.96,
+   "to": 0.82,
+   "scrub": 0.45,
+   "bed": 3.0
+  },
+  "far_mosaic": true,
+  "simplify_deg": 0,
+  "diorama_trees": {
+   "accent": 0
+  },
+  "patterns": {
+   "pp_white": {
+    "kind": "plaster",
+    "under": [
+     0.66,
+     0.62,
+     0.53
+    ],
+    "worn": 0.18
+   },
+   "pp_red": {
+    "kind": "plaster",
+    "under": [
+     0.08,
+     0.018,
+     0.012
+    ],
+    "worn": 0.08
+   },
+   "pp_yellow": {
+    "kind": "plaster",
+    "under": [
+     0.55,
+     0.3,
+     0.06
+    ],
+    "worn": 0.15
+   },
+   "pp_stone": {
+    "kind": "courses",
+    "size": [
+     1.1,
+     0.55
+    ]
+   },
+   "pp_gold": "metal"
+  },
+  "floodlights": [
+   {
+    "from": [
+     -40,
+     -130,
+     -55
+    ],
+    "to": [
+     -6,
+     -22,
+     10
+    ],
+    "power": 95,
+    "angle": 55
+   },
+   {
+    "from": [
+     110,
+     -140,
+     -55
+    ],
+    "to": [
+     90,
+     -22,
+     0
+    ],
+    "power": 85,
+    "angle": 55
+   },
+   {
+    "from": [
+     -120,
+     -130,
+     -55
+    ],
+    "to": [
+     -100,
+     -25,
+     -10
+    ],
+    "power": 60,
+    "angle": 50
+   }
+  ]
+ },
+ "decks": [
+  {
+   "line": [
+    [
+     -710,
+     -287,
+     -69.3
+    ],
+    [
+     -713,
+     -272,
+     -69.3
+    ]
+   ],
+   "half_width": 3,
+   "draw": true,
+   "traffic": false,
+   "lamps": false
+  },
+  {
+   "line": [
+    [
+     184,
+     -351,
+     -69.3
+    ],
+    [
+     185,
+     -358,
+     -69.3
+    ],
+    [
+     182,
+     -362,
+     -69.3
+    ],
+    [
+     184,
+     -365,
+     -69.3
+    ],
+    [
+     179,
+     -372,
+     -69.3
+    ]
+   ],
+   "half_width": 3,
+   "draw": true,
+   "traffic": false,
+   "lamps": false
+  },
+  {
+   "line": [
+    [
+     -764,
+     -284,
+     -69.3
+    ],
+    [
+     -763,
+     -278,
+     -69.3
+    ],
+    [
+     -760,
+     -279,
+     -69.3
+    ],
+    [
+     -760,
+     -275,
+     -69.3
+    ],
+    [
+     -757,
+     -276,
+     -69.3
+    ],
+    [
+     -745,
+     -271,
+     -69.3
+    ]
+   ],
+   "half_width": 3,
+   "draw": true,
+   "traffic": false,
+   "lamps": false
+  },
+  {
+   "line": [
+    [
+     180,
+     -431,
+     -69.3
+    ],
+    [
+     178,
+     -427,
+     -69.3
+    ],
+    [
+     180,
+     -422,
+     -69.3
+    ],
+    [
+     178,
+     -418,
+     -69.3
+    ],
+    [
+     180,
+     -414,
+     -69.3
+    ],
+    [
+     178,
+     -411,
+     -69.3
+    ],
+    [
+     180,
+     -405,
+     -69.3
+    ],
+    [
+     178,
+     -402,
+     -69.3
+    ]
+   ],
+   "half_width": 3,
+   "draw": true,
+   "traffic": false,
+   "lamps": false
+  },
+  {
+   "line": [
+    [
+     -800,
+     -170,
+     -69.3
+    ],
+    [
+     -791,
+     -140,
+     -69.3
+    ]
+   ],
+   "half_width": 3,
+   "draw": true,
+   "traffic": false,
+   "lamps": false
+  },
+  {
+   "line": [
+    [
+     72,
+     239,
+     -69.3
+    ],
+    [
+     76,
+     265,
+     -69.3
+    ]
+   ],
+   "half_width": 3,
+   "draw": true,
+   "traffic": false,
+   "lamps": false
+  },
+  {
+   "line": [
+    [
+     882,
+     -59,
+     -69.3
+    ],
+    [
+     882,
+     -63,
+     -69.3
+    ],
+    [
+     882,
+     -67,
+     -69.3
+    ]
+   ],
+   "half_width": 3,
+   "draw": true,
+   "traffic": false,
+   "lamps": false
+  },
+  {
+   "line": [
+    [
+     310,
+     253,
+     -69.3
+    ],
+    [
+     334,
+     254,
+     -69.3
+    ]
+   ],
+   "half_width": 3,
+   "draw": true,
+   "traffic": false,
+   "lamps": false
+  }
+ ]
+}

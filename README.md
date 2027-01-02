@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://bishrulhaq.com/world"><b>Open the world</b></a> &nbsp;·&nbsp;
-  <a href="#places"><b>54 places</b></a> &nbsp;·&nbsp;
+  <a href="#places"><b>73 places</b></a> &nbsp;·&nbsp;
   <a href="#install"><b>Install</b></a> &nbsp;·&nbsp;
   <a href="https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d"><b>How it was made</b></a>
 </p>
@@ -40,10 +40,10 @@ It renders the scene, compares it with a photo, fixes the biggest difference and
 </table>
 
 <a id="places"></a><a id="examples"></a>
-## 54 places
+## 73 places
 
-The first 30 were built for a challenge [on X](https://x.com/bishrulhaq): 30 landmarks in 30 days. Twenty-four more came after it.
-You can walk into 53 of them from [one globe](https://bishrulhaq.com/world): pick a place and it opens in 3D in your browser.
+The first 30 were built for a challenge [on X](https://x.com/bishrulhaq): 30 landmarks in 30 days. Forty-three more came after it.
+You can walk into 72 of them from [one globe](https://bishrulhaq.com/world): pick a place and it opens in 3D in your browser.
 Their code is in [`examples`](examples), so you can build them yourself.
 
 <table>
@@ -315,6 +315,114 @@ Their code is in [`examples`](examples), so you can build them yourself.
       <a href="https://bishrulhaq.com/world?place=st-peters-basilica"><img width="100%" src="docs/wall/st-peters-basilica.webp" alt="St Peter's Basilica, Vatican City, as a miniature"></a><br>
       <b>St Peter's Basilica</b><br><sub>Vatican City</sub><br>
       <sub><a href="https://bishrulhaq.com/world?place=st-peters-basilica">Open in 3D</a> · <a href="examples/st-peters-basilica">Code</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=sheikh-zayed-mosque"><img width="100%" src="docs/wall/sheikh-zayed-mosque.webp" alt="Sheikh Zayed Grand Mosque, Abu Dhabi, as a miniature"></a><br>
+      <b>Sheikh Zayed Grand Mosque</b><br><sub>Abu Dhabi</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=sheikh-zayed-mosque">Open in 3D</a> · <a href="examples/sheikh-zayed-mosque">Code</a></sub>
+    </td>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=arc-de-triomphe"><img width="100%" src="docs/wall/arc-de-triomphe.webp" alt="Arc de Triomphe, Paris, as a miniature"></a><br>
+      <b>Arc de Triomphe</b><br><sub>Paris</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=arc-de-triomphe">Open in 3D</a> · <a href="examples/arc-de-triomphe">Code</a></sub>
+    </td>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=great-wall"><img width="100%" src="docs/wall/great-wall.webp" alt="Great Wall at Mutianyu, Beijing, as a miniature"></a><br>
+      <b>Great Wall at Mutianyu</b><br><sub>Beijing</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=great-wall">Open in 3D</a> · <a href="examples/great-wall">Code</a></sub>
+    </td>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=temple-of-the-tooth"><img width="100%" src="docs/wall/temple-of-the-tooth.webp" alt="Temple of the Tooth, Kandy, as a miniature"></a><br>
+      <b>Temple of the Tooth</b><br><sub>Kandy</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=temple-of-the-tooth">Open in 3D</a> · <a href="examples/temple-of-the-tooth">Code</a></sub>
+    </td>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=forbidden-city"><img width="100%" src="docs/wall/forbidden-city.webp" alt="Forbidden City, Beijing, as a miniature"></a><br>
+      <b>Forbidden City</b><br><sub>Beijing</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=forbidden-city">Open in 3D</a> · <a href="examples/forbidden-city">Code</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=louvre"><img width="100%" src="docs/wall/louvre.webp" alt="Louvre, Paris, as a miniature"></a><br>
+      <b>Louvre</b><br><sub>Paris</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=louvre">Open in 3D</a> · <a href="examples/louvre">Code</a></sub>
+    </td>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=alhambra"><img width="100%" src="docs/wall/alhambra.webp" alt="Alhambra, Granada, as a miniature"></a><br>
+      <b>Alhambra</b><br><sub>Granada</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=alhambra">Open in 3D</a> · <a href="examples/alhambra">Code</a></sub>
+    </td>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=dome-of-the-rock"><img width="100%" src="docs/wall/dome-of-the-rock.webp" alt="Dome of the Rock, Jerusalem, as a miniature"></a><br>
+      <b>Dome of the Rock</b><br><sub>Jerusalem</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=dome-of-the-rock">Open in 3D</a> · <a href="examples/dome-of-the-rock">Code</a></sub>
+    </td>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=santorini"><img width="100%" src="docs/wall/santorini.webp" alt="Santorini, Oia, as a miniature"></a><br>
+      <b>Santorini</b><br><sub>Oia</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=santorini">Open in 3D</a> · <a href="examples/santorini">Code</a></sub>
+    </td>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=karnak"><img width="100%" src="docs/wall/karnak.webp" alt="Karnak, Luxor, as a miniature"></a><br>
+      <b>Karnak</b><br><sub>Luxor</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=karnak">Open in 3D</a> · <a href="examples/karnak">Code</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=potala-palace"><img width="100%" src="docs/wall/potala-palace.webp" alt="Potala Palace, Lhasa, as a miniature"></a><br>
+      <b>Potala Palace</b><br><sub>Lhasa</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=potala-palace">Open in 3D</a> · <a href="examples/potala-palace">Code</a></sub>
+    </td>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=milan-cathedral"><img width="100%" src="docs/wall/milan-cathedral.webp" alt="Milan Cathedral, Milan, as a miniature"></a><br>
+      <b>Milan Cathedral</b><br><sub>Milan</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=milan-cathedral">Open in 3D</a> · <a href="examples/milan-cathedral">Code</a></sub>
+    </td>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=london-eye"><img width="100%" src="docs/wall/london-eye.webp" alt="London Eye, London, as a miniature"></a><br>
+      <b>London Eye</b><br><sub>London</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=london-eye">Open in 3D</a> · <a href="examples/london-eye">Code</a></sub>
+    </td>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=burj-al-arab"><img width="100%" src="docs/wall/burj-al-arab.webp" alt="Burj Al Arab, Dubai, as a miniature"></a><br>
+      <b>Burj Al Arab</b><br><sub>Dubai</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=burj-al-arab">Open in 3D</a> · <a href="examples/burj-al-arab">Code</a></sub>
+    </td>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=teotihuacan"><img width="100%" src="docs/wall/teotihuacan.webp" alt="Teotihuacan, Mexico, as a miniature"></a><br>
+      <b>Teotihuacan</b><br><sub>Mexico</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=teotihuacan">Open in 3D</a> · <a href="examples/teotihuacan">Code</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=tikal"><img width="100%" src="docs/wall/tikal.webp" alt="Tikal, Guatemala, as a miniature"></a><br>
+      <b>Tikal</b><br><sub>Guatemala</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=tikal">Open in 3D</a> · <a href="examples/tikal">Code</a></sub>
+    </td>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=wat-arun"><img width="100%" src="docs/wall/wat-arun.webp" alt="Wat Arun, Bangkok, as a miniature"></a><br>
+      <b>Wat Arun</b><br><sub>Bangkok</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=wat-arun">Open in 3D</a> · <a href="examples/wat-arun">Code</a></sub>
+    </td>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=shwedagon-pagoda"><img width="100%" src="docs/wall/shwedagon-pagoda.webp" alt="Shwedagon Pagoda, Yangon, as a miniature"></a><br>
+      <b>Shwedagon Pagoda</b><br><sub>Yangon</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=shwedagon-pagoda">Open in 3D</a> · <a href="examples/shwedagon-pagoda">Code</a></sub>
+    </td>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=hawa-mahal"><img width="100%" src="docs/wall/hawa-mahal.webp" alt="Hawa Mahal, Jaipur, as a miniature"></a><br>
+      <b>Hawa Mahal</b><br><sub>Jaipur</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=hawa-mahal">Open in 3D</a> · <a href="examples/hawa-mahal">Code</a></sub>
+    </td>
+    <td width="20%" valign="top" align="center">
+      <a href="https://bishrulhaq.com/world?place=fushimi-inari"><img width="100%" src="docs/wall/fushimi-inari.webp" alt="Fushimi Inari, Kyoto, as a miniature"></a><br>
+      <b>Fushimi Inari</b><br><sub>Kyoto</sub><br>
+      <sub><a href="https://bishrulhaq.com/world?place=fushimi-inari">Open in 3D</a> · <a href="examples/fushimi-inari">Code</a></sub>
     </td>
   </tr>
 </table>

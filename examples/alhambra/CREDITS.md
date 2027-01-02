@@ -1,0 +1,60 @@
+# Reference photo credits
+
+Licensed photos (may be shown with this credit):
+
+- `cc_01_wikidata.jpg`: "Alhambra detail.jpg" by Jebulon, CC0. https://commons.wikimedia.org/wiki/File:Alhambra_detail.jpg
+- `cc_02_commons.jpg`: "Alhambra vista desde una perspectiva.jpg" by Idaira reyes jerez, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Alhambra_vista_desde_una_perspectiva.jpg
+- `cc_03_commons.jpg`: "Croix Santa María Alhambra - Grenade (ES61) - 2023-04-27 - 1.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Croix_Santa_Mar%C3%ADa_Alhambra_-_Grenade_(ES61)_-_2023-04-27_-_1.jpg
+- `cc_04_commons.jpg`: "Alhambra vista desde lo lejos.jpg" by Idaira reyes jerez, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Alhambra_vista_desde_lo_lejos.jpg
+- `cc_05_commons.jpg`: "Intérieur Église Santa María Alhambra - Grenade (ES61) - 2023-04-27 - 1.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Int%C3%A9rieur_%C3%89glise_Santa_Mar%C3%ADa_Alhambra_-_Grenade_(ES61)_-_2023-04-27_-_1.jpg
+- `cc_06_commons.jpg`: "Alhambra-atardecer.jpg" by Carlos Delgado, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Alhambra-atardecer.jpg
+- `cc_07_commons.jpg`: "Intérieur Église Santa María Alhambra - Grenade (ES61) - 2023-04-27 - 4.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Int%C3%A9rieur_%C3%89glise_Santa_Mar%C3%ADa_Alhambra_-_Grenade_(ES61)_-_2023-04-27_-_4.jpg
+- `cc_08_commons.jpg`: "Alhambra y Generalife desde San Nicolas3.jpg" by Karolina Luhm, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Alhambra_y_Generalife_desde_San_Nicolas3.jpg
+- `cc_09_commons.jpg`: "Intérieur Église Santa María Alhambra - Grenade (ES61) - 2023-04-27 - 3.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Int%C3%A9rieur_%C3%89glise_Santa_Mar%C3%ADa_Alhambra_-_Grenade_(ES61)_-_2023-04-27_-_3.jpg
+- `cc_10_commons.jpg`: "Alhambra evening panorama Mirador San Nicolas sRGB-1 (cropped).jpg" by Slaunger, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Alhambra_evening_panorama_Mirador_San_Nicolas_sRGB-1_(cropped).jpg
+- `cc_11_commons.jpg`: "Intérieur Église Santa María Alhambra - Grenade (ES61) - 2023-04-27 - 2.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Int%C3%A9rieur_%C3%89glise_Santa_Mar%C3%ADa_Alhambra_-_Grenade_(ES61)_-_2023-04-27_-_2.jpg
+- `cc_12_commons.jpg`: "Alhambra, granada..JPG" by Angelotegrana, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Alhambra,_granada..JPG
+- `cc_13_commons.jpg`: "Palais Carlos V - Grenade (ES61) - 2023-04-27 - 14.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Palais_Carlos_V_-_Grenade_(ES61)_-_2023-04-27_-_14.jpg
+- `cc_14_commons.jpg`: "La Alhambra desde San Nicolás.jpg" by Pablo Amaya Barbosa from Almendralejo, España, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:La_Alhambra_desde_San_Nicol%C3%A1s.jpg
+- `cc_15_commons.jpg`: "Palais Carlos V - Grenade (ES61) - 2023-04-27 - 13.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Palais_Carlos_V_-_Grenade_(ES61)_-_2023-04-27_-_13.jpg
+- `cc_16_commons.jpg`: "Alhambra view 1104.jpg" by Michel wal, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Alhambra_view_1104.jpg
+- `cc_17_commons.jpg`: "Palais Carlos V - Grenade (ES61) - 2023-04-27 - 32.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Palais_Carlos_V_-_Grenade_(ES61)_-_2023-04-27_-_32.jpg
+- `cc_18_commons.jpg`: "Alhambra view 1102.jpg" by Michel wal, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Alhambra_view_1102.jpg
+- `cc_19_commons.jpg`: "Palais Carlos V - Grenade (ES61) - 2023-04-27 - 33.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Palais_Carlos_V_-_Grenade_(ES61)_-_2023-04-27_-_33.jpg
+- `cc_20_commons.jpg`: "Alhambra view 1101.jpg" by Michel wal, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Alhambra_view_1101.jpg
+- `cc_21_commons.jpg`: "Palais Carlos V - Grenade (ES61) - 2023-04-27 - 34.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Palais_Carlos_V_-_Grenade_(ES61)_-_2023-04-27_-_34.jpg
+- `cc_22_commons.jpg`: "La alhambra vista desde el albayzin.jpg" by Raul Pérez Soto, CC BY-SA 3.0 es. https://commons.wikimedia.org/wiki/File:La_alhambra_vista_desde_el_albayzin.jpg
+- `cc_23_commons.jpg`: "Palais Nasrides Alhambra - Grenade (ES61) - 2023-04-27 - 5.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Palais_Nasrides_Alhambra_-_Grenade_(ES61)_-_2023-04-27_-_5.jpg
+- `cc_24_commons.jpg`: "Alhambra in the evening edited.jpg" by Jebulon, Public domain. https://commons.wikimedia.org/wiki/File:Alhambra_in_the_evening_edited.jpg
+- `cc_25_commons.jpg`: "Palais Nasrides Alhambra - Grenade (ES61) - 2023-04-27 - 4.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Palais_Nasrides_Alhambra_-_Grenade_(ES61)_-_2023-04-27_-_4.jpg
+- `cc_26_commons.jpg`: "Palais Nasrides Alhambra - Grenade (ES61) - 2023-04-27 - 6.jpg" by Chabe01, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Palais_Nasrides_Alhambra_-_Grenade_(ES61)_-_2023-04-27_-_6.jpg
+- `cc_27_commons.jpg`: "Palacio de Carlos V, Granada 007.jpg" by Américo Toledano, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Palacio_de_Carlos_V,_Granada_007.jpg
+- `cc_28_commons.jpg`: "Palacio de Carlos V, Granada 008.jpg" by Américo Toledano, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Palacio_de_Carlos_V,_Granada_008.jpg
+- `cc_29_commons.png`: "Granada2023-09-23.png" by Amandagr24, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Granada2023-09-23.png
+- `cc_30_commons.png`: "Granada, Andalucía, España, 2023-09-24.png" by Amandagr24, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Granada,_Andaluc%C3%ADa,_Espa%C3%B1a,_2023-09-24.png
+- `cc_31_commons.png`: "Granda, Andalucía, España.png" by Amandagr24, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Granda,_Andaluc%C3%ADa,_Espa%C3%B1a.png
+- `cc_32_commons.jpg`: "Alhambra 18 01 44 760000.jpeg" by Robot8A, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Alhambra_18_01_44_760000.jpeg
+- `cc_33_commons.jpg`: "AlhambrA 7.jpg" by Erbmpf28, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:AlhambrA_7.jpg
+- `cc_34_commons.jpg`: "Granada-Day2-24 (48004330706).jpg" by Ajay Suresh from New York, NY, USA, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Granada-Day2-24_(48004330706).jpg
+- `cc_35_commons.jpg`: "Mapillary (lv8lm60p6xq6cpk6kretnz) (km2bp) 2019-01-30 13H02M44S206.jpg" by km2bp, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Mapillary_(lv8lm60p6xq6cpk6kretnz)_(km2bp)_2019-01-30_13H02M44S206.jpg
+- `cc_36_commons.jpg`: "Mapillary (lv8lm60p6xq6cpk6kretnz) (km2bp) 2019-01-30 13H01M58S635.jpg" by km2bp, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Mapillary_(lv8lm60p6xq6cpk6kretnz)_(km2bp)_2019-01-30_13H01M58S635.jpg
+- `cc_37_commons.jpg`: "Alhambra, Granada, Spain (4313607930).jpg" by Swedish National Heritage Board, No restrictions. https://commons.wikimedia.org/wiki/File:Alhambra,_Granada,_Spain_(4313607930).jpg
+- `cc_38_commons.jpg`: "Alhambra (8764228243).jpg" by Tekniska museet, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Alhambra_(8764228243).jpg
+- `cc_39_commons.jpg`: "Alhambra - Court of the Lions.jpg" by Mervat, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Alhambra_-_Court_of_the_Lions.jpg
+- `cc_40_commons.jpg`: "Alhambra-Ceiling.jpg" by Mervat, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Alhambra-Ceiling.jpg
+- `cc_41_commons.jpg`: "Palacios Nazaríes-Alhambra (3).jpg" by Alberto-g-rovi, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Palacios_Nazar%C3%ADes-Alhambra_(3).jpg
+- `cc_42_commons.jpg`: "Palacio de Carlos V-Alhambra (4).jpg" by Alberto-g-rovi, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Palacio_de_Carlos_V-Alhambra_(4).jpg
+- `cc_43_commons.jpg`: "Palacio de Carlos V-Alhambra (5).jpg" by Alberto-g-rovi, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Palacio_de_Carlos_V-Alhambra_(5).jpg
+- `cc_44_commons.jpg`: "Palacio de Carlos V-Alhambra.jpg" by Alberto-g-rovi, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Palacio_de_Carlos_V-Alhambra.jpg
+- `cc_45_commons.jpg`: "Exterior of Palacio de Carlos V, 19 July 2016.JPG" by Kolforn, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Exterior_of_Palacio_de_Carlos_V,_19_July_2016.JPG
+- `cc_46_commons.jpg`: "Exterior de la Sala de los Abencerrajes, la Alhambra (Granada).jpg" by José Luis Filpo Cabana, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Exterior_de_la_Sala_de_los_Abencerrajes,_la_Alhambra_(Granada).jpg
+- `cc_47_commons.jpg`: "Imperial symbols palacio Carlos V Alhambra Espagne.jpg" by Jebulon, CC0. https://commons.wikimedia.org/wiki/File:Imperial_symbols_palacio_Carlos_V_Alhambra_Espagne.jpg
+- `cc_48_commons.jpg`: "Toit salle Abencerrages Alhambra Espagne.jpg" by Jebulon, CC0. https://commons.wikimedia.org/wiki/File:Toit_salle_Abencerrages_Alhambra_Espagne.jpg
+- `cc_49_commons.jpg`: "Imperial heraldic ornaments palacio Carlos V Alhambra Granada Spain.jpg" by Jebulon, CC0. https://commons.wikimedia.org/wiki/File:Imperial_heraldic_ornaments_palacio_Carlos_V_Alhambra_Granada_Spain.jpg
+- `cc_50_commons.jpg`: "Realejo-San Matias, Granada, Spain - panoramio (17).jpg" by bynyalcin, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Realejo-San_Matias,_Granada,_Spain_-_panoramio_(17).jpg
+- `cc_51_commons.jpg`: "Palacio de Carlos V (2).jpg" by YuriyGen, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Palacio_de_Carlos_V_(2).jpg
+- `cc_52_commons.jpg`: "Alhambra Tiled Column (3725016716).jpg" by Teacher Traveler, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Alhambra_Tiled_Column_(3725016716).jpg
+- `cc_53_commons.jpg`: "LAlhambra de Grenade (8355671620).jpg" by Jean-Pierre Dalbéra from Paris, France, CC BY 2.0. https://commons.wikimedia.org/wiki/File:LAlhambra_de_Grenade_(8355671620).jpg
+- `cc_54_commons.jpg`: "Alhambra2001 edit.jpg" by Bernd Untiedt, edited by Fir0002, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Alhambra2001_edit.jpg
+- `cc_55_commons.jpg`: "Alhambra2001-edit2.jpg" by Bernd Untiedt, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Alhambra2001-edit2.jpg
+- `cc_56_commons.jpg`: "Patio de los Leones, Alhambra (7501324608).jpg" by Sigurd Curman, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Patio_de_los_Leones,_Alhambra_(7501324608).jpg

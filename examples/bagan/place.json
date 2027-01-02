@@ -1,0 +1,413 @@
+{
+ "name": "Bagan",
+ "lat": 21.1708,
+ "lon": 94.8678,
+ "radius_m": 1500,
+ "far_radius_m": 5000,
+ "landmark": {
+  "height_m": 66,
+  "clear_radius_m": 0
+ },
+ "refs": {
+  "target": ""
+ },
+ "camera": {},
+ "views": {
+  "hero": {
+   "from": [
+    357,
+    372,
+    125
+   ],
+   "to": [
+    -11,
+    4,
+    58
+   ],
+   "lens": 64
+  },
+  "wide": {
+   "from": [
+    640,
+    -900,
+    140
+   ],
+   "to": [
+    -120,
+    -60,
+    22
+   ],
+   "lens": 42
+  },
+  "close": {
+   "from": [
+    92,
+    -92,
+    34
+   ],
+   "to": [
+    -11,
+    4,
+    23
+   ],
+   "lens": 55
+  },
+  "street": {
+   "from": [
+    59,
+    -20,
+    1.6
+   ],
+   "to": [
+    -11,
+    4,
+    19
+   ],
+   "lens": 22
+  },
+  "top": {
+   "from": [
+    -11,
+    3,
+    620
+   ],
+   "to": [
+    -11,
+    4,
+    0
+   ],
+   "lens": 50
+  },
+  "diorama": {
+   "from": [
+    420,
+    -560,
+    460
+   ],
+   "to": [
+    -100,
+    -40,
+    0
+   ],
+   "lens": 44
+  },
+  "dhammayangyi": {
+   "from": [
+    595.5,
+    -1012.4,
+    1.7
+   ],
+   "to": [
+    541.2,
+    -969.2,
+    19
+   ],
+   "lens": 21
+  }
+ },
+ "time": {
+  "tod": "day",
+  "day": {
+   "sun_elevation": 16,
+   "sun_bearing": 122
+  }
+ },
+ "look": {
+  "weather": "fair",
+  "clouds": 0.12
+ },
+ "region": {
+  "drive": "right",
+  "pitched_share": 0.75,
+  "glass_share": 0.0,
+  "roof_tanks": 0.0,
+  "weathering": 0.5,
+  "trees": {
+   "broad": 4,
+   "round": 5,
+   "tall": 0,
+   "palm": 1,
+   "conifer": 0,
+   "pine": 1
+  },
+  "street_tree": "round",
+  "tree_accent": 0.03,
+  "ground": [
+   [
+    0.185,
+    0.175,
+    0.052
+   ],
+   [
+    0.52,
+    0.4,
+    0.14
+   ]
+  ],
+  "walls": [
+   [
+    [
+     0.62,
+     0.5,
+     0.33
+    ],
+    3
+   ],
+   [
+    [
+     0.45,
+     0.28,
+     0.15
+    ],
+    2
+   ],
+   [
+    [
+     0.33,
+     0.12,
+     0.06
+    ],
+    2
+   ],
+   [
+    [
+     0.7,
+     0.62,
+     0.48
+    ],
+    2
+   ]
+  ],
+  "roofs_pitched": [
+   [
+    [
+     0.3,
+     0.07,
+     0.035
+    ],
+    4
+   ],
+   [
+    [
+     0.22,
+     0.2,
+     0.18
+    ],
+    2
+   ],
+   [
+    [
+     0.4,
+     0.18,
+     0.09
+    ],
+    2
+   ]
+  ],
+  "roofs_flat": [
+   [
+    [
+     0.35,
+     0.22,
+     0.13
+    ],
+    1
+   ]
+  ],
+  "facade_styles": {
+   "punched": 1.0
+  },
+  "water": [
+   0.16,
+   0.12,
+   0.075
+  ],
+  "hide_covered": true
+ },
+ "timezone": "Asia/Yangon",
+ "facts": [
+  {
+   "what": "Ananda: height",
+   "value": 51,
+   "measure": "top_of",
+   "match": "an_temple",
+   "source": "https://en.wikipedia.org/wiki/Ananda_Temple"
+  },
+  {
+   "what": "Thatbyinnyu: height to the tip",
+   "value": 66,
+   "measure": "top_of",
+   "match": "bg_thatbyinnyu",
+   "source": "https://en.wikipedia.org/wiki/Thatbyinnyu_Temple"
+  },
+  {
+   "what": "Gawdawpalin: height",
+   "value": 55,
+   "measure": "top_of",
+   "match": "bg_gawdawpalin",
+   "source": "https://en.wikipedia.org/wiki/Gawdawpalin_Temple"
+  },
+  {
+   "what": "Htilominlo: height",
+   "value": 46,
+   "measure": "top_of",
+   "match": "bg_htilominlo",
+   "source": "https://en.wikipedia.org/wiki/Htilominlo_Temple"
+  },
+  {
+   "what": "Shwesandaw: height",
+   "value": 52,
+   "measure": "top_of",
+   "match": "bg_shwesandaw",
+   "tol": 0.06,
+   "source": "https://en.wikipedia.org/wiki/Shwesandaw_Pagoda_(Bagan)"
+  },
+  {
+   "what": "Ananda: end to end",
+   "value": 88,
+   "measure": "an_span",
+   "tol": 0.03,
+   "source": "https://en.wikipedia.org/wiki/Ananda_Temple"
+  },
+  {
+   "what": "Ananda: central square",
+   "value": 53,
+   "measure": "an_core",
+   "tol": 0.03,
+   "source": "https://en.wikipedia.org/wiki/Ananda_Temple"
+  }
+ ],
+ "infill": {
+  "density": 0
+ },
+ "far": {
+  "mapped_min": 1,
+  "fill": false
+ },
+ "life": {
+  "balloon": true,
+  "smoke": false,
+  "birds": true,
+  "helicopter": 0,
+  "street_lamps": false,
+  "vehicles": 0.18,
+  "people": 0.25,
+  "boats": 0.2
+ },
+ "checks": {
+  "skip": [
+   "named"
+  ]
+ },
+ "web": {
+  "water": {
+   "deep": [
+    0.14,
+    0.1,
+    0.062
+   ],
+   "shallow": [
+    0.24,
+    0.17,
+    0.1
+   ],
+   "real": true
+  },
+  "seasons": [
+   "summer"
+  ],
+  "far_mosaic": false,
+  "moon": 0.6,
+  "balance": [
+   1.07,
+   1.0,
+   0.88
+  ],
+  "diorama_trees": {
+   "accent": 0.0,
+   "greens": [
+    [
+     0.07,
+     0.11,
+     0.022
+    ],
+    [
+     0.11,
+     0.14,
+     0.032
+    ],
+    [
+     0.16,
+     0.17,
+     0.045
+    ],
+    [
+     0.05,
+     0.085,
+     0.022
+    ]
+   ]
+  },
+  "patterns": {
+   "an_brick*": {
+    "kind": "courses",
+    "size": [
+     0.7,
+     0.28
+    ],
+    "age": 0.5
+   },
+   "bg_brick*": {
+    "kind": "courses",
+    "size": [
+     0.7,
+     0.28
+    ],
+    "age": 0.9
+   },
+   "an_white": {
+    "kind": "plaster",
+    "under": [
+     0.55,
+     0.4,
+     0.25
+    ],
+    "worn": 0.18
+   },
+   "bg_white": {
+    "kind": "plaster",
+    "under": [
+     0.55,
+     0.4,
+     0.25
+    ],
+    "worn": 0.18
+   },
+   "bg_stucco": {
+    "kind": "plaster",
+    "under": [
+     0.22,
+     0.17,
+     0.12
+    ],
+    "worn": 0.5
+   },
+   "bg_court": {
+    "kind": "courses",
+    "size": [
+     1.6,
+     1.6
+    ]
+   }
+  },
+  "links": {
+   "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+   "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+  },
+  "loader": {
+   "place": "Bagan, Myanmar",
+   "status": "Building Bagan…"
+  },
+  "tree_full_r": 650
+ }
+}

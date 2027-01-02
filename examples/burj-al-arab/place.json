@@ -1,0 +1,620 @@
+{
+ "name": "Burj Al Arab",
+ "lat": 25.1413,
+ "lon": 55.1853,
+ "radius_m": 900.0,
+ "far_radius_m": "auto",
+ "landmark": {
+  "height_m": 321.0,
+  "clear_radius_m": 0,
+  "centre": [
+   -50,
+   42
+  ],
+  "bearing": 127,
+  "foot_m": 5.3,
+  "on_water": true
+ },
+ "refs": {
+  "target": "refs/cc_02_commons.jpg",
+  "since": 2016
+ },
+ "camera": {},
+ "views": {
+  "hero": {
+   "from": [
+    -14,
+    -500,
+    3.2
+   ],
+   "to": [
+    38,
+    -3,
+    133
+   ],
+   "lens": 31,
+   "label": "From the beach"
+  },
+  "wide": {
+   "from": [
+    620,
+    -330,
+    120
+   ],
+   "to": [
+    -60,
+    20,
+    110
+   ],
+   "lens": 38,
+   "label": "Wide"
+  },
+  "close": {
+   "from": [
+    190,
+    -230,
+    262
+   ],
+   "to": [
+    -30,
+    20,
+    210
+   ],
+   "lens": 68,
+   "label": "Helipad and sail"
+  },
+  "street": {
+   "from": [
+    150,
+    -215,
+    1.7
+   ],
+   "to": [
+    -10,
+    0,
+    100
+   ],
+   "lens": 22,
+   "label": "By the causeway"
+  },
+  "top": {
+   "from": [
+    -40,
+    -30,
+    900
+   ],
+   "to": [
+    -40,
+    10,
+    0
+   ],
+   "lens": 50,
+   "label": "Top"
+  },
+  "diorama": {
+   "from": [
+    760,
+    -950,
+    640
+   ],
+   "to": [
+    0,
+    20,
+    40
+   ],
+   "lens": 42,
+   "label": "Diorama"
+  },
+  "sea": {
+   "from": [
+    -560,
+    320,
+    16
+   ],
+   "to": [
+    -40,
+    30,
+    150
+   ],
+   "lens": 34,
+   "label": "From the sea"
+  },
+  "hotel": {
+   "from": [
+    250,
+    420,
+    30
+   ],
+   "to": [
+    560,
+    40,
+    55
+   ],
+   "lens": 34,
+   "label": "Jumeirah Beach Hotel"
+  },
+  "terrace": {
+   "from": [
+    -300,
+    230,
+    95
+   ],
+   "to": [
+    -70,
+    60,
+    30
+   ],
+   "lens": 40,
+   "label": "The Terrace"
+  },
+  "strip": {
+   "from": [
+    360,
+    -400,
+    350
+   ],
+   "to": [
+    -44,
+    34,
+    138
+   ],
+   "lens": 57,
+   "label": "Miniature, upright"
+  },
+  "city": {
+   "from": [
+    -380,
+    -640,
+    240
+   ],
+   "to": [
+    880,
+    340,
+    60
+   ],
+   "lens": 34,
+   "label": "Towards the city"
+  }
+ },
+ "time": {
+  "tod": "day",
+  "day": {
+   "sun_elevation": 38.0,
+   "sun_bearing": 168.0
+  }
+ },
+ "look": {
+  "weather": "clear"
+ },
+ "region": {
+  "drive": "right",
+  "floor_m": 3.4,
+  "default_floors": [
+   2,
+   4
+  ],
+  "pitched_share": 0.08,
+  "glass_share": 0.08,
+  "roof_tanks": 0.2,
+  "weathering": 0.15,
+  "trees": {
+   "broad": 1,
+   "round": 2,
+   "tall": 0,
+   "palm": 6,
+   "conifer": 0
+  },
+  "street_tree": "palm",
+  "tree_accent": 0.0,
+  "walls": [
+   [
+    [
+     0.66,
+     0.5,
+     0.31
+    ],
+    4
+   ],
+   [
+    [
+     0.72,
+     0.62,
+     0.45
+    ],
+    4
+   ],
+   [
+    [
+     0.79,
+     0.76,
+     0.68
+    ],
+    3
+   ],
+   [
+    [
+     0.55,
+     0.38,
+     0.22
+    ],
+    2
+   ]
+  ],
+  "roofs_flat": [
+   [
+    [
+     0.55,
+     0.47,
+     0.35
+    ],
+    4
+   ],
+   [
+    [
+     0.66,
+     0.62,
+     0.54
+    ],
+    2
+   ],
+   [
+    [
+     0.4,
+     0.3,
+     0.2
+    ],
+    1
+   ]
+  ],
+  "roofs_pitched": [
+   [
+    [
+     0.38,
+     0.16,
+     0.08
+    ],
+    1
+   ]
+  ],
+  "ground": [
+   [
+    0.4,
+    0.31,
+    0.19
+   ],
+   [
+    0.52,
+    0.42,
+    0.27
+   ]
+  ],
+  "water": [
+   0.02,
+   0.2,
+   0.2
+  ],
+  "sea": [
+   0.006,
+   0.075,
+   0.13
+  ],
+  "shore_foam": {
+   "sea": 1
+  },
+  "facade_styles": {
+   "punched": 0.8,
+   "balcony": 0.2,
+   "shops": 0.2
+  },
+  "tree_density": 1.6
+ },
+ "facts": [
+  {
+   "what": "Height to the tip of the mast, above the sea",
+   "value": 321,
+   "measure": "height",
+   "tol": 0.005,
+   "source": "https://en.wikipedia.org/wiki/Burj_Al_Arab"
+  },
+  {
+   "what": "Helipad deck",
+   "value": 212,
+   "measure": "top_of",
+   "match": "ba_helipad",
+   "tol_m": 3,
+   "source": "https://en.wikipedia.org/wiki/Burj_Al_Arab"
+  }
+ ],
+ "timezone": "Asia/Dubai",
+ "life": {
+  "vehicles": 1.0,
+  "people": 0.6,
+  "helicopter": 1,
+  "heli_radius": 480,
+  "heli_height": 250,
+  "heli_clear_m": 100,
+  "birds": true,
+  "smoke": false,
+  "balloon": false,
+  "boats": 0
+ },
+ "decks": [
+  {
+   "line": [
+    [
+     240.94,
+     -267.82,
+     0.35
+    ],
+    [
+     220.01,
+     -241.73,
+     1.52
+    ],
+    [
+     213.01,
+     -232.64,
+     1.92
+    ],
+    [
+     206.45,
+     -223.23,
+     2.32
+    ],
+    [
+     200.36,
+     -213.52,
+     2.72
+    ],
+    [
+     194.69,
+     -203.56,
+     3.13
+    ],
+    [
+     187.49,
+     -190.83,
+     3.64
+    ],
+    [
+     179.94,
+     -178.31,
+     4.15
+    ],
+    [
+     172.03,
+     -166.02,
+     4.66
+    ],
+    [
+     163.78,
+     -153.95,
+     5.17
+    ],
+    [
+     148.98,
+     -134.8,
+     5.6
+    ],
+    [
+     133.31,
+     -116.37,
+     5.6
+    ],
+    [
+     116.77,
+     -98.7,
+     5.6
+    ],
+    [
+     99.25,
+     -82.3,
+     5.6
+    ],
+    [
+     81.47,
+     -66.18,
+     5.6
+    ],
+    [
+     62.34,
+     -49.48,
+     5.6
+    ]
+   ],
+   "half_width": 9,
+   "draw": false,
+   "lamps": false
+  }
+ ],
+ "neighbours": [
+  {
+   "at": [
+    550,
+    40
+   ],
+   "r": 40,
+   "drop": true
+  }
+ ],
+ "infill": {
+  "density": 0
+ },
+ "checks": {
+  "skip": [
+   "named",
+   "water"
+  ]
+ },
+ "web": {
+  "seasons": [
+   "summer"
+  ],
+  "diorama_trees": {
+   "accent": 0,
+   "greens": [
+    [
+     0.05,
+     0.14,
+     0.03
+    ],
+    [
+     0.08,
+     0.18,
+     0.04
+    ],
+    [
+     0.1,
+     0.2,
+     0.06
+    ]
+   ]
+  },
+  "water": {
+   "deep": [
+    0.003,
+    0.06,
+    0.15
+   ],
+   "shallow": [
+    0.02,
+    0.3,
+    0.3
+   ],
+   "real": true
+  },
+  "balance": [
+   1.045,
+   1.0,
+   0.915
+  ],
+  "links": {
+   "Read the article": "https://bishrulhaq.com/posts/rebuild-any-landmark-in-3d",
+   "GitHub": "https://github.com/bishrulhaq/placeforge-landmark"
+  },
+  "loader": {
+   "place": "Dubai, United Arab Emirates",
+   "status": "Building Burj Al Arab\u2026"
+  },
+  "floodlights": [
+   {
+    "from": [
+     99.9,
+     -8.3,
+     6.0
+    ],
+    "to": [
+     22.9,
+     5.8,
+     60
+    ],
+    "power": 68,
+    "angle": 34,
+    "color": [
+     0.8,
+     0.84,
+     1.0
+    ]
+   },
+   {
+    "from": [
+     39.7,
+     -88.2,
+     6.0
+    ],
+    "to": [
+     4.9,
+     -18.1,
+     60
+    ],
+    "power": 68,
+    "angle": 34,
+    "color": [
+     0.8,
+     0.84,
+     1.0
+    ]
+   },
+   {
+    "from": [
+     93.9,
+     -16.3,
+     6.0
+    ],
+    "to": [
+     21.1,
+     3.4,
+     150
+    ],
+    "power": 117,
+    "angle": 34,
+    "color": [
+     0.8,
+     0.84,
+     1.0
+    ]
+   },
+   {
+    "from": [
+     45.7,
+     -80.2,
+     6.0
+    ],
+    "to": [
+     6.7,
+     -15.7,
+     150
+    ],
+    "power": 117,
+    "angle": 34,
+    "color": [
+     0.8,
+     0.84,
+     1.0
+    ]
+   },
+   {
+    "from": [
+     39.1,
+     93.8,
+     6.0
+    ],
+    "to": [
+     10.0,
+     46.9,
+     130
+    ],
+    "power": 86,
+    "angle": 34,
+    "color": [
+     0.8,
+     0.84,
+     1.0
+    ]
+   },
+   {
+    "from": [
+     -75.2,
+     -57.9,
+     6.0
+    ],
+    "to": [
+     -38.1,
+     -17.0,
+     130
+    ],
+    "power": 86,
+    "angle": 34,
+    "color": [
+     0.8,
+     0.84,
+     1.0
+    ]
+   }
+  ]
+ },
+ "far": {
+  "urban": 0.8,
+  "trees": 1.2
+ }
+}

@@ -1,0 +1,44 @@
+# Reference photo credits
+
+Licensed photos (may be shown with this credit):
+
+- `cc_01_wikidata.jpg`: "Burj Al Arab and Jumeirah Beach (9601659067).jpg" by Yacine Hary, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Burj_Al_Arab_and_Jumeirah_Beach_(9601659067).jpg
+- `cc_02_commons.jpg`: "Umm Suqeim 3 - Dubai - United Arab Emirates - panoramio (1).jpg" by Foto Fitti, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Umm_Suqeim_3_-_Dubai_-_United_Arab_Emirates_-_panoramio_(1).jpg
+- `cc_03_commons.jpg`: "Dubai (16258563666).jpg" by Laika ac, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Dubai_(16258563666).jpg
+- `cc_04_commons.jpg`: "Dubai (15666240223).jpg" by Laika ac, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Dubai_(15666240223).jpg
+- `cc_05_commons.jpg`: "Rolls-Royce Phantom Series I-dubai-2011.jpg" by Alberto-g-rovi, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Rolls-Royce_Phantom_Series_I-dubai-2011.jpg
+- `cc_06_commons.jpg`: "Restaurante del burj al arab-dubai-2011 (8).JPG" by Alberto-g-rovi, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Restaurante_del_burj_al_arab-dubai-2011_(8).JPG
+- `cc_07_commons.jpg`: "Faizan Munawar Varya with George Galloway.jpg" by Faizanalivarya, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Faizan_Munawar_Varya_with_George_Galloway.jpg
+- `cc_08_commons.jpg`: "Umm Suqeim 3 - Dubai - United Arab Emirates - panoramio (10).jpg" by 7777777kz, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Umm_Suqeim_3_-_Dubai_-_United_Arab_Emirates_-_panoramio_(10).jpg
+- `cc_09_commons.jpg`: "Umm Suqeim 3 - Dubai - United Arab Emirates - panoramio (11).jpg" by 7777777kz, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Umm_Suqeim_3_-_Dubai_-_United_Arab_Emirates_-_panoramio_(11).jpg
+- `cc_10_commons.jpg`: "Umm Suqeim 3 - Dubai - United Arab Emirates - panoramio (12).jpg" by 7777777kz, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Umm_Suqeim_3_-_Dubai_-_United_Arab_Emirates_-_panoramio_(12).jpg
+- `cc_11_commons.jpg`: "Umm Suqeim 3 - Dubai - United Arab Emirates - panoramio (13).jpg" by 7777777kz, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Umm_Suqeim_3_-_Dubai_-_United_Arab_Emirates_-_panoramio_(13).jpg
+- `cc_12_commons.jpg`: "Umm Suqeim 3 - Dubai - United Arab Emirates - panoramio (14).jpg" by 7777777kz, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Umm_Suqeim_3_-_Dubai_-_United_Arab_Emirates_-_panoramio_(14).jpg
+- `cc_13_commons.jpg`: "Umm Suqeim 3 - Dubai - United Arab Emirates - panoramio (16).jpg" by 7777777kz, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Umm_Suqeim_3_-_Dubai_-_United_Arab_Emirates_-_panoramio_(16).jpg
+- `cc_14_commons.jpg`: "Umm Suqeim 3 - Dubai - United Arab Emirates - panoramio (17).jpg" by 7777777kz, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Umm_Suqeim_3_-_Dubai_-_United_Arab_Emirates_-_panoramio_(17).jpg
+- `cc_15_commons.jpg`: "Dubai Skyline (9343061840).jpg" by ADTeasdale, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Dubai_Skyline_(9343061840).jpg
+- `cc_16_commons.jpg`: "2006-01-17 - panoramio (1).jpg" by Валерий Дед, CC BY 3.0. https://commons.wikimedia.org/wiki/File:2006-01-17_-_panoramio_(1).jpg
+- `cc_17_commons.jpg`: "Jumeirah beach - panoramio.jpg" by Валерий Дед, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Jumeirah_beach_-_panoramio.jpg
+- `cc_18_commons.jpg`: "Ski Dubai - Mall of the Emirates – Hotel Kempinski - سكي دبي - مول الإمارات - فندق كمبينسكي - panoramio.jpg" by giggel, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Ski_Dubai_-_Mall_of_the_Emirates_%E2%80%93_Hotel_Kempinski_-_%D8%B3%D9%83%D9%8A_%D8%AF%D8%A8%D9%8A_-_%D9%85%D9%88%D9%84_%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA_-_%D9%81%D9%86%D8%AF%D9%82_%D9%83%D9%85%D8%A8%D9%8A%D9%86%D8%B3%D9%83%D9%8A_-_panoramio.jpg
+- `cc_19_commons.jpg`: "Dubai - Wild Wadi Waterpark am Jumeirah Beach Hotel und Zufahrt zum Hotel Burj Al Arab - بارك البرية وادي المياه - panoramio.jpg" by giggel, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Dubai_-_Wild_Wadi_Waterpark_am_Jumeirah_Beach_Hotel_und_Zufahrt_zum_Hotel_Burj_Al_Arab_-_%D8%A8%D8%A7%D8%B1%D9%83_%D8%A7%D9%84%D8%A8%D8%B1%D9%8A%D8%A9_%D9%88%D8%A7%D8%AF%D9%8A_%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87_-_panoramio.jpg
+- `cc_20_commons.jpg`: "Dubai - Luxushotel Burj Al Arab Dubai – 3 - panoramio.jpg" by giggel, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Dubai_-_Luxushotel_Burj_Al_Arab_Dubai_%E2%80%93_3_-_panoramio.jpg
+- `cc_21_commons.jpg`: "Dubai - Luxushotel Burj Al Arab Dubai – 4 - panoramio.jpg" by giggel, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Dubai_-_Luxushotel_Burj_Al_Arab_Dubai_%E2%80%93_4_-_panoramio.jpg
+- `cc_22_commons.jpg`: "Dubai - Luxushotel Burj Al Arab Dubai – 5 - panoramio.jpg" by giggel, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Dubai_-_Luxushotel_Burj_Al_Arab_Dubai_%E2%80%93_5_-_panoramio.jpg
+- `cc_23_commons.jpg`: "Jumeirah beach hotel - panoramio (1).jpg" by Simon Costello, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Jumeirah_beach_hotel_-_panoramio_(1).jpg
+- `cc_24_commons.jpg`: "Burj al Arab - panoramio (2).jpg" by Simon Costello, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Burj_al_Arab_-_panoramio_(2).jpg
+- `cc_25_commons.jpg`: "Jumeirah beach hotel pool - panoramio.jpg" by Simon Costello, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Jumeirah_beach_hotel_pool_-_panoramio.jpg
+- `cc_26_commons.jpg`: "PERSIAN GOLF ONLY فقط و فقط خلیج پارس - panoramio.jpg" by matin fattahi, CC BY 3.0. https://commons.wikimedia.org/wiki/File:PERSIAN_GOLF_ONLY_%D9%81%D9%82%D8%B7_%D9%88_%D9%81%D9%82%D8%B7_%D8%AE%D9%84%DB%8C%D8%AC_%D9%BE%D8%A7%D8%B1%D8%B3_-_panoramio.jpg
+- `cc_27_commons.jpg`: "Dubai, view from the Burj Al Arab - panoramio.jpg" by 7777777kz, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Dubai,_view_from_the_Burj_Al_Arab_-_panoramio.jpg
+- `cc_28_commons.jpg`: "Dubai, Burj Al Arab - panoramio - 7777777kz (1).jpg" by 7777777kz, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Dubai,_Burj_Al_Arab_-_panoramio_-_7777777kz_(1).jpg
+- `cc_29_commons.jpg`: "Dubai, view from the Burj Al Arab - panoramio - 7777777kz.jpg" by 7777777kz, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Dubai,_view_from_the_Burj_Al_Arab_-_panoramio_-_7777777kz.jpg
+- `cc_30_commons.jpg`: "Dubai, view from the Burj Al Arab - panoramio - 7777777kz (1).jpg" by 7777777kz, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Dubai,_view_from_the_Burj_Al_Arab_-_panoramio_-_7777777kz_(1).jpg
+- `cc_31_commons.jpg`: "Dubai, Burj Al Arab - panoramio - 7777777kz (2).jpg" by 7777777kz, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Dubai,_Burj_Al_Arab_-_panoramio_-_7777777kz_(2).jpg
+- `cc_32_commons.jpg`: "Umm Suqeim 3 - Dubai - United Arab Emirates - panoramio (2).jpg" by 7777777kz, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Umm_Suqeim_3_-_Dubai_-_United_Arab_Emirates_-_panoramio_(2).jpg
+- `cc_33_commons.jpg`: "Entrance to the Burj Al Arab.jpg" by CT Cooper, Public domain. https://commons.wikimedia.org/wiki/File:Entrance_to_the_Burj_Al_Arab.jpg
+- `cc_34_commons.jpg`: "Entrance to the Burj Al Arab 2.jpg" by CT Cooper, Public domain. https://commons.wikimedia.org/wiki/File:Entrance_to_the_Burj_Al_Arab_2.jpg
+- `cc_35_commons.jpg`: "Burj al arab - panoramio (2).jpg" by renato agostini, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Burj_al_arab_-_panoramio_(2).jpg
+- `cc_36_commons.jpg`: "Gold coated wall details (523157637).jpg" by Leonardo Aguiar from São Paulo, Brazil, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Gold_coated_wall_details_(523157637).jpg
+- `cc_37_commons.jpg`: "Gold texture (523157609).jpg" by Leonardo Aguiar from São Paulo, Brazil, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Gold_texture_(523157609).jpg
+- `cc_38_commons.jpg`: "Toboggans du Wild Wadi Water Park, Dubaï (2007).jpg" by ICOLEF / visualtravelguide.com, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Toboggans_du_Wild_Wadi_Water_Park,_Duba%C3%AF_(2007).jpg
+- `cc_39_commons.jpg`: "View from the hotel of Burj Al Arab on a city in fog - panoramio.jpg" by 7777777kz, CC BY 3.0. https://commons.wikimedia.org/wiki/File:View_from_the_hotel_of_Burj_Al_Arab_on_a_city_in_fog_-_panoramio.jpg
+- `cc_40_commons.jpg`: "2006 - panoramio (55).jpg" by Валерий Дед, CC BY 3.0. https://commons.wikimedia.org/wiki/File:2006_-_panoramio_(55).jpg

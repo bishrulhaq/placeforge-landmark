@@ -1,0 +1,53 @@
+# Reference photo credits
+
+Licensed photos (may be shown with this credit):
+
+- `cc_01_wikidata.jpg`: "Tikal 3.jpg" by Mundo Maya, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Tikal_3.jpg
+- `cc_02_commons.jpg`: "Tikal Temple I 2026.jpg" by Tikalphotos, CC0. https://commons.wikimedia.org/wiki/File:Tikal_Temple_I_2026.jpg
+- `cc_03_commons.jpg`: "Tikal Temple II 2026.jpg" by Tikalphotos, CC0. https://commons.wikimedia.org/wiki/File:Tikal_Temple_II_2026.jpg
+- `cc_04_commons.jpg`: "Tikal Mask Temple 33.jpg" by Tikalphotos, CC0. https://commons.wikimedia.org/wiki/File:Tikal_Mask_Temple_33.jpg
+- `cc_05_commons.jpg`: "Tikal Z9P 6237.jpg" by dave massie, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Tikal_Z9P_6237.jpg
+- `cc_06_commons.jpg`: "Tikal Z9P 6239.jpg" by dave massie, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Tikal_Z9P_6239.jpg
+- `cc_07_commons.jpg`: "Iconic Maya city of Tikal - Flores Guatemala.jpg" by xiquinhosilva, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Iconic_Maya_city_of_Tikal_-_Flores_Guatemala.jpg
+- `cc_08_commons.jpg`: "Tikal National Park 2026.jpg" by xiquinhosilva, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Tikal_National_Park_2026.jpg
+- `cc_09_commons.jpg`: "Tikal National Park - Guatemala 2026.jpg" by xiquinhosilva, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Tikal_National_Park_-_Guatemala_2026.jpg
+- `cc_10_commons.jpg`: "Tikal National Park - Guatemala 2026 (2).jpg" by xiquinhosilva, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Tikal_National_Park_-_Guatemala_2026_(2).jpg
+- `cc_11_commons.jpg`: "Tikal National Park - 55456318244.jpg" by xiquinhosilva, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Tikal_National_Park_-_55456318244.jpg
+- `cc_12_commons.jpg`: "Temple of the Great Jaguar, Tikal, Petén, Guatemala.jpg" by Charles J. Sharp, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Temple_of_the_Great_Jaguar,_Tikal,_Pet%C3%A9n,_Guatemala.jpg
+- `cc_13_commons.jpg`: "Tikal Temple II, 2022 02.jpg" by Simon Burchell, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Tikal_Temple_II,_2022_02.jpg
+- `cc_14_commons.jpg`: "Tikal Temple II, 2022 01.jpg" by Simon Burchell, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Tikal_Temple_II,_2022_01.jpg
+- `cc_15_commons.jpg`: "Tikal Temple II, 2022 09.jpg" by Simon Burchell, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Tikal_Temple_II,_2022_09.jpg
+- `cc_16_commons.jpg`: "Parque Tikal Guatemala 2019.jpg" by amslerPIX, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Parque_Tikal_Guatemala_2019.jpg
+- `cc_17_commons.jpg`: "Tikal Guatemala - Like.jpg" by Josué Goge, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Tikal_Guatemala_-_Like.jpg
+- `cc_18_commons.jpg`: "Tikal - Flickr - GregTheBusker.jpg" by Greg Schechter from San Francisco, USA, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Tikal_-_Flickr_-_GregTheBusker.jpg
+- `cc_19_commons.jpg`: "Collared Aracari - Flickr - GregTheBusker.jpg" by Greg Schechter from San Francisco, USA, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Collared_Aracari_-_Flickr_-_GregTheBusker.jpg
+- `cc_20_commons.jpg`: "Tikal - Flickr - GregTheBusker (8).jpg" by Greg Schechter from San Francisco, USA, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Tikal_-_Flickr_-_GregTheBusker_(8).jpg
+- `cc_21_commons.jpg`: "Tikal - Flickr - GregTheBusker (13).jpg" by Greg Schechter from San Francisco, USA, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Tikal_-_Flickr_-_GregTheBusker_(13).jpg
+- `cc_22_commons.jpg`: "Guatemala - panoramio (16).jpg" by Андрей Бобровский, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Guatemala_-_panoramio_(16).jpg
+- `cc_23_commons.jpg`: "Guatemala - panoramio (17).jpg" by Андрей Бобровский, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Guatemala_-_panoramio_(17).jpg
+- `cc_24_commons.jpg`: "Guatemala - panoramio (18).jpg" by Андрей Бобровский, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Guatemala_-_panoramio_(18).jpg
+- `cc_25_commons.jpg`: "Guatemala - panoramio (19).jpg" by Андрей Бобровский, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Guatemala_-_panoramio_(19).jpg
+- `cc_26_commons.jpg`: "Guatemala - panoramio (20).jpg" by Андрей Бобровский, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Guatemala_-_panoramio_(20).jpg
+- `cc_27_commons.jpg`: "Guatemala - panoramio (21).jpg" by Андрей Бобровский, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Guatemala_-_panoramio_(21).jpg
+- `cc_28_commons.jpg`: "Guatemala - panoramio (22).jpg" by Андрей Бобровский, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Guatemala_-_panoramio_(22).jpg
+- `cc_29_commons.jpg`: "Guatemala - panoramio (23).jpg" by Андрей Бобровский, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Guatemala_-_panoramio_(23).jpg
+- `cc_30_commons.jpg`: "Tikal, Guatemala - panoramio (9).jpg" by Андрей Бобровский, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Tikal,_Guatemala_-_panoramio_(9).jpg
+- `cc_31_commons.jpg`: "Tikal, Guatemala - panoramio (13).jpg" by Андрей Бобровский, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Tikal,_Guatemala_-_panoramio_(13).jpg
+- `cc_32_commons.jpg`: "Tikal, Guatemala - panoramio (14).jpg" by Андрей Бобровский, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Tikal,_Guatemala_-_panoramio_(14).jpg
+- `cc_33_commons.jpg`: "Tikal, Temple I and II (15772710379).jpg" by Arian Zwegers from Brussels, Belgium, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Tikal,_Temple_I_and_II_(15772710379).jpg
+- `cc_34_commons.jpg`: "Panorama of Gran Plaza - Tikal Archaeological Site - Peten - Guatemala - 01 (15684222010).jpg" by Adam Jones from Kelowna, BC, Canada, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Panorama_of_Gran_Plaza_-_Tikal_Archaeological_Site_-_Peten_-_Guatemala_-_01_(15684222010).jpg
+- `cc_35_commons.jpg`: "North Acropolis - Gran Plaza - Tikal Archaeological Site - Peten - Guatemala - 01 (15685510889).jpg" by Adam Jones from Kelowna, BC, Canada, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:North_Acropolis_-_Gran_Plaza_-_Tikal_Archaeological_Site_-_Peten_-_Guatemala_-_01_(15685510889).jpg
+- `cc_36_commons.jpg`: "Detail of Temple II - Gran Plaza - Tikal Archaeological Site - Peten - Guatemala - 03 (15845893606).jpg" by Adam Jones from Kelowna, BC, Canada, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Detail_of_Temple_II_-_Gran_Plaza_-_Tikal_Archaeological_Site_-_Peten_-_Guatemala_-_03_(15845893606).jpg
+- `cc_37_commons.jpg`: "Temple II - Gran Plaza - Tikal Archaeological Site - Peten - Guatemala (15871470705).jpg" by Adam Jones from Kelowna, BC, Canada, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Temple_II_-_Gran_Plaza_-_Tikal_Archaeological_Site_-_Peten_-_Guatemala_(15871470705).jpg
+- `cc_38_commons.jpg`: "Tikal, Guatemala (28998864762).jpg" by Sasha India, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Tikal,_Guatemala_(28998864762).jpg
+- `cc_39_commons.jpg`: "Tikal, Guatemala - panoramio (13) (vertical).jpg" by Андрей Бобровский, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Tikal,_Guatemala_-_panoramio_(13)_(vertical).jpg
+- `cc_40_commons.jpg`: "Tikal, Guatemala - panoramio (7).jpg" by Jose Rafael Luna Lop…, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Tikal,_Guatemala_-_panoramio_(7).jpg
+- `cc_41_commons.jpg`: "Tikal, Guatemala - panoramio (8).jpg" by Jose Rafael Luna Lop…, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Tikal,_Guatemala_-_panoramio_(8).jpg
+- `cc_42_commons.jpg`: "Tikal-Plaza-And-North-Acropolis.jpg" by Bjørn Christian Tørrissen, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Tikal-Plaza-And-North-Acropolis.jpg
+- `cc_43_commons.jpg`: "DSC03332TikalUnderjordiskSteinansikt.JPG" by Bjørn Christian Tørrissen, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:DSC03332TikalUnderjordiskSteinansikt.JPG
+- `cc_44_commons.jpg`: "Tikal Temple I detail 01.jpg" by Simon Burchell, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Tikal_Temple_I_detail_01.jpg
+- `cc_45_commons.jpg`: "Tikal Temple I detail 02.jpg" by Simon Burchell, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Tikal_Temple_I_detail_02.jpg
+- `cc_46_commons.jpg`: "Marpesia chiron 'marius' (Many-banded Daggerwing).jpg" by Kristof Zyskowski & Yulia Bereshpolova, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Marpesia_chiron_%27marius%27_(Many-banded_Daggerwing).jpg
+- `cc_47_commons.jpg`: "Grand Plaza - Temple I (3266805223).jpg" by Greg Willis from Denver, CO, usa, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Grand_Plaza_-_Temple_I_(3266805223).jpg
+- `cc_48_commons.jpg`: "Grand Plaza - Temple II (3267629398).jpg" by Greg Willis from Denver, CO, usa, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Grand_Plaza_-_Temple_II_(3267629398).jpg
+- `cc_49_commons.jpg`: "Great Plaza - Temple II (3266797511).jpg" by Greg Willis from Denver, CO, usa, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Great_Plaza_-_Temple_II_(3266797511).jpg

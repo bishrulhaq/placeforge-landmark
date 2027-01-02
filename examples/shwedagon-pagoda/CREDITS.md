@@ -1,0 +1,71 @@
+# Reference photo credits
+
+Licensed photos (may be shown with this credit):
+
+- `cc_01_wikidata.jpg`: "Shwedagon Pagoda, Golden stupa 2, Yangon, Myanmar.jpg" by Vyacheslav Argenberg, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Shwedagon_Pagoda,_Golden_stupa_2,_Yangon,_Myanmar.jpg
+- `cc_02_commons.jpg`: "Shwedagon Zedi Daw Yangon 4.jpg" by kallerna, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Shwedagon_Zedi_Daw_Yangon_4.jpg
+- `cc_03_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (019).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(019).jpg
+- `cc_04_commons.jpg`: "Shwedagon Pagoda with nobody around.jpg" by Maung Sun, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Shwedagon_Pagoda_with_nobody_around.jpg
+- `cc_05_commons.jpg`: "Shwedagon Zedi Daw Yangon 11.jpg" by kallerna, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Shwedagon_Zedi_Daw_Yangon_11.jpg
+- `cc_06_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (144).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(144).jpg
+- `cc_07_commons.jpg`: "People Meditating at Shwedagon Pagoda Statues 2.jpg" by Maung Sun, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:People_Meditating_at_Shwedagon_Pagoda_Statues_2.jpg
+- `cc_08_commons.jpg`: "Shwedagon Zedi Daw Yangon 6.jpg" by kallerna, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Shwedagon_Zedi_Daw_Yangon_6.jpg
+- `cc_09_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (143).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(143).jpg
+- `cc_10_commons.jpg`: "Shwedagon Pagoda in Yangon, Myanmar.jpg" by Derek Moore, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Shwedagon_Pagoda_in_Yangon,_Myanmar.jpg
+- `cc_11_commons.jpg`: "Shwedagon Zedi Daw Yangon 3.jpg" by kallerna, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Shwedagon_Zedi_Daw_Yangon_3.jpg
+- `cc_12_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (097).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(097).jpg
+- `cc_13_commons.jpg`: "02f-Shwedagon Pagoda (NgnL)-09879.jpg" by No(0)GoodNamesLeft, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:02f-Shwedagon_Pagoda_(NgnL)-09879.jpg
+- `cc_14_commons.jpg`: "Shwedagon Zedi Daw Yangon 2.jpg" by kallerna, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Shwedagon_Zedi_Daw_Yangon_2.jpg
+- `cc_15_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (115).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(115).jpg
+- `cc_16_commons.jpg`: "02f-Shwedagon Pagoda (NgnL)-09881.jpg" by No(0)GoodNamesLeft, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:02f-Shwedagon_Pagoda_(NgnL)-09881.jpg
+- `cc_17_commons.jpg`: "Shwedagon Zedi Daw Yangon 5.jpg" by kallerna, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Shwedagon_Zedi_Daw_Yangon_5.jpg
+- `cc_18_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (086).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(086).jpg
+- `cc_19_commons.jpg`: "02f-Shwedagon Pagoda (NgnL)-09883.jpg" by No(0)GoodNamesLeft, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:02f-Shwedagon_Pagoda_(NgnL)-09883.jpg
+- `cc_20_commons.jpg`: "20160813 Shwedagon Pagoda 9949 DxO.jpg" by Jakub Hałun, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:20160813_Shwedagon_Pagoda_9949_DxO.jpg
+- `cc_21_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (134).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(134).jpg
+- `cc_22_commons.jpg`: "02f-Shwedagon Pagoda (NgnL)-09884.jpg" by No(0)GoodNamesLeft, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:02f-Shwedagon_Pagoda_(NgnL)-09884.jpg
+- `cc_23_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (004).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(004).jpg
+- `cc_24_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (025).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(025).jpg
+- `cc_25_commons.jpg`: "02f-Shwedagon Pagoda (NgnL)-09885.jpg" by No(0)GoodNamesLeft, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:02f-Shwedagon_Pagoda_(NgnL)-09885.jpg
+- `cc_26_commons.jpg`: "02f-Shwedagon Pagoda (NgnL)-09886.jpg" by No(0)GoodNamesLeft, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:02f-Shwedagon_Pagoda_(NgnL)-09886.jpg
+- `cc_27_commons.jpg`: "Shwe Dagon Pagoda Morning View.jpg" by Myominkyaw93, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Shwe_Dagon_Pagoda_Morning_View.jpg
+- `cc_28_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (039).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(039).jpg
+- `cc_29_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (040).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(040).jpg
+- `cc_30_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (066).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(066).jpg
+- `cc_31_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (069).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(069).jpg
+- `cc_32_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (070).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(070).jpg
+- `cc_33_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (071).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(071).jpg
+- `cc_34_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (072).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(072).jpg
+- `cc_35_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (073).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(073).jpg
+- `cc_36_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (074).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(074).jpg
+- `cc_37_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (075).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(075).jpg
+- `cc_38_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (076).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(076).jpg
+- `cc_39_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (077).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(077).jpg
+- `cc_40_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (078).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(078).jpg
+- `cc_41_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (080).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(080).jpg
+- `cc_42_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (081).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(081).jpg
+- `cc_43_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (083).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(083).jpg
+- `cc_44_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (123).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(123).jpg
+- `cc_45_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (124).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(124).jpg
+- `cc_46_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (125).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(125).jpg
+- `cc_47_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (126).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(126).jpg
+- `cc_48_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (130).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(130).jpg
+- `cc_49_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (131).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(131).jpg
+- `cc_50_commons.jpg`: "2016 Rangun, Pagoda Szwedagon (132).jpg" by Marcin Konsek, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:2016_Rangun,_Pagoda_Szwedagon_(132).jpg
+- `cc_51_commons.jpg`: "Shwedagon Pagoda, Yangon - panoramio.jpg" by ::::=UT=::::, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Shwedagon_Pagoda,_Yangon_-_panoramio.jpg
+- `cc_52_commons.jpg`: "Hpa Yar Gyi Ward, Yangon, Myanmar (Burma) - panoramio (3).jpg" by joinai, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Hpa_Yar_Gyi_Ward,_Yangon,_Myanmar_(Burma)_-_panoramio_(3).jpg
+- `cc_53_commons.jpg`: "Buddha Statue In The Swedagon Temple (226335303).jpeg" by Wolfgang Weber, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Buddha_Statue_In_The_Swedagon_Temple_(226335303).jpeg
+- `cc_54_commons.jpg`: "Hpa Yar Gyi Ward, Yangon, Myanmar (Burma) - panoramio.jpg" by Павел Бондарчук, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Hpa_Yar_Gyi_Ward,_Yangon,_Myanmar_(Burma)_-_panoramio.jpg
+- `cc_55_commons.jpg`: "Flames around the Shwedagon Pagoda, Yangon, Myanmar - ရွှေတိဂုံစေတီတော်, ရန်ကုန်;, မြန်မာ (12706780633).jpg" by Romain Pontida, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Flames_around_the_Shwedagon_Pagoda,_Yangon,_Myanmar_-_%E1%80%9B%E1%80%BD%E1%80%BE%E1%80%B1%E1%80%90%E1%80%AD%E1%80%82%E1%80%AF%E1%80%B6%E1%80%85%E1%80%B1%E1%80%90%E1%80%AE%E1%80%90%E1%80%B1%E1%80%AC%E1%80%BA,_%E1%80%9B%E1%80%94%E1%80%BA%E1%80%80%E1%80%AF%E1%80%94%E1%80%BA;,_%E1%80%99%E1%80%BC%E1%80%94%E1%80%BA%E1%80%99%E1%80%AC_(12706780633).jpg
+- `cc_56_commons.jpg`: "Shwedagon Pagoda, Yangon, Myanmar - ရွှေတိဂုံစေတီတော်, ရန်ကုန်;, မြန်မာ (12706613645).jpg" by Romain Pontida, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Shwedagon_Pagoda,_Yangon,_Myanmar_-_%E1%80%9B%E1%80%BD%E1%80%BE%E1%80%B1%E1%80%90%E1%80%AD%E1%80%82%E1%80%AF%E1%80%B6%E1%80%85%E1%80%B1%E1%80%90%E1%80%AE%E1%80%90%E1%80%B1%E1%80%AC%E1%80%BA,_%E1%80%9B%E1%80%94%E1%80%BA%E1%80%80%E1%80%AF%E1%80%94%E1%80%BA;,_%E1%80%99%E1%80%BC%E1%80%94%E1%80%BA%E1%80%99%E1%80%AC_(12706613645).jpg
+- `cc_57_commons.jpg`: "Swhedagon Pagoda (6237146825).jpg" by Daniel Lombraña González from Madrid, Spain, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Swhedagon_Pagoda_(6237146825).jpg
+- `cc_58_commons.jpg`: "Swhedagon Pagoda (6237145467).jpg" by Daniel Lombraña González from Madrid, Spain, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Swhedagon_Pagoda_(6237145467).jpg
+- `cc_59_commons.jpg`: "Swhedagon Pagoda (6237143921).jpg" by Daniel Lombraña González from Madrid, Spain, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Swhedagon_Pagoda_(6237143921).jpg
+- `cc_60_commons.jpg`: "Swhedagon Pagoda (6237144805).jpg" by Daniel Lombraña González from Madrid, Spain, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Swhedagon_Pagoda_(6237144805).jpg
+- `cc_61_commons.jpg`: "2010-Shwedagon pagoda-3.JPG" by Guérin Nicolas (messages), CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:2010-Shwedagon_pagoda-3.JPG
+- `cc_62_commons.jpg`: "Praying couple @ Shwedagon (4361022275).jpg" by Roger Price from Hong Kong, Hong Kong, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Praying_couple_@_Shwedagon_(4361022275).jpg
+- `cc_63_commons.jpg`: "Shwedagon 0684p (5324304446).jpg" by Stefan Munder, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Shwedagon_0684p_(5324304446).jpg
+- `cc_64_commons.jpg`: "Shwedagon 0704 (5324178020).jpg" by Stefan Munder, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Shwedagon_0704_(5324178020).jpg
+- `cc_65_commons.jpg`: "Shwedagon at Night (7439915738).jpg" by Mark Fischer, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Shwedagon_at_Night_(7439915738).jpg
+- `cc_66_commons.jpg`: "Shwedagon Candles (7439909824).jpg" by Mark Fischer, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:Shwedagon_Candles_(7439909824).jpg
+- `cc_67_commons.jpg`: "MYANMAR BIRMANIA BURMA -YANGON -GRAN PAGODA DE SHEWEDAGON PAYA (2916379491).jpg" by Jose Javier Martin Espartosa from Madrid, España, CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:MYANMAR_BIRMANIA_BURMA_-YANGON_-GRAN_PAGODA_DE_SHEWEDAGON_PAYA_(2916379491).jpg

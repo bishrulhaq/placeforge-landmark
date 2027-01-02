@@ -1,0 +1,65 @@
+# Reference photo credits
+
+Licensed photos (may be shown with this credit):
+
+- `cc_01_wikidata.jpg`: "Lalibela, chiesa di bete medhane alem, esterno 08,0.jpg" by Sailko, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Lalibela,_chiesa_di_bete_medhane_alem,_esterno_08,0.jpg
+- `cc_02_commons.jpg`: "Lalibela, chiesa di bete medhane alem, esterno, finestre 05.jpg" by Sailko, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Lalibela,_chiesa_di_bete_medhane_alem,_esterno,_finestre_05.jpg
+- `cc_03_commons.jpg`: "Bet Medhane Alem church Lalibela.jpg" by unknown, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem_church_Lalibela.jpg
+- `cc_04_commons.jpg`: "Lalibela, chiesa di bete medhane alem, esterno, finestre 12 a croce.jpg" by Sailko, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Lalibela,_chiesa_di_bete_medhane_alem,_esterno,_finestre_12_a_croce.jpg
+- `cc_05_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio.jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio.jpg
+- `cc_06_commons.jpg`: "Lalibela, chiesa di bete medhane alem, esterno, finestre 15.jpg" by Sailko, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Lalibela,_chiesa_di_bete_medhane_alem,_esterno,_finestre_15.jpg
+- `cc_07_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (1).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(1).jpg
+- `cc_08_commons.jpg`: "Lalibela, chiesa di bete medhane alem, esterno, finestre 19.jpg" by Sailko, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Lalibela,_chiesa_di_bete_medhane_alem,_esterno,_finestre_19.jpg
+- `cc_09_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (2).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(2).jpg
+- `cc_10_commons.jpg`: "Lalibela, chiesa di bete medhane alem, esterno, porta laterale.jpg" by Sailko, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Lalibela,_chiesa_di_bete_medhane_alem,_esterno,_porta_laterale.jpg
+- `cc_11_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (3).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(3).jpg
+- `cc_12_commons.jpg`: "Lalibela, chiesa di bete medhane alem, esterno, finestre 04.jpg" by Sailko, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Lalibela,_chiesa_di_bete_medhane_alem,_esterno,_finestre_04.jpg
+- `cc_13_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (4).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(4).jpg
+- `cc_14_commons.jpg`: "Lalibela, chiesa di bete medhane alem, esterno, finestre 03.jpg" by Sailko, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Lalibela,_chiesa_di_bete_medhane_alem,_esterno,_finestre_03.jpg
+- `cc_15_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (5).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(5).jpg
+- `cc_16_commons.jpg`: "Lalibela, chiesa di bete medhane alem, esterno, finestre 08.jpg" by Sailko, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Lalibela,_chiesa_di_bete_medhane_alem,_esterno,_finestre_08.jpg
+- `cc_17_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (6).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(6).jpg
+- `cc_18_commons.jpg`: "Lalibela, chiesa di bete medhane alem, esterno, finestre 01.jpg" by Sailko, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Lalibela,_chiesa_di_bete_medhane_alem,_esterno,_finestre_01.jpg
+- `cc_19_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (8).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(8).jpg
+- `cc_20_commons.jpg`: "Lalibela, chiesa di bete medhane alem, esterno, finestre 18.jpg" by Sailko, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Lalibela,_chiesa_di_bete_medhane_alem,_esterno,_finestre_18.jpg
+- `cc_21_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (9).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(9).jpg
+- `cc_22_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (10).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(10).jpg
+- `cc_23_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (11).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(11).jpg
+- `cc_24_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (12).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(12).jpg
+- `cc_25_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (13).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(13).jpg
+- `cc_26_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (14).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(14).jpg
+- `cc_27_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (15).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(15).jpg
+- `cc_28_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (16).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(16).jpg
+- `cc_29_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (17).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(17).jpg
+- `cc_30_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (18).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(18).jpg
+- `cc_31_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (19).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(19).jpg
+- `cc_32_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (20).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(20).jpg
+- `cc_33_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (22).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(22).jpg
+- `cc_34_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (23).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(23).jpg
+- `cc_35_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (24).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(24).jpg
+- `cc_36_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (25).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(25).jpg
+- `cc_37_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (26).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(26).jpg
+- `cc_38_commons.jpg`: "Bet Medhane Alem, Lalibela, Ethiopia - panoramio.jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela,_Ethiopia_-_panoramio.jpg
+- `cc_39_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (27).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(27).jpg
+- `cc_40_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (21).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(21).jpg
+- `cc_41_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (28).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(28).jpg
+- `cc_42_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (29).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(29).jpg
+- `cc_43_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (30).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(30).jpg
+- `cc_44_commons.jpg`: "Bet Medhane Alem, Lalibela - panoramio (31).jpg" by MarcD., CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Bet_Medhane_Alem,_Lalibela_-_panoramio_(31).jpg
+- `cc_45_commons.jpg`: "Biet Medhane Alem 01.jpg" by Bernard Gagnon, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Biet_Medhane_Alem_01.jpg
+- `cc_46_commons.jpg`: "Biet Medhane Alem 02.jpg" by Bernard Gagnon, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Biet_Medhane_Alem_02.jpg
+- `cc_47_commons.jpg`: "Biet Medhane Alem 03.jpg" by Bernard Gagnon, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Biet_Medhane_Alem_03.jpg
+- `cc_48_commons.jpg`: "Biet Medhane Alem 04.jpg" by Bernard Gagnon, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Biet_Medhane_Alem_04.jpg
+- `cc_49_commons.jpg`: "Biet Medhane Alem 05.jpg" by Bernard Gagnon, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Biet_Medhane_Alem_05.jpg
+- `cc_50_commons.jpg`: "Biet Medhane Alem 06.jpg" by Bernard Gagnon, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Biet_Medhane_Alem_06.jpg
+- `cc_51_commons.jpg`: "Biet Medhane Alem 07.jpg" by Bernard Gagnon, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Biet_Medhane_Alem_07.jpg
+- `cc_52_commons.jpg`: "Biet Debre Sina3.JPG" by BluesyPete, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Biet_Debre_Sina3.JPG
+- `cc_53_commons.jpg`: "Biet Debre Sina2.JPG" by BluesyPete, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Biet_Debre_Sina2.JPG
+- `cc_54_commons.jpg`: "Biet Debre Sina1.JPG" by BluesyPete, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Biet_Debre_Sina1.JPG
+- `cc_55_commons.jpg`: "Ethiopie-695.JPG" by BluesyPete, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Ethiopie-695.JPG
+- `cc_56_commons.jpg`: "Ethiopie-738.JPG" by BluesyPete, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Ethiopie-738.JPG
+- `cc_57_commons.jpg`: "Ethiopie-732.JPG" by BluesyPete, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Ethiopie-732.JPG
+- `cc_58_commons.jpg`: "Ethiopie-721.JPG" by BluesyPete, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Ethiopie-721.JPG
+- `cc_59_commons.jpg`: "Ethiopie-711.JPG" by BluesyPete, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Ethiopie-711.JPG
+- `cc_60_commons.jpg`: "Ethiopie-722.JPG" by BluesyPete, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Ethiopie-722.JPG
+- `cc_61_commons.jpg`: "Ethiopie-709.JPG" by BluesyPete, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Ethiopie-709.JPG
