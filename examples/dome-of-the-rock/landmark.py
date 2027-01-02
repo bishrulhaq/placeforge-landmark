@@ -1,6 +1,6 @@
 """Dome of the Rock, Jerusalem: the shrine itself (names start with dr_). The platform, the stairs and everything round it are
 in neighbours.py. Heights are metres above the platform. The tile is a mosaic of small flat pieces in the colours of refs/cc_14,
-the band of writing is a plain repeating pattern (no script)."""
+the bands of writing are laid on by tiles.py."""
 import bmesh, math, os, random, sys
 from mathutils import Vector as V
 import pf_core as pf

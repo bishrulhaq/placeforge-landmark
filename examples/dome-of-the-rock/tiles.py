@@ -1,8 +1,8 @@
 """Draws the glazed tile and puts it into web/index.html. Run after every `pf web`: python3 tiles.py
 
 The wall, drum and window panes are flat faces named dr_tx_* in the model. The page has no picture textures of its own, so this
-adds a few lines to the built page that lay the drawings below on those faces, by their place in the world. The band that
-carries writing on the real building is drawn here as script-like strokes: it is a texture, not letters or words."""
+adds a few lines to the built page that lay the drawings below on those faces, by their place in the world. The two bands
+of writing are real text, set by lettering.swift into assets/lettering.png: Surah Ya-Sin round the eight sides, Al-Isra round the drum."""
 import base64, io, math, os, random, re
 from PIL import Image, ImageDraw
 
@@ -131,42 +131,20 @@ def band(p, u0, u1, h0, h1):
 
 
 def script(p, u0, u1, h0, h1):
-    """White flowing strokes on dark blue: uprights, bowls, loops and long tails, overlapping, and no letters."""
+    """The dark blue ground of a band of writing and its two edges. The letters are laid on in the page (see JS)."""
     p.rect(u0, h0, u1, h1, NAVY)
-    H = h1 - h0
-    base = h0 + H * 0.34
-    ink = (196, 199, 194)
-
-    def bez(a, b, c, d):
-        return [tuple((1 - t) ** 3 * a[k] + 3 * (1 - t) ** 2 * t * b[k] + 3 * (1 - t) * t * t * c[k] + t ** 3 * d[k] for k in (0, 1)) for t in (i / 16 for i in range(17))]
-
-    def stroke(a, b, c, d, w):
-        pts = bez(a, b, c, d)
-        for i in range(len(pts) - 1):                  # a broad nib: thick through the middle, thin at the ends
-            p.line(pts[i:i + 2], w * (0.45 + 0.55 * math.sin(math.pi * (i + 0.5) / len(pts))), ink)
-
-    for base, u in ((h0 + H * 0.24, u0), (h0 + H * 0.52, u0 + 0.06)):      # two tiers that run into each other
-        while u < u1:
-            w = rnd.uniform(0.07, 0.15)
-            y = base + rnd.uniform(-0.08, 0.1) * H
-            stroke((u, y), (u + w * 0.2, y - 0.16 * H), (u + w * 0.9, y - 0.06 * H), (u + w * 1.2, y + rnd.uniform(-0.05, 0.16) * H), 0.024)
-            k = rnd.random()
-            if k < 0.4:                                     # a leaning upright
-                x = u + rnd.uniform(0, w)
-                stroke((x + 0.07, y + H * rnd.uniform(0.26, 0.42)), (x + 0.03, y + 0.22 * H), (x - 0.03, y + 0.12 * H), (x, y - 0.03 * H), 0.022)
-            elif k < 0.7:                                   # a curl
-                x, yy, r = u + w / 2, y + rnd.uniform(0.04, 0.22) * H, rnd.uniform(0.022, 0.045)
-                a0 = rnd.uniform(0, 6.283)
-                p.line([(x + r * math.cos(a0 + q / 12 * 5.0), yy + r * 0.7 * math.sin(a0 + q / 12 * 5.0)) for q in range(13)], 0.016, ink)
-            else:                                           # a long sweep over the next strokes
-                y2 = y + H * rnd.uniform(0.06, 0.28)
-                stroke((u, y2), (u + 0.12, y2 + 0.12 * H), (u + 0.22, y2 - 0.14 * H), (u + rnd.uniform(0.25, 0.45), y2 + 0.03 * H), 0.018)
-            for _ in range(rnd.choice((0, 1, 2))):
-                p.star(u + rnd.uniform(0, w), y + H * rnd.uniform(-0.12, 0.3), 0.015, ink, 4, 0.8)
-            u += w * 0.72
     for h in (h0, h1 - 0.045):
         p.rect(u0, h, u1, h + 0.045, TURQ)
         p.rect(u0, h + 0.017, u1, h + 0.028, WHITE)
+
+
+def letters():
+    """The writing as one grey picture, 4096 x 2400: eight rows of 160 for the sides, then four of 280 for the drum."""
+    im = Image.open(os.path.join(HERE, "assets", "lettering.png")).convert("L")
+    assert im.size == (4096, 2400)
+    b = io.BytesIO()
+    im.save(b, "WEBP", quality=80, method=6)
+    return "data:image/webp;base64," + base64.b64encode(b.getvalue()).decode()
 
 
 # ---- the three drawings
@@ -303,25 +281,33 @@ def panes():
 JS = r"""
 // drtile: the glazed tile of this place, laid on the faces named dr_tx_* by their place in the world (see tiles.py)
 const DRT = (() => { const L = new THREE.TextureLoader(), t = u => { const x = L.load(u); x.colorSpace = THREE.SRGBColorSpace; x.wrapS = THREE.RepeatWrapping; x.anisotropy = 8; return x; };
-  return { wall: t('%(wall)s'), drum: t('%(drum)s'), panes: t('%(panes)s') }; })();
+  return { wall: t('%(wall)s'), drum: t('%(drum)s'), panes: t('%(panes)s'),
+    ink: (x => { x.colorSpace = THREE.NoColorSpace; x.format = THREE.RedFormat; x.wrapS = x.wrapT = THREE.ClampToEdgeWrapping; return x; })(t('%(ink)s')) }; })();
 function drTile(m, name) {
   const kind = name.slice(6), tex = kind === 'drum' ? DRT.drum : (kind === 'win' || kind === 'blind') ? DRT.panes : DRT.wall;
   const uv = { wall: 'vec2((du + 10.295) / 20.59, (hh - 4.75) / 7.3)',
-    script: 'vec2((du + 10.295) / 20.59, (6.07 + fract((hh - 4.48) / 0.9) * 0.9) / 7.3)',
+    script: 'vec2((du + 10.295) / 20.59, (5.39 + clamp(fract((hh - 4.48) / 0.68), 0.02, 0.98) * 0.68) / 7.3)',
     panel: 'vec2((du + 10.295) / 20.59, (5.39 + clamp(fract((hh - 6.4) / 2.1), 0.02, 0.98) * 0.68) / 7.3)',
     drum: 'vec2((atan(dq.x, dq.y) * 57.29578 - (%(north).1f) + 5.625) / 90.0, (hh - 12.5) / 7.1)',
     win: 'vec2((du - 2.87 * floor(du / 2.87 + 0.5) + 1.06) / 4.24, (hh - 5.0) / 3.85)',
     blind: 'vec2(0.5 + (du - 2.87 * floor(du / 2.87 + 0.5) + 1.06) / 4.24, (hh - 5.0) / 3.85)' }[kind];
   if (!uv) return;
   const gw = kind === 'drum' ? 17.67 : (kind === 'win' || kind === 'blind') ? 4.24 : 20.59, gh = kind === 'drum' ? 7.1 : (kind === 'win' || kind === 'blind') ? 3.85 : 7.3;
+  // the writing: a row of the picture for each side (bearing of the face) or quarter of the drum, each next row to the viewer's left
+  const ink = kind === 'wall' ? `float lh = (hh - 10.865) / 0.81, row = mod(floor((atan(nf.x, nf.y) * 57.29578 - %(ink0).1f) / 45.0 + 0.5), 8.0);
+        vec2 luv = vec2((du + 10.295) / 20.59, 1.0 - (row + 1.0 - clamp(lh, 0.01, 0.99)) * 160.0 / 2400.0); vec2 lk = vec2(1.0 / 20.59, 160.0 / 2400.0 / 0.81);`
+    : kind === 'drum' ? `float lh = (hh - 17.595) / 1.21, turn = fract((atan(dq.x, dq.y) * 57.29578 - %(ink0).1f) / 360.0) * 4.0, row = min(floor(turn), 3.0);
+        vec2 luv = vec2(1.0 - (turn - row), 1.0 - (1280.0 + (row + 1.0 - clamp(lh, 0.01, 0.99)) * 280.0) / 2400.0); vec2 lk = vec2(1.0 / 17.67, 280.0 / 2400.0 / 1.21);` : '';
   const prev = m.onBeforeCompile;
-  m.onBeforeCompile = (sh, r) => { prev.call(m, sh, r); sh.uniforms.uDr = { value: tex };
+  m.onBeforeCompile = (sh, r) => { prev.call(m, sh, r); sh.uniforms.uDr = { value: tex }; sh.uniforms.uInk = { value: DRT.ink };
     if (!sh.vertexShader.includes('varying vec3 vW;')) worldVaryings(sh);
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uDr;')
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uDr, uInk;')
       .replace('#include <color_fragment>', `#include <color_fragment>
       { vec2 dq = vec2(vW.x - (%(cx).2f), -vW.z - (%(cy).2f)); vec2 nf = normalize(vec2(vNw.x, -vNw.z) + vec2(1e-5)); vec2 tg = vec2(-nf.y, nf.x);
         float du = dot(dq, tg), hh = vW.y - %(plat).2f, along = dot(vW, vec3(tg.x, 0.0, -tg.y));      // 'along' has no seam: it sets the mip level
-        diffuseColor.rgb = textureGrad(uDr, ${uv}, vec2(dFdx(along) / ${gw.toFixed(2)}, dFdx(hh) / ${gh.toFixed(2)}), vec2(dFdy(along) / ${gw.toFixed(2)}, dFdy(hh) / ${gh.toFixed(2)})).rgb; }`)
+        diffuseColor.rgb = textureGrad(uDr, ${uv}, vec2(dFdx(along) / ${gw.toFixed(2)}, dFdx(hh) / ${gh.toFixed(2)}), vec2(dFdy(along) / ${gw.toFixed(2)}, dFdy(hh) / ${gh.toFixed(2)})).rgb;
+        ${ink && ink + ` if (lh > 0.0 && lh < 1.0) diffuseColor.rgb = mix(diffuseColor.rgb, ${kind === 'drum' ? 'vec3(0.455, 0.474, 0.456)' : 'vec3(0.552, 0.571, 0.539)'},
+          textureGrad(uInk, luv, vec2(dFdx(along), dFdx(hh)) * lk, vec2(dFdy(along), dFdy(hh)) * lk).r);`} }`)
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance *= diffuseColor.rgb * 5.5;'); };
   m.customProgramCacheKey = () => 'drtile ' + kind;
 }
@@ -334,7 +320,7 @@ def main():
     s = open(f, encoding="utf-8").read()
     s = re.sub(r"\n// drtile:.*?// drtile end\n", "", s, flags=re.S)
     s = s.replace("\n  if (/^dr_tx_/.test(info.name)) drTile(m, info.name);", "")
-    js = JS % {"wall": wall(), "drum": drum(), "panes": panes(), "north": 351.0, "cx": -8.0, "cy": -2.5, "plat": 4.0}
+    js = JS % {"wall": wall(), "drum": drum(), "panes": panes(), "ink": letters(), "north": 351.0, "ink0": 171.0, "cx": -8.0, "cy": -2.5, "plat": 4.0}
     for old, new in (("// Glazed panels drawn from the mesh's UVs", js.lstrip("\n") + "// Glazed panels drawn from the mesh's UVs"),
                      ("  if (info.panels) panelShader(m, info.panels);", "  if (info.panels) panelShader(m, info.panels);\n  if (/^dr_tx_/.test(info.name)) drTile(m, info.name);")):
         assert s.count(old) == 1, "page code changed: %d x %s" % (s.count(old), old)

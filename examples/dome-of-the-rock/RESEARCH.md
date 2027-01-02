@@ -29,3 +29,10 @@ See [CREDITS.md](CREDITS.md).
 Map data © OpenStreetMap contributors. Elevation from AWS Terrain Tiles (Mapzen / Tilezen; SRTM, GMTED, NED, ETOPO1 and others).
 The open tiles smear the esplanade's walls into slopes, so `site_dr.py` levels the esplanade and the Western Wall Plaza and
 keeps the real hills round them.
+
+## The writing
+
+Read from two of the photos: `cc_12_commons.jpg` shows Ya-Sin 47 and 48 (36:47-48) on the wall, `cc_13_commons.jpg` shows
+Al-Isra 7 (17:7) on the drum. [Wikipedia](https://en.wikipedia.org/wiki/Dome_of_the_Rock) also names both surahs on the outside.
+The text in `assets/verses.json` is Tanzil's simple text, fetched from [api.alquran.cloud](https://alquran.cloud/api).
+`lettering.swift` (macOS) sets it into `assets/lettering.png`, and `tiles.py` puts that on the page.

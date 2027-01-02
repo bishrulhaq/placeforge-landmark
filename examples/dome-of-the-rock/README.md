@@ -43,8 +43,10 @@ near the eye-level views and on the Western Wall Plaza, and drops one mapped bri
 ## Known gaps
 
 - The tile is drawn by code from photos. The motifs are simpler than the real ones and repeat more.
-- The band that carries writing on the real building holds a real verse there. Here it is only a texture of script-like
-  strokes, too small to read. It is not writing and holds no words.
+- The two bands of writing hold real text: Surah Ya-Sin 1 to 48 round the eight sides and Surah Al-Isra 1 to 7 round the drum.
+  Photos from 2018 show Ya-Sin 47 and 48 on a side and Al-Isra 7 on the drum. Which side each verse is on, and where the text
+  starts and ends, are not known here and are our choice. The real letters are stacked in two tiers; here they run in one line,
+  in the Diwan Thuluth font, without pause signs or the small raised alif.
 - Only the outside is modelled.
 - Porches, arcades, small domes, minarets and church domes are sized by eye from photos.
 - Windows, doors and roof domes on Old City houses are made up. Their outlines are from the map.
